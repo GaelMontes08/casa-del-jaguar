@@ -1,223 +1,305 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import AnswerBlocks from '@/components/AnswerBlocks.astro';
-import { answerBlocks } from '@/data/answers';
-import { useTranslations } from '@/i18n/utils';
 
-const t = useTranslations('es'); // Default Spanish for root pages
 export const prerender = true;
+
+const pageTitle = 'Sobre Casa del Jaguar | Retiro de ayahuasca en Iquitos, Perú';
+const pageDescription =
+  'Casa del Jaguar es un centro de retiros de ayahuasca en Iquitos, Perú, fundado en 2008 por Dan Reynolds y dirigido hoy por Denis Montes. Conoce nuestra historia, equipo y centro.';
+const pageKeywords =
+  'casa del jaguar, retiro de ayahuasca iquitos, dan reynolds, denis montes, ceremonias de ayahuasca, centro en iquitos';
 ---
 
-<Layout title={t('about.title')} description={t('about.subtitle')} keywords={t('about.keywords')}>
-  
-  <section class="relative min-h-[28rem] flex items-center justify-center -mt-16 pt-24 pb-12">
-    <div class="absolute inset-0 z-0">
-        <img 
-            src="/img/centro-pasadiso.webp" width="1448" height="1086" 
-            alt="Resort Casa del Jaguar - Centro de medicina ancestral"
-            class="w-full h-full object-cover"
-        />
-    <div class="photo-scrim" aria-hidden="true"></div>
-    </div>
-    <div class="relative z-10 text-center text-white max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h1 class="text-4xl md:text-6xl font-bold mb-6 scroll-animate font-georgia">
-        Casa del Jaguar – Ayahuasca Iquitos
-      </h1>
-      <p class="text-xl md:text-2xl mb-8 leading-relaxed scroll-animate font-gotham">
-        Donde la sabiduría ancestral se fusiona con la ciencia moderna en la búsqueda del bienestar físico, mental y emocional.
-      </p>
-    </div>
-  </section>
-
-  <AnswerBlocks items={[...answerBlocks.es.about]} />
-
+<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords}>
   <main>
+    <section class="bg-white">
+      <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-16">
+        <p class="font-gotham text-sm font-bold uppercase tracking-widest text-brand-gold">Iquitos, Perú</p>
+        <h1 class="mt-3 font-georgia text-4xl font-bold leading-tight text-brand-dark md:text-5xl">
+          Sobre Casa del Jaguar
+        </h1>
+        <p class="mt-6 font-gotham text-lg leading-relaxed text-brand-dark/90">
+          Casa del Jaguar es un centro de retiros de ayahuasca en Iquitos, Perú, fundado en 2008 por Dan Reynolds. Desde febrero de 2021 lo dirige Denis Montes, alumno de Dan desde 2011, nacido en Iquitos e ingeniero químico. Recibimos hasta 8 huéspedes a la vez en Calle Jaén 454, a unos 15 minutos del centro de Iquitos, y unimos ceremonias reales de ayahuasca con habitaciones cómodas y un acompañamiento cuidadoso y personal.
+        </p>
+      </div>
+    </section>
 
-    <section class="py-16 bg-white scroll-animate">
-      <div class="w-full max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6 font-georgia">Nuestra Misión</h2>
-            <p class="text-gray-600 mb-4 text-lg leading-relaxed font-gotham">
-              En Casa del Jaguar acompañamos a adultos que quieren trabajar algo personal con la ayahuasca: un duelo, un hábito, una pregunta de dirección. No es un tratamiento médico ni sustituye a un psiquiatra.
+    <section class="bg-brand-dark" aria-labelledby="nuestra-mision">
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+        <h2 id="nuestra-mision" class="font-georgia text-3xl font-bold text-white md:text-5xl">
+          Nuestra misión
+        </h2>
+        <p class="mt-4 max-w-2xl font-gotham text-lg leading-relaxed text-white/80">
+          Cuatro compromisos, desde la idea con la que Dan fundó la casa.
+        </p>
+        <ol class="mt-10 grid gap-4 sm:grid-cols-2">
+          <li class="rounded-2xl bg-brand-cream p-5 sm:p-6">
+            <p class="font-georgia text-3xl font-bold text-[#B8854A]" aria-hidden="true">01</p>
+            <h3 class="mt-2 font-georgia text-xl font-bold text-brand-dark">Ayudar y sanar, no recrear</h3>
+            <p class="mt-2 font-gotham text-base leading-relaxed text-brand-dark/90">
+              Dan fundó Casa del Jaguar para usar la ayahuasca para ayudar y sanar a las personas, no como recreación.
             </p>
-            <p class="text-gray-600 mb-4 text-lg leading-relaxed font-gotham">
-              Dan Reynolds fundó Casa del Jaguar en 2008 y guió las ceremonias hasta 2014. Falleció en 2021. Desde 2014, Denis Montes guía las ceremonias junto con chamanes indígenas. Las ceremonias son en inglés y Denis traduce.
+          </li>
+          <li class="rounded-2xl bg-brand-cream p-5 sm:p-6">
+            <p class="font-georgia text-3xl font-bold text-[#B8854A]" aria-hidden="true">02</p>
+            <h3 class="mt-2 font-georgia text-xl font-bold text-brand-dark">Ceremonias reales, con comodidad</h3>
+            <p class="mt-2 font-gotham text-base leading-relaxed text-brand-dark/90">
+              Ceremonias reales de ayahuasca, sin sacrificar la comodidad.
             </p>
-            <p class="text-gray-600 text-lg leading-relaxed font-gotham">
-              <strong>El trabajo es ceremonial.</strong> Si tomas medicación, la decisión de suspenderla es entre tú y tu médico. La plaza se confirma después de leer tu solicitud de salud.
+          </li>
+          <li class="rounded-2xl bg-brand-cream p-5 sm:p-6">
+            <p class="font-georgia text-3xl font-bold text-[#B8854A]" aria-hidden="true">03</p>
+            <h3 class="mt-2 font-georgia text-xl font-bold text-brand-dark">Seguridad, preguntada antes</h3>
+            <p class="mt-2 font-gotham text-base leading-relaxed text-brand-dark/90">
+              Preguntamos a cada huésped por sus condiciones médicas. Denis aporta un enfoque formal y médico para que cada ceremonia sea lo más segura posible.
+            </p>
+          </li>
+          <li class="rounded-2xl bg-brand-cream p-5 sm:p-6">
+            <p class="font-georgia text-3xl font-bold text-[#B8854A]" aria-hidden="true">04</p>
+            <h3 class="mt-2 font-georgia text-xl font-bold text-brand-dark">El canto shipibo y las comunidades</h3>
+            <p class="mt-2 font-gotham text-base leading-relaxed text-brand-dark/90">
+              Los ícaros de Sara y Richard mantienen el respeto por la tradición shipibo. Apoyamos a las comunidades shipibo, bora y yagua.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="bg-[#fffcf6]" aria-labelledby="nuestra-historia">
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+        <h2 id="nuestra-historia" class="font-georgia text-3xl font-bold text-brand-dark md:text-4xl">
+          Nuestra historia
+        </h2>
+        <div class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-12">
+          <img
+            src="/img/dan-reynolds-singing-in-ceremony.webp"
+            width="1033"
+            height="1522"
+            alt="Dan Reynolds, fundador de Casa del Jaguar, cantando en una ceremonia con una camisa bordada"
+            loading="eager"
+            decoding="async"
+            class="mx-auto h-auto w-full max-w-sm rounded-2xl object-cover shadow-lg lg:max-w-none"
+          />
+          <div class="space-y-5 font-gotham text-lg leading-relaxed text-brand-dark/90">
+            <p>
+              Casa del Jaguar empezó con un alumno y un maestro. En 2004, Dan Reynolds comenzó a estudiar la ayahuasca en Iquitos con el Maestro Pedro, un viejo ayahuasquero con profundo conocimiento de la planta y muchos años de experiencia. Dan vio el potencial de la medicina y decidió dedicarle el resto de su vida.
+            </p>
+            <p>
+              Antes, Dan había trabajado en tiendas configurando parlantes para que funcionaran al máximo. A través de ese trabajo descubrió Hemi-Sync y decidió combinarlo con las ceremonias. Hemi-Sync es parte del enfoque de Dan, y lo seguimos usando en nuestras ceremonias hoy.
+            </p>
+            <p>
+              Dan eligió Iquitos porque, mientras estudiaba aquí, supo que es la mejor ciudad para practicarla. Nunca quiso usar la medicina solo como recreación. Quería usarla para ayudar a las personas. Casa del Jaguar se fundó en 2008 sobre esa idea y, con los años, Dan y el equipo han ayudado a muchas personas.
+            </p>
+            <p>
+              Dan falleció en febrero de 2021. Dejó a Denis Montes, su alumno, a cargo del centro.
             </p>
           </div>
-          <div class="bg-gradient-to-br from-[#D99D55] to-[#B8854A] p-8 rounded-lg text-white">
-            <h3 class="text-xl font-semibold mb-4 font-georgia">Nuestro Enfoque</h3>
-            <ul class="space-y-3 text-white/90 font-gotham">
-              <li class="flex items-center">
-                <svg class="w-5 h-5 mr-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                </svg>
-                Máximo respeto y seriedad ceremonial
-              </li>
-              <li class="flex items-center">
-                <svg class="w-5 h-5 mr-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                </svg>
-                Apoyo integral a los participantes
-              </li>
-              <li class="flex items-center">
-                <svg class="w-5 h-5 mr-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                </svg>
-                Fusión de sabiduría ancestral y ciencia
-              </li>
-              <li class="flex items-center">
-                <svg class="w-5 h-5 mr-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                </svg>
-                Transformación interior y sanación profunda
-              </li>
-              <li class="flex items-center">
-                <svg class="w-5 h-5 mr-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                </svg>
-                No turismo, sino sanación auténtica
-              </li>
+        </div>
+        <img
+          src="/img/dan-reynolds-and-denis-montes-indoors.webp"
+          width="1448"
+          height="1086"
+          alt="Dan Reynolds y Denis Montes juntos en un espacio interior"
+          loading="lazy"
+          decoding="async"
+          class="mt-10 h-auto w-full rounded-2xl object-cover shadow-lg"
+        />
+      </div>
+    </section>
+
+    <section class="bg-white" aria-labelledby="quien-guia">
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+        <h2 id="quien-guia" class="font-georgia text-3xl font-bold text-brand-dark md:text-4xl">
+          Quién guía las ceremonias hoy
+        </h2>
+        <div class="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+          <img
+            src="/img/denis-montes-holding-ayahuasca-cup-ceremony-room.webp"
+            width="1254"
+            height="1254"
+            alt="Denis Montes sosteniendo una taza de ayahuasca en la sala de ceremonias"
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full rounded-2xl object-cover shadow-lg"
+          />
+          <div class="space-y-5 font-gotham text-lg leading-relaxed text-brand-dark/90">
+            <p>
+              Denis Montes guía nuestras ceremonias. Nació en Iquitos en 1983. Conoció a Dan Reynolds en 2011 y se hizo su alumno entonces, y guía ceremonias desde 2014, junto a Dan. Después del fallecimiento de Dan en febrero de 2021, Denis asumió la dirección del centro.
+            </p>
+            <p>
+              Denis también es ingeniero químico y miembro del Colegio de Ingenieros del Perú (CIP N° 271557). Mantuvo la forma de trabajar de Dan y le sumó un enfoque formal y médico: preguntamos a cada huésped por sus condiciones médicas para que cada ceremonia sea lo más segura posible. Las ceremonias son en inglés y Denis traduce.
+            </p>
+            <p>
+              Su primer encuentro con la ayahuasca fue a los 16 años, mientras trabajaba como guía oficial de turismo.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-12 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+          <img
+            src="/img/denis-montes-meditating-on-grass.webp"
+            width="1026"
+            height="1026"
+            alt="Denis Montes meditando sobre el pasto"
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full rounded-2xl object-cover shadow-lg lg:order-2"
+          />
+          <div class="rounded-2xl border border-[#F2E8D5] bg-[#fffcf6] p-6 sm:p-8">
+            <h3 class="font-georgia text-2xl font-bold text-brand-dark">Formación académica</h3>
+            <ul class="mt-4 space-y-2 font-gotham text-base leading-relaxed text-brand-dark/90">
+              <li>Universidad Nacional de la Amazonía Peruana (UNAP)</li>
+              <li>Colegio de Ingenieros del Perú (CIP N° 271557)</li>
+              <li>CEVATUR PERU</li>
+              <li>IDAT</li>
+              <li>ESAN University</li>
+              <li>SEGEL</li>
             </ul>
           </div>
         </div>
+
+        <img
+          src="/img/dan-reynolds-and-denis-montes-by-the-river.webp"
+          width="1448"
+          height="1086"
+          alt="Dan Reynolds y Denis Montes conversando junto a un río"
+          loading="lazy"
+          decoding="async"
+          class="mt-12 h-auto w-full rounded-2xl object-cover shadow-lg"
+        />
+        <p class="mx-auto mt-8 max-w-3xl font-gotham text-lg leading-relaxed text-brand-dark/90">
+          Sara y Richard también nos acompañan en la ceremonia. Provienen de un linaje shipibo y sus familias han trabajado con la ayahuasca por generaciones. Cantan durante la ceremonia para hacerla sagrada.
+        </p>
       </div>
     </section>
 
-    <section class="py-16 bg-[#fffcf6] scroll-animate">
-      <div class="w-full max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12 font-georgia">Nuestro Camino</h2>
-        <div class="max-w-4xl mx-auto">
-          <div class="bg-white p-8 rounded-lg shadow-lg mb-8">
-            <h3 class="text-2xl font-semibold mb-4 text-gray-900 font-georgia">Desde 2008</h3>
-            <p class="text-gray-600 mb-4 text-lg leading-relaxed font-gotham">
-              Dan Reynolds fundó la casa en 2008 y guió las ceremonias de 2008 a 2014. Falleció en 2021. Desde 2014, el Maestro Denis Montes guía las ceremonias junto con chamanes indígenas.
-            </p>
-            <p class="text-gray-600 text-lg leading-relaxed font-gotham">
-              Para nosotros, las plantas maestras Ayahuasca y la Huachuma no son solo plantas: son una poderosa herramienta para la transformación interior y la sanación.
-            </p>
-          </div>
-          
-          <div class="bg-white p-8 rounded-lg shadow-lg">
-            <h3 class="text-2xl font-semibold mb-4 text-gray-900 font-georgia">Ceremonias Sagradas</h3>
-            <p class="text-gray-600 mb-4 text-lg leading-relaxed font-gotham">
-              Nuestras ceremonias chamánicas se llevan a cabo con mucho respeto y sobre todo brindando todo el apoyo necesario a los participantes; honramos lo sagrado de la ceremonia y la medicina.
-            </p>
-            <p class="text-gray-600 text-lg leading-relaxed font-gotham">
-              De esta manera la maloca ceremonial se transforma en un espacio de sanación profunda, donde combinamos la sabiduría de las plantas maestras con los conocimientos de la ciencia moderna.
+    <section class="bg-[#fffcf6]" aria-labelledby="el-equipo">
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+        <h2 id="el-equipo" class="font-georgia text-3xl font-bold text-brand-dark md:text-4xl">
+          El equipo
+        </h2>
+        <p class="mt-4 max-w-3xl font-gotham text-lg leading-relaxed text-brand-dark/90">
+          Tres personas atienden a los huéspedes durante toda la semana.
+        </p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+          <li class="rounded-2xl bg-white p-6 shadow-sm">
+            <h3 class="font-georgia text-2xl font-bold text-brand-dark">Rosa</h3>
+            <p class="mt-2 font-gotham text-base leading-relaxed text-brand-dark/90">Está a cargo de la comida. Habla español.</p>
+          </li>
+          <li class="rounded-2xl bg-white p-6 shadow-sm">
+            <h3 class="font-georgia text-2xl font-bold text-brand-dark">Jack</h3>
+            <p class="mt-2 font-gotham text-base leading-relaxed text-brand-dark/90">Ayuda con el acompañamiento. Habla inglés y español.</p>
+          </li>
+          <li class="rounded-2xl bg-white p-6 shadow-sm">
+            <h3 class="font-georgia text-2xl font-bold text-brand-dark">Gael</h3>
+            <p class="mt-2 font-gotham text-base leading-relaxed text-brand-dark/90">Ayuda con el acompañamiento. Habla inglés y español.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-white" aria-labelledby="el-centro">
+      <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-20">
+        <h2 id="el-centro" class="font-georgia text-3xl font-bold text-brand-dark md:text-4xl">El centro</h2>
+        <p class="mt-6 font-gotham text-lg leading-relaxed text-brand-dark/90">
+          Casa del Jaguar está en Calle Jaén 454, en una zona tranquila a unos 15 minutos del centro de Iquitos. Nuestras ceremonias se realizan en nuestra maloca dentro de la ciudad. Recibimos un máximo de 8 huéspedes, en 4 habitaciones. Cada habitación tiene cama doble y baño privado.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-[#fffcf6]" aria-labelledby="seguridad">
+      <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-20">
+        <h2 id="seguridad" class="font-georgia text-3xl font-bold text-brand-dark md:text-4xl">Seguridad</h2>
+        <p class="mt-6 font-gotham text-lg leading-relaxed text-brand-dark/90">
+          Cada huésped completa un formulario de información antes del retiro, para que nuestro equipo sepa que está listo para una ceremonia. Si alguien pasa una noche difícil, nos quedamos con la persona y la ayudamos a sentirse mejor y seguro hasta que pasen los efectos. Si algo empeora, el Hospital Regional de Loreto está a 8 minutos del centro.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white" aria-labelledby="en-numeros">
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+        <h2 id="en-numeros" class="font-georgia text-3xl font-bold text-brand-dark md:text-4xl">
+          Casa del Jaguar en números
+        </h2>
+        <ul class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <li class="rounded-2xl bg-[#fffcf6] p-5">
+            <p class="font-georgia text-3xl font-bold text-brand-dark sm:text-4xl">2008</p>
+            <p class="mt-2 font-gotham text-sm leading-relaxed text-brand-dark/80">el año en que Dan Reynolds fundó Casa del Jaguar</p>
+          </li>
+          <li class="rounded-2xl bg-[#fffcf6] p-5">
+            <p class="font-georgia text-3xl font-bold text-brand-dark sm:text-4xl">50</p>
+            <p class="mt-2 font-gotham text-sm leading-relaxed text-brand-dark/80">huéspedes recibidos en 2026</p>
+          </li>
+          <li class="rounded-2xl bg-[#fffcf6] p-5">
+            <p class="font-georgia text-3xl font-bold text-brand-dark sm:text-4xl">200+</p>
+            <p class="mt-2 font-gotham text-sm leading-relaxed text-brand-dark/80">ceremonias realizadas en 2026</p>
+          </li>
+          <li class="rounded-2xl bg-[#fffcf6] p-5">
+            <p class="font-georgia text-3xl font-bold text-brand-dark sm:text-4xl">8</p>
+            <p class="mt-2 font-gotham text-sm leading-relaxed text-brand-dark/80">huéspedes como máximo, en 4 habitaciones</p>
+          </li>
+          <li class="rounded-2xl bg-[#fffcf6] p-5">
+            <p class="font-georgia text-3xl font-bold text-brand-dark sm:text-4xl">15 min</p>
+            <p class="mt-2 font-gotham text-sm leading-relaxed text-brand-dark/80">del centro de Iquitos</p>
+          </li>
+          <li class="rounded-2xl bg-[#fffcf6] p-5">
+            <p class="font-georgia text-3xl font-bold text-brand-dark sm:text-4xl">8 min</p>
+            <p class="mt-2 font-gotham text-sm leading-relaxed text-brand-dark/80">del Hospital Regional de Loreto</p>
+          </li>
+          <li class="col-span-2 rounded-2xl bg-[#fffcf6] p-5 lg:col-span-2">
+            <p class="font-georgia text-2xl font-bold text-brand-dark sm:text-3xl">EE. UU.</p>
+            <p class="mt-2 font-gotham text-sm leading-relaxed text-brand-dark/80">La mayoría de nuestros huéspedes viene de Estados Unidos.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-[#fffcf6]" aria-labelledby="comunidad">
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+        <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <img
+            src="/img/dan-reynolds-with-yagua-community-member.webp"
+            width="1448"
+            height="1086"
+            alt="Dan Reynolds con un integrante de una comunidad yagua durante una expedición"
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full rounded-2xl object-cover shadow-lg"
+          />
+          <div>
+            <h2 id="comunidad" class="font-georgia text-3xl font-bold text-brand-dark md:text-4xl">Comunidad</h2>
+            <p class="mt-6 font-gotham text-lg leading-relaxed text-brand-dark/90">
+              Apoyamos a las comunidades indígenas, principalmente shipibo, bora y yagua, a través de la experiencia en la selva que forma parte de nuestro programa. El retiro de 7 días y 6 noches incluye 2 excursiones de medio día en días sin ceremonia, con guía local y transporte incluidos. Una de las opciones es una visita respetuosa a una comunidad nativa bora o yagua, con danzas tradicionales, artesanía y conversación sobre su relación con las plantas maestras. Nuestras ceremonias se quedan en la ciudad de Iquitos, cerca de atención médica, y la selva la vives en tus días de integración.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="py-16 bg-brand-light scroll-animate">
-      <div class="w-full max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mx-auto">
-          <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12 font-georgia">Maestro Denis Montes</h2>
-          
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-12">
-            <div class="text-center">
-              <img src="/img/maestro-chaman-denis-montes.webp" width="800" height="618" alt="Maestro Denis Montes" class="mx-auto mb-6 h-64 w-64 rounded-full object-cover" />
-            </div>
-            
-            <div>
-              <p class="text-gray-600 mb-4 text-lg leading-relaxed font-gotham">
-                Denis Montes nació en Iquitos en 1983. Es ingeniero químico y miembro del Colegio de Ingenieros del Perú (CIP N° 271557).
-              </p>
-              <p class="text-gray-600 mb-4 text-lg leading-relaxed font-gotham">
-                Ha ejercido su profesión durante muchos años en ciudades como Iquitos y Lima, así como en zonas rurales de la selva, incluyendo lugares como Contamana, Atalaya, Yarinacocha, entre otros.
-              </p>
-              <p class="text-gray-600 text-lg leading-relaxed font-gotham">
-                Su primer encuentro con la Madre Ayahuasca fue a los 16 años mientras trabajaba como Guía Turístico Oficial.
-              </p>
-            </div>
-          </div>
-          
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-            <div class="bg-white p-6 rounded-lg shadow-lg">
-              <h3 class="text-xl font-semibold mb-4 text-gray-900 font-georgia">Formación Académica</h3>
-              <ul class="space-y-2 text-gray-600 font-gotham">
-                <li>• Universidad Nacional de la Amazonía Peruana (UNAP)</li>
-                <li>• Colegio de Ingenieros del Perú: CIP N° 271557</li>
-                <li>• CEVATUR PERU</li>
-                <li>• IDAT</li>
-                <li>• ESAN University</li>
-                <li>• SEGEL</li>
-              </ul>
-            </div>
-            
-            <div class="bg-white p-6 rounded-lg shadow-lg">
-              <h3 class="text-xl font-semibold mb-4 text-gray-900 font-georgia">Camino Chamánico</h3>
-              <p class="text-gray-600 mb-3 leading-relaxed font-gotham">
-                Denis conoció a Dan Reynolds en 2011, mientras Dan guiaba las ceremonias. Desde 2014, Denis las guía junto con chamanes indígenas. Son en inglés, y Denis traduce.
-              </p>
-              <p class="text-gray-600 leading-relaxed font-gotham">
-                Lugares donde convivió con pueblos indígenas que enriquecieron su experiencia y conocimiento de la biodiversidad amazónica.
-              </p>
-            </div>
-          </div>
-          
-          <div class="bg-gradient-to-br from-[#D99D55] to-[#B8854A] p-8 rounded-lg text-white text-center">
-            <h3 class="text-2xl font-semibold mb-4 font-georgia">Su Misión</h3>
-            <p class="text-white/90 text-lg leading-relaxed font-gotham">
-              Aboga por que la Ayahuasca sea conocida por todos, ya que es una medicina sagrada utilizada por nuestros antepasados, y la medicina moderna está descubriendo sus beneficios para nuestra salud física, mental y espiritual.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-16 bg-white scroll-animate">
-      <div class="w-full max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mx-auto text-center">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-8 font-georgia">Para Quién Estamos Aquí</h2>
-          <p class="text-lg text-gray-600 mb-6 leading-relaxed font-gotham">
-            El grupo es de máximo 8 personas. El retiro dura 7 días y 6 noches y cuesta $2,800 USD, el mismo precio para todas las habitaciones.
+    <section class="bg-white" aria-labelledby="por-que">
+      <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-20">
+        <h2 id="por-que" class="font-georgia text-3xl font-bold text-brand-dark md:text-4xl">
+          Por qué Casa del Jaguar
+        </h2>
+        <p class="mt-6 font-gotham text-lg leading-relaxed text-brand-dark/90">
+          Ofrecemos ceremonias reales de ayahuasca sin sacrificar la comodidad. Puedes vivir el poder de la medicina y contar con un lugar cómodo para descansar, baño privado y un equipo que cuida de ti.
+        </p>
+        <blockquote class="mt-8 border-l-4 border-brand-gold pl-5">
+          <p class="font-georgia text-xl leading-relaxed text-brand-dark md:text-2xl">
+            “Casa del Jaguar es el mejor lugar para tener ceremonias de ayahuasca y sentir la verdadera sanación de la medicina.”
           </p>
-          <p class="text-lg text-gray-600 mb-6 leading-relaxed font-gotham">
-            Nosotros no vemos a las ceremonias de sanación chamánica como simples atracciones turísticas, realizamos nuestro trabajo con el máximo respeto y seriedad.
-          </p>
-          <p class="text-lg text-gray-600 leading-relaxed font-gotham">
-            <strong>Sabemos que la sanación es un proceso</strong>, por eso combinamos la sabiduría de las plantas maestras con los conocimientos de la ciencia moderna para crear un espacio de transformación auténtica y profunda.
-          </p>
+          <footer class="mt-4 font-gotham text-base font-bold text-brand-dark">Gael, equipo de Casa del Jaguar</footer>
+          <p class="mt-1 font-gotham text-sm text-brand-dark/70">Traducción del original en inglés.</p>
+        </blockquote>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <a href="/booking/" class="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-dark px-6 py-3 text-center font-gotham font-bold text-brand-cream">
+            Reserva tu lugar
+          </a>
+          <a href="/contact/" class="inline-flex min-h-12 items-center justify-center rounded-lg border border-brand-dark px-6 py-3 text-center font-gotham font-bold text-brand-dark">
+            Contáctanos
+          </a>
         </div>
       </div>
     </section>
   </main>
-
 </Layout>
-
-<style>
-  .scroll-animate {
-    transition: all 0.4s ease;
-  }
-  
-  .scroll-animate.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, observerOptions);
-
-  const animatedElements = document.querySelectorAll('.scroll-animate');
-  animatedElements.forEach(el => observer.observe(el));
-});
-</script>
