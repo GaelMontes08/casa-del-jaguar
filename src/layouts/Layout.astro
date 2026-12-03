@@ -119,6 +119,69 @@ if (post) {
     inLanguage: lang,
   });
 }
+const pagePath = Astro.url.pathname.replace(/\/$/, '') || '/';
+if (pagePath === '/about' || pagePath === '/en/about') {
+  const danId = `${SITE_ORIGIN}/en/about/#dan-reynolds`;
+  const denisId = `${SITE_ORIGIN}/en/about/#denis-montes`;
+  const founderPhoto = `${SITE_ORIGIN}/img/dan-reynolds-singing-in-ceremony.webp`;
+  const denisPhoto = `${SITE_ORIGIN}/img/denis-montes-holding-ayahuasca-cup-ceremony-room.webp`;
+  const org = graph[0];
+  org.image = [founderPhoto, denisPhoto];
+  org.description = lang === 'en'
+    ? 'Casa del Jaguar is an ayahuasca retreat centre in Iquitos, founded in 2008 by Dan Reynolds. Denis Montes has led ceremonies since 2014 and has directed the centre since February 2021. It is a 7-day, 6-night retreat for up to 8 guests, at $2,800 USD. Ceremonies are in English and Denis translates.'
+    : 'Casa del Jaguar es un centro de retiros de ayahuasca en Iquitos, fundado en 2008 por Dan Reynolds. Denis Montes guía ceremonias desde 2014 y dirige el centro desde febrero de 2021. Es un retiro de 7 días y 6 noches para un máximo de 8 personas, a $2,800 USD. Las ceremonias son en inglés y Denis traduce.';
+  org.founder = { '@id': danId };
+  org.employee = [{ '@id': denisId }];
+  graph.push(
+    {
+      '@type': 'Person',
+      '@id': danId,
+      name: 'Dan Reynolds',
+      jobTitle: lang === 'en' ? 'Founder' : 'Fundador',
+      deathDate: '2021-02',
+      image: founderPhoto,
+      description: lang === 'en'
+        ? 'Founder of Casa del Jaguar (2008). Studied ayahuasca in Iquitos with Master Pedro from 2004 and combined Hemi-Sync with ceremonies. Passed away in February 2021.'
+        : 'Fundador de Casa del Jaguar (2008). Estudió la ayahuasca en Iquitos con el Maestro Pedro desde 2004 y combinó Hemi-Sync con las ceremonias. Falleció en febrero de 2021.',
+      worksFor: { '@id': businessId },
+    },
+    {
+      '@type': 'Person',
+      '@id': denisId,
+      name: 'Denis Montes',
+      jobTitle: lang === 'en' ? 'Ceremony leader and center director' : 'Líder de ceremonias y director del centro',
+      birthDate: '1983',
+      birthPlace: { '@type': 'Place', name: lang === 'en' ? 'Iquitos, Peru' : 'Iquitos, Perú' },
+      image: denisPhoto,
+      description: lang === 'en'
+        ? 'Chemical engineer from Iquitos. Met Dan Reynolds in 2011 and became his student, has led ceremonies since 2014, alongside Dan, and took charge of Casa del Jaguar after Dan passed away in February 2021.'
+        : 'Ingeniero químico de Iquitos. Conoció a Dan Reynolds en 2011 y se hizo su alumno. Guía ceremonias desde 2014, junto a Dan, y asumió la dirección de Casa del Jaguar tras el fallecimiento de Dan en febrero de 2021.',
+      hasOccupation: { '@type': 'Occupation', name: lang === 'en' ? 'Chemical engineer' : 'Ingeniero químico' },
+      hasCredential: {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'Colegio de Ingenieros del Perú (CIP) registration no. 271557',
+      },
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'Universidad Nacional de la Amazonía Peruana (UNAP)' },
+        { '@type': 'EducationalOrganization', name: 'CEVATUR PERU' },
+        { '@type': 'EducationalOrganization', name: 'IDAT' },
+        { '@type': 'CollegeOrUniversity', name: 'ESAN University' },
+        { '@type': 'EducationalOrganization', name: 'SEGEL' },
+      ],
+      knowsLanguage: ['es', 'en'],
+      worksFor: { '@id': businessId },
+    },
+    {
+      '@type': 'AboutPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: lang === 'en' ? 'About Casa del Jaguar' : 'Sobre Casa del Jaguar',
+      inLanguage: lang,
+      about: { '@id': businessId },
+      isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+    },
+  );
+}
 const businessJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': graph,
