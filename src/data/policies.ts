@@ -240,7 +240,7 @@ const cancellationEs: PolicyPage = {
   description:
     'El retiro de Casa del Jaguar cuesta $2,800 USD. Depósito de $100 USD, reembolso si la solicitud se rechaza por seguridad, y la política de cancelación.',
   lede:
-    'El retiro de 7 días y 6 noches cuesta $2,800 USD. El precio es el mismo para todas las habitaciones. El grupo es de máximo 8 personas.',
+    'El retiro de 7 días y 6 noches cuesta $2,800 USD. La habitación es privada por defecto. El grupo es de máximo 8 personas.',
   sections: [
     {
       heading: 'Depósito',
@@ -273,7 +273,7 @@ const cancellationEn: PolicyPage = {
   description:
     'The Casa del Jaguar retreat costs $2,800 USD. $100 USD deposit, refund if an application is declined for safety, and the cancellation policy.',
   lede:
-    'The 7-day, 6-night retreat costs $2,800 USD. Every room is the same price. Groups are a maximum of 8 people.',
+    'The 7-day, 6-night retreat costs $2,800 USD. The room is private by default. Groups are a maximum of 8 people.',
   sections: [
     {
       heading: 'Deposit',

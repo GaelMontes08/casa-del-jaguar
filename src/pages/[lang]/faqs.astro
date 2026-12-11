@@ -1,6 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import FaqList from '@/components/FaqList.astro';
+import RelatedGuides from '@/components/RelatedGuides.astro';
 
 export function getStaticPaths() {
   return [
@@ -48,6 +49,7 @@ const pageKeywords = "ayahuasca FAQ, ayahuasca retreat questions, Casa del Jagua
     <section class="py-16 bg-white">
       <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <FaqList lang={lang} />
+        <RelatedGuides />
 
         <div class="text-center bg-gradient-to-br from-[#D99D55] to-[#B8854A] rounded-lg p-8">
           <h2 class="text-2xl font-bold text-white mb-4 font-georgia">

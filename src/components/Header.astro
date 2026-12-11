@@ -76,13 +76,22 @@ const currentPath = Astro.url.pathname;
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div class="opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 absolute top-full left-0 mt-2 w-56 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50">
+            <div class="opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 absolute top-full left-0 mt-2 w-72 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50">
               <div class="py-2">
                 <a href={translatePath('/about', lang)} class="block px-4 py-2 text-sm font-bold text-brand-dark hover:bg-brand-light font-gotham">
                   {lang === 'es' ? 'Sobre Nosotros' : 'About Us'}
                 </a>
                 <a href={translatePath('/faqs', lang)} class="block px-4 py-2 text-sm font-bold text-brand-dark hover:bg-brand-light font-gotham">
                   {lang === 'es' ? 'Preguntas Frecuentes' : 'FAQ'}
+                </a>
+                <a href={translatePath('/guia-primera-vez', lang)} class="block px-4 py-2 text-sm font-bold text-brand-dark hover:bg-brand-light font-gotham">
+                  {lang === 'es' ? 'Guía para la primera vez' : "First-timer's guide"}
+                </a>
+                <a href={translatePath('/seguridad-mujeres', lang)} class="block px-4 py-2 text-sm font-bold text-brand-dark hover:bg-brand-light font-gotham">
+                  {lang === 'es' ? 'Mujeres y viajeros solos' : 'Women and solo travelers'}
+                </a>
+                <a href={translatePath('/iquitos-vs-valle-sagrado', lang)} class="block px-4 py-2 text-sm font-bold text-brand-dark hover:bg-brand-light font-gotham">
+                  {lang === 'es' ? 'Iquitos o Valle Sagrado' : 'Iquitos or Sacred Valley'}
                 </a>
                 <a href={translatePath('/diet', lang)} class="block px-4 py-2 text-sm font-bold text-brand-dark hover:bg-brand-light font-gotham">
                   {lang === 'es' ? 'Dieta' : 'Diet'}
@@ -166,6 +175,9 @@ const currentPath = Astro.url.pathname;
         <p class="mt-2 px-4 pt-2 text-xs font-bold uppercase tracking-wide text-brand-dark/60 font-gotham">{lang === 'es' ? 'Saber más' : 'Learn more'}</p>
         <a href={translatePath('/about', lang)} class="mobile-link">{lang === 'es' ? 'Sobre nosotros' : 'About us'}</a>
         <a href={translatePath('/faqs', lang)} class="mobile-link">{lang === 'es' ? 'Preguntas frecuentes' : 'FAQ'}</a>
+        <a href={translatePath('/guia-primera-vez', lang)} class="mobile-link">{lang === 'es' ? 'Guía para la primera vez' : "First-timer's guide"}</a>
+        <a href={translatePath('/seguridad-mujeres', lang)} class="mobile-link">{lang === 'es' ? 'Mujeres y viajeros solos' : 'Women and solo travelers'}</a>
+        <a href={translatePath('/iquitos-vs-valle-sagrado', lang)} class="mobile-link">{lang === 'es' ? 'Iquitos o Valle Sagrado' : 'Iquitos or Sacred Valley'}</a>
         <a href={translatePath('/diet', lang)} class="mobile-link">{lang === 'es' ? 'Dieta' : 'Diet'}</a>
         <a href={translatePath('/safety', lang)} class="mobile-link">{lang === 'es' ? 'Seguridad' : 'Safety'}</a>
         <a href={translatePath('/cancellation', lang)} class="mobile-link">{lang === 'es' ? 'Cancelación' : 'Cancellation'}</a>

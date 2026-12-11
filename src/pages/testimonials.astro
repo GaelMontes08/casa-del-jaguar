@@ -3,6 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 import { useTranslations } from '@/i18n/utils';
 import GoogleReviews from '@/components/GoogleReviews.astro';
 import { reviewsFor } from '@/data/reviews';
+import { GOOGLE_MAPS_URL } from '@/i18n/urls';
 
 const t = useTranslations('es');
 export const prerender = true;
@@ -26,6 +27,11 @@ export const prerender = true;
       <h1 class="text-5xl md:text-6xl font-bold text-white font-georgia mb-6">Reseñas de Google</h1>
       <p class="text-xl text-white font-gotham max-w-3xl mx-auto">
         Estas reseñas se copiaron a mano desde Google. El texto original se deja como lo escribió la persona. Si no está en español, va la traducción debajo.
+      </p>
+      <p class="mt-8">
+        <a href={GOOGLE_MAPS_URL} class="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-3 font-gotham font-bold text-brand-dark" target="_blank" rel="noopener noreferrer">
+          Ver las reseñas en Google
+        </a>
       </p>
     </div>
   </section>

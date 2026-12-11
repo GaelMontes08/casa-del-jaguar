@@ -1,0 +1,31 @@
+---
+import { getLangFromUrl, translatePath } from '@/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const title = lang === 'en' ? 'Guides before you book' : 'Guías antes de reservar';
+const links = [
+  {
+    href: '/guia-primera-vez/',
+    label: lang === 'en' ? "First-timer's guide" : 'Guía para la primera vez',
+  },
+  {
+    href: '/seguridad-mujeres/',
+    label: lang === 'en' ? 'Women and solo travelers' : 'Mujeres y viajeros solos',
+  },
+  {
+    href: '/iquitos-vs-valle-sagrado/',
+    label: lang === 'en' ? 'Iquitos, jungle, or Sacred Valley' : 'Iquitos, selva o Valle Sagrado',
+  },
+];
+---
+
+<nav class="mx-auto max-w-3xl px-4 pb-16 sm:px-6" aria-label={title}>
+  <h2 class="font-georgia text-2xl font-bold text-brand-dark">{title}</h2>
+  <ul class="mt-4 space-y-2 font-gotham font-bold">
+    {links.map((link) => (
+      <li>
+        <a class="text-brand-dark underline decoration-[#D99D55] underline-offset-4" href={translatePath(link.href, lang)}>{link.label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

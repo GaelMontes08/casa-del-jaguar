@@ -1,7 +1,7 @@
 ---
 import { getLangFromUrl } from '@/i18n/utils';
 import { blogMeta } from '@/data/blog-meta';
-import { BRAND_NAME, canonicalUrl, GOOGLE_LISTING_URL, GOOGLE_MAPS_URL, languageAlternates, LOGO_URL, OG_IMAGE_URL, RETREATSMAP_PLACE_URL, SITE_ORIGIN, STREET_ADDRESS } from '@/i18n/urls';
+import { BRAND_NAME, canonicalUrl, GOOGLE_LISTING_URL, GOOGLE_MAPS_URL, HOTEL_NAME, HOTEL_ORIGIN, languageAlternates, LOGO_URL, OG_IMAGE_URL, RETREAT_NAME, RETREATSMAP_PLACE_URL, retreatHotelRelation, SITE_ORIGIN, STREET_ADDRESS } from '@/i18n/urls';
 import DiscountBanner from '@/components/DiscountBanner.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -22,15 +22,24 @@ const businessDescription = lang === 'en'
   ? 'Casa del Jaguar was founded in 2008 by Dan Reynolds, who led the ceremonies until 2014. Since 2014, Maestro Denis Montes has led them with indigenous shamans. It is a 7-day, 6-night retreat in Iquitos for up to 8 guests, at $2,800 USD. Ceremonies are in English and Denis translates.'
   : 'Dan Reynolds fundó Casa del Jaguar en 2008 y guió las ceremonias hasta 2014. Desde 2014 las guía el Maestro Denis Montes junto con chamanes indígenas. Es un retiro de 7 días y 6 noches en Iquitos, para un máximo de 8 personas, a $2,800 USD. Las ceremonias son en inglés y Denis traduce.';
 const businessId = `${SITE_ORIGIN}/#casa-del-jaguar`;
+const hotelId = `${HOTEL_ORIGIN}/#hotel`;
+const postalAddress = {
+  '@type': 'PostalAddress',
+  streetAddress: STREET_ADDRESS,
+  addressLocality: 'Iquitos',
+  addressRegion: 'Loreto',
+  addressCountry: 'PE',
+};
 const slug = Astro.url.pathname.replace(/\/$/, '').split('/').filter(Boolean).pop() ?? '';
 const post = blogMeta[slug];
 const graph: Record<string, unknown>[] = [
   {
     '@type': ['LocalBusiness', 'TouristAttraction', 'Organization'],
     '@id': businessId,
-    name: BRAND_NAME,
-    alternateName: ['Casa del Jaguar', 'Casa del Jaguar Iquitos'],
-    disambiguatingDescription: 'Ayahuasca retreat centre in the city of Iquitos, Peru; not affiliated with any hotel of the same name.',
+    name: RETREAT_NAME,
+    alternateName: [BRAND_NAME, 'Casa del Jaguar', 'Casa del Jaguar Iquitos'],
+    disambiguatingDescription: retreatHotelRelation[lang === 'en' ? 'en' : 'es'],
+    containedInPlace: { '@id': hotelId },
     url: `${SITE_ORIGIN}/`,
     logo: LOGO_URL,
     image: OG_IMAGE_URL,
@@ -40,13 +49,7 @@ const graph: Record<string, unknown>[] = [
     priceRange: '$2,800 USD',
     foundingDate: '2008',
     currenciesAccepted: 'USD',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: STREET_ADDRESS,
-      addressLocality: 'Iquitos',
-      addressRegion: 'Loreto',
-      addressCountry: 'PE',
-    },
+    address: postalAddress,
     hasMap: GOOGLE_MAPS_URL,
     sameAs: [GOOGLE_LISTING_URL, GOOGLE_MAPS_URL, RETREATSMAP_PLACE_URL],
     knowsAbout: ['Ayahuasca', 'Ayahuasca retreats in Iquitos', 'Hemi-Sync', 'Amazonian plant medicine'],
@@ -78,10 +81,21 @@ const graph: Record<string, unknown>[] = [
     },
   },
   {
+    '@type': 'Hotel',
+    '@id': hotelId,
+    name: HOTEL_NAME,
+    url: `${HOTEL_ORIGIN}/`,
+    address: postalAddress,
+    disambiguatingDescription: lang === 'en'
+      ? 'Hotel on the same Iquitos property as Casa del Jaguar Ayahuasca Ceremonies, under the same owner. Unrelated to any hotel named Casa del Jaguar in Mexico.'
+      : 'Hotel en la misma propiedad de Iquitos que Casa del Jaguar Ayahuasca Ceremonies, con el mismo dueño. No tiene relación con ningún hotel llamado Casa del Jaguar en México.',
+  },
+  {
     '@type': 'WebSite',
     '@id': `${SITE_ORIGIN}/#website`,
     url: `${SITE_ORIGIN}/`,
-    name: BRAND_NAME,
+    name: RETREAT_NAME,
+    alternateName: BRAND_NAME,
     inLanguage: ['es', 'en'],
     publisher: { '@id': businessId },
   },

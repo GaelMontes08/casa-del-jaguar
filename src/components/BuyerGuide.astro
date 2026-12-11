@@ -1,0 +1,219 @@
+---
+import { getLangFromUrl, translatePath } from '@/i18n/utils';
+import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+import type { BuyerGuide } from '@/data/buyer-guides';
+
+interface Props {
+  guide: BuyerGuide;
+}
+
+const { guide } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const canonical = canonicalUrl(Astro.url.pathname);
+const heroUrl = new URL(guide.hero.src, SITE_ORIGIN).href;
+
+const related = [
+  { id: 'first', href: '/guia-primera-vez/', es: 'Guía para la primera vez', en: "First-timer's guide" },
+  { id: 'women', href: '/seguridad-mujeres/', es: 'Mujeres y viajeros solos', en: 'Women and solo travelers' },
+  { id: 'compare', href: '/iquitos-vs-valle-sagrado/', es: 'Iquitos o Valle Sagrado', en: 'Iquitos or Sacred Valley' },
+].filter((item) => item.id !== guide.id);
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline: guide.h1,
+      description: guide.description,
+      inLanguage: lang,
+      datePublished: '2026-12-11',
+      dateModified: '2026-12-11',
+      mainEntityOfPage: canonical,
+      image: heroUrl,
+      author: { '@type': 'Organization', name: RETREAT_NAME, url: `${SITE_ORIGIN}/` },
+      publisher: { '@id': `${SITE_ORIGIN}/#casa-del-jaguar` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      url: canonical,
+      inLanguage: lang,
+      mainEntity: guide.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
+}).replace(/</g, '\\u003c');
+
+const relatedLabel = lang === 'en' ? 'Related guides' : 'Guías relacionadas';
+const onThisPage = lang === 'en' ? 'On this page' : 'En esta página';
+---
+
+<script type="application/ld+json" set:html={jsonLd} />
+
+<article class="bg-[#fffcf6]">
+  <header class="relative flex min-h-[28rem] items-center justify-center -mt-16 pt-24 pb-12">
+    <div class="absolute inset-0 z-0">
+      <img
+        src={guide.hero.src}
+        alt={guide.hero.alt}
+        width={guide.hero.width}
+        height={guide.hero.height}
+        class="h-full w-full object-cover"
+      />
+      <div class="photo-scrim" aria-hidden="true"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-4xl px-4 text-center text-white sm:px-6">
+      <p class="mb-4 font-gotham text-sm font-bold uppercase tracking-widest text-[#F2CF8D]">{guide.eyebrow}</p>
+      <h1 class="font-georgia text-4xl font-bold leading-tight md:text-6xl">{guide.h1}</h1>
+      <p class="mx-auto mt-6 max-w-3xl font-gotham text-lg leading-relaxed md:text-xl">{guide.lede}</p>
+    </div>
+  </header>
+
+  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    {guide.notice && (
+      <aside class="rounded-2xl border-2 border-brand-dark bg-white p-6" role="note">
+        <h2 class="font-georgia text-2xl font-bold text-brand-dark">{guide.notice.title}</h2>
+        <p class="mt-3 font-gotham text-lg leading-relaxed text-brand-dark">{guide.notice.text}</p>
+        {guide.notice.link && (
+          <p class="mt-4">
+            <a class="font-gotham font-bold text-brand-dark underline decoration-[#D99D55] underline-offset-4" href={guide.notice.link.href} target="_blank" rel="noopener noreferrer">{guide.notice.link.label}</a>
+          </p>
+        )}
+      </aside>
+    )}
+
+    <dl class={`grid gap-4 sm:grid-cols-2 ${guide.notice ? 'mt-8' : ''}`}>
+      {guide.facts.map((fact) => (
+        <div class="rounded-2xl border border-[#F2E8D5] bg-white p-5">
+          <dt class="font-gotham text-xs font-bold uppercase tracking-wide text-brand-dark/60">{fact.label}</dt>
+          <dd class="mt-2 font-georgia text-xl font-bold leading-snug text-brand-dark">{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="mt-10" aria-label={onThisPage}>
+      <h2 class="font-georgia text-2xl font-bold text-brand-dark">{onThisPage}</h2>
+      <ul class="mt-4 space-y-2 font-gotham">
+        {guide.sections.map((section) => (
+          <li>
+            <a class="text-brand-dark underline decoration-[#D99D55] underline-offset-4" href={`#${section.id}`}>{section.heading}</a>
+          </li>
+        ))}
+        {guide.comparison && (
+          <li>
+            <a class="text-brand-dark underline decoration-[#D99D55] underline-offset-4" href="#comparacion">{guide.comparison.caption}</a>
+          </li>
+        )}
+        <li>
+          <a class="text-brand-dark underline decoration-[#D99D55] underline-offset-4" href="#preguntas">{guide.faqHeading}</a>
+        </li>
+      </ul>
+    </nav>
+
+    {guide.sections.map((section) => (
+      <section id={section.id} class="mt-12 scroll-mt-24">
+        <h2 class="font-georgia text-3xl font-bold text-brand-dark">{section.heading}</h2>
+        {section.paragraphs?.map((paragraph) => (
+          <p class="mt-4 font-gotham text-lg leading-relaxed text-brand-dark/90">{paragraph}</p>
+        ))}
+        {section.items && (
+          <ul class="mt-4 list-disc space-y-2 pl-5 font-gotham text-lg leading-relaxed text-brand-dark/90">
+            {section.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )}
+        {section.links && (
+          <p class="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-gotham font-bold">
+            {section.links.map((link) => (
+              <a class="text-brand-dark underline decoration-[#D99D55] underline-offset-4" href={translatePath(link.href, lang)}>{link.label}</a>
+            ))}
+          </p>
+        )}
+      </section>
+    ))}
+
+    {guide.comparison && (
+      <section id="comparacion" class="mt-12 scroll-mt-24">
+        <h2 class="font-georgia text-3xl font-bold text-brand-dark">{guide.comparison.caption}</h2>
+        <div class="mt-6 overflow-x-auto rounded-2xl border border-[#F2E8D5] bg-white">
+          <table class="w-full min-w-[760px] border-collapse text-left">
+            <caption class="sr-only">{guide.comparison.caption}</caption>
+            <thead>
+              <tr class="bg-brand-dark text-white">
+                <th scope="col" class="px-4 py-3 font-gotham text-sm font-bold">{lang === 'en' ? 'Topic' : 'Tema'}</th>
+                {guide.comparison.headers.map((header) => (
+                  <th scope="col" class="px-4 py-3 font-gotham text-sm font-bold">{header}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {guide.comparison.rows.map((row) => (
+                <tr class="border-t border-[#F2E8D5] align-top">
+                  <th scope="row" class="px-4 py-4 font-georgia text-base font-bold text-brand-dark">{row.topic}</th>
+                  {row.cells.map((cell) => (
+                    <td class="px-4 py-4 font-gotham text-sm leading-relaxed text-brand-dark/90">{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 font-gotham text-sm leading-relaxed text-brand-dark/80">{guide.comparison.footnote}</p>
+      </section>
+    )}
+
+    <section id="preguntas" class="mt-14 scroll-mt-24">
+      <h2 class="font-georgia text-3xl font-bold text-brand-dark">{guide.faqHeading}</h2>
+      <div class="mt-6 space-y-4">
+        {guide.faqs.map((item) => (
+          <details open class="rounded-lg border border-[#F2E8D5] bg-white">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5">
+              <h3 class="font-georgia text-lg font-bold text-brand-dark">{item.question}</h3>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-brand-dark/60" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </summary>
+            <p class="px-5 pb-5 font-gotham leading-relaxed text-brand-dark/90">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-14 rounded-2xl bg-gradient-to-br from-[#D99D55] to-[#B8854A] p-8 text-center">
+      <h2 class="font-georgia text-3xl font-bold text-white">{guide.ctaTitle}</h2>
+      <p class="mx-auto mt-3 max-w-2xl font-gotham leading-relaxed text-white/95">{guide.ctaText}</p>
+      <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href={translatePath('/booking/', lang)} class="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-3 font-gotham font-bold text-[#402A1E]">
+          {guide.ctaPrimary}
+        </a>
+        <a href={translatePath('/safety/', lang)} class="inline-flex min-h-11 items-center justify-center rounded-lg border-2 border-white px-6 py-3 font-gotham font-bold text-white">
+          {guide.ctaSecondary}
+        </a>
+      </div>
+    </section>
+
+    <nav class="mt-12" aria-label={relatedLabel}>
+      <h2 class="font-georgia text-2xl font-bold text-brand-dark">{relatedLabel}</h2>
+      <ul class="mt-4 space-y-2 font-gotham font-bold">
+        {related.map((item) => (
+          <li>
+            <a class="text-brand-dark underline decoration-[#D99D55] underline-offset-4" href={translatePath(item.href, lang)}>
+              {lang === 'en' ? item.en : item.es}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</article>
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+  .faq-chevron { transition: transform 0.2s ease; }
+  details[open] .faq-chevron { transform: rotate(180deg); }
+</style>

@@ -128,6 +128,29 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         },
       ],
     },
+    {
+      title: 'Antes de reservar',
+      items: [
+        {
+          question: '¿Qué debo saber si es mi primera vez?',
+          answer:
+            'El retiro es de 7 días y 6 noches en la ciudad de Iquitos: 4 ceremonias, dieta de al menos 14 días, revisión del Dr. Jairo Zorrilla, habitación privada por defecto y un depósito reembolsable de $100 USD. El saldo se paga al llegar. No es un tratamiento médico.',
+          html: `El retiro es de 7 días y 6 noches en la ciudad de Iquitos: 4 ceremonias, dieta de al menos 14 días, revisión del Dr. Jairo Zorrilla, habitación privada por defecto y un depósito reembolsable de $100 USD. El saldo se paga al llegar. No es un tratamiento médico. El detalle está en la <a href="/guia-primera-vez/" class="text-[#B8854A] underline">guía para la primera vez</a>.`,
+        },
+        {
+          question: '¿Es seguro para mujeres y para quien viaja solo?',
+          answer:
+            'La habitación es privada por defecto y no se comparte con una persona desconocida. En cada ceremonia hay personal de apoyo sobrio, con 2 huéspedes por cada miembro del equipo. El centro está en la ciudad de Iquitos y el equipo recoge en el aeropuerto. No publicamos un retiro solo para mujeres.',
+          html: `La habitación es privada por defecto y no se comparte con una persona desconocida. En cada ceremonia hay personal de apoyo sobrio, con 2 huéspedes por cada miembro del equipo. El centro está en la ciudad de Iquitos y el equipo recoge en el aeropuerto. No publicamos un retiro solo para mujeres. Está escrito en <a href="/seguridad-mujeres/" class="text-[#B8854A] underline">seguridad para mujeres y viajeros solos</a>.`,
+        },
+        {
+          question: '¿Iquitos, la selva profunda o el Valle Sagrado?',
+          answer:
+            'Casa del Jaguar está en la ciudad de Iquitos, a pocos minutos del aeropuerto, con hospitales a minutos y la revisión del Dr. Jairo Zorrilla. Un lodge remoto suele sumar horas de bote. Un retiro en el Valle Sagrado sale de Cusco, no de Iquitos. Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) es el programa de retiro ceremonial dedicado que opera en la misma propiedad de Iquitos que el Hotel Casa del Jaguar (hotelcasadeljaguar.com), con el mismo dueño, con su propia reserva, habitaciones privadas y revisión médica, y no tiene relación con ningún hotel llamado Casa del Jaguar en México.',
+          html: `Casa del Jaguar está en la ciudad de Iquitos, a pocos minutos del aeropuerto, con hospitales a minutos y la revisión del Dr. Jairo Zorrilla. Un lodge remoto suele sumar horas de bote. Un retiro en el Valle Sagrado sale de Cusco, no de Iquitos. Casa del Jaguar Ayahuasca Ceremonies opera en la misma propiedad de Iquitos que el <a href="https://hotelcasadeljaguar.com/" class="text-[#B8854A] underline">Hotel Casa del Jaguar</a>, con el mismo dueño, y no tiene relación con ningún hotel de ese nombre en México. La comparación está en <a href="/iquitos-vs-valle-sagrado/" class="text-[#B8854A] underline">Iquitos, selva o Valle Sagrado</a>.`,
+        },
+      ],
+    },
   ],
   en: [
     {
@@ -224,6 +247,29 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
           answer:
             'If we decline the application for safety, or if you withdraw it before we confirm the place, we refund the $100 USD deposit. After confirmation: more than 60 days, 90% refund; between 30 and 60 days, 50% refund; less than 30 days, no refund, and you can move the booking to another date at no cost. A documented medical emergency is reviewed case by case.',
           html: `If we decline the application for safety, or if you withdraw it before we confirm the place, we refund the $100 USD deposit. After confirmation: more than 60 days, 90% refund; between 30 and 60 days, 50% refund; less than 30 days, no refund, and you can move the booking to another date at no cost. A documented medical emergency is reviewed case by case. It is written on the <a href="/en/cancellation/" class="text-[#B8854A] underline">cancellation page</a>.`,
+        },
+      ],
+    },
+    {
+      title: 'Before you book',
+      items: [
+        {
+          question: 'What should I know if this is my first time?',
+          answer:
+            'The retreat is 7 days and 6 nights in the city of Iquitos: 4 ceremonies, a diet of at least 14 days, a review by Dr. Jairo Zorrilla, a private room by default, and a refundable $100 USD deposit. The remaining balance is paid on arrival. It is not medical treatment.',
+          html: `The retreat is 7 days and 6 nights in the city of Iquitos: 4 ceremonies, a diet of at least 14 days, a review by Dr. Jairo Zorrilla, a private room by default, and a refundable $100 USD deposit. The remaining balance is paid on arrival. It is not medical treatment. The detail is in the <a href="/en/first-time-guide/" class="text-[#B8854A] underline">first-timer's guide</a>.`,
+        },
+        {
+          question: 'Is it set up for women and for solo travelers?',
+          answer:
+            'The room is private by default and is not shared with a stranger. Sober support staff are present throughout every ceremony, with 2 guests for each staff member. The center is in the city of Iquitos and the team picks you up at the airport. We do not publish a women-only retreat.',
+          html: `The room is private by default and is not shared with a stranger. Sober support staff are present throughout every ceremony, with 2 guests for each staff member. The center is in the city of Iquitos and the team picks you up at the airport. We do not publish a women-only retreat. It is written on <a href="/en/women-safety/" class="text-[#B8854A] underline">safety for women and solo travelers</a>.`,
+        },
+        {
+          question: 'Iquitos, the deep jungle, or the Sacred Valley?',
+          answer:
+            'Casa del Jaguar is in the city of Iquitos, a few minutes from the airport, with hospitals minutes away and screening by Dr. Jairo Zorrilla. A remote lodge often adds hours by boat. A Sacred Valley retreat flies into Cusco, not Iquitos. Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) is the dedicated ceremonial retreat program operated on the same Iquitos property as Hotel Casa del Jaguar (hotelcasadeljaguar.com) under the same owner, with its own dedicated retreat booking, private rooms, and medical screening—and is unrelated to any hotel named Casa del Jaguar in Mexico.',
+          html: `Casa del Jaguar is in the city of Iquitos, a few minutes from the airport, with hospitals minutes away and screening by Dr. Jairo Zorrilla. A remote lodge often adds hours by boat. A Sacred Valley retreat flies into Cusco, not Iquitos. Casa del Jaguar Ayahuasca Ceremonies operates on the same Iquitos property as <a href="https://hotelcasadeljaguar.com/" class="text-[#B8854A] underline">Hotel Casa del Jaguar</a>, under the same owner, and is unrelated to any hotel of that name in Mexico. The comparison is on <a href="/en/iquitos-vs-sacred-valley/" class="text-[#B8854A] underline">Iquitos, jungle, or Sacred Valley</a>.`,
         },
       ],
     },
