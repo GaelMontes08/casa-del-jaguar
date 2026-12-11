@@ -65,8 +65,8 @@ const pageKeywords = lang === 'en'
       <p class="scroll-animate mb-12">
         <a href="#promo" class="font-gotham text-lg font-bold text-[#F2AB27] underline">
           {lang === 'en'
-            ? 'DECEMBER2026: from $2,800 USD to $2,000 USD ($800 off).'
-            : 'DICIEMBRE2026: de $2,800 USD a $2,000 USD ($800 de descuento).'}
+            ? 'DECEMBER2026: from $2,800 USD to $2,000 USD ($800 off), through December 31, 2026.'
+            : 'DICIEMBRE2026: de $2,800 USD a $2,000 USD ($800 de descuento), hasta el 31 de diciembre de 2026.'}
         </a>
       </p>
     </div>
@@ -82,8 +82,8 @@ const pageKeywords = lang === 'en'
             </h2>
             <p class="text-lg text-brand-dark font-gotham leading-relaxed mb-8">
               {lang === 'en' 
-                ? "Seven days and six nights in the city of Iquitos. Four ceremonies, a private room, and two trips into the Amazon."
-                : "Siete días y seis noches en la ciudad de Iquitos. Cuatro ceremonias, habitación privada y dos salidas a la Amazonía."
+                ? "Seven days and six nights in the city of Iquitos. Four ceremonies, a room that is private by default, and two trips into the Amazon. A room is shared only if you come with a friend or a partner."
+                : "Siete días y seis noches en la ciudad de Iquitos. Cuatro ceremonias, habitación privada por defecto y dos salidas a la Amazonía. La habitación solo se comparte si vienes con un amigo, una amiga o tu pareja."
               }
             </p>
           </div>
@@ -92,8 +92,8 @@ const pageKeywords = lang === 'en'
             <p class="text-sm text-gray-600 font-gotham leading-relaxed mb-2">
               <strong>{lang === 'en' ? "The room:" : "La habitación:"}</strong> 
               {lang === 'en' 
-                ? " Air conditioning, TV, WiFi, private bathroom, ceiling fan, and two beds. No smoking. The price does not change by room."
-                : " Aire acondicionado, televisor, wifi, baño privado, ventilador de techo y dos camas. No se fuma. El precio no cambia según la habitación."
+                ? " Private by default. Shared only if you come with a friend or a partner. Guests who choose to share receive a shared-room discount that Casa del Jaguar sends and applies before you pay the remaining balance on arrival. Air conditioning, TV, WiFi, private bathroom, ceiling fan, and two beds. No smoking."
+                : " Privada por defecto. Solo se comparte si vienes con un amigo, una amiga o tu pareja. Quien elige compartir recibe un descuento de habitación compartida que Casa del Jaguar envía y aplica antes de pagar el saldo al llegar al centro. Aire acondicionado, televisor, wifi, baño privado, ventilador de techo y dos camas. No se fuma."
               }
             </p>
           </div>
@@ -109,13 +109,15 @@ const pageKeywords = lang === 'en'
             </h3>
             <p class="text-gray-600 font-gotham mb-6">
               {lang === 'en' 
-                ? "A place is confirmed after we read your health answers, not when the form is sent."
-                : "La plaza se confirma después de leer tu salud, no al enviar el formulario."
+                ? "Dr. Jairo Zorrilla, a general doctor in Iquitos, reviews the application. The refundable $100 USD deposit reserves the place when we accept it. The remaining balance is paid when you arrive at the center."
+                : "El Dr. Jairo Zorrilla, médico general en Iquitos, revisa la solicitud. El depósito reembolsable de $100 USD reserva la plaza cuando la aceptamos. El saldo se paga al llegar al centro."
               }
             </p>
 
             <a href="/en/booking/" class="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-dark px-5 py-3 font-gotham font-bold text-white">Send the health application</a>
-            <p class="mt-4 text-sm text-gray-600 font-gotham">The application asks about age, medicines, and a $100 USD deposit. If the ceremony is not safe for you, we refund the deposit.</p>
+            <p class="mt-4 text-sm text-gray-600 font-gotham">{lang === 'en'
+              ? "If you take antidepressants or SSRIs, we cannot accept you, and you should not stop them on your own. Sober support staff are present throughout every ceremony, with 2 guests for each staff member. If the ceremony is not safe for you, we refund the $100 USD deposit."
+              : "Si tomas antidepresivos o ISRS, no podemos aceptarte y no debes suspenderlos por tu cuenta. En cada ceremonia hay personal de apoyo sobrio, con 2 huéspedes por cada miembro del equipo. Si la ceremonia no es segura para ti, devolvemos el depósito de $100 USD."}</p>
           </div>
         </div>
       </div>
@@ -238,8 +240,8 @@ const pageKeywords = lang === 'en'
           </h3>
           <p class="text-gray-600 font-gotham leading-relaxed">
             {lang === 'en' 
-              ? "Every room has air conditioning, a TV, WiFi, a private bathroom, a ceiling fan, and two beds. No smoking. The price is the same for every room."
-              : "Cada habitación tiene aire acondicionado, televisor, wifi, baño privado, ventilador de techo y dos camas. No se fuma. El precio es el mismo en todas."
+              ? "The room is private by default. It is shared only if you come with a friend or a partner, and that choice has a discount Casa del Jaguar sends before you pay the remaining balance on arrival. Each room has air conditioning, a TV, WiFi, a private bathroom, a ceiling fan, and two beds. No smoking."
+              : "La habitación es privada por defecto. Solo se comparte si vienes con un amigo, una amiga o tu pareja, y ese caso tiene un descuento que Casa del Jaguar envía antes de pagar el saldo al llegar. Cada habitación tiene aire acondicionado, televisor, wifi, baño privado, ventilador de techo y dos camas. No se fuma."
             }
           </p>
         </div>

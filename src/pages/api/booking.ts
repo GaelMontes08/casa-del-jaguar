@@ -69,7 +69,7 @@ function promoEmailHtml(entered: string, recognized: string | null): string {
       Precio de lista / List price: $2,800 USD<br>
       Descuento / Discount: $800 USD<br>
       Precio con código / Price with code: $2,000 USD<br>
-      El equipo confirma este precio por escrito. / The team confirms this price in writing.
+      El código vence el 31 de diciembre de 2026. Los códigos del mes vencen al cierre de ese mes. / The code expires on December 31, 2026. Monthly codes expire at the end of the month.
     </div>`;
   }
   return `<div style="background: #fff5f5; padding: 16px; border-radius: 8px; margin: 16px 0;">
@@ -334,7 +334,7 @@ export const POST: APIRoute = async ({ request }) => {
             </h2>
             
             <p style="color: #4A5568; line-height: 1.6; margin-bottom: 20px;">
-              Recibimos tu solicitud de salud para el retiro de 7 días y 6 noches (precio de lista $2,800 USD). La plaza todavía no está confirmada. Vamos a leer tus respuestas. Si la ceremonia no es segura para ti, devolvemos el depósito de $100 USD.
+              Recibimos tu solicitud de salud para el retiro de 7 días y 6 noches (precio de lista $2,800 USD). El Dr. Jairo Zorrilla, médico general en Iquitos, va a leerla. El depósito reembolsable de $100 USD reserva la plaza si aceptamos la solicitud. El saldo se paga al llegar al centro. Si la ceremonia no es segura para ti, devolvemos los $100 USD.
             </p>
             ${referenceHtml}
             <p style="color: #4A5568; line-height: 1.6;">

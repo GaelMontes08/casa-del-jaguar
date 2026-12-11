@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
 export const ui = {
   es: {
     // Discount Banner
-    'discount.text': 'DICIEMBRE2026: de $2,800 USD a $2,000 USD.',
+    'discount.text': 'DICIEMBRE2026: de $2,800 USD a $2,000 USD, hasta el 31 de diciembre de 2026.',
     'discount.call': 'Llame hoy mismo al',
     'discount.phone': '+51 917 811 803',
     
@@ -22,14 +22,14 @@ export const ui = {
     
     // Homepage
     'home.title': 'Casa del Jaguar – Ayahuasca Iquitos | Retiro de 7 días',
-    'home.subtitle': 'Retiro de ayahuasca de 7 días y 6 noches todo incluido en la ciudad de Iquitos. 4 ceremonias guiadas por el Maestro Denis Montes, alojamiento privado, excursiones amazónicas e integración.',
+    'home.subtitle': 'Retiro de ayahuasca de 7 días y 6 noches todo incluido en la ciudad de Iquitos. 4 ceremonias guiadas por el Maestro Denis Montes, habitación privada salvo que compartas con un amigo o tu pareja, excursiones amazónicas e integración. Es un trabajo ceremonial, no un tratamiento médico.',
     'home.cta.contact': 'Contactar',
     'home.cta.learn': 'Conocer más',
     'home.services.title': 'Nuestros Servicios',
     'home.services.ceremonies.title': 'Ceremonias de Ayahuasca',
     'home.services.ceremonies.desc': 'Ceremonias tradicionales guiadas por maestros experimentados en un ambiente seguro y sagrado.',
     'home.services.retreats.title': 'Retiros Espirituales',
-    'home.services.retreats.desc': 'Programas intensivos de múltiples días para profundizar en el proceso de sanación.',
+    'home.services.retreats.desc': 'Programas de varios días de ceremonia, descanso e integración.',
     'home.services.support.title': 'Acompañamiento',
     'home.services.support.desc': 'Sesiones de integración y apoyo personalizado antes y después de las ceremonias.',
     'home.services.excursions.title': 'Excursiones Amazónicas',
@@ -99,7 +99,7 @@ export const ui = {
   },
   en: {
     // Discount Banner
-    'discount.text': 'DECEMBER2026: from $2,800 USD to $2,000 USD.',
+    'discount.text': 'DECEMBER2026: from $2,800 USD to $2,000 USD, through December 31, 2026.',
     'discount.call': 'Call today at',
     'discount.phone': '+51 917 811 803',
     
@@ -111,14 +111,14 @@ export const ui = {
     
     // Homepage
     'home.title': 'Casa del Jaguar – Ayahuasca Iquitos | 7-day retreat',
-    'home.subtitle': '7-day, 6-night all-inclusive ayahuasca retreat in the city of Iquitos. 4 ceremonies guided by Master Denis Montes, private accommodation, Amazon excursions and integration.',
+    'home.subtitle': '7-day, 6-night all-inclusive ayahuasca retreat in the city of Iquitos. 4 ceremonies guided by Master Denis Montes, a private room unless you share with a friend or partner, Amazon excursions and integration. It is ceremonial work, not medical treatment.',
     'home.cta.contact': 'Contact Us',
     'home.cta.learn': 'Learn More',
     'home.services.title': 'Our Services',
     'home.services.ceremonies.title': 'Ayahuasca Ceremonies',
     'home.services.ceremonies.desc': 'Traditional ceremonies guided by experienced masters in a safe and sacred environment.',
     'home.services.retreats.title': 'Spiritual Retreats',
-    'home.services.retreats.desc': 'Intensive multi-day programs to deepen the healing process.',
+    'home.services.retreats.desc': 'Multi-day programs of ceremony, rest, and integration.',
     'home.services.support.title': 'Support',
     'home.services.support.desc': 'Integration sessions and personalized support before and after ceremonies.',
     'home.services.excursions.title': 'Amazon Excursions',

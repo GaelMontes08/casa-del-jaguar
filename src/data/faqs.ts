@@ -24,16 +24,21 @@ const activitiesEn =
   'Yes. There is morning yoga, group meditation, integration workshops, and sharing circles. The retreat includes 2 guided Amazon excursions (Amazon River and dolphins, Belén market, native communities, medicinal plants), always on days without a ceremony. Extra excursions are available at a separate cost.';
 
 const safetyEs =
-  'No es segura para todo el mundo. Las ceremonias las guían chamanes indígenas junto con el Maestro Denis Montes, que dirige el programa. Denis guía las ceremonias desde 2014. Las ceremonias son en inglés y Denis traduce. Leemos una solicitud de salud antes de confirmar la plaza. No aceptamos embarazo, lactancia, antidepresivos o IMAO en uso, antipsicóticos, problemas cardíacos graves, presión alta no controlada, psicosis, esquizofrenia, bipolar, epilepsia ni enfermedad hepática grave. Clínicas y hospitales de Iquitos quedan a minutos del centro. No damos seguro médico.';
+  'No es segura para todo el mundo. Si tomas antidepresivos o ISRS ahora, no podemos aceptarte. No los suspendas por tu cuenta. El Dr. Jairo Zorrilla, médico general en Iquitos, revisa cada solicitud de salud. En cada ceremonia hay personal de apoyo sobrio, con 2 huéspedes por cada miembro del equipo. Las ceremonias las guían chamanes indígenas junto con el Maestro Denis Montes. Denis guía las ceremonias desde 2014. Las ceremonias son en inglés y Denis traduce. Tampoco aceptamos embarazo, lactancia, IMAO en uso, antipsicóticos, problemas cardíacos graves, presión alta no controlada, psicosis, esquizofrenia, bipolar, epilepsia ni enfermedad hepática grave. Clínicas y hospitales de Iquitos quedan a minutos del centro. No es un tratamiento médico y no damos seguro médico.';
 
 const safetyEn =
-  'It is not safe for everyone. Indigenous shamans lead the ceremonies together with Maestro Denis Montes, who guides the programme. Denis has led the ceremonies since 2014. Ceremonies are in English, and Denis translates. We read a health application before we confirm a place. We do not accept pregnancy, breastfeeding, antidepressants or MAOIs in use, antipsychotics, serious heart disease, uncontrolled high blood pressure, psychosis, schizophrenia, bipolar disorder, epilepsy, or severe liver disease. Clinics and hospitals in Iquitos are minutes from the center. We do not provide medical insurance.';
+  'It is not safe for everyone. If you are taking antidepressants or SSRIs now, we cannot accept you. Do not stop them on your own. Dr. Jairo Zorrilla, a general doctor in Iquitos, reviews every health application. Sober support staff are present throughout every ceremony, with 2 guests for each staff member. Indigenous shamans lead the ceremonies together with Maestro Denis Montes. Denis has led the ceremonies since 2014. Ceremonies are in English, and Denis translates. We also do not accept pregnancy, breastfeeding, MAOIs in use, antipsychotics, serious heart disease, uncontrolled high blood pressure, psychosis, schizophrenia, bipolar disorder, epilepsy, or severe liver disease. Clinics and hospitals in Iquitos are minutes from the center. This is not medical treatment, and we do not provide medical insurance.';
 
 export const faqs: Record<'es' | 'en', FaqSection[]> = {
   es: [
     {
       title: 'Preguntas Generales',
       items: [
+        {
+          question: '¿Tomas antidepresivos o ISRS?',
+          answer:
+            'Si los tomas ahora, no podemos aceptarte en la ceremonia. No los suspendas por tu cuenta. Habla con el médico que te los recetó. Si ese médico autoriza una pausa, el plazo habitual es de 4 a 6 semanas antes del retiro. El Dr. Jairo Zorrilla, médico general en Iquitos, revisa cada solicitud. En cada ceremonia hay personal de apoyo sobrio, con 2 huéspedes por cada miembro del equipo. Esto no es un tratamiento médico.',
+        },
         {
           question: '¿Qué es la ayahuasca y para qué se utiliza?',
           answer:
@@ -98,7 +103,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: '¿Qué incluye el alojamiento?',
           answer:
-            'Todas las habitaciones tienen el mismo precio. Cada una tiene aire acondicionado, televisor, wifi, baño privado, ventilador de techo y dos camas. No se fuma en las habitaciones. El grupo es de máximo 8 personas. El traslado desde el aeropuerto de Iquitos y de regreso está incluido.',
+            'La habitación es privada por defecto y solo se comparte si vienes con un amigo, una amiga o tu pareja. Quien elige compartir recibe un descuento de habitación compartida que Casa del Jaguar envía y aplica antes de pagar el saldo al llegar al centro. Cada habitación tiene aire acondicionado, televisor, wifi, baño privado, ventilador de techo y dos camas. No se fuma. El grupo es de máximo 8 personas. El traslado desde el aeropuerto de Iquitos y de regreso está incluido.',
         },
         {
           question: '¿Hay actividades adicionales durante el retiro?',
@@ -113,7 +118,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: '¿Cuál es el costo del retiro y qué incluye?',
           answer:
-            'El retiro de 7 días y 6 noches cuesta $2,800 USD, el mismo precio para todas las habitaciones. Con DECEMBER2026 o DICIEMBRE2026 el precio es $2,000 USD ($800 de descuento). Incluye la habitación, las comidas, 4 ceremonias de ayahuasca, el traslado de aeropuerto y las dos excursiones del programa. La solicitud pide un depósito de $100 USD. Si rechazamos la solicitud por seguridad, devolvemos los $100. Vuelos, visa y seguro de viaje no están incluidos.',
+            'El retiro de 7 días y 6 noches cuesta $2,800 USD. Con DECEMBER2026 o DICIEMBRE2026 el precio es $2,000 USD ($800 de descuento). Esos códigos vencen el 31 de diciembre de 2026. Los códigos del mes vencen al cierre de ese mes. Incluye la habitación, las comidas, 4 ceremonias de ayahuasca, el traslado de aeropuerto y las dos excursiones del programa. El depósito reembolsable de $100 USD reserva la plaza cuando aceptamos la solicitud. El saldo se paga al llegar al centro. Si rechazamos la solicitud por seguridad, devolvemos los $100. Vuelos, visa y seguro de viaje no están incluidos.',
         },
         {
           question: '¿Cuál es la política de cancelación?',
@@ -128,6 +133,11 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
     {
       title: 'General Questions',
       items: [
+        {
+          question: 'Are you taking antidepressants or SSRIs?',
+          answer:
+            'If you are taking them now, we cannot accept you for the ceremony. Do not stop them on your own. Talk to the doctor who prescribed them. If that doctor approves a pause, the usual window is 4 to 6 weeks before the retreat. Dr. Jairo Zorrilla, a general doctor in Iquitos, reviews every application. Sober support staff are present throughout every ceremony, with 2 guests for each staff member. This is not medical treatment.',
+        },
         {
           question: 'What is ayahuasca and what is it used for?',
           answer:
@@ -192,7 +202,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: 'What does the accommodation include?',
           answer:
-            'Every room is the same price. Each one has air conditioning, a TV, WiFi, a private bathroom, a ceiling fan, and two beds. No smoking in the rooms. Groups are a maximum of 8 people. The transfer from Iquitos airport and back is included.',
+            'The room is private by default and is shared only if you come with a friend or a partner. Guests who choose to share receive a shared-room discount that Casa del Jaguar sends and applies before you pay the remaining balance on arrival at the center. Each room has air conditioning, a TV, WiFi, a private bathroom, a ceiling fan, and two beds. No smoking. Groups are a maximum of 8 people. The transfer from Iquitos airport and back is included.',
         },
         {
           question: 'Are there additional activities during the retreat?',
@@ -207,7 +217,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: 'What is the cost of the retreat and what does it include?',
           answer:
-            'The 7-day, 6-night retreat costs $2,800 USD, the same price for every room. With DECEMBER2026 or DICIEMBRE2026 the price is $2,000 USD ($800 off). It includes the room, meals, 4 ayahuasca ceremonies, the airport transfer, and the two excursions in the programme. The application asks for a $100 USD deposit. If we decline the application for safety, we refund the $100. Flights, visas, and travel insurance are not included.',
+            'The 7-day, 6-night retreat costs $2,800 USD. With DECEMBER2026 or DICIEMBRE2026 the price is $2,000 USD ($800 off). Those codes expire on December 31, 2026. Monthly codes expire at the end of the month. It includes the room, meals, 4 ayahuasca ceremonies, the airport transfer, and the two excursions in the programme. The refundable $100 USD deposit reserves the place when we accept the application. The remaining balance is paid when you arrive at the center. If we decline the application for safety, we refund the $100. Flights, visas, and travel insurance are not included.',
         },
         {
           question: 'What is the cancellation policy?',

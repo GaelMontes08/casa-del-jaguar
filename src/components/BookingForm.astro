@@ -135,7 +135,7 @@ const copy = es ? {
   withCode: `con DECEMBER2026 o DICIEMBRE2026 (${discountPrice} de descuento)`,
   seePricing: 'Ver precios',
   promo: 'Código promocional (opcional)',
-  promoHint: 'DECEMBER2026 o DICIEMBRE2026, sin importar mayúsculas. Puedes enviar la solicitud sin código.',
+  promoHint: 'DECEMBER2026 o DICIEMBRE2026, sin importar mayúsculas. Vence el 31 de diciembre de 2026. Los códigos del mes vencen al cierre de ese mes. Puedes enviar la solicitud sin código.',
   promoRecognized: 'Código reconocido',
   promoUnknown: 'Este código no es DECEMBER2026 ni DICIEMBRE2026. Puedes enviar la solicitud igual. El precio de lista sigue hasta que el equipo confirme un código por escrito.',
   afterSubmit: 'Después de enviar, el siguiente paso es el depósito reembolsable de $100 USD por PayPal. No aparece antes, para que el pago quede ligado a esta solicitud.',
@@ -160,7 +160,7 @@ const copy = es ? {
   withCode: `with DECEMBER2026 or DICIEMBRE2026 (${discountPrice} off)`,
   seePricing: 'See pricing',
   promo: 'Promo code (optional)',
-  promoHint: 'DECEMBER2026 or DICIEMBRE2026, any letter case. You can send the application without a code.',
+  promoHint: 'DECEMBER2026 or DICIEMBRE2026, any letter case. It expires on December 31, 2026. Monthly codes expire at the end of the month. You can send the application without a code.',
   promoRecognized: 'Code recognized',
   promoUnknown: 'This code is not DECEMBER2026 or DICIEMBRE2026. You can still send the application. The list price stands until the team confirms a code in writing.',
   afterSubmit: 'After you send this, the next step is the refundable $100 USD PayPal deposit. It stays hidden until then, so the payment is tied to this application.',
@@ -191,6 +191,30 @@ const copy = es ? {
       )}
     </div>
   )}
+
+  <div class="mx-auto mb-8 max-w-2xl rounded-2xl border border-[#d5c8b3] bg-white p-5 text-left">
+    <h3 class="font-georgia text-2xl font-bold text-brand-dark">{es ? 'Antidepresivos e ISRS' : 'Antidepressants and SSRIs'}</h3>
+    <p class="mt-3 font-gotham text-sm leading-relaxed text-brand-dark">
+      {es
+        ? 'Si tomas antidepresivos o ISRS ahora, no podemos aceptarte en la ceremonia. No los suspendas por tu cuenta. Dilo en este formulario.'
+        : 'If you are taking antidepressants or SSRIs now, we cannot accept you for the ceremony. Do not stop them on your own. Say so on this form.'}
+    </p>
+    <p class="mt-3 font-gotham text-sm leading-relaxed text-brand-dark">
+      {es
+        ? 'El Dr. Jairo Zorrilla, médico general en Iquitos, revisa cada solicitud de salud.'
+        : 'Dr. Jairo Zorrilla, a general doctor in Iquitos, reviews every health application.'}
+    </p>
+    <p class="mt-3 font-gotham text-sm leading-relaxed text-brand-dark">
+      {es
+        ? 'En cada ceremonia hay personal de apoyo sobrio durante toda la noche. La proporción es de 2 huéspedes por cada miembro del equipo.'
+        : 'Sober support staff are present throughout every ceremony. The ratio is 2 guests for each staff member.'}
+    </p>
+    <p class="mt-3 font-gotham text-sm leading-relaxed text-brand-dark">
+      {es
+        ? 'La habitación es privada por defecto. Solo se comparte si vienes con un amigo, una amiga o tu pareja. Ese caso tiene un descuento que Casa del Jaguar envía y aplica antes del saldo. El depósito reembolsable de $100 USD reserva la plaza cuando aceptamos la solicitud. El saldo se paga al llegar al centro. Esto es un retiro ceremonial. No es un tratamiento médico.'
+        : 'The room is private by default. It is shared only if you come with a friend or a partner. That choice has a discount Casa del Jaguar sends and applies before the remaining balance. The refundable $100 USD deposit reserves the place when we accept the application. The remaining balance is paid when you arrive at the center. This is a ceremonial retreat. It is not medical treatment.'}
+    </p>
+  </div>
 
   <div class="mx-auto mb-8 max-w-2xl rounded-2xl border border-[#d5c8b3] bg-[#fffcf6] p-5 text-center">
     <p class="font-gotham text-sm text-brand-dark/80">{copy.listPrice} <span class="font-bold">{listPrice}</span></p>

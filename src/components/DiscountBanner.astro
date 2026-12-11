@@ -11,12 +11,12 @@ const code = lang === 'en' ? 'DECEMBER2026' : 'DICIEMBRE2026';
   class="bg-brand-light text-brand-dark discount-banner relative z-50 flex h-9 items-stretch overflow-hidden transition-all duration-300 ease-in-out"
 >
   <a href={pricingHref} class="discount-line min-w-0 flex-1 truncate whitespace-nowrap px-3 text-center font-gotham font-medium leading-9 text-brand-dark underline decoration-[#402A1E]/40 underline-offset-2">
-    <span class="md:hidden"><span class="font-bold">$2,800</span> → <span class="font-bold">$2,000</span> · <span class="font-bold">{code}</span></span>
+    <span class="md:hidden"><span class="font-bold">$2,800</span> → <span class="font-bold">$2,000</span> · <span class="font-bold">{code}</span> · {lang === 'es' ? 'hasta 31 dic 2026' : 'through Dec 31, 2026'}</span>
     <span class="hidden md:inline">
       {lang === 'es' ? (
-        <>Código <span class="font-bold">{code}</span>: <span class="font-bold">$800</span> de descuento. De <span class="font-bold">$2,800 USD</span> a <span class="font-bold">$2,000 USD</span>. Ver precios</>
+        <>Código <span class="font-bold">{code}</span>: <span class="font-bold">$800</span> de descuento, hasta el <span class="font-bold">31 de diciembre de 2026</span>. De <span class="font-bold">$2,800 USD</span> a <span class="font-bold">$2,000 USD</span>. Ver precios</>
       ) : (
-        <>Code <span class="font-bold">{code}</span>: <span class="font-bold">$800</span> off. From <span class="font-bold">$2,800 USD</span> to <span class="font-bold">$2,000 USD</span>. See pricing</>
+        <>Code <span class="font-bold">{code}</span>: <span class="font-bold">$800</span> off, through <span class="font-bold">December 31, 2026</span>. From <span class="font-bold">$2,800 USD</span> to <span class="font-bold">$2,000 USD</span>. See pricing</>
       )}
     </span>
   </a>
