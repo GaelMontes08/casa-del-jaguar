@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import Services from '@/components/Services.astro';
 import { useTranslations, getStaticPaths } from '@/i18n/utils';
@@ -10,13 +11,7 @@ export const prerender = true;
 const { lang } = Astro.params;
 const t = useTranslations(lang as 'es' | 'en');
 
-const pageTitle = lang === 'es' 
-  ? "El Camino Casa del Jaguar - Proceso de Transformación"
-  : "The Casa del Jaguar Way - Transformation Process";
-
-const pageDescription = lang === 'es'
-  ? "Descubre el proceso completo de transformación en Casa del Jaguar. Desde la preparación hasta la integración, te acompañamos en cada paso de tu viaje de sanación con ayahuasca."
-  : "Discover the complete transformation process at Casa del Jaguar. From preparation to integration, we accompany you at every step of your ayahuasca healing journey.";
+const seo = lang === 'es' ? pageMeta.es.way : pageMeta.en.way;
 
 const pageKeywords = lang === 'es'
   ? "casa del jaguar way, proceso ayahuasca, preparación ceremonia, integración espiritual, transformación personal, medicina ancestral"
@@ -24,8 +19,8 @@ const pageKeywords = lang === 'es'
 ---
 
 <Layout 
-  title={pageTitle}
-  description={pageDescription}
+  title={seo.title}
+  description={seo.description}
   keywords={pageKeywords}
 >
   <section class="hero relative min-h-[32rem] -mt-16 pt-24 pb-12 flex items-center justify-center">

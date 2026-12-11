@@ -21,6 +21,9 @@ export default defineConfig({
   output: 'server',
   adapter: vercel(),
   site: 'https://casadeljaguariquitos.com',
+  // Accept both forms so a missed edge redirect does not 404. Canonical tags
+  // and the 301 rules in vercel.json (plus src/middleware.ts) are what collapse
+  // /pricing onto /pricing/. 'always' would also rewrite /api/booking.
   trailingSlash: 'ignore',
   integrations: [
     sitemap({

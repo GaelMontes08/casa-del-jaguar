@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import CountrySelect from '@/components/CountrySelect.astro';
 import PhoneCodeSelect from '@/components/PhoneCodeSelect.astro';
@@ -11,14 +12,13 @@ import LocationClarity from '@/components/LocationClarity.astro';
 
 const t = useTranslations('es');
 
-const pageTitle = "Precios - Retiro de 7 Días Todo Incluido en Iquitos | Casa del Jaguar";
-const pageDescription = "Retiro de ayahuasca de 7 días y 6 noches en Iquitos por $2,800 USD. El mismo precio para todas las habitaciones. 4 ceremonias, grupo de máximo 8 personas.";
+const seo = pageMeta.es.pricing;
 const pageKeywords = "precios Casa del Jaguar, retiro ayahuasca costo, medicina ancestral precio, retiro 7 días Iquitos, reservar retiro espiritual";
 ---
 
 <Layout 
-  title={pageTitle}
-  description={pageDescription}
+  title={seo.title}
+  description={seo.description}
   keywords={pageKeywords}
 >
   <section class="hero relative min-h-[28rem] -mt-16 pt-24 pb-12 flex items-center justify-center">

@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 
 export async function getStaticPaths() {
@@ -7,14 +8,12 @@ export async function getStaticPaths() {
 
 export const prerender = true;
 
-const pageTitle = 'About Casa del Jaguar | Ayahuasca Retreat in Iquitos, Peru';
-const pageDescription =
-  'Casa del Jaguar is an ayahuasca retreat centre in Iquitos, Peru, founded in 2008 by Dan Reynolds and led today by Denis Montes. Meet our story, team and center.';
+const seo = pageMeta.en.about;
 const pageKeywords =
   'casa del jaguar, ayahuasca retreat iquitos, dan reynolds, denis montes, ayahuasca ceremonies, retreat centre iquitos';
 ---
 
-<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords}>
+<Layout title={seo.title} description={seo.description} keywords={pageKeywords}>
   <main>
     <section class="bg-white">
       <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-16">

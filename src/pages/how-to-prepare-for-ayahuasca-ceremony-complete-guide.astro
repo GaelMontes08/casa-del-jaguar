@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 
 const article = {
@@ -15,8 +16,8 @@ const article = {
 ---
 
 <Layout 
-  title={`${article.title} | Blog Casa del Jaguar`}
-  description={article.excerpt}
+  title={pageMeta.es.prepare.title}
+  description={pageMeta.es.prepare.description}
   keywords={article.tags.join(', ')}
 >
   <main>

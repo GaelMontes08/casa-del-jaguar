@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import { useTranslations } from '@/i18n/utils';
 
@@ -83,8 +84,8 @@ const blogPosts = [
 ---
 
 <Layout 
-  title="Blog - Casa del Jaguar | Ancestral Wisdom and Natural Medicine" 
-  description="Discover articles about ancestral medicine, ayahuasca ceremony preparation, integration, and Amazonian wisdom in our blog." 
+  title={pageMeta.en.blog.title}
+  description={pageMeta.en.blog.description}
   keywords="ayahuasca blog, ancestral medicine, ceremony preparation, integration, master plants, amazonian wisdom"
 >
   <main>

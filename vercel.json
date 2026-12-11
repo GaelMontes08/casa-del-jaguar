@@ -8,37 +8,60 @@
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.casadeljaguariquitos.com" }],
       "destination": "https://casadeljaguariquitos.com/:path*",
-      "permanent": true
+      "statusCode": 301
     },
-    { "source": "/sobre-nosotros", "destination": "/about/", "permanent": true },
-    { "source": "/sobre-nosotros/", "destination": "/about/", "permanent": true },
-    { "source": "/es", "destination": "/", "permanent": true },
-    { "source": "/es/", "destination": "/", "permanent": true },
-    { "source": "/es/:path*", "destination": "/:path*", "permanent": true },
+    { "source": "/sobre-nosotros", "destination": "/about/", "statusCode": 301 },
+    { "source": "/sobre-nosotros/", "destination": "/about/", "statusCode": 301 },
+    { "source": "/es", "destination": "/", "statusCode": 301 },
+    { "source": "/es/", "destination": "/", "statusCode": 301 },
+    { "source": "/es/:path*", "destination": "/:path*", "statusCode": 301 },
     {
       "source": "/aweking-to-the-divine-inaugural-encounter-with-mother-ayahuasca",
       "destination": "/awakening-to-the-divine-inaugural-encounter-with-mother-ayahuasca/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/aweking-to-the-divine-inaugural-encounter-with-mother-ayahuasca/",
       "destination": "/awakening-to-the-divine-inaugural-encounter-with-mother-ayahuasca/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/en/aweking-to-the-divine-inaugural-encounter-with-mother-ayahuasca",
       "destination": "/en/awakening-to-the-divine-inaugural-encounter-with-mother-ayahuasca/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/en/aweking-to-the-divine-inaugural-encounter-with-mother-ayahuasca/",
       "destination": "/en/awakening-to-the-divine-inaugural-encounter-with-mother-ayahuasca/",
-      "permanent": true
+      "statusCode": 301
     },
+    { "source": "/en", "destination": "/en/", "statusCode": 301 },
+    { "source": "/pricing", "destination": "/pricing/", "statusCode": 301 },
+    { "source": "/about", "destination": "/about/", "statusCode": 301 },
+    { "source": "/calendar", "destination": "/calendar/", "statusCode": 301 },
+    { "source": "/privacy", "destination": "/privacy/", "statusCode": 301 },
+    { "source": "/resort", "destination": "/resort/", "statusCode": 301 },
+    { "source": "/booking", "destination": "/booking/", "statusCode": 301 },
+    { "source": "/safety", "destination": "/safety/", "statusCode": 301 },
+    { "source": "/faqs", "destination": "/faqs/", "statusCode": 301 },
+    { "source": "/contact", "destination": "/contact/", "statusCode": 301 },
+    { "source": "/ayahuasca-ceremonies", "destination": "/ayahuasca-ceremonies/", "statusCode": 301 },
+    { "source": "/en/pricing", "destination": "/en/pricing/", "statusCode": 301 },
+    { "source": "/en/about", "destination": "/en/about/", "statusCode": 301 },
+    { "source": "/en/calendar", "destination": "/en/calendar/", "statusCode": 301 },
+    { "source": "/en/privacy", "destination": "/en/privacy/", "statusCode": 301 },
+    { "source": "/en/resort", "destination": "/en/resort/", "statusCode": 301 },
+    { "source": "/en/booking", "destination": "/en/booking/", "statusCode": 301 },
+    { "source": "/en/safety", "destination": "/en/safety/", "statusCode": 301 },
+    { "source": "/en/faqs", "destination": "/en/faqs/", "statusCode": 301 },
+    { "source": "/en/contact", "destination": "/en/contact/", "statusCode": 301 },
+    { "source": "/en/ayahuasca-ceremonies", "destination": "/en/ayahuasca-ceremonies/", "statusCode": 301 },
+    { "source": "/en/how-to-prepare-for-ayahuasca-ceremony-complete-guide", "destination": "/en/how-to-prepare-for-ayahuasca-ceremony-complete-guide/", "statusCode": 301 },
+    { "source": "/how-to-prepare-for-ayahuasca-ceremony-complete-guide", "destination": "/how-to-prepare-for-ayahuasca-ceremony-complete-guide/", "statusCode": 301 },
     {
-      "source": "/((?!api/)(?!_astro/)(?!.*\\.).+[^/])",
-      "destination": "/$1/",
-      "permanent": true
+      "source": "/:path((?!api/)(?!_astro/)(?!.*\\.).+[^/])",
+      "destination": "/:path/",
+      "statusCode": 301
     }
   ],
   "headers": [

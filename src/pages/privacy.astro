@@ -1,10 +1,11 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 ---
 
 <Layout 
-  title="Política de Privacidad | Casa del Jaguar"
-  description="Política de privacidad de Casa del Jaguar. Información sobre el tratamiento, protección y uso de datos personales en nuestras ceremonias de medicina ancestral."
+  title={pageMeta.es.privacy.title}
+  description={pageMeta.es.privacy.description}
   keywords="política privacidad, protección datos, información personal, confidencialidad, medicina ancestral, ayahuasca"
 >
   <main>

@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import AnswerBlocks from '@/components/AnswerBlocks.astro';
 import { answerBlocks } from '@/data/answers';
@@ -7,14 +8,13 @@ import { useTranslations } from '@/i18n/utils';
 
 const t = useTranslations('es');
 
-const pageTitle = "Ceremonias de Ayahuasca en Casa del Jaguar - Medicina Ancestral";
-const pageDescription = "Cuatro ceremonias de ayahuasca en Casa del Jaguar, Iquitos. Las guían chamanes indígenas junto con Denis Montes. Son en inglés y Denis traduce.";
+const seo = pageMeta.es.ceremonies;
 const pageKeywords = "ceremonias ayahuasca, medicina ancestral, chamanes amazónicos, ayahuasca Iquitos, medicina sagrada, sanación espiritual, Casa del Jaguar, retiro ayahuasca Perú, medicina vegetal, transformación espiritual";
 ---
 
 <Layout 
-  title={pageTitle}
-  description={pageDescription}
+  title={seo.title}
+  description={seo.description}
   keywords={pageKeywords}
 >
   <section class="hero relative min-h-[32rem] -mt-16 pt-24 pb-12 flex items-center justify-center">

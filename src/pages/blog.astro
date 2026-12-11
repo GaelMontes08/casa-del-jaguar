@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import { useTranslations } from '@/i18n/utils';
 
@@ -76,8 +77,8 @@ const blogPosts = [
 ---
 
 <Layout 
-  title="Blog - Casa del Jaguar | Sabiduría Ancestral y Medicina Natural" 
-  description="Descubre artículos sobre medicina ancestral, preparación para ceremonias de ayahuasca, integración y sabiduría amazónica en nuestro blog." 
+  title={pageMeta.es.blog.title}
+  description={pageMeta.es.blog.description}
   keywords="blog ayahuasca, medicina ancestral, preparación ceremonias, integración, plantas maestras, sabiduría amazónica"
 >
   <main>

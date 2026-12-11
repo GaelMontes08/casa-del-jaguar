@@ -1,18 +1,18 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import { useTranslations } from '@/i18n/utils';
 import Services from '@/components/Services.astro';
 
 const t = useTranslations('es');
 
-const pageTitle = "El Camino Casa del Jaguar - Proceso de Transformación";
-const pageDescription = "Descubre el proceso completo de transformación en Casa del Jaguar. Desde la preparación hasta la integración, te acompañamos en cada paso de tu viaje de sanación con ayahuasca.";
+const seo = pageMeta.es.way;
 const pageKeywords = "casa del jaguar way, proceso ayahuasca, preparación ceremonia, integración espiritual, transformación personal, medicina ancestral";
 ---
 
 <Layout 
-  title={pageTitle}
-  description={pageDescription}
+  title={seo.title}
+  description={seo.description}
   keywords={pageKeywords}
 >
   <section class="hero relative min-h-[32rem] -mt-16 pt-24 pb-12 flex items-center justify-center">

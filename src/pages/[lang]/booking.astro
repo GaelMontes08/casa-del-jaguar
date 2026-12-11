@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '../../layouts/Layout.astro';
 import BookingForm from '../../components/BookingForm.astro';
 import { useTranslations } from '../../i18n/utils';
@@ -14,13 +15,7 @@ export const prerender = true;
 const { lang } = Astro.params as { lang: "en" | "es" };
 const t = useTranslations(lang);
 
-const pageTitle = lang === 'en' 
-  ? "Health application - Casa del Jaguar"
-  : "Solicitud de salud - Casa del Jaguar";
-
-const pageDescription = lang === 'en'
-  ? "Health application for the 7-day, 6-night retreat at Casa del Jaguar in Iquitos. $2,800 USD. The place is confirmed after we read your answers."
-  : "Solicitud de salud para el retiro de 7 días y 6 noches en Casa del Jaguar, Iquitos. $2,800 USD.";
+const seo = lang === 'en' ? pageMeta.en.booking : pageMeta.es.booking;
 
 const pageKeywords = lang === 'en'
   ? "book ayahuasca retreat, booking Casa del Jaguar, ancestral medicine Peru, spiritual retreat booking"
@@ -52,8 +47,8 @@ const formLabels = lang === 'en' ? {
 ---
 
 <Layout 
-  title={pageTitle}
-  description={pageDescription}
+  title={seo.title}
+  description={seo.description}
   keywords={pageKeywords}
 >
   <main class="min-h-screen bg-[#fffcf6] py-20">

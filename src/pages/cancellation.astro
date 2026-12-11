@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import PolicyArticle from '@/components/PolicyArticle.astro';
 import { policies } from '@/data/policies';
@@ -7,7 +8,7 @@ export const prerender = true;
 const page = policies.es.cancellation;
 ---
 
-<Layout title={`${page.title} | Casa del Jaguar`} description={page.description} keywords="cancelación retiro ayahuasca, precio Casa del Jaguar, depósito">
+<Layout title={pageMeta.es.cancellation.title} description={pageMeta.es.cancellation.description} keywords="cancelación retiro ayahuasca, precio Casa del Jaguar, depósito">
   <main class="bg-[#fffcf6] -mt-16 pt-24">
     <PolicyArticle page={page} />
   </main>

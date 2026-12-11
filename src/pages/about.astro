@@ -1,16 +1,15 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 
 export const prerender = true;
 
-const pageTitle = 'Sobre Casa del Jaguar | Retiro de ayahuasca en Iquitos, Perú';
-const pageDescription =
-  'Casa del Jaguar es un centro de retiros de ayahuasca en Iquitos, Perú, fundado en 2008 por Dan Reynolds y dirigido hoy por Denis Montes. Conoce nuestra historia, equipo y centro.';
+const seo = pageMeta.es.about;
 const pageKeywords =
   'casa del jaguar, retiro de ayahuasca iquitos, dan reynolds, denis montes, ceremonias de ayahuasca, centro en iquitos';
 ---
 
-<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords}>
+<Layout title={seo.title} description={seo.description} keywords={pageKeywords}>
   <main>
     <section class="bg-white">
       <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-16">

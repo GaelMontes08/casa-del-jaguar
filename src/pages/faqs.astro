@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import FaqList from '@/components/FaqList.astro';
 
@@ -6,8 +7,8 @@ export const prerender = true;
 ---
 
 <Layout 
-  title="Preguntas Frecuentes - Casa del Jaguar | Retiro de Ayahuasca"
-  description="Encuentra respuestas a las preguntas más frecuentes sobre nuestros retiros de ayahuasca, ceremonias, preparación, seguridad y reservas en Casa del Jaguar."
+  title={pageMeta.es.faqs.title}
+  description={pageMeta.es.faqs.description}
   keywords="preguntas frecuentes ayahuasca, retiro ayahuasca preguntas, FAQ Casa del Jaguar, ceremonias ayahuasca dudas, preparación ayahuasca"
 >
   

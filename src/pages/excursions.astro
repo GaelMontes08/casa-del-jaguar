@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import ExcursionsContent from '@/components/ExcursionsContent.astro';
 
@@ -6,8 +7,8 @@ export const prerender = true;
 ---
 
 <Layout
-  title="Excursiones Amazónicas desde Iquitos | Casa del Jaguar"
-  description="Vive la selva en tus días de integración. Excursiones guiadas desde Iquitos: delfines rosados, mercado de Belén, comunidades nativas y senderos de plantas medicinales. 2 excursiones incluidas en el retiro."
+  title={pageMeta.es.excursions.title}
+  description={pageMeta.es.excursions.description}
   keywords="excursiones Iquitos, tours Amazonas Iquitos, delfines rosados Iquitos, mercado de Belén, comunidad Bora, Allpahuayo Mishana, excursiones retiro ayahuasca, Casa del Jaguar excursiones"
 >
   <ExcursionsContent lang="es" />

@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import CountrySelect from '@/components/CountrySelect.astro';
 import PhoneCodeSelect from '@/components/PhoneCodeSelect.astro';
@@ -20,13 +21,7 @@ export const prerender = true;
 const { lang } = Astro.params as { lang: "en" | "es" };
 const t = useTranslations(lang);
 
-const pageTitle = lang === 'en' 
-  ? "Pricing - 7-Day All-Inclusive Retreat in Iquitos | Casa del Jaguar"
-  : "Precios - Retiro de 7 Días Todo Incluido en Iquitos | Casa del Jaguar";
-
-const pageDescription = lang === 'en'
-  ? "7-day, 6-night ayahuasca retreat in Iquitos for $2,800 USD. The same price for every room. 4 ceremonies, groups of 8 people at most."
-  : "Retiro de ayahuasca de 7 días y 6 noches en Iquitos por $2,800 USD. El mismo precio para todas las habitaciones. 4 ceremonias, grupo de máximo 8 personas.";
+const seo = lang === 'en' ? pageMeta.en.pricing : pageMeta.es.pricing;
 
 const pageKeywords = lang === 'en'
   ? "Casa del Jaguar pricing, ayahuasca retreat cost, ancestral medicine price, 7-day retreat Iquitos, book spiritual retreat"
@@ -34,8 +29,8 @@ const pageKeywords = lang === 'en'
 ---
 
 <Layout 
-  title={pageTitle}
-  description={pageDescription}
+  title={seo.title}
+  description={seo.description}
   keywords={pageKeywords}
 >
   <section class="hero relative min-h-[28rem] -mt-16 pt-24 pb-12 flex items-center justify-center">

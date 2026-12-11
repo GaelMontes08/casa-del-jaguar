@@ -1,21 +1,19 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import Hero from '@/components/Hero.astro';
 import ImageSlider from '@/components/ImageSlider.astro';
 import GoogleReviews from '@/components/GoogleReviews.astro';
 import { reviewsFor } from '@/data/reviews';
-import { useTranslations } from '@/i18n/utils';
 import BookingForm from '@/components/BookingForm.astro';
 import Services from '@/components/Services.astro';
 import LocationClarity from '@/components/LocationClarity.astro';
 import ValueOffer from '@/components/ValueOffer.astro';
 
 export const prerender = true;
-
-const t = useTranslations('es');
 ---
 
-<Layout title={t('home.title')} description={t('home.subtitle')} keywords="medicina ancestral, ayahuasca, retiro, Iquitos, Amazonía, sanación, transformación, Casa del Jaguar, ceremonias ayahuasca Iquitos">
+<Layout title={pageMeta.es.home.title} description={pageMeta.es.home.description} keywords="medicina ancestral, ayahuasca, retiro, Iquitos, Amazonía, sanación, transformación, Casa del Jaguar, ceremonias ayahuasca Iquitos">
   
   <Hero />
   <main>

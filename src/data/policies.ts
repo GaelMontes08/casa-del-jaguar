@@ -1,3 +1,5 @@
+import { pageMeta } from './page-meta';
+
 export type PolicySection = {
   heading: string;
   paragraphs?: string[];
@@ -13,8 +15,7 @@ export type PolicyPage = {
 
 const dietEs: PolicyPage = {
   title: 'Dieta antes del retiro',
-  description:
-    'Dieta de dos semanas antes del retiro de ayahuasca en Casa del Jaguar, Iquitos: alimentos permitidos, alimentos que se evitan y abstinencia.',
+  description: pageMeta.es.diet.description,
   lede:
     'Durante al menos dos semanas antes de llegar, come simple. Esta es la dieta que pedimos. No suspendas medicamentos por tu cuenta: eso está en la página de seguridad, y la decisión es entre tú y tu médico.',
   sections: [
@@ -62,8 +63,7 @@ const dietEs: PolicyPage = {
 
 const dietEn: PolicyPage = {
   title: 'Diet before the retreat',
-  description:
-    'Two-week diet before the ayahuasca retreat at Casa del Jaguar in Iquitos: foods to eat, foods to avoid, and abstinence.',
+  description: pageMeta.en.diet.description,
   lede:
     'For at least two weeks before you arrive, eat simply. This is the diet we ask for. Do not stop medication on your own. That decision belongs on the safety page, between you and your doctor.',
   sections: [
@@ -111,8 +111,7 @@ const dietEn: PolicyPage = {
 
 const safetyEs: PolicyPage = {
   title: 'Seguridad y quién no puede venir',
-  description:
-    'Quién puede participar en el retiro de ayahuasca de Casa del Jaguar, contraindicaciones, medicamentos, hospitales en Iquitos y seguro de viaje.',
+  description: pageMeta.es.safety.description,
   lede:
     'La ayahuasca no es para todo el mundo. El Dr. Jairo Zorrilla, médico general en Iquitos, revisa todas las solicitudes de salud. Si la ceremonia no es segura para ti, te lo decimos y devolvemos el depósito de $100 USD. Esto es un retiro ceremonial de trabajo personal y espiritual. No es un tratamiento médico.',
   sections: [
@@ -174,8 +173,7 @@ const safetyEs: PolicyPage = {
 
 const safetyEn: PolicyPage = {
   title: 'Safety and who cannot attend',
-  description:
-    'Who can join the Casa del Jaguar ayahuasca retreat, contraindications, medicines, hospitals in Iquitos, and travel insurance.',
+  description: pageMeta.en.safety.description,
   lede:
     'Ayahuasca is not for everyone. Dr. Jairo Zorrilla, a general doctor in Iquitos, reviews every health application. If the ceremony is not safe for you, we say so and refund the $100 USD deposit. This is a ceremonial retreat for personal and spiritual work. It is not medical treatment.',
   sections: [
@@ -237,8 +235,7 @@ const safetyEn: PolicyPage = {
 
 const cancellationEs: PolicyPage = {
   title: 'Precio, depósito y cancelación',
-  description:
-    'El retiro de Casa del Jaguar cuesta $2,800 USD. Depósito de $100 USD, reembolso si la solicitud se rechaza por seguridad, y la política de cancelación.',
+  description: pageMeta.es.cancellation.description,
   lede:
     'El retiro de 7 días y 6 noches cuesta $2,800 USD. El precio es el mismo para todas las habitaciones. El grupo es de máximo 8 personas.',
   sections: [
@@ -270,8 +267,7 @@ const cancellationEs: PolicyPage = {
 
 const cancellationEn: PolicyPage = {
   title: 'Price, deposit, and cancellation',
-  description:
-    'The Casa del Jaguar retreat costs $2,800 USD. $100 USD deposit, refund if an application is declined for safety, and the cancellation policy.',
+  description: pageMeta.en.cancellation.description,
   lede:
     'The 7-day, 6-night retreat costs $2,800 USD. Every room is the same price. Groups are a maximum of 8 people.',
   sections: [

@@ -1,10 +1,11 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 ---
 
 <Layout 
-  title="Términos y Condiciones | Casa del Jaguar"
-  description="Términos y condiciones de servicio para las ceremonias de medicina ancestral en Casa del Jaguar. Política de responsabilidad, requisitos médicos y condiciones de participación."
+  title={pageMeta.es.terms.title}
+  description={pageMeta.es.terms.description}
   keywords="términos, condiciones, política, responsabilidad, ceremonia ayahuasca, medicina ancestral"
 >
   <main>

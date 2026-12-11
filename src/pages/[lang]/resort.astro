@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import Separator from '@/components/Separator.astro';
 import { getLangFromUrl, useTranslations } from '@/i18n/utils';
@@ -14,13 +15,7 @@ export async function getStaticPaths() {
   ];
 }
 
-const pageTitle = lang === 'en' 
-  ? "Casa del Jaguar Resort - Luxury Ancestral Medicine Center"
-  : "Resort Casa del Jaguar - Centro de Medicina Ancestral de Lujo";
-  
-const pageDescription = lang === 'en'
-  ? "Experience comfort and elegance at our ancestral medicine resort in Iquitos, Peru. Luxury facilities, private rooms, common areas and sacred spaces for your spiritual transformation."
-  : "Experimenta la comodidad y elegancia en nuestro resort de medicina ancestral en Iquitos, Perú. Instalaciones de lujo, habitaciones privadas, áreas comunes y espacios sagrados para tu transformación espiritual.";
+const seo = lang === 'en' ? pageMeta.en.resort : pageMeta.es.resort;
 
 const pageKeywords = lang === 'en'
   ? "Casa del Jaguar resort, luxury ayahuasca center, Iquitos facilities, private rooms, ancestral medicine resort, spiritual retreat Peru"
@@ -28,8 +23,8 @@ const pageKeywords = lang === 'en'
 ---
 
 <Layout 
-  title={pageTitle}
-  description={pageDescription}
+  title={seo.title}
+  description={seo.description}
   keywords={pageKeywords}
 >
   <section class="hero relative min-h-[28rem] -mt-16 pt-24 pb-12 flex items-center justify-center">

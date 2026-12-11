@@ -1,8 +1,9 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 ---
 
-<Layout title="Contacto - Casa del Jaguar" description="Contáctanos para más información sobre nuestras ceremonias de ayahuasca y retiros espirituales." keywords='contacto casa del jaguar, información ayahuasca, ceremonias, retiros espirituales, acompañamiento, sanación, crecimiento espiritual'>
+<Layout title={pageMeta.es.contact.title} description={pageMeta.es.contact.description} keywords='contacto casa del jaguar, información ayahuasca, ceremonias, retiros espirituales, acompañamiento, sanación, crecimiento espiritual'>
   <main class="py-16 bg-gray-50 min-h-screen">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
