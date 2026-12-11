@@ -17,11 +17,11 @@ const content = {
     stackTitle: 'Tu experiencia incluye',
     stack: [
       '4 ceremonias de Ayahuasca guiadas por el Maestro Denis Montes',
-      '6 noches en habitación privada en Iquitos: aire acondicionado, TV, wifi, baño privado, ventilador de techo y dos camas. No se fuma',
+      '6 noches en habitación privada por defecto. Solo se comparte si vienes con un amigo, una amiga o tu pareja, con un descuento que Casa del Jaguar envía antes del saldo. Aire acondicionado, TV, wifi, baño privado, ventilador de techo y dos camas. No se fuma',
       '21 comidas orgánicas alineadas con la dieta ceremonial',
       'Revisión de tu solicitud de salud antes de confirmar la plaza',
       '3 sesiones de yoga y meditación guiada',
-      'Masaje de sanación y baño de florecimiento',
+      'Masaje y baño de florecimiento',
       '2 excursiones amazónicas guiadas en tus días de integración',
       'Traslados aeropuerto – Casa del Jaguar – aeropuerto',
     ],
@@ -50,7 +50,7 @@ const content = {
         desc: 'Puedes transferir tu reserva a otra fecha sin costo adicional si tus planes cambian.',
       },
     ],
-    scarcity: 'Grupo de máximo 8 personas. Si el código del mes sigue en la barra superior, el precio con descuento queda por escrito.',
+    scarcity: 'Grupo de máximo 8 personas. Con DECEMBER2026 o DICIEMBRE2026 el precio es $2,000 USD ($800 de descuento sobre $2,800 USD). Esos códigos vencen el 31 de diciembre de 2026. El depósito de $100 USD reserva la plaza y el saldo se paga al llegar.',
     ctaPrimary: 'Reserva tu sesión informativa gratuita',
     ctaSecondary: 'Escríbenos por WhatsApp',
   },
@@ -62,11 +62,11 @@ const content = {
     stackTitle: 'Your experience includes',
     stack: [
       '4 Ayahuasca ceremonies guided by Master Denis Montes',
-      '6 nights in a private room in Iquitos: air conditioning, TV, WiFi, private bathroom, ceiling fan, and two beds. No smoking',
+      '6 nights in a room that is private by default. Shared only if you come with a friend or a partner, with a discount Casa del Jaguar sends before the remaining balance. Air conditioning, TV, WiFi, private bathroom, ceiling fan, and two beds. No smoking',
       '21 organic meals aligned with the ceremonial diet',
       'Review of your health application before we confirm the place',
       '3 yoga and guided meditation sessions',
-      'Healing massage and flower bath',
+      'Massage and flower bath',
       '2 guided Amazon excursions on your integration days',
       'Airport – Casa del Jaguar – airport transfers',
     ],
@@ -95,7 +95,7 @@ const content = {
         desc: 'You can transfer your booking to another date at no additional cost if your plans change.',
       },
     ],
-    scarcity: 'Groups of 8 people at most. If this month’s code is still on the banner, the discounted price is put in writing.',
+    scarcity: 'Groups of 8 people at most. With DECEMBER2026 or DICIEMBRE2026 the price is $2,000 USD ($800 off the $2,800 USD list price). Those codes expire on December 31, 2026. The $100 USD deposit reserves the place, and the balance is paid on arrival.',
     ctaPrimary: 'Book your free information session',
     ctaSecondary: 'Message us on WhatsApp',
   },
@@ -149,10 +149,12 @@ const whatsappText = encodeURIComponent(
       </div>
 
       <div class="lg:col-span-2 lg:sticky lg:top-24 space-y-6">
-        <div class="scroll-animate bg-white rounded-2xl shadow-2xl border-2 border-brand-gold p-8 text-center">
+        <div id="promo" class="scroll-animate scroll-mt-24 bg-white rounded-2xl shadow-2xl border-2 border-brand-gold p-8 text-center">
           <p class="text-sm uppercase tracking-widest text-brand-gold font-gotham font-bold">{c.priceLabel}</p>
-          <p class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia mt-1">{c.price}</p>
-          <p class="text-xs text-brand-dark/60 font-gotham mt-3">{c.priceNote}</p>
+          <p class="mt-1 font-gotham text-sm text-brand-dark/70">{lang === 'en' ? 'List price' : 'Precio de lista'} <span class="font-bold line-through">{c.price}</span></p>
+          <p class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia mt-1">$2,000 USD</p>
+          <p class="mt-2 font-gotham text-sm font-bold text-brand-dark">{lang === 'en' ? 'with DECEMBER2026 or DICIEMBRE2026' : 'con DECEMBER2026 o DICIEMBRE2026'}</p>
+          <p class="text-xs text-brand-dark/60 font-gotham mt-3">{c.priceNote} {lang === 'en' ? 'The code takes $800 USD off and expires on December 31, 2026. Monthly codes expire at the end of the month. Without a code, the list price is $2,800 USD.' : 'El código descuenta $800 USD y vence el 31 de diciembre de 2026. Los códigos del mes vencen al cierre de ese mes. Sin código, el precio de lista es $2,800 USD.'}</p>
 
           <div class="mt-8 space-y-3">
             <a href={translatePath('/booking', lang)} class="block w-full bg-brand-dark text-white px-6 py-4 rounded-full font-bold font-gotham uppercase tracking-wide hover:bg-brand-gold hover:text-brand-dark transition-all duration-300">

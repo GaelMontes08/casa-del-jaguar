@@ -1,0 +1,209 @@
+---
+import { getLangFromUrl, translatePath } from '@/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const es = lang !== 'en';
+const privacyHref = translatePath('/privacy/', lang);
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isBooking = path === '/booking' || path === '/en/booking';
+const copy = es
+  ? {
+      label: 'Cookies y analítica',
+      body: isBooking
+        ? 'En esta solicitud de salud, Hotjar no se carga aunque aceptes. Google Analytics solo se carga si aceptas, y no recibe las respuestas médicas.'
+        : 'Google Analytics y Hotjar se cargan solo si aceptas. Hotjar no funciona en la solicitud de salud (/booking/ ni /en/booking/).',
+      accept: 'Aceptar',
+      decline: 'Rechazar',
+      privacy: 'Política de privacidad',
+    }
+  : {
+      label: 'Cookies and analytics',
+      body: isBooking
+        ? 'On this health application, Hotjar does not load even if you accept. Google Analytics loads only if you accept, and it does not receive your medical answers.'
+        : 'Google Analytics and Hotjar load only if you accept. Hotjar does not run on the health application (/booking/ or /en/booking/).',
+      accept: 'Accept',
+      decline: 'Decline',
+      privacy: 'Privacy policy',
+    };
+---
+
+<div id="consent-banner" class="consent-banner" role="region" aria-label={copy.label} hidden>
+  <div class="consent-card">
+    <p class="consent-copy">{copy.body}</p>
+    <div class="consent-actions">
+      <a href={privacyHref}>{copy.privacy}</a>
+      <button type="button" id="consent-decline">{copy.decline}</button>
+      <button type="button" id="consent-accept">{copy.accept}</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .consent-banner {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10000;
+    padding: 0.75rem;
+  }
+  .consent-card {
+    max-width: 56rem;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    border-top: 3px solid #F2AB27;
+    border-radius: 0.75rem;
+    background: #402A1E;
+    color: #F2E8D5;
+    padding: 0.85rem 1rem;
+    box-shadow: 0 8px 24px rgba(64, 42, 30, 0.28);
+    font-family: gotham, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .consent-copy {
+    flex: 1 1 16rem;
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .consent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .consent-actions a,
+  .consent-actions button {
+    min-height: 2.75rem;
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .consent-actions a {
+    color: #F2CF8D;
+  }
+  #consent-decline {
+    border: 1px solid #F2CF8D;
+    background: transparent;
+    color: #F2E8D5;
+    cursor: pointer;
+  }
+  #consent-accept {
+    border: 0;
+    background: #F2AB27;
+    color: #402A1E;
+    cursor: pointer;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var KEY = 'cdj-analytics-consent';
+    var GA_ID = 'G-GX0T60THW9';
+    var HJ_ID = 6527991;
+    var banner = document.getElementById('consent-banner');
+
+    function isBookingPage() {
+      var path = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+      return path === '/booking' || path === '/en/booking';
+    }
+
+    function loadGa() {
+      if (window.__cdjGa) return;
+      window.__cdjGa = true;
+      var analytics = document.createElement('script');
+      analytics.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      analytics.async = true;
+      document.head.appendChild(analytics);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID);
+    }
+
+    function loadHotjar() {
+      if (isBookingPage() || window.hj) return;
+      (function (h, o, t, j, a, r) {
+        h.hj = h.hj || function () { (h.hj.q = h.hj.q || []).push(arguments); };
+        h._hjSettings = { hjid: HJ_ID, hjsv: 6 };
+        a = o.getElementsByTagName('head')[0];
+        r = o.createElement('script');
+        r.async = 1;
+        r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
+        a.appendChild(r);
+      })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
+    }
+
+    function apply(choice) {
+      if (choice === 'accepted') {
+        loadGa();
+        loadHotjar();
+      }
+    }
+
+    function readChoice() {
+      try {
+        return localStorage.getItem(KEY);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function place() {
+      if (!banner) return;
+      if (banner.hidden || document.body.classList.contains('mobile-nav-open')) {
+        document.body.classList.remove('consent-pending');
+        document.body.style.removeProperty('--consent-offset');
+        return;
+      }
+      document.body.classList.add('consent-pending');
+      document.body.style.setProperty('--consent-offset', banner.offsetHeight + 'px');
+    }
+
+    function showBanner() {
+      if (!banner) return;
+      banner.hidden = false;
+      place();
+    }
+
+    function hideBanner() {
+      if (!banner) return;
+      banner.hidden = true;
+      place();
+    }
+
+    window.cdjOpenConsent = showBanner;
+
+    var saved = readChoice();
+    if (saved === 'accepted' || saved === 'declined') {
+      hideBanner();
+      if (saved === 'accepted') apply('accepted');
+    } else {
+      showBanner();
+    }
+
+    function choose(choice) {
+      var previous = readChoice();
+      try {
+        localStorage.setItem(KEY, choice);
+      } catch (error) {
+        /* The choice still applies for this page view. */
+      }
+      hideBanner();
+      if (choice === 'accepted') apply('accepted');
+      if (previous && previous !== choice) window.location.reload();
+    }
+
+    document.getElementById('consent-accept')?.addEventListener('click', function () {
+      choose('accepted');
+    });
+    document.getElementById('consent-decline')?.addEventListener('click', function () {
+      choose('declined');
+    });
+    document.getElementById('cookie-settings')?.addEventListener('click', showBanner);
+    window.addEventListener('resize', place);
+  })();
+</script>

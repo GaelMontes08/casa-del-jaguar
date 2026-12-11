@@ -9,6 +9,7 @@ export interface Props {
 }
 
 const { className = "" } = Astro.props;
+const year = new Date().getFullYear();
 
 const footerContent = {
   es: {
@@ -50,7 +51,7 @@ const footerContent = {
       privacy: "Política de Privacidad",
       subscribe: "Suscribirse"
     },
-    copyright: "© 2025 Casa del Jaguar. Todos los derechos reservados.",
+    copyright: `© ${year} Casa del Jaguar. Todos los derechos reservados.`,
     legal: {
       terms: "Términos de Servicio",
       privacy: "Política de Privacidad"
@@ -95,7 +96,7 @@ const footerContent = {
       privacy: "Privacy Policy",
       subscribe: "Subscribe"
     },
-    copyright: "© 2025 Casa del Jaguar. All rights reserved.",
+    copyright: `© ${year} Casa del Jaguar. All rights reserved.`,
     legal: {
       terms: "Terms of Service",
       privacy: "Privacy Policy"
@@ -286,6 +287,9 @@ const content = footerContent[lang] || footerContent.es;
         <div class="flex space-x-6 text-sm font-gotham order-2 lg:order-3">
           <a href={lang === 'en' ? '/en/terms' : '/terms'} class="footer-link">{content.legal.terms}</a>
           <a href={lang === 'en' ? '/en/privacy' : '/privacy'} class="footer-link">{content.legal.privacy}</a>
+          <button type="button" id="cookie-settings" class="footer-link cursor-pointer border-0 bg-transparent p-0" aria-label={lang === 'en' ? 'Open cookie choices' : 'Abrir preferencias de cookies'}>
+            Cookies
+          </button>
         </div>
       </div>
     </div>

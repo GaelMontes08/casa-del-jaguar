@@ -7,7 +7,7 @@ const t = useTranslations(lang);
 const currentPath = Astro.url.pathname;
 ---
 
-<header id="main-header" class="bg-transparent sticky top-0 left-0 right-0 z-40 transition-all duration-300 ease-in-out">
+<header id="main-header" class="sticky top-0 left-0 right-0 z-40 bg-[#402A1E] text-white transition-all duration-300 ease-in-out" style="background-color:#402A1E">
   <div class="w-full max-w-[1920px] mx-auto">
     <nav class="w-full px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-[auto_1fr_auto] items-center gap-3 h-16">
@@ -118,10 +118,10 @@ const currentPath = Astro.url.pathname;
           <span class="hidden 2xl:inline">+51 917 811 803</span>
         </a>
 
-        <a href={translatePath('/booking', lang)} class="hidden sm:inline-flex xl:hidden header-tool px-2 text-[11px] font-bold tracking-wide">
-          {lang === 'es' ? 'Reservar' : 'Book'}
+        <a href={translatePath('/booking', lang)} class="hidden sm:inline-flex xl:hidden min-h-11 items-center rounded-lg bg-[#F2AB27] px-2.5 font-gotham text-[11px] font-bold tracking-wide text-[#402A1E] hover:bg-[#F2CF8D]">
+          {lang === 'es' ? 'Reserva Ahora' : 'Book Now'}
         </a>
-        <a href={translatePath('/booking', lang)} class="hidden xl:inline-flex items-center rounded-lg bg-brand-dark px-4 py-3 font-gotham font-bold text-brand-cream">
+        <a href={translatePath('/booking', lang)} class="hidden xl:inline-flex min-h-11 items-center rounded-lg bg-[#F2AB27] px-4 py-3 font-gotham font-bold text-[#402A1E] shadow-sm hover:bg-[#F2CF8D]">
           {lang === 'es' ? 'Reserva Ahora' : 'Book Now'}
         </a>
 
@@ -175,8 +175,8 @@ const currentPath = Astro.url.pathname;
           <a href="tel:+51917811803" class="inline-flex min-h-11 items-center justify-center rounded-lg border border-brand-dark text-sm font-bold text-brand-dark font-gotham">
             {lang === 'es' ? 'Llamar' : 'Call'}
           </a>
-          <a href={translatePath('/booking', lang)} class="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-dark text-sm font-bold text-white font-gotham">
-            {lang === 'es' ? 'Reservar' : 'Book'}
+          <a href={translatePath('/booking', lang)} class="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#F2AB27] text-sm font-bold text-[#402A1E] font-gotham hover:bg-[#F2CF8D]">
+            {lang === 'es' ? 'Reserva Ahora' : 'Book Now'}
           </a>
         </div>
       </div>
@@ -195,12 +195,14 @@ const currentPath = Astro.url.pathname;
       function closeMobileMenu() {
         mobileMenu?.classList.add('hidden');
         mobileMenuButton?.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('mobile-nav-open');
       }
 
       mobileMenuButton.addEventListener('click', function() {
-        const isExpanded = mobileMenu.classList.contains('hidden');
+        const willOpen = mobileMenu.classList.contains('hidden');
         mobileMenu.classList.toggle('hidden');
-        mobileMenuButton.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        mobileMenuButton.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        document.body.classList.toggle('mobile-nav-open', willOpen);
       });
 
       document.addEventListener('keydown', (event) => {

@@ -38,7 +38,7 @@ test('booking validates preferred dates and includes them in both emails', async
     });
     const { POST } = await server.ssrLoadModule('/src/pages/api/booking.ts');
     let requestId = 0;
-    const submit = async (arrival) => {
+    const submit = async (arrival, extra = {}, headers = {}) => {
       const data = new FormData();
       for (const [key, value] of Object.entries({
         firstName: 'Calendar',
@@ -59,11 +59,12 @@ test('booking validates preferred dates and includes them in both emails', async
         doctor: 'Dr Ada Example',
       }))
         data.set(key, value);
+      for (const [key, value] of Object.entries(extra)) data.set(key, value);
       if (arrival !== undefined) data.set('arrivalDate', arrival);
       return POST({
         request: new Request('http://localhost/api/booking', {
           method: 'POST',
-          headers: { 'x-real-ip': `calendar-test-${requestId++}` },
+          headers: { 'x-real-ip': `calendar-test-${requestId++}`, ...headers },
           body: data,
         }),
       });
@@ -84,20 +85,69 @@ test('booking validates preferred dates and includes them in both emails', async
     const year = new Date().getUTCFullYear() + 2;
     const response = await submit(`${year}-12-29`);
     assert.equal(response.status, 200);
-    assert.equal((await response.json()).success, true);
+    const payload = await response.json();
+    assert.equal(payload.success, true);
+    assert.match(payload.applicationId, /^CDJ-\d{8}-[A-F0-9]{8}$/);
     assert.equal(emails.length, 2);
     for (const email of emails) {
       assert.ok(email.html.includes(`29 de diciembre de ${year}`));
       assert.ok(email.html.includes(`4 de enero de ${year + 1}`));
       assert.ok(email.html.includes('Fechas preferidas'));
       assert.ok(email.html.includes('sujetas a confirma'));
+      assert.ok(email.html.includes(payload.applicationId));
     }
+
+    const withParts = await submit(undefined, {
+      arrivalDay: '29',
+      arrivalMonth: '12',
+      arrivalYear: String(year),
+    });
+    assert.equal(withParts.status, 200);
+    assert.equal(emails.length, 4);
+    assert.ok(emails[2].html.includes(`29 de diciembre de ${year}`));
+
+    const partial = await submit(undefined, { arrivalDay: '2' });
+    assert.equal(partial.status, 400);
+    assert.equal((await partial.json()).success, false);
+
+    const coded = await submit(undefined, { promoCode: ' diciembre2026 ' });
+    assert.equal(coded.status, 200);
+    const codedBody = await coded.json();
+    assert.equal(codedBody.promoCode, 'DICIEMBRE2026');
+    assert.equal(emails.length, 6);
+    for (const email of emails.slice(4)) {
+      assert.ok(email.html.includes('DICIEMBRE2026'));
+      assert.ok(email.html.includes('$2,000 USD'));
+      assert.ok(email.html.includes(codedBody.applicationId));
+    }
+
+    const stale = await submit(undefined, { promoCode: 'NOVEMBER2026<script>' });
+    assert.equal(stale.status, 200);
+    assert.equal(emails.length, 8);
+    for (const email of emails.slice(6)) {
+      assert.ok(email.html.includes('NOVEMBER2026&lt;SCRIPT&gt;'));
+      assert.ok(!email.html.includes('$2,000 USD'));
+      assert.ok(email.html.includes('No se aplicó descuento') || email.html.includes('No discount'));
+    }
+
+    const htmlResponse = await submit(undefined, {
+      medications: 'UNIQUE_MED_SHOULD_NOT_LEAK',
+      locale: 'en',
+    }, { accept: 'text/html' });
+    assert.equal(htmlResponse.status, 200);
+    assert.match(htmlResponse.headers.get('content-type') || '', /text\/html/);
+    const html = await htmlResponse.text();
+    assert.equal(emails.length, 10);
+    assert.ok(!html.includes('UNIQUE_MED_SHOULD_NOT_LEAK'));
+    assert.match(html, /CDJ-\d{8}-[A-F0-9]{8}/);
+    assert.ok(html.includes('paypal.com/sdk/js'));
+    assert.ok(!html.includes('UNIQUE_MED_SHOULD_NOT_LEAK'));
 
     const noDates = await submit(undefined);
     assert.equal(noDates.status, 200);
-    assert.equal(emails.length, 4);
-    assert.ok(!emails[2].html.includes('Fechas preferidas'));
-    assert.ok(!emails[3].html.includes('Fechas preferidas'));
+    assert.equal(emails.length, 12);
+    assert.ok(!emails[10].html.includes('Fechas preferidas'));
+    assert.ok(!emails[11].html.includes('Fechas preferidas'));
 
     const nasty = new FormData();
     for (const [key, value] of Object.entries({
@@ -126,8 +176,8 @@ test('booking validates preferred dates and includes them in both emails', async
       }),
     });
     assert.equal(escaped.status, 200);
-    assert.equal(emails.length, 6);
-    const fresh = emails.slice(4);
+    assert.equal(emails.length, 14);
+    const fresh = emails.slice(12);
     const confirmation = fresh.find((email) =>
       email.to.includes('calendar-test@example.com')
     );

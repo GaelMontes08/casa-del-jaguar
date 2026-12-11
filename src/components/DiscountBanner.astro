@@ -1,36 +1,25 @@
 ---
-import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import { getLangFromUrl, translatePath } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-
-const now = new Date();
-const monthNames = {
-  es: ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 
-       'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'],
-  en: ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE',
-       'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER']
-};
-
-const currentMonth = monthNames[lang][now.getMonth()];
-const currentYear = now.getFullYear();
-const discountCode = `${currentMonth}${currentYear}`;
+const pricingHref = translatePath('/pricing/#promo', lang);
+const code = lang === 'en' ? 'DECEMBER2026' : 'DICIEMBRE2026';
 ---
 
 <div 
   id="discount-banner" 
   class="bg-brand-light text-brand-dark discount-banner relative z-50 flex h-9 items-stretch overflow-hidden transition-all duration-300 ease-in-out"
 >
-  <p class="discount-line min-w-0 flex-1 truncate whitespace-nowrap px-3 text-center font-gotham font-medium leading-9">
-    <span class="md:hidden">{lang === 'es' ? 'Ahorra' : 'Save'} <span class="font-bold">$800</span> · <span class="font-bold">{discountCode}</span></span>
+  <a href={pricingHref} class="discount-line min-w-0 flex-1 truncate whitespace-nowrap px-3 text-center font-gotham font-medium leading-9 text-brand-dark underline decoration-[#402A1E]/40 underline-offset-2">
+    <span class="md:hidden"><span class="font-bold">$2,800</span> → <span class="font-bold">$2,000</span> · <span class="font-bold">{code}</span> · {lang === 'es' ? 'hasta 31 dic 2026' : 'through Dec 31, 2026'}</span>
     <span class="hidden md:inline">
       {lang === 'es' ? (
-        <>Este mes, ahorre <span class="font-bold">$800</span> con el código <span class="font-bold">{discountCode}</span> · Llame al <span class="font-bold">+51 917 811 803</span></>
+        <>Código <span class="font-bold">{code}</span>: <span class="font-bold">$800</span> de descuento, hasta el <span class="font-bold">31 de diciembre de 2026</span>. De <span class="font-bold">$2,800 USD</span> a <span class="font-bold">$2,000 USD</span>. Ver precios</>
       ) : (
-        <>This month, save <span class="font-bold">$800</span> with code <span class="font-bold">{discountCode}</span> · Call <span class="font-bold">+51 917 811 803</span></>
+        <>Code <span class="font-bold">{code}</span>: <span class="font-bold">$800</span> off, through <span class="font-bold">December 31, 2026</span>. From <span class="font-bold">$2,800 USD</span> to <span class="font-bold">$2,000 USD</span>. See pricing</>
       )}
     </span>
-  </p>
+  </a>
   <button
     type="button"
     id="discount-dismiss"
