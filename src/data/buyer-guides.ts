@@ -1,5 +1,11 @@
 export type GuideLink = { href: string; label: string };
 
+export type GuideNotice = {
+  title: string;
+  text: string;
+  link?: { href: string; label: string };
+};
+
 export type GuideSection = {
   id: string;
   heading: string;
@@ -26,7 +32,7 @@ export type BuyerGuide = {
   h1: string;
   lede: string;
   hero: { src: string; alt: string; width: number; height: number };
-  notice?: { title: string; text: string };
+  notice?: GuideNotice;
   facts: { label: string; value: string }[];
   sections: GuideSection[];
   comparison?: ComparisonTable;
@@ -330,7 +336,8 @@ const compareEs: BuyerGuide = {
   },
   notice: {
     title: 'Sobre el nombre',
-    text: 'Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) es un centro ceremonial independiente en Iquitos, Perú. Es distinto del Hotel Casa del Jaguar y de cualquier hotel no relacionado que use un nombre parecido en México.',
+    text: 'Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) es el programa de retiro ceremonial dedicado que opera en la misma propiedad de Iquitos que el Hotel Casa del Jaguar (hotelcasadeljaguar.com), con el mismo dueño, con su propia reserva de retiro, habitaciones privadas y revisión médica, y no tiene relación con ningún hotel llamado Casa del Jaguar en México.',
+    link: { href: 'https://hotelcasadeljaguar.com/', label: 'Hotel Casa del Jaguar' },
   },
   facts: [
     { label: 'Casa del Jaguar', value: 'Ciudad de Iquitos, Calle Jaén 454' },
@@ -408,9 +415,9 @@ const compareEs: BuyerGuide = {
         'En Casa del Jaguar, pocos minutos desde el aeropuerto de Iquitos, en auto, sin bote. Un lodge remoto suele sumar horas de bote después del vuelo. Un retiro en el Valle Sagrado sale de Cusco por carretera, a menudo una hora o más según el pueblo.',
     },
     {
-      question: '¿Son el Hotel Casa del Jaguar o un hotel en México?',
+      question: '¿Qué relación hay con el Hotel Casa del Jaguar y con los hoteles de México?',
       answer:
-        'No. Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) es un centro ceremonial independiente en Iquitos, Perú. Es distinto del Hotel Casa del Jaguar y de cualquier hotel no relacionado que use un nombre parecido en México.',
+        'Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) es el programa de retiro ceremonial dedicado que opera en la misma propiedad de Iquitos que el Hotel Casa del Jaguar (hotelcasadeljaguar.com), con el mismo dueño, con su propia reserva de retiro, habitaciones privadas y revisión médica, y no tiene relación con ningún hotel llamado Casa del Jaguar en México.',
     },
     {
       question: '¿El Dr. Jairo Zorrilla revisa solicitudes de otros retiros?',
@@ -722,7 +729,8 @@ const compareEn: BuyerGuide = {
   },
   notice: {
     title: 'About the name',
-    text: 'Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) is an independent ceremonial retreat center in Iquitos, Peru. It is separate from Hotel Casa del Jaguar and from any unrelated hotel with a similar name in Mexico.',
+    text: 'Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) is the dedicated ceremonial retreat program operated on the same Iquitos property as Hotel Casa del Jaguar (hotelcasadeljaguar.com) under the same owner, with its own dedicated retreat booking, private rooms, and medical screening—and is unrelated to any hotel named Casa del Jaguar in Mexico.',
+    link: { href: 'https://hotelcasadeljaguar.com/', label: 'Hotel Casa del Jaguar' },
   },
   facts: [
     { label: 'Casa del Jaguar', value: 'City of Iquitos, Calle Jaén 454' },
@@ -800,9 +808,9 @@ const compareEn: BuyerGuide = {
         'At Casa del Jaguar, a few minutes from Iquitos airport, by car, with no boat. A remote lodge often adds hours by boat after the flight. A Sacred Valley retreat leaves from Cusco by road, often an hour or more depending on the town.',
     },
     {
-      question: 'Are you Hotel Casa del Jaguar, or a hotel in Mexico?',
+      question: 'How is this related to Hotel Casa del Jaguar, and to hotels in Mexico?',
       answer:
-        'No. Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) is an independent ceremonial retreat center in Iquitos, Peru. It is separate from Hotel Casa del Jaguar and from any unrelated hotel with a similar name in Mexico.',
+        'Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) is the dedicated ceremonial retreat program operated on the same Iquitos property as Hotel Casa del Jaguar (hotelcasadeljaguar.com) under the same owner, with its own dedicated retreat booking, private rooms, and medical screening—and is unrelated to any hotel named Casa del Jaguar in Mexico.',
     },
     {
       question: 'Does Dr. Jairo Zorrilla review applications for other retreats?',

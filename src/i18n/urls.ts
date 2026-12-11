@@ -15,6 +15,14 @@ export const RETREATSMAP_PLACE_URL = 'https://retreatsmap.com/places/casa-del-ja
 export const RETREATSMAP_EVENT_URL =
   'https://retreatsmap.com/events/7-day-ayahuasca-holistic-wellness-retreat-in-iquitos-peru';
 export const BRAND_NAME = 'Casa del Jaguar – Ayahuasca Iquitos';
+export const RETREAT_NAME = 'Casa del Jaguar Ayahuasca Ceremonies';
+export const HOTEL_NAME = 'Hotel Casa del Jaguar';
+export const HOTEL_ORIGIN = 'https://hotelcasadeljaguar.com';
+/** Same owner and the same Iquitos property. Unrelated only to hotels of this name in Mexico. */
+export const retreatHotelRelation = {
+  en: 'Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) is the dedicated ceremonial retreat program operated on the same Iquitos property as Hotel Casa del Jaguar (hotelcasadeljaguar.com) under the same owner, with its own dedicated retreat booking, private rooms, and medical screening—and is unrelated to any hotel named Casa del Jaguar in Mexico.',
+  es: 'Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) es el programa de retiro ceremonial dedicado que opera en la misma propiedad de Iquitos que el Hotel Casa del Jaguar (hotelcasadeljaguar.com), con el mismo dueño, con su propia reserva de retiro, habitaciones privadas y revisión médica, y no tiene relación con ningún hotel llamado Casa del Jaguar en México.',
+} as const;
 export const LOGO_URL = `${SITE_ORIGIN}/cj-logo.webp`;
 
 export function canonicalUrl(pathname: string): string {

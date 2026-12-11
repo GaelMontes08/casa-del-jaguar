@@ -1,6 +1,6 @@
 ---
 import { getLangFromUrl, translatePath } from '@/i18n/utils';
-import { BRAND_NAME, canonicalUrl, SITE_ORIGIN } from '@/i18n/urls';
+import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
 import type { BuyerGuide } from '@/data/buyer-guides';
 
 interface Props {
@@ -31,7 +31,7 @@ const jsonLd = JSON.stringify({
       dateModified: '2026-12-11',
       mainEntityOfPage: canonical,
       image: heroUrl,
-      author: { '@type': 'Organization', name: BRAND_NAME, url: `${SITE_ORIGIN}/` },
+      author: { '@type': 'Organization', name: RETREAT_NAME, url: `${SITE_ORIGIN}/` },
       publisher: { '@id': `${SITE_ORIGIN}/#casa-del-jaguar` },
     },
     {
@@ -78,6 +78,11 @@ const onThisPage = lang === 'en' ? 'On this page' : 'En esta página';
       <aside class="rounded-2xl border-2 border-brand-dark bg-white p-6" role="note">
         <h2 class="font-georgia text-2xl font-bold text-brand-dark">{guide.notice.title}</h2>
         <p class="mt-3 font-gotham text-lg leading-relaxed text-brand-dark">{guide.notice.text}</p>
+        {guide.notice.link && (
+          <p class="mt-4">
+            <a class="font-gotham font-bold text-brand-dark underline decoration-[#D99D55] underline-offset-4" href={guide.notice.link.href} target="_blank" rel="noopener noreferrer">{guide.notice.link.label}</a>
+          </p>
+        )}
       </aside>
     )}
 
