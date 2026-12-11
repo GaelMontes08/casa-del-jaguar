@@ -4,6 +4,7 @@ import Layout from '@/layouts/Layout.astro';
 import AnswerBlocks from '@/components/AnswerBlocks.astro';
 import { answerBlocks } from '@/data/answers';
 import PolicyArticle from '@/components/PolicyArticle.astro';
+import RelatedGuides from '@/components/RelatedGuides.astro';
 import { policies } from '@/data/policies';
 import { getStaticPaths } from '@/i18n/utils';
 
@@ -17,5 +18,6 @@ const page = policies.en.safety;
   <main class="bg-[#fffcf6] -mt-16 pt-24">
     <PolicyArticle page={page} />
     <AnswerBlocks items={[...answerBlocks.en.safety]} />
+    <RelatedGuides />
   </main>
 </Layout>

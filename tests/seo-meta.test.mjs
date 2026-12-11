@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { pageMeta, resolveDocumentTitle } from '../src/data/page-meta.ts';
 import { canonicalUrl, SITE_ORIGIN } from '../src/i18n/urls.ts';
+import { localeSlugRedirect } from '../src/i18n/localized-routes.ts';
 import { htmlRedirect } from '../src/utils/html-redirect.ts';
 
 const PROMO = /NOVEMBER\d{4}|DECEMBER\d{4}|DICIEMBRE\d{4}/i;
@@ -92,6 +93,10 @@ test('app redirects fix the typo slug and trailing slashes without touching API 
     htmlRedirect('/img/aweking-to-the-divine-inaugural-encounter-with-mother-ayahuasca.webp'),
     null,
   );
+  assert.equal(localeSlugRedirect(htmlRedirect('/first-time-guide')), '/guia-primera-vez/');
+  assert.equal(localeSlugRedirect(htmlRedirect('/en/guia-primera-vez')), '/en/first-time-guide/');
+  assert.equal(localeSlugRedirect(htmlRedirect('/women-safety')), '/seguridad-mujeres/');
+  assert.equal(localeSlugRedirect(htmlRedirect('/en/iquitos-vs-valle-sagrado')), '/en/iquitos-vs-sacred-valley/');
 });
 
 function vercelDestination(pathname) {

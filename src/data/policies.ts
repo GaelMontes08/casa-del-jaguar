@@ -237,7 +237,7 @@ const cancellationEs: PolicyPage = {
   title: 'Precio, depósito y cancelación',
   description: pageMeta.es.cancellation.description,
   lede:
-    'El retiro de 7 días y 6 noches cuesta $2,800 USD. El precio es el mismo para todas las habitaciones. El grupo es de máximo 8 personas.',
+    'El retiro de 7 días y 6 noches cuesta $2,800 USD. La habitación es privada por defecto. El grupo es de máximo 8 personas.',
   sections: [
     {
       heading: 'Depósito',
@@ -269,7 +269,7 @@ const cancellationEn: PolicyPage = {
   title: 'Price, deposit, and cancellation',
   description: pageMeta.en.cancellation.description,
   lede:
-    'The 7-day, 6-night retreat costs $2,800 USD. Every room is the same price. Groups are a maximum of 8 people.',
+    'The 7-day, 6-night retreat costs $2,800 USD. The room is private by default. Groups are a maximum of 8 people.',
   sections: [
     {
       heading: 'Deposit',

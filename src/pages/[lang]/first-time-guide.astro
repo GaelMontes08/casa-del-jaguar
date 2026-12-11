@@ -1,0 +1,15 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BuyerGuide from '@/components/BuyerGuide.astro';
+import { buyerGuides } from '@/data/buyer-guides';
+import { getStaticPaths } from '@/i18n/utils';
+
+export { getStaticPaths };
+export const prerender = true;
+
+const guide = buyerGuides.en.first;
+---
+
+<Layout title={guide.title} description={guide.description} keywords={guide.keywords}>
+  <BuyerGuide guide={guide} />
+</Layout>

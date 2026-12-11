@@ -1,3 +1,5 @@
+import { localizedBare } from './localized-routes.ts';
+
 export const SITE_ORIGIN = 'https://casadeljaguariquitos.com';
 export const OG_IMAGE_URL = `${SITE_ORIGIN}/og-image.jpg`;
 export const BUSINESS_PHONE_TEL = '+51917811803';
@@ -13,6 +15,14 @@ export const RETREATSMAP_PLACE_URL = 'https://retreatsmap.com/places/casa-del-ja
 export const RETREATSMAP_EVENT_URL =
   'https://retreatsmap.com/events/7-day-ayahuasca-holistic-wellness-retreat-in-iquitos-peru';
 export const BRAND_NAME = 'Casa del Jaguar – Ayahuasca Iquitos';
+export const RETREAT_NAME = 'Casa del Jaguar Ayahuasca Ceremonies';
+export const HOTEL_NAME = 'Hotel Casa del Jaguar';
+export const HOTEL_ORIGIN = 'https://hotelcasadeljaguar.com';
+/** Same owner and the same Iquitos property. Unrelated only to hotels of this name in Mexico. */
+export const retreatHotelRelation = {
+  en: 'Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) is the dedicated ceremonial retreat program operated on the same Iquitos property as Hotel Casa del Jaguar (hotelcasadeljaguar.com) under the same owner, with its own dedicated retreat booking, private rooms, and medical screening—and is unrelated to any hotel named Casa del Jaguar in Mexico.',
+  es: 'Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) es el programa de retiro ceremonial dedicado que opera en la misma propiedad de Iquitos que el Hotel Casa del Jaguar (hotelcasadeljaguar.com), con el mismo dueño, con su propia reserva de retiro, habitaciones privadas y revisión médica, y no tiene relación con ningún hotel llamado Casa del Jaguar en México.',
+} as const;
 export const LOGO_URL = `${SITE_ORIGIN}/cj-logo.webp`;
 
 export function canonicalUrl(pathname: string): string {
@@ -25,16 +35,9 @@ export function canonicalUrl(pathname: string): string {
 
 /** Spanish is the default locale and x-default. English lives under /en. */
 export function languageAlternates(pathname: string): { href: string; hrefLang: string }[] {
-  let path = pathname || '/';
-  if (!path.endsWith('/')) path = `${path}/`;
-  if (path === '/es/' || path.startsWith('/es/')) {
-    path = path.replace(/^\/es\//, '/') || '/';
-    if (!path.endsWith('/')) path = `${path}/`;
-  }
-  const isEnglish = path === '/en/' || path.startsWith('/en/');
-  const bare = isEnglish ? path.slice(3) || '/' : path;
-  const esPath = bare.startsWith('/') ? bare : `/${bare}`;
-  const enPath = esPath === '/' ? '/en/' : `/en${esPath}`;
+  const esPath = localizedBare(pathname || '/', 'es').split('#')[0];
+  const enBare = localizedBare(pathname || '/', 'en').split('#')[0];
+  const enPath = enBare === '/' ? '/en/' : `/en${enBare}`;
   const es = canonicalUrl(esPath);
   const en = canonicalUrl(enPath);
   return [

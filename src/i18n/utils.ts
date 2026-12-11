@@ -1,3 +1,4 @@
+import { localizedBare } from './localized-routes.ts';
 import { ui, defaultLang } from './ui';
 
 export function getLangFromUrl(url: URL) {
@@ -33,26 +34,15 @@ function withTrailingSlash(path: string): string {
 }
 
 export function translatePath(path: string, lang: string): string {
-  const slashed = withTrailingSlash(path);
-  if (lang === defaultLang) {
-    return slashed;
-  }
-  if (slashed === '/') return `/${lang}/`;
-  return `/${lang}${slashed.startsWith('/') ? slashed : `/${slashed}`}`;
+  const mapped = localizedBare(withTrailingSlash(path), lang);
+  const hashAt = mapped.indexOf('#');
+  const hash = hashAt >= 0 ? mapped.slice(hashAt) : '';
+  const bare = hashAt >= 0 ? mapped.slice(0, hashAt) : mapped;
+  if (lang === defaultLang) return `${bare}${hash}`;
+  if (bare === '/') return `/${lang}/${hash}`;
+  return `/${lang}${bare}${hash}`;
 }
 
-export function getLocalizedPath(path: string, currentLang: string, targetLang: string): string {
-  // Remove current language prefix if it exists
-  let cleanPath = path;
-  if (currentLang !== defaultLang && path.startsWith(`/${currentLang}`)) {
-    cleanPath = path.slice(`/${currentLang}`.length) || '/';
-  }
-  
-  // Add target language prefix if needed
-  const slashed = withTrailingSlash(cleanPath || '/');
-  if (targetLang === defaultLang) {
-    return slashed;
-  }
-  if (slashed === '/') return `/${targetLang}/`;
-  return `/${targetLang}${slashed.startsWith('/') ? slashed : `/${slashed}`}`;
+export function getLocalizedPath(path: string, _currentLang: string, targetLang: string): string {
+  return translatePath(path, targetLang);
 }
