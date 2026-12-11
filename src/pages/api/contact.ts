@@ -22,7 +22,7 @@ function isSpam(message: string): boolean {
 
 export const POST: APIRoute = async ({ request }) => {
   try {
-    if (!process.env.RESEND_API_KEY || process.env.RESEND_API_KEY === 'placeholder') {
+    if (!resend || !process.env.RESEND_API_KEY || process.env.RESEND_API_KEY === 'placeholder') {
       return new Response(
         JSON.stringify({ error: 'Email service not configured' }),
         { status: 500, headers: { 'Content-Type': 'application/json' } }

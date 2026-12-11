@@ -224,7 +224,7 @@ const cancellationEs: PolicyPage = {
       heading: 'Qué cubre el precio',
       paragraphs: [
         'Los $2,800 incluyen la habitación privada, las comidas, 4 ceremonias de ayahuasca, el traslado desde el aeropuerto de Iquitos y de regreso, y las dos excursiones amazónicas del programa. El detalle está en la página de precios.',
-        'No incluyen vuelos, visa ni seguro de viaje. El código de descuento del mes, si sigue publicado en la barra superior, se aplica al confirmar y el precio final queda por escrito.',
+        'No incluyen vuelos, visa ni seguro de viaje. Los códigos DECEMBER2026 y DICIEMBRE2026 descuentan $800 USD, así que el precio con código es $2,000 USD. El equipo confirma ese precio por escrito.',
       ],
     },
   ],
@@ -257,7 +257,7 @@ const cancellationEn: PolicyPage = {
       heading: 'What the price covers',
       paragraphs: [
         'The $2,800 includes the private room, meals, 4 ayahuasca ceremonies, the transfer from Iquitos airport and back, and the two Amazon excursions in the programme. The pricing page lists the rest.',
-        'Flights, visas, and travel insurance are not included. If the monthly discount code is still on the banner, it is applied when we confirm, and the final price is put in writing.',
+        'Flights, visas, and travel insurance are not included. The codes DECEMBER2026 and DICIEMBRE2026 take $800 USD off, so the price with a code is $2,000 USD. The team confirms that price in writing.',
       ],
     },
   ],

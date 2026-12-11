@@ -113,7 +113,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: '¿Cuál es el costo del retiro y qué incluye?',
           answer:
-            'El retiro de 7 días y 6 noches cuesta $2,800 USD, el mismo precio para todas las habitaciones. Incluye la habitación, las comidas, 4 ceremonias de ayahuasca, el traslado de aeropuerto y las dos excursiones del programa. La solicitud pide un depósito de $100 USD. Si rechazamos la solicitud por seguridad, devolvemos los $100. Vuelos, visa y seguro de viaje no están incluidos.',
+            'El retiro de 7 días y 6 noches cuesta $2,800 USD, el mismo precio para todas las habitaciones. Con DECEMBER2026 o DICIEMBRE2026 el precio es $2,000 USD ($800 de descuento). Incluye la habitación, las comidas, 4 ceremonias de ayahuasca, el traslado de aeropuerto y las dos excursiones del programa. La solicitud pide un depósito de $100 USD. Si rechazamos la solicitud por seguridad, devolvemos los $100. Vuelos, visa y seguro de viaje no están incluidos.',
         },
         {
           question: '¿Cuál es la política de cancelación?',
@@ -207,7 +207,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: 'What is the cost of the retreat and what does it include?',
           answer:
-            'The 7-day, 6-night retreat costs $2,800 USD, the same price for every room. It includes the room, meals, 4 ayahuasca ceremonies, the airport transfer, and the two excursions in the programme. The application asks for a $100 USD deposit. If we decline the application for safety, we refund the $100. Flights, visas, and travel insurance are not included.',
+            'The 7-day, 6-night retreat costs $2,800 USD, the same price for every room. With DECEMBER2026 or DICIEMBRE2026 the price is $2,000 USD ($800 off). It includes the room, meals, 4 ayahuasca ceremonies, the airport transfer, and the two excursions in the programme. The application asks for a $100 USD deposit. If we decline the application for safety, we refund the $100. Flights, visas, and travel insurance are not included.',
         },
         {
           question: 'What is the cancellation policy?',

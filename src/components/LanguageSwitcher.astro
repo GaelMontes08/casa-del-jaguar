@@ -37,18 +37,22 @@ const flags: Record<string, string> = {
       </svg>
     </button>
 
-    <div class="opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 origin-top-right absolute right-0 mt-2 w-full rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50">
+    <div class="opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 origin-top-right absolute right-0 mt-2 w-44 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50">
       <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="language-menu">
         {Object.entries(flags).map(([langCode, flagSvg]) => {
-          const langName = langCode === 'es';
+          const langName = langCode === 'es' ? 'Español' : 'English';
+          const spoken = lang === 'es'
+            ? (langCode === 'es' ? 'español' : 'inglés')
+            : (langCode === 'es' ? 'Spanish' : 'English');
           return (
             <a 
               href={getLocalizedPath(currentPath, lang, langCode)} 
               class={`flex items-center px-4 py-2 text-sm hover:bg-brand-light font-gotham ${lang === langCode ? 'bg-brand-light text-brand-primary font-medium' : 'text-brand-secondary'}`}
               role="menuitem"
-              aria-label={lang === 'es' ? `Cambiar a ${langName}` : `Switch to ${langName}`}
+              aria-label={lang === 'es' ? `Cambiar a ${spoken}` : `Switch to ${spoken}`}
             >
               <span set:html={flagSvg} class="mr-3" aria-hidden="true"></span>
+              <span>{langName}</span>
             </a>
           );
         })}

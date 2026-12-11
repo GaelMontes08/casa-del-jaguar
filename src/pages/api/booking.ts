@@ -1,7 +1,11 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
-import { formatRetreatDate, getDepartureDate, isValidArrival } from '@/utils/retreat-dates';
+import { formatRetreatDate, getDepartureDate } from '@/utils/retreat-dates';
 import { escapeHtml } from '@/utils/html';
+import { createApplicationId, readArrivalDate } from '@/utils/application';
+import { bookingPageHtml, type BookingHtmlOptions } from '@/utils/booking-html';
+import { paypalPublicConfig } from '@/utils/paypal-public';
+import { normalizePromoCode, recognizedPromoCode } from '@/utils/promo';
 
 export const prerender = false;
 
@@ -16,41 +20,95 @@ const RESEND_API_KEY = import.meta.env.RESEND_API_KEY;
 
 const resend = RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null;
 
+function clientWantsHtml(request: Request): boolean {
+  const accept = request.headers.get('accept') ?? '';
+  return accept.includes('text/html') && !accept.includes('application/json');
+}
+
+function bookingResponse(
+  request: Request,
+  status: number,
+  body: Record<string, unknown>,
+  html?: Partial<BookingHtmlOptions>,
+): Response {
+  if (clientWantsHtml(request)) {
+    const locale = html?.locale === 'en' ? 'en' : 'es';
+    return new Response(bookingPageHtml({
+      locale,
+      ok: status >= 200 && status < 300,
+      error: typeof body.error === 'string' ? body.error : html?.error,
+      applicationId: html?.applicationId,
+      recognizedPromo: html?.recognizedPromo,
+      enteredPromo: html?.enteredPromo,
+      clientId: html?.clientId,
+      buttonId: html?.buttonId,
+    }), {
+      status,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex',
+      },
+    });
+  }
+
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store',
+    },
+  });
+}
+
+function promoEmailHtml(entered: string, recognized: string | null): string {
+  if (!entered) return '';
+  if (recognized) {
+    return `<div style="background: #fffbf0; padding: 16px; border-radius: 8px; margin: 16px 0;">
+      <strong>Código promocional / Promo code:</strong> ${escapeHtml(recognized)}<br>
+      Precio de lista / List price: $2,800 USD<br>
+      Descuento / Discount: $800 USD<br>
+      Precio con código / Price with code: $2,000 USD<br>
+      El equipo confirma este precio por escrito. / The team confirms this price in writing.
+    </div>`;
+  }
+  return `<div style="background: #fff5f5; padding: 16px; border-radius: 8px; margin: 16px 0;">
+    <strong>Código ingresado / Code entered:</strong> ${escapeHtml(entered)}<br>
+    No es DECEMBER2026 ni DICIEMBRE2026. No se aplicó descuento. Precio de lista: $2,800 USD.
+    Not DECEMBER2026 or DICIEMBRE2026. No discount was applied. List price: $2,800 USD.
+  </div>`;
+}
+
 export const POST: APIRoute = async ({ request }) => {
   try {
     // Check if Resend is properly configured
+    const earlyData = await request.formData();
+    const locale = earlyData.get('locale') === 'en' ? 'en' : 'es';
+
     if (!resend) {
       console.error('Resend is not configured. Please check your RESEND_API_KEY environment variable.');
-      return new Response(JSON.stringify({
+      return bookingResponse(request, 500, {
         success: false,
         error: 'Email service is not configured. Please contact support.'
-      }), {
-        status: 500,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
+      }, { locale });
     }
 
-    const data = await request.formData();
+    const data = earlyData;
     const firstName = data.get('firstName') as string;
     const lastName = data.get('lastName') as string;
     const email = data.get('email') as string;
     const countryCode = data.get('countryCode') as string;
     const phone = data.get('phone') as string;
     const honeypot = data.get('honeypot') as string;
-    const arrivalDate = data.get('arrivalDate');
+    const arrival = readArrivalDate(data);
 
-    if (arrivalDate !== null && arrivalDate !== '' &&
-        (typeof arrivalDate !== 'string' || !isValidArrival(arrivalDate))) {
-      return new Response(JSON.stringify({
+    if (arrival === 'invalid') {
+      return bookingResponse(request, 400, {
         success: false,
         error: 'Please choose a valid arrival date, today or later (Iquitos time).'
-      }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      }, { locale });
     }
+    const arrivalDate = arrival;
     const preferredDatesHtml = typeof arrivalDate === 'string' && arrivalDate
       ? `<div style="background: #fffbf0; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
           <strong>Fechas preferidas (sujetas a confirmación):</strong>
@@ -62,84 +120,59 @@ export const POST: APIRoute = async ({ request }) => {
 
     // Honeypot check — bots fill hidden fields; respond with fake success
     if (honeypot) {
-      return new Response(JSON.stringify({ success: true }), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      return bookingResponse(request, 200, { success: true }, { locale, ok: true });
     }
 
     // Validate required fields
     if (!firstName || !lastName || !email || !phone || !countryCode) {
-      return new Response(JSON.stringify({
+      return bookingResponse(request, 400, {
         success: false,
         error: 'All fields are required'
-      }), {
-        status: 400,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
+      }, { locale });
     }
 
     // First and last name must be at least 2 characters
     if (firstName.trim().length < 2 || lastName.trim().length < 2) {
-      return new Response(JSON.stringify({
+      return bookingResponse(request, 400, {
         success: false,
         error: 'Please write at least a first name and a last name'
-      }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      }, { locale });
     }
 
     // Spam detection on name fields
     const fullName = `${firstName} ${lastName}`;
     const nameLetters = fullName.replace(/[^a-zA-Z]/g, '');
     if (nameLetters.length > 4 && (fullName.match(/[A-Z]/g) || []).length / nameLetters.length > 0.7) {
-      return new Response(JSON.stringify({
+      return bookingResponse(request, 400, {
         success: false,
         error: 'Please enter a valid name'
-      }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      }, { locale });
     }
 
     // Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return new Response(JSON.stringify({
+      return bookingResponse(request, 400, {
         success: false,
         error: 'Invalid email format'
-      }), {
-        status: 400,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
+      }, { locale });
     }
 
     const age = Number(data.get('age'));
     if (!Number.isInteger(age) || age < 18 || age > 120) {
-      return new Response(JSON.stringify({
+      return bookingResponse(request, 400, {
         success: false,
         error: 'Age must be between 18 and 120'
-      }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      }, { locale });
     }
 
     const medications = String(data.get('medications') ?? '').trim();
     const doctor = String(data.get('doctor') ?? '').trim();
     if (medications.length < 2 || doctor.length < 2) {
-      return new Response(JSON.stringify({
+      return bookingResponse(request, 400, {
         success: false,
         error: 'Medications and doctor contact are required'
-      }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      }, { locale });
     }
 
     const yesNoFields = ['antidepressants', 'heart', 'bloodPressure', 'seizures', 'psychiatric', 'recentDrugs'] as const;
@@ -147,26 +180,26 @@ export const POST: APIRoute = async ({ request }) => {
     for (const field of yesNoFields) {
       const value = String(data.get(field) ?? '');
       if (value !== 'yes' && value !== 'no') {
-        return new Response(JSON.stringify({
+        return bookingResponse(request, 400, {
           success: false,
           error: 'Please answer every health question'
-        }), {
-          status: 400,
-          headers: { 'Content-Type': 'application/json' },
-        });
+        }, { locale });
       }
       answers[field] = value;
     }
     const pregnancy = String(data.get('pregnancy') ?? '');
     if (pregnancy !== 'yes' && pregnancy !== 'no' && pregnancy !== 'na') {
-      return new Response(JSON.stringify({
+      return bookingResponse(request, 400, {
         success: false,
         error: 'Please answer the pregnancy question'
-      }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      }, { locale });
     }
+
+    const applicationId = createApplicationId();
+    const enteredPromo = normalizePromoCode(data.get('promoCode'));
+    const recognizedPromo = recognizedPromoCode(enteredPromo);
+    const promoHtml = promoEmailHtml(enteredPromo, recognizedPromo);
+    const referenceHtml = `<p style="margin: 0 0 16px;"><strong>Referencia / Reference:</strong> ${escapeHtml(applicationId)}</p>`;
 
     const fullPhone = `${countryCode}${phone}`;
     const safeFirstName = escapeHtml(firstName);
@@ -243,11 +276,13 @@ export const POST: APIRoute = async ({ request }) => {
                 })}</td>
               </tr>
             </table>
+            ${referenceHtml}
             <h2 style="color: #2D3748; margin: 24px 0 12px; font-size: 20px;">Solicitud de salud</h2>
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
               ${healthRows}
             </table>
-            <p style="color: #4A5568;">El depósito de $100 USD se devuelve si la solicitud se rechaza por seguridad. La plaza no está confirmada.</p>
+            <p style="color: #4A5568;">El depósito de $100 USD se devuelve si la solicitud se rechaza por seguridad. La plaza no está confirmada. El botón de PayPal no adjunta la referencia solo: el huésped debe usar el mismo nombre y el mismo correo, y pegar ${escapeHtml(applicationId)} si PayPal deja una nota.</p>
+            ${promoHtml}
             ${preferredDatesHtml}
             
             <div style="background: #f7fafc; padding: 20px; border-radius: 8px; border-left: 4px solid #D99D55;">
@@ -299,8 +334,13 @@ export const POST: APIRoute = async ({ request }) => {
             </h2>
             
             <p style="color: #4A5568; line-height: 1.6; margin-bottom: 20px;">
-              Recibimos tu solicitud de salud para el retiro de 7 días y 6 noches ($2,800 USD). La plaza todavía no está confirmada. Vamos a leer tus respuestas. Si la ceremonia no es segura para ti, devolvemos el depósito de $100 USD.
+              Recibimos tu solicitud de salud para el retiro de 7 días y 6 noches (precio de lista $2,800 USD). La plaza todavía no está confirmada. Vamos a leer tus respuestas. Si la ceremonia no es segura para ti, devolvemos el depósito de $100 USD.
             </p>
+            ${referenceHtml}
+            <p style="color: #4A5568; line-height: 1.6;">
+              En la página de la solicitud puedes pagar el depósito reembolsable de $100 USD. Usa en PayPal el mismo nombre y el mismo correo. Si PayPal deja escribir una nota, pega la referencia ${escapeHtml(applicationId)}. El botón no la adjunta solo.
+            </p>
+            ${promoHtml}
             ${preferredDatesHtml}
             
             <div style="background: #f0fff4; padding: 20px; border-radius: 8px; border-left: 4px solid #38a169; margin: 20px 0;">
@@ -368,27 +408,28 @@ export const POST: APIRoute = async ({ request }) => {
       }
     }
 
-    return new Response(JSON.stringify({
+    const paypal = paypalPublicConfig();
+    return bookingResponse(request, 200, {
       success: true,
       message: 'Booking request sent successfully',
       notificationId: notificationEmailId,
       confirmationId: confirmationEmailId,
-    }), {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      applicationId,
+      promoCode: recognizedPromo,
+    }, {
+      locale,
+      ok: true,
+      applicationId,
+      recognizedPromo,
+      enteredPromo,
+      clientId: paypal.clientId,
+      buttonId: paypal.buttonId,
     });
 
   } catch {
-    return new Response(JSON.stringify({
+    return bookingResponse(request, 500, {
       success: false,
       error: 'Failed to send booking request. Please try again.',
-    }), {
-      status: 500,
-      headers: {
-        'Content-Type': 'application/json',
-      },
     });
   }
 };

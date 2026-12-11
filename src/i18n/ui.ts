@@ -5,10 +5,12 @@ export const languages = {
 
 export const defaultLang = 'es';
 
+const year = new Date().getFullYear();
+
 export const ui = {
   es: {
     // Discount Banner
-    'discount.text': 'Este mes, ahorre $800 con el código:',
+    'discount.text': 'DICIEMBRE2026: de $2,800 USD a $2,000 USD.',
     'discount.call': 'Llame hoy mismo al',
     'discount.phone': '+51 917 811 803',
     
@@ -93,11 +95,11 @@ export const ui = {
     'footer.description': 'Centro de medicina tradicional especializado en ceremonias de ayahuasca para sanación y crecimiento espiritual.',
     'footer.links': 'Enlaces',
     'footer.contact': 'Contacto',
-    'footer.copyright': '© 2025 Casa del Jaguar. Todos los derechos reservados.',
+    'footer.copyright': `© ${year} Casa del Jaguar. Todos los derechos reservados.`,
   },
   en: {
     // Discount Banner
-    'discount.text': 'This month, save $800 with code:',
+    'discount.text': 'DECEMBER2026: from $2,800 USD to $2,000 USD.',
     'discount.call': 'Call today at',
     'discount.phone': '+51 917 811 803',
     
@@ -180,6 +182,6 @@ export const ui = {
     'footer.description': 'Traditional medicine center specialized in ayahuasca ceremonies for healing and spiritual growth.',
     'footer.links': 'Links',
     'footer.contact': 'Contact',
-    'footer.copyright': '© 2025 Casa del Jaguar. All rights reserved.',
+    'footer.copyright': `© ${year} Casa del Jaguar. All rights reserved.`,
   },
 } as const;
