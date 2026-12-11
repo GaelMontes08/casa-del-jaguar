@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import FaqList from '@/components/FaqList.astro';
 import RelatedGuides from '@/components/RelatedGuides.astro';
@@ -13,14 +14,13 @@ export const prerender = true;
 
 const { lang } = Astro.params as { lang: 'en' };
 
-const pageTitle = "Frequently Asked Questions - Casa del Jaguar | Ayahuasca Retreat";
-const pageDescription = "Find answers to the most frequently asked questions about our ayahuasca retreats, ceremonies, preparation, safety and bookings at Casa del Jaguar.";
+const seo = pageMeta.en.faqs;
 const pageKeywords = "ayahuasca FAQ, ayahuasca retreat questions, Casa del Jaguar FAQ, ayahuasca ceremony doubts, ayahuasca preparation";
 ---
 
 <Layout 
-  title={pageTitle}
-  description={pageDescription}
+  title={seo.title}
+  description={seo.description}
   keywords={pageKeywords}
 >
   

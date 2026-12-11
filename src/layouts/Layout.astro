@@ -1,6 +1,7 @@
 ---
 import { getLangFromUrl } from '@/i18n/utils';
 import { blogMeta } from '@/data/blog-meta';
+import { resolveDocumentTitle } from '@/data/page-meta';
 import { BRAND_NAME, canonicalUrl, GOOGLE_LISTING_URL, GOOGLE_MAPS_URL, HOTEL_NAME, HOTEL_ORIGIN, languageAlternates, LOGO_URL, OG_IMAGE_URL, RETREAT_NAME, RETREATSMAP_PLACE_URL, retreatHotelRelation, SITE_ORIGIN, STREET_ADDRESS } from '@/i18n/urls';
 import DiscountBanner from '@/components/DiscountBanner.astro';
 import Header from '@/components/Header.astro';
@@ -15,7 +16,7 @@ export interface Props {
 
 const { title, description = "Casa del Jaguar – Ayahuasca Iquitos", keywords } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
-const pageTitle = /iquitos/i.test(title) ? title : `${title} | Casa del Jaguar Iquitos`;
+const pageTitle = resolveDocumentTitle(title);
 const canonical = canonicalUrl(Astro.url.pathname);
 const alternates = languageAlternates(Astro.url.pathname);
 const businessDescription = lang === 'en'
@@ -266,7 +267,7 @@ import { SEO } from 'astro-seo';
         },
         optional: {
           description,
-          siteName: "Casa del Jaguar Iquitos",
+          siteName: "Casa del Jaguar Ayahuasca Ceremonies",
           locale: lang === 'en' ? 'en_US' : 'es_PE',
           localeAlternate: lang === 'en' ? ['es_PE'] : ['en_US'],
         },

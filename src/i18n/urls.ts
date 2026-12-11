@@ -1,4 +1,4 @@
-import { localizedBare } from './localized-routes';
+import { localizedBare } from './localized-routes.ts';
 
 export const SITE_ORIGIN = 'https://casadeljaguariquitos.com';
 export const OG_IMAGE_URL = `${SITE_ORIGIN}/og-image.jpg`;

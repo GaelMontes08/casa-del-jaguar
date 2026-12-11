@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 
 export function getStaticPaths() {
@@ -13,8 +14,8 @@ const { lang } = Astro.params as { lang: 'en' | 'es' };
 
 const translations = {
   en: {
-    title: "Terms and Conditions | Casa del Jaguar",
-    description: "Terms and conditions of service for ancestral medicine ceremonies at Casa del Jaguar. Liability policy, medical requirements and participation conditions.",
+    title: pageMeta.en.terms.title,
+    description: pageMeta.en.terms.description,
     keywords: "terms, conditions, policy, liability, ayahuasca ceremony, ancestral medicine",
     breadcrumbHome: "Home",
     breadcrumbTerms: "Terms and Conditions",
@@ -186,8 +187,8 @@ const translations = {
     footer: "Document valid from October 2, 2025<br>© 2025 Casa del Jaguar. All rights reserved."
   },
   es: {
-    title: "Términos y Condiciones | Casa del Jaguar",
-    description: "Términos y condiciones de servicio para las ceremonias de medicina ancestral en Casa del Jaguar. Política de responsabilidad, requisitos médicos y condiciones de participación.",
+    title: pageMeta.es.terms.title,
+    description: pageMeta.es.terms.description,
     keywords: "términos, condiciones, política, responsabilidad, ceremonia ayahuasca, medicina ancestral",
     breadcrumbHome: "Inicio",
     breadcrumbTerms: "Términos y Condiciones",

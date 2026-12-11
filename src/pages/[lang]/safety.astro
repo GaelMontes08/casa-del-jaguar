@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import AnswerBlocks from '@/components/AnswerBlocks.astro';
 import { answerBlocks } from '@/data/answers';
@@ -13,7 +14,7 @@ export const prerender = true;
 const page = policies.en.safety;
 ---
 
-<Layout title={`${page.title} | Casa del Jaguar`} description={page.description} keywords="ayahuasca safety, contraindications, Iquitos, Casa del Jaguar">
+<Layout title={pageMeta.en.safety.title} description={pageMeta.en.safety.description} keywords="ayahuasca safety, contraindications, Iquitos, Casa del Jaguar">
   <main class="bg-[#fffcf6] -mt-16 pt-24">
     <PolicyArticle page={page} />
     <AnswerBlocks items={[...answerBlocks.en.safety]} />

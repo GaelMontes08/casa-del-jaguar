@@ -1,11 +1,12 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '../layouts/Layout.astro';
 import BookingForm from '../components/BookingForm.astro';
 ---
 
 <Layout 
-  title="Reservar - Casa del Jaguar"
-  description="Solicitud de salud para el retiro de 7 días y 6 noches en Casa del Jaguar, Iquitos. $2,800 USD."
+  title={pageMeta.es.booking.title}
+  description={pageMeta.es.booking.description}
   keywords="reservar retiro ayahuasca, booking Casa del Jaguar, medicina ancestral Peru"
 >
   <main class="min-h-screen bg-[#fffcf6] py-20 scroll-animate">

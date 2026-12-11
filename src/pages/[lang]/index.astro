@@ -1,7 +1,8 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import Hero from '@/components/Hero.astro';
-import { useTranslations, getStaticPaths, translatePath } from '@/i18n/utils';
+import { getStaticPaths, translatePath } from '@/i18n/utils';
 import ImageSlider from '@/components/ImageSlider.astro';
 import GoogleReviews from '@/components/GoogleReviews.astro';
 import { reviewsFor } from '@/data/reviews';
@@ -14,10 +15,9 @@ export { getStaticPaths };
 export const prerender = true;
 
 const { lang } = Astro.params;
-const t = useTranslations(lang as 'es' | 'en');
 ---
 
-<Layout title={t('home.title')} description={t('home.subtitle')} keywords={"ayahuasca, retreat, casa del jaguar, iquitos, amazon, plant medicine, healing, transformation, ayahuasca ceremony iquitos"}>
+<Layout title={pageMeta.en.home.title} description={pageMeta.en.home.description} keywords={"ayahuasca, retreat, casa del jaguar, iquitos, amazon, plant medicine, healing, transformation, ayahuasca ceremony iquitos"}>
   <Hero />
   <main>
     <section class="py-20 bg-gradient-to-b from-brand-cream to-white">

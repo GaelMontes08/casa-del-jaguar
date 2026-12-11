@@ -21,8 +21,8 @@ export const ui = {
     'nav.contact': 'Contacto',
     
     // Homepage
-    'home.title': 'Casa del Jaguar – Ayahuasca Iquitos | Retiro de 7 días',
-    'home.subtitle': 'Retiro de ayahuasca de 7 días y 6 noches todo incluido en la ciudad de Iquitos. 4 ceremonias guiadas por el Maestro Denis Montes, habitación privada salvo que compartas con un amigo o tu pareja, excursiones amazónicas e integración. Es un trabajo ceremonial, no un tratamiento médico.',
+    'home.title': 'Ayahuasca en Iquitos | Casa del Jaguar Ayahuasca Ceremonies',
+    'home.subtitle': 'El Dr. Jairo Zorrilla revisa este retiro de ayahuasca de 7 días y 6 noches en Iquitos. Habitación privada, personal sobrio 2:1 y $2,800 USD.',
     'home.cta.contact': 'Contactar',
     'home.cta.learn': 'Conocer más',
     'home.services.title': 'Nuestros Servicios',
@@ -110,8 +110,8 @@ export const ui = {
     'nav.contact': 'Contact',
     
     // Homepage
-    'home.title': 'Casa del Jaguar – Ayahuasca Iquitos | 7-day retreat',
-    'home.subtitle': '7-day, 6-night all-inclusive ayahuasca retreat in the city of Iquitos. 4 ceremonies guided by Master Denis Montes, a private room unless you share with a friend or partner, Amazon excursions and integration. It is ceremonial work, not medical treatment.',
+    'home.title': 'Ayahuasca Iquitos | Casa del Jaguar Ayahuasca Ceremonies',
+    'home.subtitle': 'Doctor-screened 7-day, 6-night ayahuasca retreat in Iquitos, Peru. Private rooms, 2:1 sober staff, $2,800 USD, and a $100 refundable deposit.',
     'home.cta.contact': 'Contact Us',
     'home.cta.learn': 'Learn More',
     'home.services.title': 'Our Services',

@@ -1,4 +1,4 @@
-import { localizedBare } from './localized-routes';
+import { localizedBare } from './localized-routes.ts';
 import { ui, defaultLang } from './ui';
 
 export function getLangFromUrl(url: URL) {

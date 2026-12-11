@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import { useTranslations } from '@/i18n/utils';
 import GoogleReviews from '@/components/GoogleReviews.astro';
@@ -10,8 +11,8 @@ export const prerender = true;
 ---
 
 <Layout
-  title={t('testimonials.title')}
-  description={t('testimonials.subtitle')}
+  title={pageMeta.es.testimonials.title}
+  description={pageMeta.es.testimonials.description}
   keywords={t('testimonials.keywords')}
 >
   <section class="hero relative min-h-[28rem] -mt-16 pt-24 pb-12 flex items-center justify-center">

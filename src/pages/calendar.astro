@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
 import CalendarContent from '@/components/CalendarContent.astro';
 
@@ -6,8 +7,8 @@ export const prerender = true;
 ---
 
 <Layout
-  title="Calendario de Retiros - Casa del Jaguar"
-  description="Planifica tu retiro de ayahuasca de 7 días y 6 noches en Iquitos. Elige tus fechas preferidas y consulta disponibilidad con nuestro equipo."
+  title={pageMeta.es.calendar.title}
+  description={pageMeta.es.calendar.description}
   keywords="calendario retiros, fechas retiro ayahuasca, Iquitos, Casa del Jaguar, 7 días 6 noches"
 >
   <CalendarContent lang="es" />
