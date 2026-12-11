@@ -1,4 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
+import { localeSlugRedirect } from './i18n/localized-routes';
 
 function withSlash(path: string): string {
   if (!path || path === '/') return '/';
@@ -22,6 +23,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     target = target.replace('aweking-to-the-divine', 'awakening-to-the-divine');
   }
   target = withSlash(target);
+  target = localeSlugRedirect(target) ?? target;
 
   if (target !== pathname) {
     return context.redirect(`${target}${search}`, 301);

@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { hreflangPair } from './src/i18n/localized-routes.ts';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
@@ -34,6 +35,8 @@ export default defineConfig({
         item.url = url.href;
         const slug = url.pathname.replace(/\/$/, '').split('/').pop();
         item.lastmod = (slug && POST_DATES[slug]) || BUILD_DATE;
+        const alternates = hreflangPair(url.pathname, 'https://casadeljaguariquitos.com');
+        if (alternates) item.links = alternates;
         return item;
       },
       i18n: {

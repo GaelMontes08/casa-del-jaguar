@@ -30,7 +30,9 @@ const graph: Record<string, unknown>[] = [
     '@id': businessId,
     name: BRAND_NAME,
     alternateName: ['Casa del Jaguar', 'Casa del Jaguar Iquitos'],
-    disambiguatingDescription: 'Ayahuasca retreat centre in the city of Iquitos, Peru; not affiliated with any hotel of the same name.',
+    disambiguatingDescription: lang === 'en'
+      ? 'Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) is an independent ceremonial retreat center in Iquitos, Peru. It is separate from Hotel Casa del Jaguar and from any unrelated hotel with a similar name in Mexico.'
+      : 'Casa del Jaguar Ayahuasca Ceremonies (casadeljaguariquitos.com) es un centro ceremonial independiente en Iquitos, Perú. Es distinto del Hotel Casa del Jaguar y de cualquier hotel no relacionado que use un nombre parecido en México.',
     url: `${SITE_ORIGIN}/`,
     logo: LOGO_URL,
     image: OG_IMAGE_URL,

@@ -1,0 +1,12 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BuyerGuide from '@/components/BuyerGuide.astro';
+import { buyerGuides } from '@/data/buyer-guides';
+
+export const prerender = true;
+const guide = buyerGuides.es.compare;
+---
+
+<Layout title={guide.title} description={guide.description} keywords={guide.keywords}>
+  <BuyerGuide guide={guide} />
+</Layout>
