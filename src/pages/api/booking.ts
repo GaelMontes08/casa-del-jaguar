@@ -5,7 +5,6 @@ import { escapeHtml } from '@/utils/html';
 import { createApplicationId, readArrivalDate } from '@/utils/application';
 import { bookingPageHtml, type BookingHtmlOptions } from '@/utils/booking-html';
 import { paypalPublicConfig } from '@/utils/paypal-public';
-import { normalizePromoCode, recognizedPromoCode } from '@/utils/promo';
 
 export const prerender = false;
 
@@ -38,8 +37,6 @@ function bookingResponse(
       ok: status >= 200 && status < 300,
       error: typeof body.error === 'string' ? body.error : html?.error,
       applicationId: html?.applicationId,
-      recognizedPromo: html?.recognizedPromo,
-      enteredPromo: html?.enteredPromo,
       clientId: html?.clientId,
       buttonId: html?.buttonId,
     }), {
@@ -59,24 +56,6 @@ function bookingResponse(
       'Cache-Control': 'no-store',
     },
   });
-}
-
-function promoEmailHtml(entered: string, recognized: string | null): string {
-  if (!entered) return '';
-  if (recognized) {
-    return `<div style="background: #fffbf0; padding: 16px; border-radius: 8px; margin: 16px 0;">
-      <strong>Código promocional / Promo code:</strong> ${escapeHtml(recognized)}<br>
-      Precio de lista / List price: $2,800 USD<br>
-      Descuento / Discount: $800 USD<br>
-      Precio con código / Price with code: $2,000 USD<br>
-      El código vence el 31 de diciembre de 2026. Los códigos del mes vencen al cierre de ese mes. / The code expires on December 31, 2026. Monthly codes expire at the end of the month.
-    </div>`;
-  }
-  return `<div style="background: #fff5f5; padding: 16px; border-radius: 8px; margin: 16px 0;">
-    <strong>Código ingresado / Code entered:</strong> ${escapeHtml(entered)}<br>
-    No es DECEMBER2026 ni DICIEMBRE2026. No se aplicó descuento. Precio de lista: $2,800 USD.
-    Not DECEMBER2026 or DICIEMBRE2026. No discount was applied. List price: $2,800 USD.
-  </div>`;
 }
 
 export const POST: APIRoute = async ({ request }) => {
@@ -196,9 +175,6 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     const applicationId = createApplicationId();
-    const enteredPromo = normalizePromoCode(data.get('promoCode'));
-    const recognizedPromo = recognizedPromoCode(enteredPromo);
-    const promoHtml = promoEmailHtml(enteredPromo, recognizedPromo);
     const referenceHtml = `<p style="margin: 0 0 16px;"><strong>Referencia / Reference:</strong> ${escapeHtml(applicationId)}</p>`;
 
     const fullPhone = `${countryCode}${phone}`;
@@ -281,8 +257,7 @@ export const POST: APIRoute = async ({ request }) => {
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
               ${healthRows}
             </table>
-            <p style="color: #4A5568;">El depósito de $100 USD se devuelve si la solicitud se rechaza por seguridad. La plaza no está confirmada. El botón de PayPal no adjunta la referencia solo: el huésped debe usar el mismo nombre y el mismo correo, y pegar ${escapeHtml(applicationId)} si PayPal deja una nota.</p>
-            ${promoHtml}
+            <p style="color: #4A5568;">El retiro de 7 días y 6 noches cuesta $2,000 USD. El saldo se paga al llegar. El depósito de $100 USD se devuelve si la solicitud se rechaza por seguridad. La plaza no está confirmada. El botón de PayPal no adjunta la referencia solo: el huésped debe usar el mismo nombre y el mismo correo, y pegar ${escapeHtml(applicationId)} si PayPal deja una nota.</p>
             ${preferredDatesHtml}
             
             <div style="background: #f7fafc; padding: 20px; border-radius: 8px; border-left: 4px solid #D99D55;">
@@ -334,13 +309,12 @@ export const POST: APIRoute = async ({ request }) => {
             </h2>
             
             <p style="color: #4A5568; line-height: 1.6; margin-bottom: 20px;">
-              Recibimos tu solicitud de salud para el retiro de 7 días y 6 noches (precio de lista $2,800 USD). El Dr. Jairo Zorrilla, médico general en Iquitos, va a leerla. El depósito reembolsable de $100 USD reserva la plaza si aceptamos la solicitud. El saldo se paga al llegar al centro. Si la ceremonia no es segura para ti, devolvemos los $100 USD.
+              Recibimos tu solicitud de salud para el retiro de 7 días y 6 noches ($2,000 USD). El Dr. Jairo Zorrilla, médico general en Iquitos, va a leerla. El depósito reembolsable de $100 USD reserva la plaza si aceptamos la solicitud. El saldo se paga al llegar al centro. Si la ceremonia no es segura para ti, devolvemos los $100 USD.
             </p>
             ${referenceHtml}
             <p style="color: #4A5568; line-height: 1.6;">
               En la página de la solicitud puedes pagar el depósito reembolsable de $100 USD. Usa en PayPal el mismo nombre y el mismo correo. Si PayPal deja escribir una nota, pega la referencia ${escapeHtml(applicationId)}. El botón no la adjunta solo.
             </p>
-            ${promoHtml}
             ${preferredDatesHtml}
             
             <div style="background: #f0fff4; padding: 20px; border-radius: 8px; border-left: 4px solid #38a169; margin: 20px 0;">
@@ -415,13 +389,10 @@ export const POST: APIRoute = async ({ request }) => {
       notificationId: notificationEmailId,
       confirmationId: confirmationEmailId,
       applicationId,
-      promoCode: recognizedPromo,
     }, {
       locale,
       ok: true,
       applicationId,
-      recognizedPromo,
-      enteredPromo,
       clientId: paypal.clientId,
       buttonId: paypal.buttonId,
     });

@@ -1,15 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { APPLICATION_ID_PATTERN, createApplicationId, readArrivalDate } from '../src/utils/application.ts';
-import { normalizePromoCode, recognizedPromoCode } from '../src/utils/promo.ts';
+import { RETREAT_PRICE_USD } from '../src/utils/price.ts';
 
-test('published promo codes are recognized in either language and any case', () => {
-  assert.equal(recognizedPromoCode(' december2026 '), 'DECEMBER2026');
-  assert.equal(recognizedPromoCode('Diciembre2026'), 'DICIEMBRE2026');
-  assert.equal(normalizePromoCode('  diciembre2026  '), 'DICIEMBRE2026');
-  assert.equal(recognizedPromoCode('NOVEMBER2026'), null);
-  assert.equal(recognizedPromoCode(''), null);
-  assert.equal(recognizedPromoCode('DECEMBER2026EXTRA'), null);
+test('the published retreat price is a flat $2,000', () => {
+  assert.equal(RETREAT_PRICE_USD, 2000);
 });
 
 test('arrival date comes from separate day, month, and year fields', () => {

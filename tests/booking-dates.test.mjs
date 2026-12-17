@@ -113,10 +113,11 @@ test('booking validates preferred dates and includes them in both emails', async
     const coded = await submit(undefined, { promoCode: ' diciembre2026 ' });
     assert.equal(coded.status, 200);
     const codedBody = await coded.json();
-    assert.equal(codedBody.promoCode, 'DICIEMBRE2026');
+    assert.equal(codedBody.promoCode, undefined);
     assert.equal(emails.length, 6);
     for (const email of emails.slice(4)) {
-      assert.ok(email.html.includes('DICIEMBRE2026'));
+      assert.ok(!email.html.includes('DICIEMBRE2026'));
+      assert.ok(!email.html.includes('DECEMBER2026'));
       assert.ok(email.html.includes('$2,000 USD'));
       assert.ok(email.html.includes(codedBody.applicationId));
     }
@@ -125,9 +126,11 @@ test('booking validates preferred dates and includes them in both emails', async
     assert.equal(stale.status, 200);
     assert.equal(emails.length, 8);
     for (const email of emails.slice(6)) {
-      assert.ok(email.html.includes('NOVEMBER2026&lt;SCRIPT&gt;'));
-      assert.ok(!email.html.includes('$2,000 USD'));
-      assert.ok(email.html.includes('No se aplicó descuento') || email.html.includes('No discount'));
+      assert.ok(!email.html.includes('NOVEMBER2026'));
+      assert.ok(!email.html.includes('<script'));
+      assert.ok(email.html.includes('$2,000 USD'));
+      assert.ok(!email.html.includes('No se aplicó descuento'));
+      assert.ok(!email.html.includes('No discount'));
     }
 
     const htmlResponse = await submit(undefined, {
@@ -141,6 +144,9 @@ test('booking validates preferred dates and includes them in both emails', async
     assert.ok(!html.includes('UNIQUE_MED_SHOULD_NOT_LEAK'));
     assert.match(html, /CDJ-\d{8}-[A-F0-9]{8}/);
     assert.ok(html.includes('paypal.com/sdk/js'));
+    assert.ok(html.includes('$2,000 USD'));
+    assert.ok(!html.includes('DECEMBER2026'));
+    assert.ok(!html.includes('DICIEMBRE2026'));
     assert.ok(!html.includes('UNIQUE_MED_SHOULD_NOT_LEAK'));
 
     const noDates = await submit(undefined);

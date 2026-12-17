@@ -3,7 +3,6 @@ import { getLangFromUrl } from '@/i18n/utils';
 import { blogMeta } from '@/data/blog-meta';
 import { resolveDocumentTitle } from '@/data/page-meta';
 import { BRAND_NAME, canonicalUrl, GOOGLE_LISTING_URL, GOOGLE_MAPS_URL, HOTEL_NAME, HOTEL_ORIGIN, languageAlternates, LOGO_URL, OG_IMAGE_URL, RETREAT_NAME, RETREATSMAP_PLACE_URL, retreatHotelRelation, SITE_ORIGIN, STREET_ADDRESS } from '@/i18n/urls';
-import DiscountBanner from '@/components/DiscountBanner.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import ConsentBanner from '@/components/ConsentBanner.astro';
@@ -20,8 +19,8 @@ const pageTitle = resolveDocumentTitle(title);
 const canonical = canonicalUrl(Astro.url.pathname);
 const alternates = languageAlternates(Astro.url.pathname);
 const businessDescription = lang === 'en'
-  ? 'Casa del Jaguar was founded in 2008 by Dan Reynolds, who led the ceremonies until 2014. Since 2014, Maestro Denis Montes has led them with indigenous shamans. It is a 7-day, 6-night retreat in Iquitos for up to 8 guests, at $2,800 USD. Ceremonies are in English and Denis translates.'
-  : 'Dan Reynolds fundó Casa del Jaguar en 2008 y guió las ceremonias hasta 2014. Desde 2014 las guía el Maestro Denis Montes junto con chamanes indígenas. Es un retiro de 7 días y 6 noches en Iquitos, para un máximo de 8 personas, a $2,800 USD. Las ceremonias son en inglés y Denis traduce.';
+  ? 'Casa del Jaguar was founded in 2008 by Dan Reynolds, who led the ceremonies until 2014. Since 2014, Maestro Denis Montes has led them with indigenous shamans. It is a 7-day, 6-night retreat in Iquitos for up to 8 guests, at $2,000 USD. Ceremonies are in English and Denis translates.'
+  : 'Dan Reynolds fundó Casa del Jaguar en 2008 y guió las ceremonias hasta 2014. Desde 2014 las guía el Maestro Denis Montes junto con chamanes indígenas. Es un retiro de 7 días y 6 noches en Iquitos, para un máximo de 8 personas, a $2,000 USD. Las ceremonias son en inglés y Denis traduce.';
 const businessId = `${SITE_ORIGIN}/#casa-del-jaguar`;
 const hotelId = `${HOTEL_ORIGIN}/#hotel`;
 const postalAddress = {
@@ -47,7 +46,7 @@ const graph: Record<string, unknown>[] = [
     telephone: '+51917811803',
     email: 'info@casadeljaguariquitos.com',
     description: businessDescription,
-    priceRange: '$2,800 USD',
+    priceRange: '$2,000 USD',
     foundingDate: '2008',
     currenciesAccepted: 'USD',
     address: postalAddress,
@@ -57,7 +56,7 @@ const graph: Record<string, unknown>[] = [
     makesOffer: {
       '@type': 'Offer',
       name: lang === 'en' ? '7-day, 6-night ayahuasca retreat' : 'Retiro de ayahuasca de 7 días y 6 noches',
-      price: '2800',
+      price: '2000',
       priceCurrency: 'USD',
       url: `${SITE_ORIGIN}/pricing/`,
       availability: 'https://schema.org/InStock',
@@ -144,8 +143,8 @@ if (pagePath === '/about' || pagePath === '/en/about') {
   const org = graph[0];
   org.image = [founderPhoto, denisPhoto];
   org.description = lang === 'en'
-    ? 'Casa del Jaguar is an ayahuasca retreat centre in Iquitos, founded in 2008 by Dan Reynolds. Denis Montes has led ceremonies since 2014 and has directed the centre since February 2021. It is a 7-day, 6-night retreat for up to 8 guests, at $2,800 USD. Ceremonies are in English and Denis translates.'
-    : 'Casa del Jaguar es un centro de retiros de ayahuasca en Iquitos, fundado en 2008 por Dan Reynolds. Denis Montes guía ceremonias desde 2014 y dirige el centro desde febrero de 2021. Es un retiro de 7 días y 6 noches para un máximo de 8 personas, a $2,800 USD. Las ceremonias son en inglés y Denis traduce.';
+    ? 'Casa del Jaguar is an ayahuasca retreat centre in Iquitos, founded in 2008 by Dan Reynolds. Denis Montes has led ceremonies since 2014 and has directed the centre since February 2021. It is a 7-day, 6-night retreat for up to 8 guests, at $2,000 USD. Ceremonies are in English and Denis translates.'
+    : 'Casa del Jaguar es un centro de retiros de ayahuasca en Iquitos, fundado en 2008 por Dan Reynolds. Denis Montes guía ceremonias desde 2014 y dirige el centro desde febrero de 2021. Es un retiro de 7 días y 6 noches para un máximo de 8 personas, a $2,000 USD. Las ceremonias son en inglés y Denis traduce.';
   org.founder = { '@id': danId };
   org.employee = [{ '@id': denisId }];
   graph.push(
@@ -306,7 +305,6 @@ import { SEO } from 'astro-seo';
     <script type="application/ld+json" set:html={businessJsonLd} />
   </head>
   <body class="bg-white text-gray-900 w-full max-w-[1920px] mx-auto pb-24">
-    <DiscountBanner />
     <Header />
     <slot />
     <Footer />
@@ -383,7 +381,7 @@ import { SEO } from 'astro-seo';
     <script defer src="/js/scroll-animations.js"></script>
     <script is:inline>
       (function () {
-        var defaultPurchaseValue = 2800;
+        var defaultPurchaseValue = 2000;
         var seenPurchases = {};
         var lastCheckout = 0;
 

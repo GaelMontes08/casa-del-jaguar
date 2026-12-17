@@ -9,11 +9,6 @@ const year = new Date().getFullYear();
 
 export const ui = {
   es: {
-    // Discount Banner
-    'discount.text': 'DICIEMBRE2026: de $2,800 USD a $2,000 USD, hasta el 31 de diciembre de 2026.',
-    'discount.call': 'Llame hoy mismo al',
-    'discount.phone': '+51 917 811 803',
-    
     // Navigation
     'nav.home': 'Inicio',
     'nav.about': 'Sobre Nosotros',
@@ -22,7 +17,7 @@ export const ui = {
     
     // Homepage
     'home.title': 'Ayahuasca en Iquitos | Casa del Jaguar Ayahuasca Ceremonies',
-    'home.subtitle': 'El Dr. Jairo Zorrilla revisa este retiro de ayahuasca de 7 días y 6 noches en Iquitos. Habitación privada, personal sobrio 2:1 y $2,800 USD.',
+    'home.subtitle': 'El Dr. Jairo Zorrilla revisa este retiro de ayahuasca de 7 días y 6 noches en Iquitos. Habitación privada, personal sobrio 2:1 y $2,000 USD.',
     'home.cta.contact': 'Contactar',
     'home.cta.learn': 'Conocer más',
     'home.services.title': 'Nuestros Servicios',
@@ -98,11 +93,6 @@ export const ui = {
     'footer.copyright': `© ${year} Casa del Jaguar. Todos los derechos reservados.`,
   },
   en: {
-    // Discount Banner
-    'discount.text': 'DECEMBER2026: from $2,800 USD to $2,000 USD, through December 31, 2026.',
-    'discount.call': 'Call today at',
-    'discount.phone': '+51 917 811 803',
-    
     // Navigation
     'nav.home': 'Home',
     'nav.about': 'About',
@@ -111,7 +101,7 @@ export const ui = {
     
     // Homepage
     'home.title': 'Ayahuasca Iquitos | Casa del Jaguar Ayahuasca Ceremonies',
-    'home.subtitle': 'Doctor-screened 7-day, 6-night ayahuasca retreat in Iquitos, Peru. Private rooms, 2:1 sober staff, $2,800 USD, and a $100 refundable deposit.',
+    'home.subtitle': 'Doctor-screened 7-day, 6-night ayahuasca retreat in Iquitos, Peru. Private rooms, 2:1 sober staff, $2,000 USD, and a $100 refundable deposit.',
     'home.cta.contact': 'Contact Us',
     'home.cta.learn': 'Learn More',
     'home.services.title': 'Our Services',
