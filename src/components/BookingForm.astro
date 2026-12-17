@@ -2,7 +2,7 @@
 import { getLangFromUrl, translatePath } from '@/i18n/utils';
 import PayPalDeposit from '@/components/PayPalDeposit.astro';
 import { APPLICATION_ID_PATTERN } from '@/utils/application';
-import { LIST_PRICE_USD, PROMO_DISCOUNT_USD, PROMO_PRICE_USD } from '@/utils/promo';
+import { RETREAT_PRICE_USD } from '@/utils/price';
 import { getIquitosToday } from '@/utils/retreat-dates';
 
 export interface Props {
@@ -47,7 +47,7 @@ const {
 } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const es = lang !== 'en';
-const pricingHref = translatePath('/pricing/#promo', lang);
+const pricingHref = translatePath('/pricing/', lang);
 const bookingPath = translatePath('/booking/', lang);
 const requestedRef = Astro.url.searchParams.get('application') ?? '';
 const safeRef = showPayPal && APPLICATION_ID_PATTERN.test(requestedRef) ? requestedRef : '';
@@ -58,9 +58,7 @@ const days = Array.from({ length: 31 }, (_, index) => String(index + 1).padStart
 const monthNames = es
   ? ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
   : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const listPrice = `$${LIST_PRICE_USD.toLocaleString('en-US')} USD`;
-const discountPrice = `$${PROMO_DISCOUNT_USD.toLocaleString('en-US')} USD`;
-const promoPrice = `$${PROMO_PRICE_USD.toLocaleString('en-US')} USD`;
+const retreatPrice = `$${RETREAT_PRICE_USD.toLocaleString('en-US')} USD`;
 const health = es ? {
   age: 'Edad *',
   medications: 'Medicamentos que tomas, incluidas dosis *',
@@ -131,13 +129,7 @@ const copy = es ? {
   step1Body: 'Complétala y envíala primero.',
   step2Title: 'Depósito reembolsable de $100 USD',
   step2Body: 'Se abre después de enviar la solicitud, con tu referencia.',
-  listPrice: 'Precio de lista',
-  withCode: `con DECEMBER2026 o DICIEMBRE2026 (${discountPrice} de descuento)`,
   seePricing: 'Ver precios',
-  promo: 'Código promocional (opcional)',
-  promoHint: 'DECEMBER2026 o DICIEMBRE2026, sin importar mayúsculas. Vence el 31 de diciembre de 2026. Los códigos del mes vencen al cierre de ese mes. Puedes enviar la solicitud sin código.',
-  promoRecognized: 'Código reconocido',
-  promoUnknown: 'Este código no es DECEMBER2026 ni DICIEMBRE2026. Puedes enviar la solicitud igual. El precio de lista sigue hasta que el equipo confirme un código por escrito.',
   afterSubmit: 'Después de enviar, el siguiente paso es el depósito reembolsable de $100 USD por PayPal. No aparece antes, para que el pago quede ligado a esta solicitud.',
   depositHeading: 'Paso 2. Depósito reembolsable de $100 USD',
   reference: 'Referencia de la solicitud',
@@ -146,7 +138,6 @@ const copy = es ? {
   depositSafety: 'El depósito no confirma la plaza. Si la ceremonia no es segura para ti, devolvemos los $100 USD.',
   depositWaiting: 'El depósito de PayPal se muestra aquí después de enviar la solicitud.',
   payDeposit: 'Pagar el depósito reembolsable de $100 USD',
-  promoLine: 'Precio de lista',
   country: 'Código de país',
   countryRequired: 'Código de país requerido',
   noScript: 'Si el navegador envía este formulario sin JavaScript, lo hace por POST. Las respuestas de salud no van en la dirección de la página. La página siguiente muestra el depósito.',
@@ -156,13 +147,7 @@ const copy = es ? {
   step1Body: 'Complete and send this first.',
   step2Title: 'Refundable $100 USD deposit',
   step2Body: 'Opens after you send the application, with your reference.',
-  listPrice: 'List price',
-  withCode: `with DECEMBER2026 or DICIEMBRE2026 (${discountPrice} off)`,
   seePricing: 'See pricing',
-  promo: 'Promo code (optional)',
-  promoHint: 'DECEMBER2026 or DICIEMBRE2026, any letter case. It expires on December 31, 2026. Monthly codes expire at the end of the month. You can send the application without a code.',
-  promoRecognized: 'Code recognized',
-  promoUnknown: 'This code is not DECEMBER2026 or DICIEMBRE2026. You can still send the application. The list price stands until the team confirms a code in writing.',
   afterSubmit: 'After you send this, the next step is the refundable $100 USD PayPal deposit. It stays hidden until then, so the payment is tied to this application.',
   depositHeading: 'Step 2. Refundable $100 USD deposit',
   reference: 'Application reference',
@@ -171,7 +156,6 @@ const copy = es ? {
   depositSafety: 'The deposit does not confirm the place. If the ceremony is not safe for you, we refund the $100 USD.',
   depositWaiting: 'The PayPal deposit appears here after you send the application.',
   payDeposit: 'Pay the refundable $100 USD deposit',
-  promoLine: 'List price',
   country: 'Country code',
   countryRequired: 'Country code, required',
   noScript: 'If the browser sends this form without JavaScript, it uses POST. Health answers are not put in the page address. The next page shows the deposit.',
@@ -217,9 +201,8 @@ const copy = es ? {
   </div>
 
   <div class="mx-auto mb-8 max-w-2xl rounded-2xl border border-[#d5c8b3] bg-[#fffcf6] p-5 text-center">
-    <p class="font-gotham text-sm text-brand-dark/80">{copy.listPrice} <span class="font-bold">{listPrice}</span></p>
-    <p class="mt-1 font-georgia text-3xl font-bold text-brand-dark">{promoPrice}</p>
-    <p class="mt-1 font-gotham text-sm text-brand-dark">{copy.withCode}</p>
+    <p class="font-gotham text-sm text-brand-dark/80">{es ? 'Retiro de 7 días y 6 noches' : '7-day, 6-night retreat'}</p>
+    <p class="mt-1 font-georgia text-3xl font-bold text-brand-dark">{retreatPrice}</p>
     <a href={pricingHref} class="mt-2 inline-flex min-h-11 items-center font-gotham text-sm font-bold text-brand-dark underline">{copy.seePricing}</a>
   </div>
 
@@ -408,30 +391,6 @@ const copy = es ? {
       </div>
     </fieldset>
 
-    <div class="form-group mb-8 rounded-xl border border-[#d5c8b3] bg-[#fffcf6] p-4">
-      <label for="promoCode" class="mb-2 block text-sm font-semibold text-brand-dark font-gotham">{copy.promo}</label>
-      <input
-        type="text"
-        id="promoCode"
-        name="promoCode"
-        maxlength="40"
-        autocapitalize="characters"
-        autocomplete="off"
-        spellcheck="false"
-        class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 font-gotham text-gray-700"
-        placeholder="DECEMBER2026"
-      />
-      <p class="mt-2 text-sm text-gray-600 font-gotham">{copy.promoHint}</p>
-      <div id="promoSummary" class="mt-3 hidden rounded-lg border border-[#F2AB27] bg-white p-3 text-sm text-brand-dark font-gotham" role="status">
-        <p class="font-bold">{copy.promoRecognized}: <span id="promoCodeEcho"></span></p>
-        <p class="mt-1">{copy.promoLine} <span class="line-through">{listPrice}</span></p>
-        <p>{es ? 'Descuento' : 'Discount'} −{discountPrice}</p>
-        <p class="font-bold">{es ? 'Precio con código' : 'Price with code'} {promoPrice}</p>
-        <p class="mt-1 text-brand-dark/80">{es ? 'El depósito sigue siendo $100 USD. El equipo confirma el precio por escrito.' : 'The deposit stays $100 USD. The team confirms the price in writing.'}</p>
-      </div>
-      <p id="promoUnknown" class="mt-3 hidden text-sm text-brand-dark font-gotham" role="status">{copy.promoUnknown}</p>
-    </div>
-
     <!-- Loading and Success States -->
     <div id="loadingState" class="text-center hidden mb-6">
       <div class="inline-flex items-center px-4 py-2 font-semibold leading-6 text-sm shadow rounded-md text-white bg-[#D99D55] transition ease-in-out duration-150">
@@ -501,11 +460,6 @@ const copy = es ? {
       </button>
       <p class="mt-3 font-gotham text-sm leading-relaxed text-brand-dark/80">{copy.depositBody}</p>
       <p class="mt-2 font-gotham text-sm leading-relaxed text-brand-dark/80">{copy.depositSafety}</p>
-      <div id="depositPromo" class="mt-4 hidden rounded-lg border border-[#d5c8b3] bg-[#fffcf6] p-3 font-gotham text-sm text-brand-dark">
-        <p><span id="depositPromoCode"></span>: {copy.promoLine} <span class="line-through">{listPrice}</span></p>
-        <p>{es ? 'Descuento' : 'Discount'} −{discountPrice}</p>
-        <p class="font-bold">{es ? 'Precio con código' : 'Price with code'} {promoPrice}</p>
-      </div>
       <div class="mt-4">
         <PayPalDeposit lang={es ? 'es' : 'en'} />
       </div>
@@ -567,10 +521,6 @@ document.addEventListener('DOMContentLoaded', function() {
   const arrivalMonth = form.querySelector<HTMLSelectElement>('#arrivalMonth')!;
   const arrivalYear = form.querySelector<HTMLSelectElement>('#arrivalYear')!;
   const departure = form.querySelector<HTMLElement>('#arrivalDeparture')!;
-  const promoInput = form.querySelector<HTMLInputElement>('#promoCode');
-  const promoSummary = document.getElementById('promoSummary');
-  const promoUnknown = document.getElementById('promoUnknown');
-  const promoEcho = document.getElementById('promoCodeEcho');
   const container = form.closest<HTMLElement>('.booking-form-container');
   const dateError = messages.date;
 
@@ -632,19 +582,6 @@ document.addEventListener('DOMContentLoaded', function() {
   arrivalDay.addEventListener('change', syncArrival);
   arrivalMonth.addEventListener('change', syncArrival);
   arrivalYear.addEventListener('change', syncArrival);
-
-  function recognizedPromo(value: string): boolean {
-    return /^(december2026|diciembre2026)$/i.test(value.trim());
-  }
-
-  function syncPromo(): void {
-    const code = promoInput?.value ?? '';
-    const recognized = recognizedPromo(code);
-    promoSummary?.classList.toggle('hidden', !recognized);
-    promoUnknown?.classList.toggle('hidden', !code.trim() || recognized);
-    if (promoEcho && recognized) promoEcho.textContent = code.trim().toUpperCase();
-  }
-  promoInput?.addEventListener('input', syncPromo);
 
   function validateField(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): boolean {
     const value = field.value.trim();
@@ -725,7 +662,6 @@ document.addEventListener('DOMContentLoaded', function() {
     submitButton.disabled = false;
     form.reset();
     syncArrival();
-    syncPromo();
   }
 
   function showErrorState(message: string = messages.generic): void {
@@ -740,18 +676,13 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('step-2')?.setAttribute('aria-current', 'step');
   }
 
-  function revealDeposit(applicationId: string, typedPromo: string): void {
-    const recognized = recognizedPromo(typedPromo);
+  function revealDeposit(applicationId: string): void {
     const deposit = document.getElementById('deposit');
     const waiting = document.getElementById('depositWaiting');
     if (waiting) waiting.hidden = true;
     if (deposit) {
       const ref = document.getElementById('applicationReference');
       if (ref) ref.textContent = applicationId;
-      const depositPromo = document.getElementById('depositPromo');
-      const depositPromoCode = document.getElementById('depositPromoCode');
-      if (depositPromoCode) depositPromoCode.textContent = typedPromo.trim().toUpperCase();
-      depositPromo?.classList.toggle('hidden', !recognized);
       deposit.hidden = false;
       markStepTwo();
       const renderPayPal = (window as unknown as { cdjRenderPayPal?: () => void }).cdjRenderPayPal;
@@ -815,7 +746,6 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
 
-    const typedPromo = promoInput?.value ?? '';
     showLoadingState();
 
     try {
@@ -843,7 +773,7 @@ document.addEventListener('DOMContentLoaded', function() {
           }
         }
         showSuccessState();
-        if (result.applicationId) revealDeposit(result.applicationId, typedPromo);
+        if (result.applicationId) revealDeposit(result.applicationId);
         
         if (typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag !== 'undefined') {
           (window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', 'booking_submitted', {

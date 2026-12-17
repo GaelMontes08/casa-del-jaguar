@@ -1,12 +1,10 @@
 import { escapeHtml } from './html';
-import { LIST_PRICE_USD, PROMO_DISCOUNT_USD, PROMO_PRICE_USD } from './promo';
+import { RETREAT_PRICE_USD } from './price';
 
 export type BookingHtmlOptions = {
   locale: 'es' | 'en';
   ok: boolean;
   applicationId?: string;
-  recognizedPromo?: string | null;
-  enteredPromo?: string;
   error?: string;
   clientId?: string;
   buttonId?: string;
@@ -28,21 +26,15 @@ export function bookingPageHtml(options: BookingHtmlOptions): string {
   const reference = options.applicationId && /^CDJ-\d{8}-[A-F0-9]{8}$/.test(options.applicationId)
     ? options.applicationId
     : '';
-  const recognized = options.recognizedPromo ? escapeHtml(options.recognizedPromo) : '';
-  const entered = options.enteredPromo ? escapeHtml(options.enteredPromo) : '';
   const error = escapeHtml(options.error || (es
     ? 'Revisa la solicitud e inténtalo de nuevo.'
     : 'Check the application and try again.'));
 
-  const promo = options.ok && recognized
+  const price = options.ok
     ? `<p>${es
-      ? `Código <strong>${recognized}</strong>: precio de lista ${money(LIST_PRICE_USD)}, descuento ${money(PROMO_DISCOUNT_USD)}, precio con código <strong>${money(PROMO_PRICE_USD)}</strong>. El equipo lo confirma por escrito.`
-      : `Code <strong>${recognized}</strong>: list price ${money(LIST_PRICE_USD)}, discount ${money(PROMO_DISCOUNT_USD)}, price with the code <strong>${money(PROMO_PRICE_USD)}</strong>. The team confirms it in writing.`}</p>`
-    : options.ok && entered
-      ? `<p>${es
-        ? `El código <strong>${entered}</strong> no es DECEMBER2026 ni DICIEMBRE2026. Puedes seguir; el precio de lista sigue siendo ${money(LIST_PRICE_USD)} hasta que el equipo confirme un código por escrito.`
-        : `The code <strong>${entered}</strong> is not DECEMBER2026 or DICIEMBRE2026. You can continue; the list price stays ${money(LIST_PRICE_USD)} until the team confirms a code in writing.`}</p>`
-      : '';
+      ? `El retiro de 7 días y 6 noches cuesta <strong>${money(RETREAT_PRICE_USD)}</strong>. El depósito reembolsable sigue siendo $100 USD. El saldo se paga al llegar.`
+      : `The 7-day, 6-night retreat costs <strong>${money(RETREAT_PRICE_USD)}</strong>. The refundable deposit stays $100 USD. The remaining balance is paid on arrival.`}</p>`
+    : '';
 
   const clientId = options.clientId && SAFE_ID.test(options.clientId) ? options.clientId : '';
   const buttonId = options.buttonId && SAFE_ID.test(options.buttonId) ? options.buttonId : '';
@@ -100,7 +92,7 @@ export function bookingPageHtml(options: BookingHtmlOptions): string {
       ? 'Recibimos la solicitud de salud. La plaza no está confirmada. Tus respuestas de salud no aparecen en la dirección de esta página.'
       : 'We received the health application. The place is not confirmed. Your health answers are not in this page’s address.'}</p>
       ${reference ? `<p><strong>${es ? 'Referencia' : 'Reference'}:</strong> ${escapeHtml(reference)}</p>` : ''}
-      ${promo}
+      ${price}
       ${paypal}`
     : `<p>${error}</p>
       <p><a href="${bookingPath}">${es ? 'Volver a la solicitud' : 'Back to the application'}</a></p>`;

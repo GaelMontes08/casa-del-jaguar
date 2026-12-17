@@ -42,12 +42,12 @@ test('core titles and descriptions fit the SERP and name the retreat', () => {
   assert.match(pageMeta.en.home.description, /Doctor-screened/);
   assert.match(pageMeta.en.home.description, /2:1/);
   assert.match(pageMeta.en.home.description, /Private rooms/);
-  assert.match(pageMeta.en.home.description, /\$2,800/);
+  assert.match(pageMeta.en.home.description, /\$2,000/);
   assert.match(pageMeta.en.home.description, /\$100/);
   assert.match(pageMeta.en.safety.description, /Jairo Zorrilla/);
   assert.match(pageMeta.es.safety.description, /Jairo Zorrilla/);
-  assert.match(pageMeta.en.pricing.description, /\$2,800/);
-  assert.match(pageMeta.es.pricing.description, /\$2,800/);
+  assert.match(pageMeta.en.pricing.description, /\$2,000/);
+  assert.match(pageMeta.es.pricing.description, /\$2,000/);
 });
 
 test('titles that already name Casa del Jaguar do not gain a second brand', () => {

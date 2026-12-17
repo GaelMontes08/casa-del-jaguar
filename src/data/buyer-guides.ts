@@ -65,7 +65,7 @@ const firstEs: BuyerGuide = {
     { label: 'Duración', value: '7 días y 6 noches' },
     { label: 'Ceremonias', value: '4, con descanso entre noches' },
     { label: 'Grupo', value: 'Máximo 8 personas, en 4 habitaciones' },
-    { label: 'Precio de lista', value: '$2,800 USD, o $2,000 con el código de diciembre' },
+    { label: 'Precio', value: '$2,000 USD' },
     { label: 'Pago', value: 'Depósito de $100 y el saldo al llegar' },
     { label: 'Habitación', value: 'Privada, salvo que vengas con alguien' },
   ],
@@ -136,7 +136,7 @@ const firstEs: BuyerGuide = {
       id: 'precio',
       heading: 'Precio y cómo se paga',
       paragraphs: [
-        'El precio de lista del retiro de 7 días y 6 noches es $2,800 USD. Con DECEMBER2026 o DICIEMBRE2026 el precio es $2,000 USD, un descuento de $800. Esos códigos vencen el 31 de diciembre de 2026. Los códigos del mes vencen al cierre de ese mes.',
+        'El retiro de 7 días y 6 noches cuesta $2,000 USD.',
         'El depósito reembolsable de $100 USD por PayPal reserva la plaza cuando aceptamos la solicitud. Si la rechazamos porque la ceremonia no es segura para ti, o si la retiras antes de confirmar la plaza, devolvemos los $100. El saldo se paga al llegar al centro. El descuento de habitación compartida, si corresponde, se aplica antes de ese saldo.',
         'El precio incluye la habitación, las comidas, 4 ceremonias, el traslado de aeropuerto y las dos excursiones del programa. No incluye vuelos, visa ni seguro de viaje.',
       ],
@@ -187,7 +187,7 @@ const firstEs: BuyerGuide = {
     {
       question: '¿Cuánto cuesta y cuándo se paga el resto?',
       answer:
-        'El precio de lista es $2,800 USD. Con DECEMBER2026 o DICIEMBRE2026, hasta el 31 de diciembre de 2026, es $2,000 USD. El depósito reembolsable de $100 USD reserva la plaza cuando aceptamos la solicitud. El saldo se paga al llegar al centro.',
+        'El retiro cuesta $2,000 USD. El depósito reembolsable de $100 USD reserva la plaza cuando aceptamos la solicitud. El saldo se paga al llegar al centro.',
     },
     {
       question: '¿Cuántas personas de apoyo hay en la ceremonia?',
@@ -343,7 +343,7 @@ const compareEs: BuyerGuide = {
     { label: 'Casa del Jaguar', value: 'Ciudad de Iquitos, Calle Jaén 454' },
     { label: 'Traslado', value: 'Pocos minutos desde el aeropuerto' },
     { label: 'Salud', value: 'Hospitales a minutos. Revisa el Dr. Jairo Zorrilla' },
-    { label: 'Precio publicado', value: '$2,800 USD, o $2,000 con código hasta el 31 de diciembre de 2026' },
+    { label: 'Precio', value: '$2,000 USD' },
   ],
   sections: [
     {
@@ -393,7 +393,7 @@ const compareEs: BuyerGuide = {
       {
         topic: 'Precio que se puede verificar',
         cells: [
-          'Lista de $2,800 USD por 7 días y 6 noches. $2,000 USD con DECEMBER2026 o DICIEMBRE2026 hasta el 31 de diciembre de 2026. Depósito reembolsable de $100 USD. El saldo se paga al llegar. Si compartes con alguien que ya viene contigo, el descuento se aplica antes de ese saldo. Vuelos, visa y seguro no están incluidos.',
+          'El retiro de 7 días y 6 noches cuesta $2,000 USD. Depósito reembolsable de $100 USD. El saldo se paga al llegar. Si compartes con alguien que ya viene contigo, el descuento se aplica antes de ese saldo. Vuelos, visa y seguro no están incluidos.',
           'Cada lodge pone su precio. Compara el costo completo: bote, comidas y si la habitación es privada. Este sitio no publica los precios de otros lodges.',
           'Cada centro pone su precio y la duración. Este sitio no publica esos precios. Compara qué incluye del mismo modo.',
         ],
@@ -427,7 +427,7 @@ const compareEs: BuyerGuide = {
     {
       question: '¿Cuánto cuesta Casa del Jaguar?',
       answer:
-        'El precio de lista es $2,800 USD por 7 días y 6 noches. Con DECEMBER2026 o DICIEMBRE2026, hasta el 31 de diciembre de 2026, es $2,000 USD. El depósito reembolsable de $100 USD reserva la plaza cuando aceptamos la solicitud, y el saldo se paga al llegar.',
+        'El retiro cuesta $2,000 USD por 7 días y 6 noches. El depósito reembolsable de $100 USD reserva la plaza cuando aceptamos la solicitud, y el saldo se paga al llegar.',
     },
   ],
   ctaTitle: 'Si Iquitos urbano es la opción, sigue por la solicitud',
@@ -458,7 +458,7 @@ const firstEn: BuyerGuide = {
     { label: 'Length', value: '7 days and 6 nights' },
     { label: 'Ceremonies', value: '4, with rest between nights' },
     { label: 'Group', value: '8 guests at most, in 4 rooms' },
-    { label: 'List price', value: '$2,800 USD, or $2,000 with the December code' },
+    { label: 'Price', value: '$2,000 USD' },
     { label: 'Payment', value: '$100 deposit, balance on arrival' },
     { label: 'Room', value: 'Private, unless you arrive together' },
   ],
@@ -529,7 +529,7 @@ const firstEn: BuyerGuide = {
       id: 'price',
       heading: 'Price and how you pay',
       paragraphs: [
-        'The list price for the 7-day, 6-night retreat is $2,800 USD. With DECEMBER2026 or DICIEMBRE2026 the price is $2,000 USD, which is $800 off. Those codes expire on December 31, 2026. Monthly codes expire at the end of that month.',
+        'The 7-day, 6-night retreat costs $2,000 USD.',
         'The refundable $100 USD PayPal deposit reserves the place when we accept the application. If we decline it because the ceremony is not safe for you, or if you withdraw before we confirm the place, we refund the $100. The remaining balance is paid when you arrive at the center. A shared-room discount, when it applies, is applied before that balance.',
         'The price includes the room, meals, 4 ceremonies, the airport transfer, and the two excursions in the programme. Flights, a visa, and travel insurance are not included.',
       ],
@@ -580,7 +580,7 @@ const firstEn: BuyerGuide = {
     {
       question: 'How much does it cost, and when is the rest paid?',
       answer:
-        'The list price is $2,800 USD. With DECEMBER2026 or DICIEMBRE2026, through December 31, 2026, it is $2,000 USD. The refundable $100 USD deposit reserves the place when we accept the application. The remaining balance is paid when you arrive at the center.',
+        'The retreat costs $2,000 USD. The refundable $100 USD deposit reserves the place when we accept the application. The remaining balance is paid when you arrive at the center.',
     },
     {
       question: 'How many support staff are in the ceremony?',
@@ -736,7 +736,7 @@ const compareEn: BuyerGuide = {
     { label: 'Casa del Jaguar', value: 'City of Iquitos, Calle Jaén 454' },
     { label: 'Transfer', value: 'A few minutes from the airport' },
     { label: 'Health', value: 'Hospitals minutes away. Dr. Jairo Zorrilla reviews' },
-    { label: 'Published price', value: '$2,800 USD, or $2,000 with the code through December 31, 2026' },
+    { label: 'Price', value: '$2,000 USD' },
   ],
   sections: [
     {
@@ -786,7 +786,7 @@ const compareEn: BuyerGuide = {
       {
         topic: 'Price you can verify',
         cells: [
-          'List price $2,800 USD for 7 days and 6 nights. $2,000 USD with DECEMBER2026 or DICIEMBRE2026 through December 31, 2026. Refundable $100 USD deposit. The remaining balance is paid on arrival. If you share with someone already coming with you, the discount is applied before that balance. Flights, a visa, and insurance are not included.',
+          '$2,000 USD for 7 days and 6 nights. Refundable $100 USD deposit. The remaining balance is paid on arrival. If you share with someone already coming with you, the discount is applied before that balance. Flights, a visa, and insurance are not included.',
           'Each lodge sets its price. Compare the full cost: the boat, meals, and whether the room is private. This site does not publish other lodges’ prices.',
           'Each center sets its price and the length of the stay. This site does not publish those prices. Compare what is included in the same way.',
         ],
@@ -820,7 +820,7 @@ const compareEn: BuyerGuide = {
     {
       question: 'What does Casa del Jaguar cost?',
       answer:
-        'The list price is $2,800 USD for 7 days and 6 nights. With DECEMBER2026 or DICIEMBRE2026, through December 31, 2026, it is $2,000 USD. The refundable $100 USD deposit reserves the place when we accept the application, and the remaining balance is paid on arrival.',
+        'The retreat costs $2,000 USD for 7 days and 6 nights. The refundable $100 USD deposit reserves the place when we accept the application, and the remaining balance is paid on arrival.',
     },
   ],
   ctaTitle: 'If urban Iquitos is the fit, continue with the application',

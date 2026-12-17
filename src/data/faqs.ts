@@ -118,7 +118,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: '¿Cuál es el costo del retiro y qué incluye?',
           answer:
-            'El retiro de 7 días y 6 noches cuesta $2,800 USD. Con DECEMBER2026 o DICIEMBRE2026 el precio es $2,000 USD ($800 de descuento). Esos códigos vencen el 31 de diciembre de 2026. Los códigos del mes vencen al cierre de ese mes. Incluye la habitación, las comidas, 4 ceremonias de ayahuasca, el traslado de aeropuerto y las dos excursiones del programa. El depósito reembolsable de $100 USD reserva la plaza cuando aceptamos la solicitud. El saldo se paga al llegar al centro. Si rechazamos la solicitud por seguridad, devolvemos los $100. Vuelos, visa y seguro de viaje no están incluidos.',
+            'El retiro de 7 días y 6 noches cuesta $2,000 USD. Incluye la habitación, las comidas, 4 ceremonias de ayahuasca, el traslado de aeropuerto y las dos excursiones del programa. El depósito reembolsable de $100 USD reserva la plaza cuando aceptamos la solicitud. El saldo se paga al llegar al centro. Si rechazamos la solicitud por seguridad, devolvemos los $100. Vuelos, visa y seguro de viaje no están incluidos.',
         },
         {
           question: '¿Cuál es la política de cancelación?',
@@ -240,7 +240,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: 'What is the cost of the retreat and what does it include?',
           answer:
-            'The 7-day, 6-night retreat costs $2,800 USD. With DECEMBER2026 or DICIEMBRE2026 the price is $2,000 USD ($800 off). Those codes expire on December 31, 2026. Monthly codes expire at the end of the month. It includes the room, meals, 4 ayahuasca ceremonies, the airport transfer, and the two excursions in the programme. The refundable $100 USD deposit reserves the place when we accept the application. The remaining balance is paid when you arrive at the center. If we decline the application for safety, we refund the $100. Flights, visas, and travel insurance are not included.',
+            'The 7-day, 6-night retreat costs $2,000 USD. It includes the room, meals, 4 ayahuasca ceremonies, the airport transfer, and the two excursions in the programme. The refundable $100 USD deposit reserves the place when we accept the application. The remaining balance is paid when you arrive at the center. If we decline the application for safety, we refund the $100. Flights, visas, and travel insurance are not included.',
         },
         {
           question: 'What is the cancellation policy?',

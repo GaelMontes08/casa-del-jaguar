@@ -237,7 +237,7 @@ const cancellationEs: PolicyPage = {
   title: 'Precio, depósito y cancelación',
   description: pageMeta.es.cancellation.description,
   lede:
-    'El retiro de 7 días y 6 noches cuesta $2,800 USD. La habitación es privada por defecto. El grupo es de máximo 8 personas.',
+    'El retiro de 7 días y 6 noches cuesta $2,000 USD. La habitación es privada por defecto. El grupo es de máximo 8 personas.',
   sections: [
     {
       heading: 'Depósito',
@@ -258,8 +258,8 @@ const cancellationEs: PolicyPage = {
     {
       heading: 'Qué cubre el precio',
       paragraphs: [
-        'Los $2,800 incluyen la habitación, las comidas, 4 ceremonias de ayahuasca, el traslado desde el aeropuerto de Iquitos y de regreso, y las dos excursiones amazónicas del programa. La habitación es privada por defecto. Solo se comparte si vienes con un amigo, una amiga o tu pareja. Quien elige compartir recibe un descuento de habitación compartida que Casa del Jaguar envía y aplica antes de pagar el saldo al llegar.',
-        'No incluyen vuelos, visa ni seguro de viaje. Los códigos DECEMBER2026 y DICIEMBRE2026 descuentan $800 USD, así que el precio con código es $2,000 USD. Esos códigos vencen el 31 de diciembre de 2026. Los códigos del mes vencen al cierre de ese mes.',
+        'Los $2,000 incluyen la habitación, las comidas, 4 ceremonias de ayahuasca, el traslado desde el aeropuerto de Iquitos y de regreso, y las dos excursiones amazónicas del programa. La habitación es privada por defecto. Solo se comparte si vienes con un amigo, una amiga o tu pareja. Quien elige compartir recibe un descuento de habitación compartida que Casa del Jaguar envía y aplica antes de pagar el saldo al llegar.',
+        'No incluyen vuelos, visa ni seguro de viaje.',
       ],
     },
   ],
@@ -269,7 +269,7 @@ const cancellationEn: PolicyPage = {
   title: 'Price, deposit, and cancellation',
   description: pageMeta.en.cancellation.description,
   lede:
-    'The 7-day, 6-night retreat costs $2,800 USD. The room is private by default. Groups are a maximum of 8 people.',
+    'The 7-day, 6-night retreat costs $2,000 USD. The room is private by default. Groups are a maximum of 8 people.',
   sections: [
     {
       heading: 'Deposit',
@@ -290,8 +290,8 @@ const cancellationEn: PolicyPage = {
     {
       heading: 'What the price covers',
       paragraphs: [
-        'The $2,800 includes the room, meals, 4 ayahuasca ceremonies, the transfer from Iquitos airport and back, and the two Amazon excursions in the programme. The room is private by default. It is shared only if you come with a friend or a partner. Guests who choose to share receive a shared-room discount that Casa del Jaguar sends and applies before you pay the remaining balance on arrival.',
-        'Flights, visas, and travel insurance are not included. The codes DECEMBER2026 and DICIEMBRE2026 take $800 USD off, so the price with a code is $2,000 USD. Those codes expire on December 31, 2026. Monthly codes expire at the end of the month.',
+        'The $2,000 includes the room, meals, 4 ayahuasca ceremonies, the transfer from Iquitos airport and back, and the two Amazon excursions in the programme. The room is private by default. It is shared only if you come with a friend or a partner. Guests who choose to share receive a shared-room discount that Casa del Jaguar sends and applies before you pay the remaining balance on arrival.',
+        'Flights, visas, and travel insurance are not included.',
       ],
     },
   ],
