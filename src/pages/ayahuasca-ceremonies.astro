@@ -10,6 +10,8 @@ const t = useTranslations('es');
 
 const seo = pageMeta.es.ceremonies;
 const pageKeywords = "ceremonias ayahuasca, medicina ancestral, chamanes amazónicos, ayahuasca Iquitos, medicina sagrada, sanación espiritual, Casa del Jaguar, retiro ayahuasca Perú, medicina vegetal, transformación espiritual";
+
+export const prerender = true;
 ---
 
 <Layout 
@@ -17,6 +19,7 @@ const pageKeywords = "ceremonias ayahuasca, medicina ancestral, chamanes amazón
   description={seo.description}
   keywords={pageKeywords}
 >
+  <main>
   <section class="hero relative min-h-[32rem] -mt-16 pt-24 pb-12 flex items-center justify-center">
     <div class="absolute inset-0 z-0">
       <img 
@@ -150,4 +153,6 @@ const pageKeywords = "ceremonias ayahuasca, medicina ancestral, chamanes amazón
 
   <Separator />
 
+
+  </main>
 </Layout>

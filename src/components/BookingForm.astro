@@ -1,9 +1,10 @@
 ---
 import { getLangFromUrl, translatePath } from '@/i18n/utils';
 import PayPalDeposit from '@/components/PayPalDeposit.astro';
-import { APPLICATION_ID_PATTERN } from '@/utils/application';
 import { RETREAT_PRICE_USD } from '@/utils/price';
 import { getIquitosToday } from '@/utils/retreat-dates';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
 export interface Props {
   title?: string;
@@ -12,6 +13,8 @@ export interface Props {
   className?: string;
   /** Load the PayPal SDK only when this form is the booking page. */
   showPayPal?: boolean;
+  /** Use 'h1' when this form is the main page heading (e.g. /booking/). */
+  headingLevel?: 'h1' | 'h2';
   labels?: {
     firstName: string;
     lastName: string;
@@ -32,6 +35,7 @@ const {
   buttonText,
   className = "",
   showPayPal = false,
+  headingLevel = 'h2',
   labels = {
     firstName: "Nombre *",
     lastName: "Apellido *", 
@@ -49,8 +53,7 @@ const lang = getLangFromUrl(Astro.url);
 const es = lang !== 'en';
 const pricingHref = translatePath('/pricing/', lang);
 const bookingPath = translatePath('/booking/', lang);
-const requestedRef = Astro.url.searchParams.get('application') ?? '';
-const safeRef = showPayPal && APPLICATION_ID_PATTERN.test(requestedRef) ? requestedRef : '';
+const safeRef = '';
 const todayIso = getIquitosToday();
 const startYear = Number(todayIso.slice(0, 4));
 const years = Array.from({ length: 6 }, (_, index) => String(startYear + index));
@@ -165,9 +168,15 @@ const copy = es ? {
 <div class={`booking-form-container ${className}`} data-booking-path={bookingPath} data-show-paypal={showPayPal ? 'true' : 'false'}>
   {title && (
     <div class="text-center mb-8">
-      <h2 class="text-3xl md:text-4xl font-bold text-brand-dark font-georgia mb-4 leading-tight">
-        {title}
-      </h2>
+      {headingLevel === 'h1' ? (
+        <h1 class="text-3xl md:text-4xl font-bold text-brand-dark font-georgia mb-4 leading-tight">
+          {title}
+        </h1>
+      ) : (
+        <h2 class="text-3xl md:text-4xl font-bold text-brand-dark font-georgia mb-4 leading-tight">
+          {title}
+        </h2>
+      )}
       {subtitle && (
         <p class="text-gray-600 text-lg font-gotham max-w-2xl mx-auto">
           {subtitle}
@@ -429,6 +438,12 @@ const copy = es ? {
       </div>
     </div>
 
+    {turnstileSiteKey && (
+      <div class="mb-6 flex justify-center">
+        <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>
+      </div>
+    )}
+
     <button
       type="submit"
       id="submitButton"
@@ -472,9 +487,14 @@ const copy = es ? {
   )}
 </div>
 
+{turnstileSiteKey && (
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+)}
+
 <script>
 import { getDepartureDate, formatRetreatDate, isValidArrival } from '@/utils/retreat-dates';
 import { getLangFromUrl } from '@/i18n/utils';
+import { APPLICATION_ID_PATTERN } from '@/utils/application';
 
 document.addEventListener('DOMContentLoaded', function() {
   const form = document.getElementById('bookingForm') as HTMLFormElement;
@@ -705,6 +725,13 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!text || !navigator.clipboard) return;
     navigator.clipboard.writeText(text).catch(() => undefined);
   });
+
+  if (container?.dataset.showPaypal === 'true') {
+    const requestedApplication = new URLSearchParams(window.location.search).get('application') ?? '';
+    if (APPLICATION_ID_PATTERN.test(requestedApplication)) {
+      revealDeposit(requestedApplication);
+    }
+  }
 
   const inputs = form.querySelectorAll('input, select, textarea') as NodeListOf<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>;
   inputs.forEach(input => {

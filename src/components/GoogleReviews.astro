@@ -56,33 +56,36 @@ const {
     <div class="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
     
     <div class="reviews-container flex transition-transform ease-out mb-8">
-      {[...reviews, ...reviews, ...reviews].map((review, index) => (
-        <div class="review-slide w-full sm:w-1/2 lg:w-1/3 xl:w-1/4 flex-shrink-0 px-6 sm:px-3">
+      {[...reviews, ...reviews, ...reviews].map((review, index) => {
+        const isClone = index < reviews.length || index >= reviews.length * 2;
+        return (
+        <div class="review-slide w-full sm:w-1/2 lg:w-1/3 xl:w-1/4 flex-shrink-0 px-6 sm:px-3" aria-hidden={isClone ? 'true' : undefined}>
           <div class="bg-white rounded-xl shadow-lg p-5 h-full border border-gray-100 hover:shadow-xl transition-shadow duration-300 select-none mx-auto max-w-sm sm:max-w-none">
             <div class="flex items-center mb-3">
               <div class="w-10 h-10 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center mr-3">
                 {review.avatar ? (
-                  <img src={review.avatar} alt={review.name} width="64" height="64" class="w-10 h-10 rounded-full object-cover" draggable="false" />
+                  <img src={review.avatar} alt={isClone ? '' : review.name} width="64" height="64" loading="lazy" decoding="async" class="w-10 h-10 rounded-full object-cover" draggable="false" />
                 ) : (
-                  <span class="text-blue-600 font-bold text-base font-gotham">
+                  <span class="text-blue-600 font-bold text-base font-gotham" aria-hidden="true">
                     {review.name.charAt(0).toUpperCase()}
                   </span>
                 )}
               </div>
               <div class="flex-1">
-                <h4 class="font-bold text-brand-dark font-gotham text-sm">{review.name}</h4>
+                <h3 class="font-bold text-brand-dark font-gotham text-sm">{review.name}</h3>
                 {review.location && (
                   <p class="text-gray-500 text-xs font-gotham">{review.location}</p>
                 )}
               </div>
             </div>
 
-            <div class="flex items-center mb-3">
+            <div class="flex items-center mb-3" aria-label={`${review.rating} / 5`}>
               {Array.from({ length: 5 }, (_, i) => (
                 <svg
                   class={`w-4 h-4 ${i < review.rating ? 'text-yellow-400' : 'text-gray-300'}`}
                   fill="currentColor"
                   viewBox="0 0 20 20"
+                  aria-hidden="true"
                 >
                   <path d="M9.049 2.927c.3-.921 1.602-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
@@ -105,7 +108,8 @@ const {
             )}
           </div>
         </div>
-      ))}
+        );
+      })}
     </div>
   </div>
 </div>
@@ -119,9 +123,11 @@ const {
       
       this.originalReviewCount = this.slides.length / 3; // We have 3 copies
       this.slidesToShow = this.getSlidesToShow();
-      this.autoplay = element.dataset.autoplay === 'true';
+      this.prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.autoplay = element.dataset.autoplay === 'true' && !this.prefersReducedMotion;
       this.autoplayDelay = parseInt(element.dataset.delay || '6000');
       this.autoplayTimer = null;
+      this.isVisible = true;
       
       // Infinite scroll properties
       this.currentTranslate = 0;
@@ -131,13 +137,13 @@ const {
       // Continuous animation for desktop
       this.animationId = null;
       this.isAnimating = false;
-      this.animationSpeed = 0.002; // Speed of continuous movement (adjust as needed)
+      this.animationSpeed = 0.002;
       
       // Drag functionality
       this.isDragging = false;
       this.startPos = 0;
       this.startTranslate = 0;
-      this.dragThreshold = 50; // Make drag less sensitive
+      this.dragThreshold = 50;
 
       this.init();
     }
@@ -153,8 +159,18 @@ const {
     init() {
       this.updateSlider();
       this.bindEvents();
-      
-      if (this.autoplay) {
+      if ('IntersectionObserver' in window) {
+        this.observer = new IntersectionObserver((entries) => {
+          const entry = entries[0];
+          this.isVisible = Boolean(entry && entry.isIntersecting);
+          if (this.isVisible && this.autoplay) {
+            this.startAutoplay();
+          } else {
+            this.stopAutoplay();
+          }
+        }, { threshold: 0.05 });
+        this.observer.observe(this.slider);
+      } else if (this.autoplay) {
         this.startAutoplay();
       }
     }
@@ -282,6 +298,7 @@ const {
 
     startAutoplay() {
       this.stopAutoplay();
+      if (!this.autoplay || !this.isVisible) return;
       
       if (this.slidesToShow >= 3) {
         // Desktop: Continuous smooth animation

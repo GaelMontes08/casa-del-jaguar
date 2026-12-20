@@ -16,25 +16,25 @@ const t = useTranslations(lang);
 const article = {
   en: {
     title: 'Benefits of Ceremonies at Casa del Jaguar',
-    excerpt: 'Discover the profound physical, psychological, and spiritual benefits you can experience through Ayahuasca and Huachuma (San Pedro) ceremonies at our healing center.',
+    excerpt: 'Discover the physical, psychological, and spiritual reflections guests report from Ayahuasca ceremonies at our ceremonial center in Iquitos.',
     date: '2025-10-02',
     author: 'Maestro Denis',
     authorBio: 'Denis Montes has led the ceremonies at Casa del Jaguar since 2014, together with indigenous shamans.',
     image: '/img/benefits-of-ceremonies-at-casa-del-jaguar.webp',
     readTime: '8 min',
     category: 'Science',
-    tags: ['ayahuasca', 'huachuma', 'san pedro', 'benefits', 'healing', 'wellness', 'transformation', 'ancestral medicine']
+    tags: ['ayahuasca', 'benefits', 'wellness', 'transformation', 'ancestral medicine']
   },
   es: {
     title: 'Beneficios de las Ceremonias en Casa del Jaguar',
-    excerpt: 'Descubre los profundos beneficios físicos, psicológicos y espirituales que puedes experimentar a través de las ceremonias de Ayahuasca y Huachuma (San Pedro) en nuestro centro de sanación.',
+    excerpt: 'Descubre los beneficios físicos, psicológicos y espirituales reportados en las ceremonias de Ayahuasca en nuestro centro ceremonial en Iquitos.',
     date: '2025-10-02',
     author: 'Maestro Denis',
     authorBio: 'Denis Montes guía las ceremonias de Casa del Jaguar desde 2014, junto con chamanes indígenas.',
-    image: '/blog/beneficios-ceremonias.webp',
+    image: '/img/benefits-of-ceremonies-at-casa-del-jaguar.webp',
     readTime: '8 min',
     category: 'Sanación',
-    tags: ['ayahuasca', 'huachuma', 'san pedro', 'beneficios', 'sanación', 'bienestar', 'transformación', 'medicina ancestral']
+    tags: ['ayahuasca', 'beneficios', 'bienestar', 'transformación', 'medicina ancestral']
   }
 };
 
@@ -49,11 +49,11 @@ const currentArticle = article[lang as keyof typeof article];
   <main>
     <article class="max-w-4xl mx-auto px-4 md:px-8 py-16 -mt-16 pt-24">
       <nav class="text-sm text-gray-600 mb-8">
-        <a href={lang === 'en' ? '/en' : '/'} class="hover:text-brand-primary transition-colors">
+        <a href={lang === 'en' ? '/en/' : '/'} class="hover:text-brand-primary transition-colors">
           {lang === 'en' ? 'Home' : 'Inicio'}
         </a>
         <span class="mx-2">›</span>
-        <a href={lang === 'en' ? '/en/blog' : '/blog'} class="hover:text-brand-primary transition-colors">Blog</a>
+        <a href={lang === 'en' ? '/en/blog/' : '/blog/'} class="hover:text-brand-primary transition-colors">Blog</a>
         <span class="mx-2">›</span>
         <span class="text-brand-dark">{currentArticle.category}</span>
       </nav>
@@ -103,12 +103,12 @@ const currentArticle = article[lang as keyof typeof article];
           <>
             <div class="scroll-animate bg-amber-50 border-l-4 border-amber-400 p-6 mb-8">
               <p class="text-amber-800 font-semibold italic text-lg">
-                It's important to remember that the effects and benefits of Ayahuasca and Huachuma (San Pedro) can vary widely from person to person.
+                It's important to remember that the effects and experience of Ayahuasca can vary widely from person to person.
               </p>
             </div>
 
             <p class="scroll-animate text-xl text-gray-700 mb-8 font-gotham leading-relaxed">
-              The ancestral medicine ceremonies at Casa del Jaguar offer a unique opportunity for integral healing that encompasses all aspects of human being. Through the millenary wisdom of Ayahuasca and Huachuma, participants experience profound transformations that manifest in multiple dimensions of their existence.
+              The ancestral medicine ceremonies at Casa del Jaguar offer a ceremonial space for personal and spiritual work. Through the Amazonian tradition of Ayahuasca, many participants report deep reflections across multiple dimensions of their lives.
             </p>
 
             <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-georgia mt-12 mb-6">Physical Benefits</h2>
@@ -251,12 +251,12 @@ const currentArticle = article[lang as keyof typeof article];
           <>
             <div class="scroll-animate bg-amber-50 border-l-4 border-amber-400 p-6 mb-8">
               <p class="text-amber-800 font-semibold italic text-lg">
-                Es importante recordar que los efectos y beneficios de la Ayahuasca y la Huachuma (San Pedro) pueden variar ampliamente de persona a persona.
+                Es importante recordar que los efectos y la experiencia de la Ayahuasca pueden variar ampliamente de persona a persona.
               </p>
             </div>
 
             <p class="scroll-animate text-xl text-gray-700 mb-8 font-gotham leading-relaxed">
-              Las ceremonias de medicina ancestral en Casa del Jaguar ofrecen una oportunidad única de sanación integral que abarca todos los aspectos del ser humano. A través de la sabiduría milenaria de la Ayahuasca y la Huachuma, los participantes experimentan transformaciones profundas que se manifiestan en múltiples dimensiones de su existencia.
+              Las ceremonias de medicina ancestral en Casa del Jaguar ofrecen un espacio ceremonial de trabajo personal y espiritual. A través de la tradición amazónica de la Ayahuasca, muchos participantes reportan procesos profundos en distintas dimensiones de su vida.
             </p>
 
             <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-georgia mt-12 mb-6">Beneficios Físicos</h2>

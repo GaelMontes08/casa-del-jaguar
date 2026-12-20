@@ -62,11 +62,14 @@ const es = lang !== 'en';
           type="button"
           class="inline-flex items-center justify-center gap-2 bg-white text-brand-dark px-6 py-3.5 rounded-lg font-semibold text-base sm:text-lg font-gotham uppercase"
           aria-label={es ? 'Reproducir video de presentación de Casa del Jaguar' : 'Play Casa del Jaguar presentation video'}
+          aria-pressed="false"
+          data-play-label={es ? 'Mira el video' : 'Watch the Video'}
+          data-pause-label={es ? 'Pausar video' : 'Pause Video'}
         >
           <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
           </svg>
-          {es ? 'Mira el video' : 'Watch the Video'}
+          <span id="watch-video-label">{es ? 'Mira el video' : 'Watch the Video'}</span>
         </button>
       </div>
     </div>
@@ -76,16 +79,33 @@ const es = lang !== 'en';
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     const button = document.getElementById('watch-video-btn');
+    const label = document.getElementById('watch-video-label');
     const video = document.getElementById('hero-video') as HTMLVideoElement | null;
     if (!button || !video) return;
 
+    const playText = button.getAttribute('data-play-label') || 'Watch the Video';
+    const pauseText = button.getAttribute('data-pause-label') || 'Pause Video';
+
     button.addEventListener('click', function() {
+      const isPlaying = !video.classList.contains('hidden') && !video.paused;
+      if (isPlaying) {
+        video.pause();
+        video.classList.add('hidden');
+        button.setAttribute('aria-pressed', 'false');
+        if (label) label.textContent = playText;
+        return;
+      }
+
       if (!video.getAttribute('src')) {
         video.src = '/hero.mp4';
       }
       video.classList.remove('hidden');
-      video.play().catch(function() {
-        // Playback can fail if the browser blocks it; the poster stays visible.
+      video.play().then(function() {
+        button.setAttribute('aria-pressed', 'true');
+        if (label) label.textContent = pauseText;
+      }).catch(function() {
+        video.classList.add('hidden');
+        button.setAttribute('aria-pressed', 'false');
       });
     });
   });

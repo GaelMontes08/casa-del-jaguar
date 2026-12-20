@@ -26,7 +26,7 @@ export const guestReviews: GuestReview[] = [
     name: 'Candy Beatriz Rios Cahuaza',
     avatar: '/img/avatars/candy-beatriz-rios-cahuaza.webp',
     rating: 5,
-    date: { es: 'Hace 6 meses', en: '6 months ago' },
+    date: { es: 'Reseña en Google · 2025', en: 'Google review · 2025' },
     location: { es: 'Perú', en: 'Peru' },
     originalLang: 'es',
     original:
@@ -39,7 +39,7 @@ export const guestReviews: GuestReview[] = [
     name: 'Diego Reuch Borbor',
     avatar: '/img/avatars/diego-reuch-borbor.webp',
     rating: 5,
-    date: { es: 'Hace 10 meses', en: '10 months ago' },
+    date: { es: 'Reseña en Google · 2025', en: 'Google review · 2025' },
     location: { es: 'Perú', en: 'Peru' },
     originalLang: 'es',
     original:
@@ -51,7 +51,7 @@ export const guestReviews: GuestReview[] = [
     id: '3',
     name: 'Samuel Ballantine',
     rating: 5,
-    date: { es: 'Hace 4 meses', en: '4 months ago' },
+    date: { es: 'Reseña en Google · 2025', en: 'Google review · 2025' },
     location: { es: 'Italia', en: 'Italy' },
     originalLang: 'en',
     original:
@@ -63,7 +63,7 @@ export const guestReviews: GuestReview[] = [
     id: '4',
     name: 'Jacopo Foglia',
     rating: 5,
-    date: { es: 'Hace 3 meses', en: '3 months ago' },
+    date: { es: 'Reseña en Google · 2025', en: 'Google review · 2025' },
     location: { es: 'Italia', en: 'Italy' },
     originalLang: 'it',
     original:
@@ -76,7 +76,7 @@ export const guestReviews: GuestReview[] = [
     name: 'Felix Rios Teran',
     avatar: '/img/avatars/felix-rios-teran.webp',
     rating: 5,
-    date: { es: 'Hace 1 año', en: '1 year ago' },
+    date: { es: 'Reseña en Google · 2024', en: 'Google review · 2024' },
     location: { es: 'Perú', en: 'Peru' },
     originalLang: 'es',
     original:
@@ -89,7 +89,7 @@ export const guestReviews: GuestReview[] = [
     name: 'Stella Palomares',
     avatar: '/img/avatars/stella-palomares.webp',
     rating: 5,
-    date: { es: 'Hace 1 año', en: '1 year ago' },
+    date: { es: 'Reseña en Google · 2024', en: 'Google review · 2024' },
     location: { es: 'México', en: 'Mexico' },
     originalLang: 'es',
     original:
@@ -102,7 +102,7 @@ export const guestReviews: GuestReview[] = [
     name: 'Victor Alfonso Vazquez Zapata',
     avatar: '/img/avatars/victor-alfonso-vazquez-zapata.webp',
     rating: 5,
-    date: { es: 'Hace 1 año', en: '1 year ago' },
+    date: { es: 'Reseña en Google · 2024', en: 'Google review · 2024' },
     location: { es: 'México', en: 'Mexico' },
     originalLang: 'es',
     original:
@@ -114,7 +114,7 @@ export const guestReviews: GuestReview[] = [
     id: '8',
     name: 'Clever Enrique',
     rating: 5,
-    date: { es: 'Hace 4 meses', en: '4 months ago' },
+    date: { es: 'Reseña en Google · 2025', en: 'Google review · 2025' },
     location: { es: 'Italia', en: 'Italy' },
     originalLang: 'fr',
     original: 'Une belle place et en plein securité pour vivre cette belle expérience. 100% recommander!',

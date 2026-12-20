@@ -7,6 +7,9 @@ export const prerender = true;
 const guide = buyerGuides.es.first;
 ---
 
-<Layout title={guide.title} description={guide.description} keywords={guide.keywords}>
+<Layout title={guide.title} description={guide.description} keywords={guide.keywords} ogImage={guide.hero.src}>
+  <main>
   <BuyerGuide guide={guide} />
+
+  </main>
 </Layout>

@@ -1,8 +1,6 @@
 ---
 import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
-import CountrySelect from '@/components/CountrySelect.astro';
-import PhoneCodeSelect from '@/components/PhoneCodeSelect.astro';
 import { useTranslations } from '@/i18n/utils';
 import GoogleReviews from '@/components/GoogleReviews.astro';
 import { reviewsFor } from '@/data/reviews';
@@ -33,6 +31,7 @@ const pageKeywords = lang === 'en'
   description={seo.description}
   keywords={pageKeywords}
 >
+  <main>
   <section class="hero relative min-h-[28rem] -mt-16 pt-24 pb-12 flex items-center justify-center">
     <div class="absolute inset-0 z-0">
       <img 
@@ -306,4 +305,6 @@ const pageKeywords = lang === 'en'
 
     <LocationClarity />
 
+
+  </main>
 </Layout>

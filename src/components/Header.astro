@@ -20,8 +20,10 @@ const currentPath = Astro.url.pathname;
       
       <div class="col-start-2 hidden xl:flex justify-center min-w-0">
         <div class="flex items-center gap-1 whitespace-nowrap">
-          <div class="relative group">
+          <div class="relative group" data-nav-dropdown>
             <button 
+              type="button"
+              data-nav-dropdown-trigger
               class="text-white hover:text-brand-light px-2 py-2 rounded-md text-sm font-bold font-gotham flex items-center"
               aria-label={lang === 'es' ? 'Abrir menú de experiencias' : 'Open experiences menu'}
               aria-expanded="false"
@@ -32,7 +34,7 @@ const currentPath = Astro.url.pathname;
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div class="opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 absolute top-full left-0 mt-2 w-64 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50">
+            <div data-nav-dropdown-panel class="nav-dropdown-panel opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 absolute top-full left-0 mt-2 w-64 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50">
               <div class="py-2 font-bold">
                 <a href={translatePath('/casa-del-jaguar-way', lang)} class="block px-4 py-2 text-sm text-brand-dark hover:bg-brand-light font-gotham">
                   {lang === 'es' ? 'La forma de la Casa del Jaguar' : 'The Casa del Jaguar Way'}
@@ -64,8 +66,10 @@ const currentPath = Astro.url.pathname;
             {lang === 'es' ? 'Testimonios' : 'Testimonials'}
           </a>
 
-          <div class="relative group">
+          <div class="relative group" data-nav-dropdown>
             <button 
+              type="button"
+              data-nav-dropdown-trigger
               class="text-white hover:text-brand-primary px-2 py-2 rounded-md text-sm font-bold font-gotham flex items-center"
               aria-label={lang === 'es' ? 'Abrir menú de información' : 'Open learn more menu'}
               aria-expanded="false"
@@ -76,7 +80,7 @@ const currentPath = Astro.url.pathname;
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div class="opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 absolute top-full left-0 mt-2 w-72 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50">
+            <div data-nav-dropdown-panel class="nav-dropdown-panel opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 absolute top-full left-0 mt-2 w-72 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50">
               <div class="py-2">
                 <a href={translatePath('/about', lang)} class="block px-4 py-2 text-sm font-bold text-brand-dark hover:bg-brand-light font-gotham">
                   {lang === 'es' ? 'Sobre Nosotros' : 'About Us'}
@@ -229,6 +233,30 @@ const currentPath = Astro.url.pathname;
       });
     }
 
+    const dropdowns = document.querySelectorAll<HTMLElement>('[data-nav-dropdown]');
+    function closeDropdowns(except?: HTMLElement) {
+      dropdowns.forEach((dd) => {
+        if (dd === except) return;
+        dd.classList.remove('is-open');
+        dd.querySelector('[data-nav-dropdown-trigger]')?.setAttribute('aria-expanded', 'false');
+      });
+    }
+    dropdowns.forEach((dd) => {
+      const trigger = dd.querySelector<HTMLButtonElement>('[data-nav-dropdown-trigger]');
+      if (!trigger) return;
+      trigger.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const willOpen = !dd.classList.contains('is-open');
+        closeDropdowns(dd);
+        dd.classList.toggle('is-open', willOpen);
+        trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
+    document.addEventListener('click', () => closeDropdowns());
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeDropdowns();
+    });
+
     if (header) {
       let scrollTimeout: number | undefined;
       
@@ -289,11 +317,11 @@ const currentPath = Astro.url.pathname;
     color: #402A1E;
   }
 
-  /* Dropdown hover effects */
-  .group:hover .group-hover\:opacity-100 {
+  /* Dropdown hover, focus-within, and click-open effects */
+  .group:hover .nav-dropdown-panel,
+  .group:focus-within .nav-dropdown-panel,
+  [data-nav-dropdown].is-open .nav-dropdown-panel {
     opacity: 1;
-  }
-  .group:hover .group-hover\:visible {
     visibility: visible;
   }
 

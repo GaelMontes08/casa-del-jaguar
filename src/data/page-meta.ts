@@ -70,7 +70,7 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     about: {
       title: 'About Casa del Jaguar Ayahuasca Ceremonies, Iquitos',
       description:
-        'Casa del Jaguar is an ayahuasca retreat in Iquitos, Peru, not a hotel. 7 days, private rooms, screening by Dr. Jairo Zorrilla, and 2:1 sober staff.',
+        'Casa del Jaguar is an ayahuasca retreat at Calle Jaén 454 in Iquitos, Peru. 7 days, private rooms, Dr. Jairo Zorrilla screening, and 2:1 sober staff.',
     },
     calendar: {
       title: 'Ayahuasca Retreat Dates in Iquitos | Casa del Jaguar',
@@ -85,7 +85,7 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     resort: {
       title: 'Private Rooms for Ayahuasca in Iquitos | Casa del Jaguar',
       description:
-        'Private rooms at Casa del Jaguar, an ayahuasca retreat in Iquitos, Peru. Not a hotel. 7 days, 6 nights, 2:1 sober staff, and screening before arrival.',
+        'Private rooms for the 7-day, 6-night ayahuasca retreat at Casa del Jaguar in Iquitos, Peru. Dedicated retreat booking, 2:1 sober staff, and screening.',
     },
     contact: {
       title: 'Contact Casa del Jaguar | Ayahuasca Retreat Iquitos',
@@ -167,7 +167,7 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     about: {
       title: 'Sobre Casa del Jaguar | Ayahuasca en Iquitos, Perú',
       description:
-        'Casa del Jaguar es un retiro de ayahuasca en Iquitos, Perú, no un hotel. 7 días, habitación privada, revisión del Dr. Jairo Zorrilla y personal 2:1.',
+        'Casa del Jaguar es un retiro de ayahuasca en Calle Jaén 454, Iquitos, Perú. 7 días, habitación privada, revisión del Dr. Jairo Zorrilla y personal 2:1.',
     },
     calendar: {
       title: 'Fechas de retiro Ayahuasca en Iquitos | Casa del Jaguar',
@@ -182,7 +182,7 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     resort: {
       title: 'Habitación privada y Ayahuasca en Iquitos | Casa del Jaguar',
       description:
-        'Habitación privada en Casa del Jaguar, retiro de ayahuasca en Iquitos, Perú. No es un hotel. 7 días, 6 noches, personal 2:1 y revisión antes de llegar.',
+        'Habitación privada en el retiro de ayahuasca de Casa del Jaguar en Iquitos, Perú. Reserva propia de retiro, 7 días, personal 2:1 y revisión médica.',
     },
     contact: {
       title: 'Contacto | Casa del Jaguar Ayahuasca en Iquitos, Perú',

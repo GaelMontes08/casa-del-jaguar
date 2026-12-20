@@ -54,7 +54,7 @@ const blogPosts = [
   {
     id: 'benefits-of-ceremonies-at-casa-del-jaguar',
     title: 'Beneficios de las Ceremonias en Casa del Jaguar',
-    excerpt: 'Descubre los profundos beneficios físicos, psicológicos y espirituales que puedes experimentar a través de las ceremonias de Ayahuasca y Huachuma (San Pedro) en nuestro centro de sanación.',
+    excerpt: 'Descubre los beneficios físicos, psicológicos y espirituales reportados en las ceremonias de Ayahuasca en nuestro centro ceremonial en Iquitos.',
     date: '2025-10-02',
     author: 'Maestro Denis',
     image: '/img/benefits-of-ceremonies-at-casa-del-jaguar.webp',
@@ -74,6 +74,8 @@ const blogPosts = [
     slug: 'the-importance-of-integration-after-the-ceremony'
   }
 ];
+
+export const prerender = true;
 ---
 
 <Layout 
@@ -171,32 +173,63 @@ const blogPosts = [
           <!-- Honeypot field: must remain empty -->
           <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
             <input type="text" name="honeypot" id="hp-blog" tabindex="-1" autocomplete="off" />
-    </div>
+          </div>
+          <label for="blog-newsletter-email" class="sr-only">Tu correo electrónico</label>
           <input 
+            id="blog-newsletter-email"
             type="email" 
+            name="email"
             placeholder="Tu correo electrónico"
             class="flex-1 px-4 py-3 border border-brand-accent rounded-lg focus:ring-2 focus:ring-brand-primary focus:border-transparent"
             required
           />
           <button 
             type="submit"
-            class="bg-brand-primary text-brand-dark px-6 py-3 rounded-lg hover:bg-brand-accent transition-colors font-medium"
+            class="bg-brand-primary text-brand-dark px-6 py-3 rounded-lg hover:bg-brand-accent transition-colors font-medium disabled:opacity-60"
           >
             Suscribirse
           </button>
         </form>
+        <p id="blog-newsletter-status" class="mt-3 text-sm font-gotham text-brand-dark min-h-[1.25rem]" role="status" aria-live="polite"></p>
       </div>
     </section>
   </main>
 
-  <script src="/js/scroll-animations.js" is:inline></script>
-
 <script>
-document.getElementById('blog-newsletter-form')?.addEventListener('submit', function(e) {
+document.getElementById('blog-newsletter-form')?.addEventListener('submit', async function(e) {
   e.preventDefault();
+  const form = e.currentTarget as HTMLFormElement;
   const honeypot = (document.getElementById('hp-blog') as HTMLInputElement)?.value;
   if (honeypot) return;
-  // TODO: wire up to newsletter API
+
+  const emailInput = document.getElementById('blog-newsletter-email') as HTMLInputElement | null;
+  const statusEl = document.getElementById('blog-newsletter-status');
+  const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  if (submitBtn) submitBtn.disabled = true;
+  if (statusEl) statusEl.textContent = 'Suscribiendo...';
+
+  try {
+    const response = await fetch('/api/newsletter', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        email: emailInput?.value.trim() || '',
+        honeypot,
+        locale: 'es',
+      }),
+    });
+    const result = (await response.json()) as { success?: boolean; message?: string; error?: string };
+    if (response.ok && result.success) {
+      form.reset();
+      if (statusEl) statusEl.textContent = result.message || 'Suscripción confirmada.';
+    } else if (statusEl) {
+      statusEl.textContent = result.error || 'No pudimos guardar tu suscripción. Inténtalo de nuevo.';
+    }
+  } catch {
+    if (statusEl) statusEl.textContent = 'Error de conexión. Inténtalo de nuevo.';
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+  }
 });
 </script>
 </Layout>

@@ -2,7 +2,25 @@
 import { getLangFromUrl } from '@/i18n/utils';
 import { blogMeta } from '@/data/blog-meta';
 import { resolveDocumentTitle } from '@/data/page-meta';
-import { BRAND_NAME, canonicalUrl, GOOGLE_LISTING_URL, GOOGLE_MAPS_URL, HOTEL_NAME, HOTEL_ORIGIN, languageAlternates, LOGO_URL, OG_IMAGE_URL, RETREAT_NAME, RETREATSMAP_PLACE_URL, retreatHotelRelation, SITE_ORIGIN, STREET_ADDRESS } from '@/i18n/urls';
+import {
+  BRAND_NAME,
+  canonicalUrl,
+  DIARIO_LA_REGION_URL,
+  FACEBOOK_URL,
+  GOOGLE_LISTING_URL,
+  GOOGLE_MAPS_URL,
+  HOTEL_NAME,
+  HOTEL_ORIGIN,
+  languageAlternates,
+  LOGO_URL,
+  OG_IMAGE_URL,
+  RETREAT_NAME,
+  RETREATSMAP_PLACE_URL,
+  retreatHotelRelation,
+  SITE_ORIGIN,
+  STREET_ADDRESS,
+  X_URL,
+} from '@/i18n/urls';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import ConsentBanner from '@/components/ConsentBanner.astro';
@@ -11,18 +29,20 @@ export interface Props {
   title: string;
   description?: string;
   keywords: string;
+  ogImage?: string;
 }
 
-const { title, description = "Casa del Jaguar – Ayahuasca Iquitos", keywords } = Astro.props;
+const { title, description = "Casa del Jaguar – Ayahuasca Iquitos", keywords, ogImage } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const pageTitle = resolveDocumentTitle(title);
 const canonical = canonicalUrl(Astro.url.pathname);
 const alternates = languageAlternates(Astro.url.pathname);
 const businessDescription = lang === 'en'
-  ? 'Casa del Jaguar was founded in 2008 by Dan Reynolds, who led the ceremonies until 2014. Since 2014, Maestro Denis Montes has led them with indigenous shamans. It is a 7-day, 6-night retreat in Iquitos for up to 8 guests, at $2,000 USD. Ceremonies are in English and Denis translates.'
-  : 'Dan Reynolds fundó Casa del Jaguar en 2008 y guió las ceremonias hasta 2014. Desde 2014 las guía el Maestro Denis Montes junto con chamanes indígenas. Es un retiro de 7 días y 6 noches en Iquitos, para un máximo de 8 personas, a $2,000 USD. Las ceremonias son en inglés y Denis traduce.';
+  ? 'Casa del Jaguar was founded in 2008 by Dan Reynolds, who led the ceremonies until 2014. Since 2014, Maestro Denis Montes has led them with Shipibo indigenous shamans Sara and Richard. It is a 7-day, 6-night urban retreat in Iquitos (8 minutes from Hospital Regional de Loreto) for up to 8 guests, at $2,000 USD, with Dr. Jairo Zorrilla reviewing every health application and 2:1 sober support staff. Ceremonies are in English and Denis translates.'
+  : 'Dan Reynolds fundó Casa del Jaguar en 2008 y guió las ceremonias hasta 2014. Desde 2014 las guía el Maestro Denis Montes junto con los chamanes shipibo Sara y Richard. Es un retiro urbano de 7 días y 6 noches en Iquitos (a 8 minutos del Hospital Regional de Loreto), para un máximo de 8 personas, a $2,000 USD, con revisión médica previa del Dr. Jairo Zorrilla y personal de apoyo sobrio en proporción 2:1. Las ceremonias son en inglés y Denis traduce.';
 const businessId = `${SITE_ORIGIN}/#casa-del-jaguar`;
 const hotelId = `${HOTEL_ORIGIN}/#hotel`;
+const doctorId = `${SITE_ORIGIN}/safety/#dr-jairo-zorrilla`;
 const postalAddress = {
   '@type': 'PostalAddress',
   streetAddress: STREET_ADDRESS,
@@ -32,6 +52,16 @@ const postalAddress = {
 };
 const slug = Astro.url.pathname.replace(/\/$/, '').split('/').filter(Boolean).pop() ?? '';
 const post = blogMeta[slug];
+const resolvedOgImage = ogImage
+  ? new URL(ogImage, SITE_ORIGIN).href
+  : post
+    ? new URL(post.image, SITE_ORIGIN).href
+    : OG_IMAGE_URL;
+const resolvedOgImageType = resolvedOgImage.endsWith('.webp')
+  ? 'image/webp'
+  : resolvedOgImage.endsWith('.png')
+    ? 'image/png'
+    : 'image/jpeg';
 const graph: Record<string, unknown>[] = [
   {
     '@type': ['LocalBusiness', 'TouristAttraction', 'Organization'],
@@ -51,8 +81,8 @@ const graph: Record<string, unknown>[] = [
     currenciesAccepted: 'USD',
     address: postalAddress,
     hasMap: GOOGLE_MAPS_URL,
-    sameAs: [GOOGLE_LISTING_URL, GOOGLE_MAPS_URL, RETREATSMAP_PLACE_URL],
-    knowsAbout: ['Ayahuasca', 'Ayahuasca retreats in Iquitos', 'Hemi-Sync', 'Amazonian plant medicine'],
+    sameAs: [GOOGLE_LISTING_URL, GOOGLE_MAPS_URL, RETREATSMAP_PLACE_URL, FACEBOOK_URL, X_URL],
+    knowsAbout: ['Ayahuasca', 'Ayahuasca retreats in Iquitos', 'Hemi-Sync', 'Amazonian plant medicine', 'Ayahuasca medical screening'],
     makesOffer: {
       '@type': 'Offer',
       name: lang === 'en' ? '7-day, 6-night ayahuasca retreat' : 'Retiro de ayahuasca de 7 días y 6 noches',
@@ -60,7 +90,7 @@ const graph: Record<string, unknown>[] = [
       priceCurrency: 'USD',
       url: `${SITE_ORIGIN}/pricing/`,
       availability: 'https://schema.org/InStock',
-      eligibleQuantity: { '@type': 'QuantitativeValue', 'maxValue': 8 },
+      eligibleQuantity: { '@type': 'QuantitativeValue', maxValue: 8 },
     },
     areaServed: 'Iquitos',
     knowsLanguage: ['es', 'en'],
@@ -72,13 +102,27 @@ const graph: Record<string, unknown>[] = [
         ? 'Founded Casa del Jaguar in 2008 and led the ceremonies until 2014. He died in 2021.'
         : 'Fundó Casa del Jaguar en 2008 y guió las ceremonias hasta 2014. Falleció en 2021.',
     },
-    employee: {
-      '@type': 'Person',
-      name: 'Denis Montes',
-      jobTitle: lang === 'en'
-        ? 'Has led the ceremonies since 2014, together with indigenous shamans. Ceremonies are in English and he translates.'
-        : 'Guía las ceremonias desde 2014, junto con chamanes indígenas. Las ceremonias son en inglés y él traduce.',
-    },
+    employee: [
+      {
+        '@type': 'Person',
+        name: 'Denis Montes',
+        jobTitle: lang === 'en'
+          ? 'Has led the ceremonies since 2014, together with Shipibo indigenous shamans Sara and Richard. Ceremonies are in English and he translates.'
+          : 'Guía las ceremonias desde 2014, junto con los chamanes shipibo Sara y Richard. Las ceremonias son en inglés y él traduce.',
+      },
+      { '@id': doctorId },
+    ],
+  },
+  {
+    '@type': 'Person',
+    '@id': doctorId,
+    name: 'Dr. Jairo Zorrilla',
+    jobTitle: lang === 'en' ? 'General physician (pre-retreat health screening)' : 'Médico general (revisión médica previa al retiro)',
+    description: lang === 'en'
+      ? 'General doctor in Iquitos who reviews every Casa del Jaguar health application before a retreat place is confirmed.'
+      : 'Médico general en Iquitos que revisa cada solicitud de salud de Casa del Jaguar antes de confirmar la plaza.',
+    workLocation: { '@type': 'Place', name: 'Iquitos, Loreto, Peru' },
+    worksFor: { '@id': businessId },
   },
   {
     '@type': 'Hotel',
@@ -143,10 +187,10 @@ if (pagePath === '/about' || pagePath === '/en/about') {
   const org = graph[0];
   org.image = [founderPhoto, denisPhoto];
   org.description = lang === 'en'
-    ? 'Casa del Jaguar is an ayahuasca retreat centre in Iquitos, founded in 2008 by Dan Reynolds. Denis Montes has led ceremonies since 2014 and has directed the centre since February 2021. It is a 7-day, 6-night retreat for up to 8 guests, at $2,000 USD. Ceremonies are in English and Denis translates.'
-    : 'Casa del Jaguar es un centro de retiros de ayahuasca en Iquitos, fundado en 2008 por Dan Reynolds. Denis Montes guía ceremonias desde 2014 y dirige el centro desde febrero de 2021. Es un retiro de 7 días y 6 noches para un máximo de 8 personas, a $2,000 USD. Las ceremonias son en inglés y Denis traduce.';
+    ? 'Casa del Jaguar is an ayahuasca retreat centre in Iquitos (8 minutes from Hospital Regional de Loreto), founded in 2008 by Dan Reynolds. Denis Montes has led ceremonies since 2014 with Shipibo healers Sara and Richard and has directed the centre since February 2021. Dr. Jairo Zorrilla screens every health application, and sober support staff attend at a 2:1 ratio. 7 days, 6 nights, up to 8 guests, $2,000 USD.'
+    : 'Casa del Jaguar es un centro de retiros de ayahuasca en Iquitos (a 8 minutos del Hospital Regional de Loreto), fundado en 2008 por Dan Reynolds. Denis Montes guía ceremonias desde 2014 junto a los chamanes shipibo Sara y Richard y dirige el centro desde febrero de 2021. El Dr. Jairo Zorrilla revisa cada solicitud de salud y hay personal sobrio en proporción 2:1. 7 días y 6 noches, máximo 8 huéspedes, $2,000 USD.';
   org.founder = { '@id': danId };
-  org.employee = [{ '@id': denisId }];
+  org.employee = [{ '@id': denisId }, { '@id': doctorId }];
   graph.push(
     {
       '@type': 'Person',
@@ -175,6 +219,12 @@ if (pagePath === '/about' || pagePath === '/en/about') {
       hasCredential: {
         '@type': 'EducationalOccupationalCredential',
         name: 'Colegio de Ingenieros del Perú (CIP) registration no. 271557',
+      },
+      subjectOf: {
+        '@type': 'Article',
+        url: DIARIO_LA_REGION_URL,
+        name: 'Cuando el espíritu se rompe en lugar de sanar: Ayahuasca, asombro y el equilibrio sagrado del alma',
+        publisher: { '@type': 'Organization', name: 'Diario La Región' },
       },
       alumniOf: [
         { '@type': 'CollegeOrUniversity', name: 'Universidad Nacional de la Amazonía Peruana (UNAP)' },
@@ -260,8 +310,8 @@ import { SEO } from 'astro-seo';
       openGraph={{
         basic: {
           title: pageTitle,
-          type: "website",
-          image: OG_IMAGE_URL,
+          type: post ? 'article' : 'website',
+          image: resolvedOgImage,
           url: canonical,
         },
         optional: {
@@ -276,15 +326,15 @@ import { SEO } from 'astro-seo';
             : 'Casa del Jaguar, retiro de ayahuasca en Iquitos, Perú',
           width: 1200,
           height: 630,
-          type: 'image/jpeg',
+          type: resolvedOgImageType,
         },
       }}
       twitter={{
         card: "summary_large_image",
-        creator: "@casadeljaguar",
+        creator: "@ayaiquitos",
         title: pageTitle,
         description,
-        image: OG_IMAGE_URL,
+        image: resolvedOgImage,
         imageAlt: lang === 'en'
           ? 'Casa del Jaguar in Iquitos, Peru'
           : 'Casa del Jaguar en Iquitos, Perú',
@@ -292,10 +342,9 @@ import { SEO } from 'astro-seo';
       extend={{
         link: [
           { rel: "icon", href: "/cj-icon-light.webp", type: "image/webp" },
-          { rel: "apple-touch-icon", href: "/cj-icon-light.webp" },
+          { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
         ],
         meta: [
-          { name: "viewport", content: "width=device-width, initial-scale=1" },
           { name: "generator", content: Astro.generator },
           { name: "keywords", content: keywords },
         ],
@@ -305,8 +354,16 @@ import { SEO } from 'astro-seo';
     <script type="application/ld+json" set:html={businessJsonLd} />
   </head>
   <body class="bg-white text-gray-900 w-full max-w-[1920px] mx-auto pb-24">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[10001] focus:rounded-lg focus:bg-[#F2AB27] focus:px-4 focus:py-2 focus:font-gotham focus:font-bold focus:text-[#402A1E] focus:shadow-lg"
+    >
+      {lang === 'en' ? 'Skip to main content' : 'Ir al contenido principal'}
+    </a>
     <Header />
-    <slot />
+    <div id="main-content" tabindex="-1">
+      <slot />
+    </div>
     <Footer />
     <ConsentBanner />
 
@@ -514,7 +571,10 @@ import { SEO } from 'astro-seo';
           purchase(orderIdFrom(body) || orderIdFrom(readJson(responseText)), amountFrom(readJson(responseText)));
         }
 
-        if (window.XMLHttpRequest && !XMLHttpRequest.prototype.__cjTracked) {
+        var currentPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+        var isBookingPath = currentPath === '/booking' || currentPath === '/en/booking';
+
+        if (isBookingPath && window.XMLHttpRequest && !XMLHttpRequest.prototype.__cjTracked) {
           XMLHttpRequest.prototype.__cjTracked = true;
           var open = XMLHttpRequest.prototype.open;
           var sendRequest = XMLHttpRequest.prototype.send;
@@ -534,7 +594,7 @@ import { SEO } from 'astro-seo';
           };
         }
 
-        if (typeof window.fetch === 'function' && !window.fetch.__cjTracked) {
+        if (isBookingPath && typeof window.fetch === 'function' && !window.fetch.__cjTracked) {
           var originalFetch = window.fetch;
           var trackedFetch = function (input, init) {
             var url = typeof input === 'string' ? input : (input && input.url) || '';
@@ -587,12 +647,14 @@ import { SEO } from 'astro-seo';
           paypal.__cjPatched = true;
         }
 
-        var patchTries = 0;
-        var patchTimer = setInterval(function () {
-          patchTries += 1;
-          patchPayPal();
-          if ((window.paypal && window.paypal.__cjPatched) || patchTries > 40) clearInterval(patchTimer);
-        }, 250);
+        if (isBookingPath) {
+          var patchTries = 0;
+          var patchTimer = setInterval(function () {
+            patchTries += 1;
+            patchPayPal();
+            if ((window.paypal && window.paypal.__cjPatched) || patchTries > 40) clearInterval(patchTimer);
+          }, 250);
+        }
       })();
     </script>
   </body>

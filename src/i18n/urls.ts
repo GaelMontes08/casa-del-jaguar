@@ -14,6 +14,10 @@ export const GOOGLE_MAPS_URL =
 export const RETREATSMAP_PLACE_URL = 'https://retreatsmap.com/places/casa-del-jaguar';
 export const RETREATSMAP_EVENT_URL =
   'https://retreatsmap.com/events/7-day-ayahuasca-holistic-wellness-retreat-in-iquitos-peru';
+export const FACEBOOK_URL = 'https://www.facebook.com/ayahuascamadreiquitos';
+export const X_URL = 'https://x.com/ayaiquitos';
+export const DIARIO_LA_REGION_URL =
+  'https://diariolaregion.com/cuando-el-espiritu-se-rompe-en-lugar-de-sanar-ayahuasca-asombro-y-el-equilibrio-sagrado-del-alma/';
 export const BRAND_NAME = 'Casa del Jaguar – Ayahuasca Iquitos';
 export const RETREAT_NAME = 'Casa del Jaguar Ayahuasca Ceremonies';
 export const HOTEL_NAME = 'Hotel Casa del Jaguar';
