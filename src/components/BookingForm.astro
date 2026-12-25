@@ -3,6 +3,7 @@ import { getLangFromUrl, translatePath } from '@/i18n/utils';
 import PayPalDeposit from '@/components/PayPalDeposit.astro';
 import { RETREAT_PRICE_USD } from '@/utils/price';
 import { getIquitosToday } from '@/utils/retreat-dates';
+import { RETREAT_PROGRAMS, DEFAULT_PROGRAM_ID, formatUsd } from '@/data/programs';
 
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
@@ -210,8 +211,11 @@ const copy = es ? {
   </div>
 
   <div class="mx-auto mb-8 max-w-2xl rounded-2xl border border-[#d5c8b3] bg-[#fffcf6] p-5 text-center">
-    <p class="font-gotham text-sm text-brand-dark/80">{es ? 'Retiro de 7 días y 6 noches' : '7-day, 6-night retreat'}</p>
-    <p class="mt-1 font-georgia text-3xl font-bold text-brand-dark">{retreatPrice}</p>
+    <p id="selectedProgramLabel" class="font-gotham text-sm text-brand-dark/80">{es ? 'Retiro de 7 días y 6 noches — Inmersión Completa' : '7-day, 6-night retreat — Complete Immersion'}</p>
+    <p id="selectedProgramPrice" class="mt-1 font-georgia text-3xl font-bold text-brand-dark tabular-nums">{retreatPrice}</p>
+    <p id="selectedProgramBalance" class="mt-1 font-gotham text-xs text-brand-dark/75 tabular-nums">
+      {es ? 'Depósito reembolsable: $100 USD · Saldo al llegar: $1,900 USD' : 'Refundable deposit: $100 USD · Balance on arrival: $1,900 USD'}
+    </p>
     <a href={pricingHref} class="mt-2 inline-flex min-h-11 items-center font-gotham text-sm font-bold text-brand-dark underline">{copy.seePricing}</a>
   </div>
 
@@ -236,6 +240,40 @@ const copy = es ? {
     <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
       <input type="text" name="honeypot" id="hp-booking" tabindex="-1" autocomplete="off" />
     </div>
+
+    <div class="form-group mb-6 rounded-xl border border-[#d5c8b3] bg-[#fffcf6] p-4">
+      <label for="program" class="mb-2 block font-gotham text-sm font-semibold text-brand-dark">
+        {es ? 'Programa de retiro *' : 'Retreat program *'}
+      </label>
+      <select
+        id="program"
+        name="program"
+        required
+        class="w-full rounded-lg border border-gray-300 bg-white px-3 py-3 font-gotham text-brand-dark"
+      >
+        {RETREAT_PROGRAMS.map((prog) => (
+          <option
+            value={prog.id}
+            selected={prog.id === DEFAULT_PROGRAM_ID}
+            data-nights={String(prog.nights)}
+            data-price={formatUsd(prog.priceUsd)}
+            data-balance={formatUsd(prog.balanceUsd)}
+            data-duration={es ? prog.es.duration : prog.en.duration}
+            data-name={es ? prog.es.name : prog.en.name}
+          >
+            {es
+              ? `${prog.es.duration} — ${prog.es.name} (${formatUsd(prog.priceUsd)})`
+              : `${prog.en.duration} — ${prog.en.name} (${formatUsd(prog.priceUsd)})`}
+          </option>
+        ))}
+      </select>
+      <p class="mt-2 text-xs text-gray-600 font-gotham">
+        {es
+          ? 'Los tres programas se reservan con el mismo depósito reembolsable de $100 USD por PayPal.'
+          : 'All three programs reserve with the same refundable $100 USD PayPal deposit.'}
+      </p>
+    </div>
+
     <fieldset class="form-group mb-6 rounded-xl border border-[#d5c8b3] bg-[#fffcf6] p-4">
       <legend class="px-1 font-gotham text-sm font-semibold text-brand-dark">{dateLabels.arrival}</legend>
       <div class="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -536,6 +574,11 @@ document.addEventListener('DOMContentLoaded', function() {
         sendError: 'Error al enviar la solicitud',
         date: 'Elige una fecha de llegada válida, a partir de hoy (hora de Iquitos).',
       };
+  const programSelect = form.querySelector<HTMLSelectElement>('#program');
+  const selectedProgramLabel = document.getElementById('selectedProgramLabel');
+  const selectedProgramPrice = document.getElementById('selectedProgramPrice');
+  const selectedProgramBalance = document.getElementById('selectedProgramBalance');
+  const arrivalHint = form.querySelector<HTMLElement>('#arrivalHint');
   const arrival = form.querySelector<HTMLInputElement>('#arrivalDate')!;
   const arrivalDay = form.querySelector<HTMLSelectElement>('#arrivalDay')!;
   const arrivalMonth = form.querySelector<HTMLSelectElement>('#arrivalMonth')!;
@@ -543,6 +586,40 @@ document.addEventListener('DOMContentLoaded', function() {
   const departure = form.querySelector<HTMLElement>('#arrivalDeparture')!;
   const container = form.closest<HTMLElement>('.booking-form-container');
   const dateError = messages.date;
+
+  function selectedNights(): number {
+    const opt = programSelect?.selectedOptions?.[0];
+    const nights = Number(opt?.dataset.nights || '6');
+    return Number.isInteger(nights) && nights >= 1 ? nights : 6;
+  }
+
+  function syncProgram(): void {
+    const opt = programSelect?.selectedOptions?.[0];
+    if (!opt) return;
+    const duration = opt.dataset.duration || '';
+    const name = opt.dataset.name || '';
+    const price = opt.dataset.price || '';
+    const balance = opt.dataset.balance || '';
+    if (selectedProgramLabel) {
+      selectedProgramLabel.textContent = en
+        ? `${duration} retreat — ${name}`
+        : `Retiro de ${duration} — ${name}`;
+    }
+    if (selectedProgramPrice) {
+      selectedProgramPrice.textContent = price;
+    }
+    if (selectedProgramBalance) {
+      selectedProgramBalance.textContent = en
+        ? `Refundable deposit: $100 USD · Balance on arrival: ${balance}`
+        : `Depósito reembolsable: $100 USD · Saldo al llegar: ${balance}`;
+    }
+    if (arrivalHint) {
+      arrivalHint.textContent = en
+        ? `${duration}. Dates and availability are confirmed by our team before booking.`
+        : `${duration}. Nuestro equipo confirma las fechas y la disponibilidad antes de reservar.`;
+    }
+    syncArrival();
+  }
 
   function clearFieldError(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): void {
     const errorElement = field.parentElement?.querySelector('.error-message') as HTMLElement | null;
@@ -587,10 +664,15 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
     clearFieldError(arrival);
-    departure.textContent = `${departure.dataset.departureLabel}: ${formatRetreatDate(getDepartureDate(iso), lang)}`;
+    departure.textContent = `${departure.dataset.departureLabel}: ${formatRetreatDate(getDepartureDate(iso, selectedNights()), lang)}`;
   }
 
-  const requestedArrival = new URLSearchParams(window.location.search).get('arrival');
+  const queryParams = new URLSearchParams(window.location.search);
+  const requestedProgram = queryParams.get('program');
+  if (programSelect && requestedProgram && [...programSelect.options].some((o) => o.value === requestedProgram)) {
+    programSelect.value = requestedProgram;
+  }
+  const requestedArrival = queryParams.get('arrival');
   if (requestedArrival && /^\d{4}-\d{2}-\d{2}$/.test(requestedArrival)) {
     const [year, month, day] = requestedArrival.split('-');
     ensureYear(year);
@@ -598,7 +680,8 @@ document.addEventListener('DOMContentLoaded', function() {
     arrivalMonth.value = month;
     arrivalDay.value = day;
   }
-  syncArrival();
+  syncProgram();
+  programSelect?.addEventListener('change', syncProgram);
   arrivalDay.addEventListener('change', syncArrival);
   arrivalMonth.addEventListener('change', syncArrival);
   arrivalYear.addEventListener('change', syncArrival);

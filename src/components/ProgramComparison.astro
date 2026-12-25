@@ -1,0 +1,126 @@
+---
+import { translatePath } from '@/i18n/utils';
+import { RETREAT_PROGRAMS, formatUsd } from '@/data/programs';
+
+export interface Props {
+  lang: 'es' | 'en';
+  id?: string;
+}
+
+const { lang, id = 'programs' } = Astro.props;
+const es = lang !== 'en';
+const bookingBase = translatePath('/booking', lang);
+const pricingHref = translatePath('/pricing', lang);
+const whatsappHref = es
+  ? 'https://wa.me/51917811803?text=Hola%20Casa%20del%20Jaguar%2C%20quisiera%20ayuda%20para%20elegir%20entre%20los%20retiros%20de%202%2C%205%20o%207%20d%C3%ADas.'
+  : 'https://wa.me/51917811803?text=Hello%20Casa%20del%20Jaguar%2C%20I%20would%20like%20help%20choosing%20between%20your%202-%2C%205-%2C%20and%207-day%20retreats.';
+---
+
+<section id={id} class="bg-brand-cream text-brand-dark py-20 md:py-24 border-y border-[#402A1E]/15">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-10 border-b border-[#402A1E]/15">
+      <div data-reveal class="max-w-2xl">
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.12] text-brand-dark">
+          {es ? 'Tres duraciones, un mismo estándar de cuidado.' : 'Three retreat lengths, one standard of care.'}
+        </h2>
+        <p class="mt-4 text-base sm:text-lg font-gotham leading-relaxed text-[#5C4435]">
+          {es
+            ? 'Todos los programas incluyen habitación privada con aire acondicionado y se reservan con el mismo depósito reembolsable de $100 USD por PayPal. El saldo se paga al llegar a Iquitos.'
+            : 'Every program includes a private air-conditioned room by default and reserves with the same $100 USD refundable PayPal deposit. Pay the remaining balance only after arriving in Iquitos.'}
+        </p>
+      </div>
+      <div data-reveal data-delay="1" class="flex flex-wrap gap-4 text-sm font-gotham">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center border-b border-[#402A1E]/45 pb-0.5 text-brand-dark font-medium hover:border-brand-gold hover:text-[#9a6b12] transition-colors"
+        >
+          {es ? '¿No sabes cuál elegir? Escríbenos' : 'Not sure which fits? Ask on WhatsApp'}
+        </a>
+        <a
+          href={pricingHref}
+          class="inline-flex min-h-11 items-center border-b border-[#402A1E]/45 pb-0.5 text-brand-dark font-medium hover:border-brand-gold hover:text-[#9a6b12] transition-colors"
+        >
+          {es ? 'Ver detalle completo de precios' : 'See full pricing details'}
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#402A1E]/15">
+      {RETREAT_PROGRAMS.map((program, idx) => {
+        const t = es ? program.es : program.en;
+        const isRec = Boolean(program.recommended);
+        return (
+          <article
+            data-reveal
+            data-delay={String(idx + 1)}
+            class={`py-8 lg:py-4 flex flex-col justify-between ${
+              idx === 0 ? 'lg:pr-9' : idx === 1 ? 'lg:px-9' : 'lg:pl-9'
+            }`}
+          >
+            <div>
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-editorial text-2xl sm:text-[1.7rem] text-brand-dark leading-snug">
+                  {t.shortDuration}
+                </h3>
+                {t.badge && (
+                  <span class="px-3 py-1 rounded-full text-xs font-gotham font-semibold bg-brand-dark text-[#F2E8D5]">
+                    {t.badge}
+                  </span>
+                )}
+              </div>
+              <p class="mt-1 text-sm font-gotham font-medium text-[#5C4435]">{t.name}</p>
+
+              <div class="mt-5 pb-5 border-b border-[#402A1E]/15">
+                <p class="font-editorial text-4xl sm:text-[2.75rem] text-brand-dark tabular-nums leading-none">
+                  {formatUsd(program.priceUsd)}
+                </p>
+                <p class="mt-2.5 text-xs sm:text-sm font-gotham text-[#5C4435] tabular-nums">
+                  {es
+                    ? `$${program.depositUsd} USD depósito reembolsable · ${formatUsd(program.balanceUsd)} al llegar`
+                    : `$${program.depositUsd} USD refundable deposit · ${formatUsd(program.balanceUsd)} on arrival`}
+                </p>
+              </div>
+
+              <p class="mt-5 text-sm sm:text-base font-gotham leading-relaxed text-[#5C4435]">
+                {t.summary}
+              </p>
+
+              <ul class="mt-6 space-y-2.5 text-sm font-gotham text-brand-dark">
+                {t.highlights.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 mt-1 shrink-0 text-[#9a6b12]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-[#402A1E]/10">
+              <p class="text-xs font-gotham text-[#5C4435] mb-4">{t.schedule}</p>
+              <a
+                href={`${bookingBase}?program=${program.id}`}
+                class={`inline-flex min-h-12 w-full items-center justify-center rounded-md px-5 py-3 text-sm font-gotham font-semibold transition-colors duration-200 ${
+                  isRec
+                    ? 'bg-brand-dark text-[#F2E8D5] hover:bg-[#2c1c14]'
+                    : 'border border-[#402A1E]/40 text-brand-dark hover:bg-brand-dark hover:text-[#F2E8D5]'
+                }`}
+              >
+                {es ? `Postular al retiro de ${program.days} días` : `Apply for ${program.days}-day retreat`}
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <p class="mt-8 pt-6 border-t border-[#402A1E]/15 text-xs sm:text-sm font-gotham text-[#5C4435]">
+      {es
+        ? 'Descuento de habitación compartida disponible en los tres programas si vienes con tu pareja o un amigo. Si por salud o seguridad la ceremonia no es recomendable para ti, devolvemos el 100% de tu depósito de $100 USD.'
+        : 'Shared-room discount available across all three programs if you travel with a partner or friend. If screening determines ceremony is not safe for you, your $100 USD deposit is refunded in full.'}
+    </p>
+  </div>
+</section>

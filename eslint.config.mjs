@@ -7,7 +7,7 @@ import * as astroParser from 'astro-eslint-parser';
 
 export default [
   {
-    ignores: ['dist/**', '.vercel/**', 'node_modules/**', '.astro/**', 'public/js/**'],
+    ignores: ['dist/**', '.vercel/**', 'node_modules/**', '.astro/**', 'public/js/**', '.agents/**'],
   },
   js.configs.recommended,
   {

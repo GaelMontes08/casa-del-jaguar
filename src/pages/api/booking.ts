@@ -13,6 +13,7 @@ import {
   readEnv,
   verifyTurnstile,
 } from '@/utils/api-guard';
+import { DEFAULT_PROGRAM_ID, isProgramId } from '@/data/programs';
 
 export const prerender = false;
 
@@ -271,11 +272,15 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
+    const rawProgram = String(data.get('program') ?? '').trim();
+    const programId = isProgramId(rawProgram) ? rawProgram : DEFAULT_PROGRAM_ID;
+
     const applicationId = createApplicationId();
     const fullPhone = `${countryCode}${phone}`;
     const emailPayload = {
       locale,
       applicationId,
+      programId,
       firstName,
       lastName,
       email,

@@ -28,10 +28,11 @@ export function isValidArrival(
   );
 }
 
-export function getDepartureDate(arrival: string): string {
+export function getDepartureDate(arrival: string, nights = 6): string {
   const date = parseRetreatDate(arrival);
   if (!date) throw new RangeError('Invalid retreat arrival date');
-  date.setUTCDate(date.getUTCDate() + 6);
+  const safeNights = Number.isInteger(nights) && nights >= 1 && nights <= 30 ? nights : 6;
+  date.setUTCDate(date.getUTCDate() + safeNights);
   return date.toISOString().slice(0, 10);
 }
 

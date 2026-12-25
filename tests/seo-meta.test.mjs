@@ -34,18 +34,18 @@ test('core titles and descriptions fit the SERP and name the retreat', () => {
       assert.doesNotMatch(blob, PROMO, label);
       assert.doesNotMatch(blob, CURE, label);
       assert.doesNotMatch(blob, HOTEL, label);
+      assert.doesNotMatch(blob, /zorrilla/i, `${label} meta should not lead with consulting doctor's name`);
     }
   }
 
-  assert.match(pageMeta.en.home.title, /Casa del Jaguar Ayahuasca Ceremonies/);
-  assert.match(pageMeta.es.home.title, /Casa del Jaguar Ayahuasca Ceremonies/);
-  assert.match(pageMeta.en.home.description, /Doctor-screened/);
-  assert.match(pageMeta.en.home.description, /2:1/);
-  assert.match(pageMeta.en.home.description, /Private rooms/);
+  assert.match(pageMeta.en.home.title, /Casa del Jaguar/);
+  assert.match(pageMeta.es.home.title, /Casa del Jaguar/);
+  assert.match(pageMeta.en.home.description, /emotional weight/i);
+  assert.match(pageMeta.es.home.description, /carga emocional/i);
+  assert.match(pageMeta.en.home.description, /private rooms/i);
   assert.match(pageMeta.en.home.description, /\$2,000/);
-  assert.match(pageMeta.en.home.description, /\$100/);
-  assert.match(pageMeta.en.safety.description, /Jairo Zorrilla/);
-  assert.match(pageMeta.es.safety.description, /Jairo Zorrilla/);
+  assert.match(pageMeta.en.safety.description, /2:1/);
+  assert.match(pageMeta.es.safety.description, /2:1/);
   assert.match(pageMeta.en.pricing.description, /\$2,000/);
   assert.match(pageMeta.es.pricing.description, /\$2,000/);
 });

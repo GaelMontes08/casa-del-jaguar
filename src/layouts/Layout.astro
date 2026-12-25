@@ -38,11 +38,17 @@ const pageTitle = resolveDocumentTitle(title);
 const canonical = canonicalUrl(Astro.url.pathname);
 const alternates = languageAlternates(Astro.url.pathname);
 const businessDescription = lang === 'en'
-  ? 'Casa del Jaguar was founded in 2008 by Dan Reynolds, who led the ceremonies until 2014. Since 2014, Maestro Denis Montes has led them with Shipibo indigenous shamans Sara and Richard. It is a 7-day, 6-night urban retreat in Iquitos (8 minutes from Hospital Regional de Loreto) for up to 8 guests, at $2,000 USD, with Dr. Jairo Zorrilla reviewing every health application and 2:1 sober support staff. Ceremonies are in English and Denis translates.'
-  : 'Dan Reynolds fundó Casa del Jaguar en 2008 y guió las ceremonias hasta 2014. Desde 2014 las guía el Maestro Denis Montes junto con los chamanes shipibo Sara y Richard. Es un retiro urbano de 7 días y 6 noches en Iquitos (a 8 minutos del Hospital Regional de Loreto), para un máximo de 8 personas, a $2,000 USD, con revisión médica previa del Dr. Jairo Zorrilla y personal de apoyo sobrio en proporción 2:1. Las ceremonias son en inglés y Denis traduce.';
+  ? 'Founded in 2008 by Dan Reynolds and led since 2014 by Maestro Denis Montes with Shipibo shamans Sara and Richard, Casa del Jaguar is an intimate 7-day, 6-night ayahuasca retreat in Iquitos, Peru (max 8 guests, private rooms, $2,000 USD) offering a guided alternative path for emotional weight, grief, past trauma, and repeating life patterns, with pre-retreat health screening and 2:1 sober support staff.'
+  : 'Fundada en 2008 por Dan Reynolds y guiada desde 2014 por el Maestro Denis Montes junto con los chamanes shipibo Sara y Richard, Casa del Jaguar es un retiro íntimo de ayahuasca de 7 días y 6 noches en Iquitos, Perú (máximo 8 huéspedes, habitaciones privadas, $2,000 USD) que ofrece un camino alternativo guiado para trabajar carga emocional, duelo, trauma y patrones repetitivos, con revisión de salud previa y personal de apoyo sobrio 2:1.';
 const businessId = `${SITE_ORIGIN}/#casa-del-jaguar`;
 const hotelId = `${HOTEL_ORIGIN}/#hotel`;
 const doctorId = `${SITE_ORIGIN}/safety/#dr-jairo-zorrilla`;
+const pagePath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isSafetyOrBooking =
+  pagePath === '/safety' ||
+  pagePath === '/en/safety' ||
+  pagePath === '/booking' ||
+  pagePath === '/en/booking';
 const postalAddress = {
   '@type': 'PostalAddress',
   streetAddress: STREET_ADDRESS,
@@ -76,22 +82,42 @@ const graph: Record<string, unknown>[] = [
     telephone: '+51917811803',
     email: 'info@casadeljaguariquitos.com',
     description: businessDescription,
-    priceRange: '$2,000 USD',
+    priceRange: '$550 - $2,000 USD',
     foundingDate: '2008',
     currenciesAccepted: 'USD',
     address: postalAddress,
     hasMap: GOOGLE_MAPS_URL,
     sameAs: [GOOGLE_LISTING_URL, GOOGLE_MAPS_URL, RETREATSMAP_PLACE_URL, FACEBOOK_URL, X_URL],
-    knowsAbout: ['Ayahuasca', 'Ayahuasca retreats in Iquitos', 'Hemi-Sync', 'Amazonian plant medicine', 'Ayahuasca medical screening'],
-    makesOffer: {
-      '@type': 'Offer',
-      name: lang === 'en' ? '7-day, 6-night ayahuasca retreat' : 'Retiro de ayahuasca de 7 días y 6 noches',
-      price: '2000',
-      priceCurrency: 'USD',
-      url: `${SITE_ORIGIN}/pricing/`,
-      availability: 'https://schema.org/InStock',
-      eligibleQuantity: { '@type': 'QuantitativeValue', maxValue: 8 },
-    },
+    knowsAbout: ['Ayahuasca', 'Ayahuasca retreats in Iquitos', 'Hemi-Sync', 'Amazonian plant medicine', 'Emotional integration'],
+    makesOffer: [
+      {
+        '@type': 'Offer',
+        name: lang === 'en' ? '2-day, 1-night ayahuasca retreat' : 'Retiro de ayahuasca de 2 días y 1 noche',
+        price: '550',
+        priceCurrency: 'USD',
+        url: `${SITE_ORIGIN}${lang === 'en' ? '/en' : ''}/pricing/`,
+        availability: 'https://schema.org/InStock',
+        eligibleQuantity: { '@type': 'QuantitativeValue', maxValue: 8 },
+      },
+      {
+        '@type': 'Offer',
+        name: lang === 'en' ? '5-day, 4-night ayahuasca retreat' : 'Retiro de ayahuasca de 5 días y 4 noches',
+        price: '1450',
+        priceCurrency: 'USD',
+        url: `${SITE_ORIGIN}${lang === 'en' ? '/en' : ''}/pricing/`,
+        availability: 'https://schema.org/InStock',
+        eligibleQuantity: { '@type': 'QuantitativeValue', maxValue: 8 },
+      },
+      {
+        '@type': 'Offer',
+        name: lang === 'en' ? '7-day, 6-night ayahuasca retreat' : 'Retiro de ayahuasca de 7 días y 6 noches',
+        price: '2000',
+        priceCurrency: 'USD',
+        url: `${SITE_ORIGIN}${lang === 'en' ? '/en' : ''}/pricing/`,
+        availability: 'https://schema.org/InStock',
+        eligibleQuantity: { '@type': 'QuantitativeValue', maxValue: 8 },
+      },
+    ],
     areaServed: 'Iquitos',
     knowsLanguage: ['es', 'en'],
     founder: {
@@ -102,27 +128,13 @@ const graph: Record<string, unknown>[] = [
         ? 'Founded Casa del Jaguar in 2008 and led the ceremonies until 2014. He died in 2021.'
         : 'Fundó Casa del Jaguar en 2008 y guió las ceremonias hasta 2014. Falleció en 2021.',
     },
-    employee: [
-      {
-        '@type': 'Person',
-        name: 'Denis Montes',
-        jobTitle: lang === 'en'
-          ? 'Has led the ceremonies since 2014, together with Shipibo indigenous shamans Sara and Richard. Ceremonies are in English and he translates.'
-          : 'Guía las ceremonias desde 2014, junto con los chamanes shipibo Sara y Richard. Las ceremonias son en inglés y él traduce.',
-      },
-      { '@id': doctorId },
-    ],
-  },
-  {
-    '@type': 'Person',
-    '@id': doctorId,
-    name: 'Dr. Jairo Zorrilla',
-    jobTitle: lang === 'en' ? 'General physician (pre-retreat health screening)' : 'Médico general (revisión médica previa al retiro)',
-    description: lang === 'en'
-      ? 'General doctor in Iquitos who reviews every Casa del Jaguar health application before a retreat place is confirmed.'
-      : 'Médico general en Iquitos que revisa cada solicitud de salud de Casa del Jaguar antes de confirmar la plaza.',
-    workLocation: { '@type': 'Place', name: 'Iquitos, Loreto, Peru' },
-    worksFor: { '@id': businessId },
+    employee: {
+      '@type': 'Person',
+      name: 'Denis Montes',
+      jobTitle: lang === 'en'
+        ? 'Ceremony leader and center director since 2014, working alongside Shipibo indigenous shamans Sara and Richard.'
+        : 'Líder de ceremonias y director del centro desde 2014, junto con los chamanes shipibo Sara y Richard.',
+    },
   },
   {
     '@type': 'Hotel',
@@ -144,6 +156,18 @@ const graph: Record<string, unknown>[] = [
     publisher: { '@id': businessId },
   },
 ];
+if (isSafetyOrBooking) {
+  graph.push({
+    '@type': 'Person',
+    '@id': doctorId,
+    name: 'Dr. Jairo Zorrilla',
+    jobTitle: lang === 'en' ? 'Consulting general physician (intake form review)' : 'Médico general consultor (revisión de ficha de salud)',
+    description: lang === 'en'
+      ? 'General physician in Iquitos who reviews pre-retreat health intake forms for Casa del Jaguar.'
+      : 'Médico general en Iquitos que revisa las fichas de salud previas al retiro en Casa del Jaguar.',
+    workLocation: { '@type': 'Place', name: 'Iquitos, Loreto, Peru' },
+  });
+}
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
 if (!isHome) {
   graph.push({
@@ -178,7 +202,6 @@ if (post) {
     inLanguage: lang,
   });
 }
-const pagePath = Astro.url.pathname.replace(/\/$/, '') || '/';
 if (pagePath === '/about' || pagePath === '/en/about') {
   const danId = `${SITE_ORIGIN}/en/about/#dan-reynolds`;
   const denisId = `${SITE_ORIGIN}/en/about/#denis-montes`;
@@ -187,10 +210,10 @@ if (pagePath === '/about' || pagePath === '/en/about') {
   const org = graph[0];
   org.image = [founderPhoto, denisPhoto];
   org.description = lang === 'en'
-    ? 'Casa del Jaguar is an ayahuasca retreat centre in Iquitos (8 minutes from Hospital Regional de Loreto), founded in 2008 by Dan Reynolds. Denis Montes has led ceremonies since 2014 with Shipibo healers Sara and Richard and has directed the centre since February 2021. Dr. Jairo Zorrilla screens every health application, and sober support staff attend at a 2:1 ratio. 7 days, 6 nights, up to 8 guests, $2,000 USD.'
-    : 'Casa del Jaguar es un centro de retiros de ayahuasca en Iquitos (a 8 minutos del Hospital Regional de Loreto), fundado en 2008 por Dan Reynolds. Denis Montes guía ceremonias desde 2014 junto a los chamanes shipibo Sara y Richard y dirige el centro desde febrero de 2021. El Dr. Jairo Zorrilla revisa cada solicitud de salud y hay personal sobrio en proporción 2:1. 7 días y 6 noches, máximo 8 huéspedes, $2,000 USD.';
+    ? 'Casa del Jaguar is an ayahuasca retreat centre in Iquitos (8 minutes from Hospital Regional de Loreto), founded in 2008 by Dan Reynolds. Denis Montes has led ceremonies since 2014 with Shipibo healers Sara and Richard and has directed the centre since February 2021. 7 days, 6 nights, up to 8 guests, private rooms, 2:1 sober support staff, $2,000 USD.'
+    : 'Casa del Jaguar es un centro de retiros de ayahuasca en Iquitos (a 8 minutos del Hospital Regional de Loreto), fundado en 2008 por Dan Reynolds. Denis Montes guía ceremonias desde 2014 junto a los chamanes shipibo Sara y Richard y dirige el centro desde febrero de 2021. 7 días y 6 noches, máximo 8 huéspedes, habitaciones privadas, personal sobrio 2:1, $2,000 USD.';
   org.founder = { '@id': danId };
-  org.employee = [{ '@id': denisId }, { '@id': doctorId }];
+  org.employee = [{ '@id': denisId }];
   graph.push(
     {
       '@type': 'Person',

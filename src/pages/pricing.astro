@@ -5,13 +5,14 @@ import { useTranslations } from '@/i18n/utils';
 import GoogleReviews from '@/components/GoogleReviews.astro';
 import { reviewsFor } from '@/data/reviews';
 import Services from '@/components/Services.astro';
+import ProgramComparison from '@/components/ProgramComparison.astro';
 import ValueOffer from '@/components/ValueOffer.astro';
 import LocationClarity from '@/components/LocationClarity.astro';
 
 const t = useTranslations('es');
 
 const seo = pageMeta.es.pricing;
-const pageKeywords = "precios Casa del Jaguar, retiro ayahuasca costo, medicina ancestral precio, retiro 7 días Iquitos, reservar retiro espiritual";
+const pageKeywords = "precios Casa del Jaguar, retiro ayahuasca costo, retiro 2 días Iquitos, retiro 5 días Iquitos, retiro 7 días Iquitos, reservar retiro espiritual";
 
 export const prerender = true;
 ---
@@ -33,28 +34,29 @@ export const prerender = true;
     </div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-4 md:px-8 text-center">
-      <h1 class="scroll-animate text-4xl md:text-6xl font-bold text-white font-georgia mb-8 leading-tight">
-        Retiro de 7 días y 6 noches<br>
-        <span class="text-brand-primary">$2,000 USD</span>
+      <h1 class="hero-stagger-1 text-4xl md:text-6xl font-bold text-white font-georgia mb-6 leading-tight">
+        Retiros de 2, 5 y 7 días<br>
+        <span class="text-brand-gold">Desde $550 hasta $2,000 USD</span>
       </h1>
       
-      <p class="scroll-animate text-xl md:text-[19px] text-white mb-12 max-w-4xl mx-auto font-gotham leading-relaxed">
-        Habitación privada por defecto. Grupo de máximo 8 personas. Las ceremonias las guían chamanes indígenas junto con Denis Montes, en inglés. Denis dirige el programa y traduce.
+      <p class="hero-stagger-2 text-lg md:text-[19px] text-white mb-6 max-w-3xl mx-auto font-gotham leading-relaxed">
+        Habitación privada con aire acondicionado por defecto en los tres programas. Máximo 8 personas por retiro. Todos se reservan con el mismo depósito reembolsable de $100 USD por PayPal.
       </p>
     </div>
   </section>
 
+  <ProgramComparison lang="es" />
 
-  <section class="py-20 bg-white scroll-animate">
+  <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 md:px-8">
       <div class="grid lg:grid-cols-2 gap-16 items-start">
         <div class="space-y-8">
-          <div class="scroll-animate">
+          <div data-reveal>
             <h2 class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia mb-6">
               Tu Viaje de Transformación Incluye
             </h2>
             <p class="text-lg text-brand-dark font-gotham leading-relaxed mb-8">
-              Siete días y seis noches en la ciudad de Iquitos. Cuatro ceremonias, habitación privada por defecto y dos salidas a la Amazonía. La habitación solo se comparte si vienes con un amigo, una amiga o tu pareja.
+              Ya sea que elijas 2 días y 1 noche ($550 USD), 5 días y 4 noches ($1,450 USD) o nuestro retiro principal de 7 días y 6 noches ($2,000 USD), te hospedas en habitación privada por defecto dentro de nuestro santuario urbano en Iquitos. La habitación solo se comparte si vienes con un amigo, una amiga o tu pareja.
             </p>
           </div>
 

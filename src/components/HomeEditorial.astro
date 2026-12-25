@@ -1,0 +1,581 @@
+---
+import { translatePath } from '@/i18n/utils';
+import Services from '@/components/Services.astro';
+import ProgramComparison from '@/components/ProgramComparison.astro';
+import GoogleReviews from '@/components/GoogleReviews.astro';
+import { reviewsFor } from '@/data/reviews';
+
+export interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const es = lang !== 'en';
+
+const bookingHref = translatePath('/booking', lang);
+const aboutHref = translatePath('/about', lang);
+const resortHref = translatePath('/resort', lang);
+const excursionsHref = translatePath('/excursions', lang);
+const wayHref = translatePath('/casa-del-jaguar-way', lang);
+const safetyHref = translatePath('/safety', lang);
+const firstTimeHref = es ? '/guia-primera-vez/' : '/en/first-time-guide/';
+const womenSafetyHref = es ? '/seguridad-mujeres/' : '/en/women-safety/';
+const compareHref = es ? '/iquitos-vs-valle-sagrado/' : '/en/iquitos-vs-sacred-valley/';
+const whatsappHref = es
+  ? 'https://wa.me/51917811803?text=Hola%20Casa%20del%20Jaguar%2C%20quisiera%20conversar%20sobre%20los%20retiros%20de%20ayahuasca.'
+  : 'https://wa.me/51917811803?text=Hello%20Casa%20del%20Jaguar%2C%20I%20would%20like%20to%20talk%20about%20your%20ayahuasca%20retreats.';
+
+const problems = es
+  ? [
+      {
+        title: 'Una carga emocional que no se va',
+        body: 'El cansancio silencioso de sostener dolor, rabia o pesadez por dentro mientras la vida diaria sigue funcionando por fuera.',
+      },
+      {
+        title: 'Duelo y pérdidas sin cerrar',
+        body: 'Llevar el vacío de haber perdido a alguien querido, una etapa o una versión de ti mismo sin haber tenido un espacio protegido para despedirlo.',
+      },
+      {
+        title: 'Huellas del trauma pasado',
+        body: 'Sentir que tu sistema nervioso, tus límites y tus decisiones cotidianas siguen marcados por experiencias que ocurrieron hace años.',
+      },
+      {
+        title: 'Patrones de vida que se repiten',
+        body: 'Ver volver las mismas relaciones, el autosabotaje o los mismos ciclos emocionales aunque conscientemente quieras vivir algo distinto.',
+      },
+    ]
+  : [
+      {
+        title: 'Emotional weight that won’t lift',
+        body: 'The quiet exhaustion of carrying old pain, anger, or heaviness inside while keeping everyday life moving on the outside.',
+      },
+      {
+        title: 'Unresolved grief and loss',
+        body: 'Holding the ache of losing someone you loved, a life chapter, or a version of yourself you never had protected space to honor and release.',
+      },
+      {
+        title: 'Echoes of past trauma',
+        body: 'Feeling your nervous system, boundaries, and daily choices still shaped by experiences that happened years ago.',
+      },
+      {
+        title: 'Repeating life patterns',
+        body: 'Watching the same relationships, self-sabotage, or emotional loops return even when you consciously want a different life.',
+      },
+    ];
+
+const methodChapters = es
+  ? [
+      {
+        title: 'Ceremonias shipibo tradicionales',
+        body: 'Guiadas por los maestros shipibo Sara y Richard junto al Maestro Denis Montes, con acompañamiento sobrio 2:1 toda la noche y traducción cuando se necesita.',
+        img: '/img/centro-pileta.webp',
+        alt: 'Patio del santuario Casa del Jaguar al atardecer antes de la ceremonia',
+        caption: 'Calma al atardecer en el patio del santuario antes de iniciar la ceremonia.',
+      },
+      {
+        title: 'Hemi-Sync, yoga e integración guiada',
+        body: 'Entre noches de ceremonia, asienta lo vivido con sesiones de Hemi-Sync, yoga restaurativo, masaje terapéutico, baño floral y conversaciones uno a uno sin apuro.',
+        img: '/img/yoga-session-1.webp',
+        alt: 'Sesión de yoga restaurativo e integración en Casa del Jaguar',
+        caption: 'Yoga restaurativo, Hemi-Sync y conversaciones de integración entre ceremonias.',
+      },
+      {
+        title: 'Santuario urbano y salidas al Amazonas',
+        body: 'Descansa en tu propia habitación privada con aire acondicionado dentro de Iquitos—sin viajes agotadores de 4 horas en bote—y disfruta excursiones guiadas por el río en los días de descanso.',
+        img: '/img/excursiones.webp',
+        alt: 'Excursión guiada por el río Amazonas durante los días de integración',
+        caption: 'Salidas guiadas por el Amazonas en días de descanso, durmiendo en comodidad privada.',
+      },
+    ]
+  : [
+      {
+        title: 'Traditional Shipibo ceremonies',
+        body: 'Led by indigenous Shipibo healers Sara and Richard alongside Maestro Denis Montes, with live English translation and 2:1 sober support throughout the night.',
+        img: '/img/centro-pileta.webp',
+        alt: 'Evening calm in the Casa del Jaguar courtyard before ceremony',
+        caption: 'Evening calm in the sanctuary courtyard before ceremony begins.',
+      },
+      {
+        title: 'Hemi-Sync, yoga & structured integration',
+        body: 'Between ceremony nights, settle what surfaced through Hemi-Sync audio sessions, gentle yoga, therapeutic massage, floral bath, and unhurried 1-on-1 conversations.',
+        img: '/img/yoga-session-1.webp',
+        alt: 'Restorative yoga and integration session at Casa del Jaguar',
+        caption: 'Restorative yoga, Hemi-Sync, and integration conversations between ceremonies.',
+      },
+      {
+        title: 'Urban sanctuary & Amazon excursions',
+        body: 'Sleep in your own private air-conditioned room inside Iquitos—no exhausting 4-hour jungle boat rides—while still experiencing guided river excursions on rest days.',
+        img: '/img/excursiones.webp',
+        alt: 'Guided Amazon river excursion on retreat rest days',
+        caption: 'Guided Amazon river excursions on rest days while sleeping in private Iquitos comfort.',
+      },
+    ];
+
+const sanctuaryPhotos = es
+  ? [
+      { src: '/img/habitacion-casa-del-jaguar1.webp', alt: 'Habitación privada con aire acondicionado en Casa del Jaguar', label: 'Habitación privada con A/C' },
+      { src: '/img/centro-pileta.webp', alt: 'Patio y piscina tranquila de Casa del Jaguar', label: 'Patio y piscina' },
+      { src: '/img/bano-floral.webp', alt: 'Baño de florecimiento tradicional amazónico', label: 'Baño de florecimiento' },
+      { src: '/img/centro-sala.webp', alt: 'Sala de descanso e integración en Casa del Jaguar', label: 'Sala de integración' },
+    ]
+  : [
+      { src: '/img/habitacion-casa-del-jaguar1.webp', alt: 'Private air-conditioned room at Casa del Jaguar', label: 'Private A/C room' },
+      { src: '/img/centro-pileta.webp', alt: 'Quiet courtyard and pool at Casa del Jaguar', label: 'Courtyard & pool' },
+      { src: '/img/bano-floral.webp', alt: 'Traditional Amazonian flower bath', label: 'Traditional flower bath' },
+      { src: '/img/centro-sala.webp', alt: 'Integration lounge at Casa del Jaguar', label: 'Integration lounge' },
+    ];
+---
+
+<!-- SECTION 2: ASYMMETRIC 40/60 PROBLEM SPREAD (Warm Cream) -->
+<section class="bg-brand-cream text-brand-dark py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div data-reveal class="lg:col-span-5 lg:sticky lg:top-24">
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.12] text-brand-dark">
+          {es ? 'Cuando las respuestas de siempre ya no alcanzan.' : 'When conventional answers only scratch the surface.'}
+        </h2>
+        <p class="mt-6 text-base sm:text-lg font-gotham leading-relaxed text-[#5C4435] max-w-md">
+          {es
+            ? 'Muchas personas llegan después de años intentando pensar, trabajar o hablar alrededor de lo que duele—buscando un espacio serio y tradicional para mirar la raíz de frente.'
+            : 'Many guests arrive after years of trying to out-think, out-work, or talk around what hurts—looking for a grounded, traditional space to meet the root directly.'}
+        </p>
+        <p class="mt-8 pt-6 border-t border-[#402A1E]/15 text-sm sm:text-base leading-relaxed text-[#5C4435] max-w-md italic font-editorial">
+          {es
+            ? 'La ayahuasca no es un atajo ni una cura clínica: es un espejo y un proceso guiado de trabajo interior. En el contenedor adecuado, unos días sin prisa pueden abrir una claridad a la que años de distracción nunca llegaron.'
+            : 'Ayahuasca is neither a shortcut nor a clinical cure—it is a mirror and a guided inner-work process. In the right container, focused days without distraction can open clarity that years of surface solutions never reached.'}
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 border-t border-[#402A1E]/20">
+        {problems.map((item, idx) => (
+          <article data-reveal data-delay={String(idx + 1)} class="py-8 border-b border-[#402A1E]/20">
+            <h3 class="font-editorial text-2xl text-brand-dark">{item.title}</h3>
+            <p class="mt-2.5 text-base font-gotham leading-relaxed text-[#5C4435] max-w-xl">
+              {item.body}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: FULL-BLEED DEEP ESPRESSO INTERACTIVE METHOD BAND -->
+<section
+  class="bg-[#1A110B] text-[#F2E8D5] py-20 md:py-28"
+  data-method-stage
+  data-chapters={JSON.stringify(methodChapters)}
+>
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div data-reveal class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <div class="max-w-2xl">
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.12] text-[#F2E8D5]">
+          {es ? 'Trabajo interior con los pies en la tierra.' : 'Grounded inner work, held with real structure.'}
+        </h2>
+        <p class="mt-5 text-base sm:text-lg font-gotham leading-relaxed text-[#D5C5AE]">
+          {es
+            ? 'Cada retiro sigue un ritmo cuidado: noches ceremoniales profundas equilibradas con integración diurna y descanso real en privado.'
+            : 'Every retreat follows a deliberate rhythm—deep ceremonial nights balanced by gentle daytime integration and true private rest.'}
+        </p>
+      </div>
+      <a
+        href={wayHref}
+        class="inline-flex min-h-11 items-center text-sm font-gotham text-brand-gold border-b border-brand-gold/55 pb-0.5 hover:border-brand-gold transition-colors self-start lg:self-end"
+      >
+        {es ? 'Explorar el método Casa del Jaguar' : 'Explore the Casa del Jaguar method'}
+      </a>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div data-reveal class="lg:col-span-5" role="tablist" aria-label={es ? 'Pilares del retiro' : 'Retreat pillars'}>
+        {methodChapters.map((chapter, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-method-tab={String(idx)}
+            class={`w-full text-left py-6 border-t transition-all duration-200 cursor-pointer ${
+              idx === methodChapters.length - 1 ? 'border-b border-b-[#F2E8D5]/15' : ''
+            } ${idx === 0 ? 'border-t-brand-gold opacity-100' : 'border-t-[#F2E8D5]/20 opacity-70 hover:opacity-95'}`}
+          >
+            <span class="block font-editorial text-2xl text-[#F2E8D5]">{chapter.title}</span>
+            <span class="mt-2 block text-sm sm:text-base font-gotham leading-relaxed text-[#D5C5AE]">
+              {chapter.body}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div data-reveal data-delay="1" class="lg:col-span-7">
+        <figure class="relative overflow-hidden rounded-xl bg-[#251810] aspect-[16/11]">
+          <img
+            data-method-img
+            src={methodChapters[0].img}
+            alt={methodChapters[0].alt}
+            width="960"
+            height="660"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover transition-opacity duration-300"
+          />
+        </figure>
+        <p class="mt-4 flex items-center justify-between gap-4 text-sm font-gotham text-[#D5C5AE]">
+          <span data-method-caption>{methodChapters[0].caption}</span>
+          <span class="text-brand-gold shrink-0">Iquitos, Perú</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: MAGAZINE LINEAGE & SANCTUARY SPREAD (Warm Linen) -->
+<section
+  class="bg-[#FAF6EE] text-brand-dark py-20 md:py-28"
+  data-sanctuary-stage
+  data-photos={JSON.stringify(sanctuaryPhotos)}
+>
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <!-- Maestro Denis Montes Portrait + Pull Quote -->
+      <div data-reveal class="lg:col-span-5">
+        <figure class="overflow-hidden rounded-xl bg-[#E9DEC8] aspect-[4/5] max-w-md">
+          <img
+            src="/img/maestro-chaman-denis-montes.webp"
+            alt={es ? 'Maestro Denis Montes en Casa del Jaguar, Iquitos' : 'Maestro Denis Montes at Casa del Jaguar in Iquitos'}
+            width="800"
+            height="618"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover object-top"
+          />
+        </figure>
+        <blockquote class="mt-8 font-editorial text-2xl sm:text-[1.65rem] leading-[1.3] text-brand-dark">
+          {es
+            ? '“Vine a esta medicina buscando alivio. Hoy acompaño a otras personas con el mismo cuidado con el que a mí me acompañaron.”'
+            : '“I came to this medicine looking for relief. Today I hold space for others with the same care that was given to me.”'}
+        </blockquote>
+        <p class="mt-5 text-sm sm:text-base font-gotham leading-relaxed text-[#5C4435]">
+          {es ? (
+            <>
+              Nacido en Iquitos e ingeniero químico de formación, el <strong class="text-brand-dark">Maestro Denis Montes</strong> se formó con el fundador Dan Reynolds (desde 2008) y guía ceremonias desde 2014 junto a los maestros shipibo <strong class="text-brand-dark">Sara y Richard</strong> y nuestro equipo local.
+            </>
+          ) : (
+            <>
+              Born in Iquitos and trained as a chemical engineer before dedicating his life to plant medicine, <strong class="text-brand-dark">Maestro Denis Montes</strong> studied under founder Dan Reynolds (est. 2008) and has led ceremonies since 2014 alongside Shipibo healers <strong class="text-brand-dark">Sara and Richard</strong> and our dedicated local team.
+            </>
+          )}
+        </p>
+        <div class="mt-6">
+          <a
+            href={aboutHref}
+            class="inline-flex min-h-11 items-center text-sm font-gotham font-semibold text-brand-dark border-b border-[#402A1E]/45 pb-0.5 hover:border-brand-gold hover:text-[#9a6b12] transition-colors"
+          >
+            {es ? 'Conoce nuestra historia y equipo' : 'Meet our guides and story'}
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Urban Sanctuary Showcase -->
+      <div data-reveal data-delay="1" class="lg:col-span-7 lg:pt-6">
+        <h2 class="font-editorial text-3xl sm:text-4xl leading-[1.14] text-brand-dark">
+          {es ? 'Comodidad privada sin perder la autenticidad.' : 'Private comfort without giving up authenticity.'}
+        </h2>
+        <p class="mt-4 text-base font-gotham leading-relaxed text-[#5C4435] max-w-xl">
+          {es
+            ? 'Ubicados en Calle Jaén 454, a minutos del aeropuerto de Iquitos (IQT) y a ocho minutos del Hospital Regional de Loreto. Descansar bien entre ceremonias es tan importante como la noche misma.'
+            : 'Located at Calle Jaén 454, minutes from Iquitos airport (IQT) and eight minutes from Hospital Regional de Loreto. Calm rest between ceremony nights matters as much as the ceremony itself.'}
+        </p>
+
+        <div class="mt-8 overflow-hidden rounded-xl bg-[#E9DEC8] aspect-[16/10]">
+          <img
+            data-sanctuary-main
+            src={sanctuaryPhotos[0].src}
+            alt={sanctuaryPhotos[0].alt}
+            width="960"
+            height="600"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover transition-opacity duration-300"
+          />
+        </div>
+
+        <div class="mt-4 grid grid-cols-4 gap-3" role="group" aria-label={es ? 'Galería del santuario' : 'Sanctuary gallery'}>
+          {sanctuaryPhotos.map((photo, idx) => (
+            <button
+              type="button"
+              data-sanctuary-thumb={String(idx)}
+              aria-label={photo.label}
+              class={`overflow-hidden rounded-lg aspect-[4/3] transition-all duration-200 cursor-pointer ${
+                idx === 0 ? 'ring-2 ring-brand-dark opacity-100' : 'opacity-70 hover:opacity-100'
+              }`}
+            >
+              <img src={photo.src} alt={photo.alt} width="240" height="180" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+            </button>
+          ))}
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-[#402A1E]/15 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 font-gotham">
+          <div>
+            <h3 class="font-semibold text-brand-dark text-sm">
+              {es ? 'Habitaciones privadas con A/C por defecto' : 'Private A/C rooms by default'}
+            </h3>
+            <p class="mt-1 text-sm text-[#5C4435]">
+              {es
+                ? 'Baño privado, ducha caliente, aire acondicionado y WiFi Starlink para recuperarte de verdad.'
+                : 'Private bathroom, hot shower, air conditioning, and Starlink WiFi for genuine recovery.'}
+            </p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-brand-dark text-sm">
+              {es ? 'A ocho minutos de atención hospitalaria' : 'Eight minutes from hospital care'}
+            </h3>
+            <p class="mt-1 text-sm text-[#5C4435]">
+              {es
+                ? 'Tranquilidad real para quienes vienen por primera vez o viajan solos: acceso urbano sin perder el silencio.'
+                : 'Reassurance for first-timers and solo travelers—urban access without sacrificing silence.'}
+            </p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-brand-dark text-sm">
+              {es ? 'A minutos del Aeropuerto de Iquitos (IQT)' : 'Minutes from Iquitos Airport (IQT)'}
+            </h3>
+            <p class="mt-1 text-sm text-[#5C4435]">
+              {es
+                ? 'Traslado desde el aeropuerto incluido directo al santuario para llegar descansado.'
+                : 'Included airport transfer straight to the sanctuary—arrive rested, never exhausted.'}
+            </p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-brand-dark text-sm">
+              {es ? 'Cocina orgánica alineada a la dieta' : 'Organic dieta-aligned kitchen'}
+            </h3>
+            <p class="mt-1 text-sm text-[#5C4435]">
+              {es
+                ? 'Comida amazónica fresca preparada para la ceremonia, adaptada a dietas vegetarianas o especiales.'
+                : 'Fresh Amazonian cuisine tailored to ceremonial preparation, vegetarian & dietary needs.'}
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-7 flex flex-wrap gap-6 text-sm font-gotham">
+          <a href={resortHref} class="inline-flex min-h-11 items-center font-semibold text-brand-dark border-b border-[#402A1E]/45 pb-0.5 hover:border-brand-gold hover:text-[#9a6b12] transition-colors">
+            {es ? 'Recorrer el santuario y habitaciones' : 'Tour the sanctuary & rooms'}
+          </a>
+          <a href={excursionsHref} class="inline-flex min-h-11 items-center font-semibold text-brand-dark border-b border-[#402A1E]/45 pb-0.5 hover:border-brand-gold hover:text-[#9a6b12] transition-colors">
+            {es ? 'Ver excursiones amazónicas' : 'See Amazon excursions'}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: PRESERVED & UPGRADED 8-ICON SERVICES SECTION (Interactive 3-Program Switcher) -->
+<Services showCta={true} />
+
+<!-- SECTION 6: ARCHITECTURAL 3-PROGRAM INVESTMENT LEDGER -->
+<ProgramComparison lang={lang} />
+
+<!-- SECTION 7: PRESERVED 4-COLUMN GOOGLE REVIEWS SECTION -->
+<section class="py-20 bg-white">
+  <div class="max-w-[1500px] mx-auto px-4 md:px-8">
+    <GoogleReviews
+      title={es ? 'Reseñas de Google' : 'Google Reviews'}
+      note={es
+        ? 'Experiencias verificadas compartidas por nuestros huéspedes en Google, en su idioma original y con traducción.'
+        : 'Verified guest reviews shared on Google, shown in each guest’s original language with translation.'}
+      reviews={reviewsFor(lang)}
+      autoplay={true}
+      autoplayDelay={7000}
+    />
+  </div>
+</section>
+
+<!-- SECTION 8: SEQUENTIAL 3-STEP BOOKING PATH + DIGNIFIED SAFETY + FINAL CONVERSION -->
+<section class="bg-[#251810] text-[#F2E8D5] py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div data-reveal class="max-w-2xl">
+      <h2 class="font-editorial text-3xl sm:text-4xl text-[#F2E8D5]">
+        {es ? 'Cómo funciona la reserva de tu retiro' : 'How reserving your retreat works'}
+      </h2>
+      <p class="mt-3 text-base font-gotham text-[#D5C5AE]">
+        {es
+          ? 'Sencillo, personal y revisado por tu seguridad antes de comprar tus boletos.'
+          : 'Simple, personal, and screened for your safety before you ever book a flight.'}
+      </p>
+    </div>
+
+    <ol class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-[#F2E8D5]/15 pt-10">
+      <li data-reveal data-delay="1">
+        <span class="font-editorial text-3xl text-brand-gold tabular-nums">1</span>
+        <h3 class="mt-3 font-editorial text-xl text-[#F2E8D5]">
+          {es ? 'Conversa primero o postula con confidencialidad' : 'Talk first or apply confidentially'}
+        </h3>
+        <p class="mt-2.5 text-sm sm:text-base font-gotham leading-relaxed text-[#D5C5AE]">
+          {es
+            ? 'Escríbenos por WhatsApp con cualquier duda honesta o completa tu solicitud confidencial de salud eligiendo el programa de 2, 5 o 7 días.'
+            : 'Message us on WhatsApp with any honest question, or complete your confidential 3-minute health application choosing the 2-, 5-, or 7-day program.'}
+        </p>
+      </li>
+      <li data-reveal data-delay="2">
+        <span class="font-editorial text-3xl text-brand-gold tabular-nums">2</span>
+        <h3 class="mt-3 font-editorial text-xl text-[#F2E8D5]">
+          {es ? 'Revisión de salud y depósito reembolsable de $100' : 'Health review & $100 refundable deposit'}
+        </h3>
+        <p class="mt-2.5 text-sm sm:text-base font-gotham leading-relaxed text-[#D5C5AE]">
+          {es
+            ? 'Cada solicitud se revisa por medicamentos y seguridad antes de confirmar fechas. Si no es seguro participar, devolvemos el 100% de tu depósito de $100 USD.'
+            : 'Every application is screened for medications and physical safety before dates are confirmed. If ceremony isn’t safe for you, your $100 USD deposit is refunded in full.'}
+        </p>
+      </li>
+      <li data-reveal data-delay="3">
+        <span class="font-editorial text-3xl text-brand-gold tabular-nums">3</span>
+        <h3 class="mt-3 font-editorial text-xl text-[#F2E8D5]">
+          {es ? 'Prepárate y llega a Iquitos' : 'Prepare & arrive in Iquitos'}
+        </h3>
+        <p class="mt-2.5 text-sm sm:text-base font-gotham leading-relaxed text-[#D5C5AE]">
+          {es
+            ? 'Recibe nuestra guía de preparación de 14 días, vuela a IQT con recojo incluido y abona el saldo restante al llegar al santuario.'
+            : 'Receive our 14-day preparation guide, fly into IQT for included airport pickup, and settle the remaining balance upon arrival.'}
+        </p>
+      </li>
+    </ol>
+
+    <div data-reveal class="mt-14 p-6 sm:p-8 rounded-xl border border-[#F2E8D5]/15 bg-[#1A110B]/60">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-9">
+          <h3 class="font-editorial text-xl text-[#F2E8D5]">
+            {es ? 'Nuestro límite responsable de seguridad' : 'Our responsible safety boundary'}
+          </h3>
+          <p class="mt-2 text-sm font-gotham leading-relaxed text-[#D5C5AE]">
+            {es
+              ? 'Casa del Jaguar es un retiro ceremonial de trabajo personal y espiritual, no un tratamiento médico clínico. Ciertos medicamentos (en especial antidepresivos ISRS e IMAO) y condiciones cardíacas o psiquiátricas requieren evaluación estricta previa. Los protocolos completos y la revisión médica consultiva se detallan en nuestra página de Seguridad.'
+              : 'Casa del Jaguar is a ceremonial retreat for personal and spiritual work—not clinical medical treatment. Certain prescription medications (especially SSRIs and MAOIs) and heart or psychiatric conditions require strict screening before participation. Full protocols and consulting physician review details are available on our Safety page.'}
+          </p>
+        </div>
+        <div class="lg:col-span-3 flex lg:justify-end">
+          <a
+            href={safetyHref}
+            class="inline-flex min-h-11 items-center text-sm font-gotham text-brand-gold border-b border-brand-gold/60 pb-0.5 hover:border-brand-gold transition-colors"
+          >
+            {es ? 'Leer protocolo de seguridad' : 'Read full safety protocol'}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div data-reveal class="mt-16 pt-16 border-t border-[#F2E8D5]/15 text-center max-w-2xl mx-auto">
+      <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.14] text-[#F2E8D5]">
+        {es ? '¿Listo para explorar si este camino es para ti?' : 'Ready to explore whether this path is right for you?'}
+      </h2>
+      <p class="mt-4 text-base font-gotham text-[#D5C5AE]">
+        {es
+          ? 'Los grupos se limitan a ocho personas para cuidar a cada participante sin apuro. Inicia tu postulación confidencial o conversa con nuestro equipo sin compromiso.'
+          : 'Groups are limited to eight guests so every person receives unhurried personal care. Start your confidential application or talk directly with our team—zero pressure.'}
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href={bookingHref}
+          class="inline-flex min-h-12 items-center justify-center rounded-md bg-brand-gold px-7 py-3.5 text-sm sm:text-base font-semibold font-gotham text-[#1A110B] hover:bg-[#f7bb47] transition-colors"
+        >
+          {es ? 'Iniciar postulación confidencial' : 'Start confidential application'}
+        </a>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-12 items-center justify-center rounded-md border border-[#F2E8D5]/35 px-6 py-3.5 text-sm sm:text-base font-medium font-gotham text-[#F2E8D5] hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Conversar por WhatsApp' : 'Chat on WhatsApp'}
+        </a>
+      </div>
+
+      <nav aria-label={es ? 'Guías útiles' : 'Helpful guides'} class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-gotham text-[#D5C5AE]">
+        <a href={firstTimeHref} class="hover:text-brand-gold underline-offset-4 hover:underline transition-colors">
+          {es ? 'Guía para tu primera vez' : 'First-timer’s guide'}
+        </a>
+        <a href={womenSafetyHref} class="hover:text-brand-gold underline-offset-4 hover:underline transition-colors">
+          {es ? 'Seguridad para mujeres y viajeros solos' : 'Women & solo traveler safety'}
+        </a>
+        <a href={compareHref} class="hover:text-brand-gold underline-offset-4 hover:underline transition-colors">
+          {es ? 'Iquitos vs. Valle Sagrado' : 'Iquitos vs. Sacred Valley'}
+        </a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    // Interactive 3-chapter Method switcher
+    document.querySelectorAll('[data-method-stage]').forEach(function (section) {
+      if (section.getAttribute('data-bound') === 'true') return;
+      section.setAttribute('data-bound', 'true');
+      var chapters = JSON.parse(section.getAttribute('data-chapters') || '[]');
+      var img = section.querySelector('[data-method-img]');
+      var caption = section.querySelector('[data-method-caption]');
+      var tabs = section.querySelectorAll('[data-method-tab]');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var idx = Number(tab.getAttribute('data-method-tab'));
+          var item = chapters[idx];
+          if (!item) return;
+
+          tabs.forEach(function (btn, bIdx) {
+            var active = bIdx === idx;
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            btn.classList.toggle('border-t-brand-gold', active);
+            btn.classList.toggle('opacity-100', active);
+            btn.classList.toggle('border-t-[#F2E8D5]/20', !active);
+            btn.classList.toggle('opacity-70', !active);
+          });
+
+          if (img) {
+            img.style.opacity = '0.35';
+            window.setTimeout(function () {
+              img.setAttribute('src', item.img);
+              img.setAttribute('alt', item.alt);
+              if (caption) caption.textContent = item.caption;
+              img.style.opacity = '1';
+            }, 130);
+          }
+        });
+      });
+    });
+
+    // Interactive Sanctuary gallery switcher
+    document.querySelectorAll('[data-sanctuary-stage]').forEach(function (section) {
+      if (section.getAttribute('data-bound') === 'true') return;
+      section.setAttribute('data-bound', 'true');
+      var photos = JSON.parse(section.getAttribute('data-photos') || '[]');
+      var mainImg = section.querySelector('[data-sanctuary-main]');
+      var thumbs = section.querySelectorAll('[data-sanctuary-thumb]');
+
+      thumbs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = Number(btn.getAttribute('data-sanctuary-thumb'));
+          var item = photos[idx];
+          if (!item) return;
+
+          thumbs.forEach(function (t, tIdx) {
+            var active = tIdx === idx;
+            t.classList.toggle('ring-2', active);
+            t.classList.toggle('ring-brand-dark', active);
+            t.classList.toggle('opacity-100', active);
+            t.classList.toggle('opacity-70', !active);
+          });
+
+          if (mainImg) {
+            mainImg.style.opacity = '0.35';
+            window.setTimeout(function () {
+              mainImg.setAttribute('src', item.src);
+              mainImg.setAttribute('alt', item.alt);
+              mainImg.style.opacity = '1';
+            }, 130);
+          }
+        });
+      });
+    });
+  })();
+</script>

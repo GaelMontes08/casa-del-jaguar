@@ -1,9 +1,11 @@
 import { escapeHtml } from './html.ts';
 import { formatRetreatDate, getDepartureDate } from './retreat-dates.ts';
+import { DEFAULT_PROGRAM_ID, formatUsd, getProgramById, type ProgramId } from '../data/programs.ts';
 
 export interface BookingEmailData {
   locale: 'es' | 'en';
   applicationId: string;
+  programId?: ProgramId;
   firstName: string;
   lastName: string;
   email: string;
@@ -28,6 +30,8 @@ export function buildBookingNotificationEmail(data: BookingEmailData): {
   subject: string;
   html: string;
 } {
+  const program = getProgramById(data.programId ?? DEFAULT_PROGRAM_ID);
+  const programPrice = formatUsd(program.priceUsd);
   const safeFirstName = escapeHtml(data.firstName);
   const safeLastName = escapeHtml(data.lastName);
   const safeEmail = escapeHtml(data.email);
@@ -40,12 +44,13 @@ export function buildBookingNotificationEmail(data: BookingEmailData): {
     ? `<div style="background: #fffbf0; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
         <strong>Fechas preferidas (sujetas a confirmación):</strong>
         <p>Llegada: ${escapeHtml(formatRetreatDate(data.arrivalDate, 'es'))}<br>
-        Salida: ${escapeHtml(formatRetreatDate(getDepartureDate(data.arrivalDate), 'es'))}<br>
-        7 días y 6 noches</p>
+        Salida: ${escapeHtml(formatRetreatDate(getDepartureDate(data.arrivalDate, program.nights), 'es'))}<br>
+        ${escapeHtml(program.es.duration)} (${escapeHtml(programPrice)})</p>
       </div>`
     : '';
 
   const healthRows = [
+    ['Programa elegido', `${escapeHtml(program.es.duration)} — ${escapeHtml(program.es.name)} (${escapeHtml(programPrice)})`],
     ['Idioma del formulario', data.locale === 'en' ? 'Inglés (EN)' : 'Español (ES)'],
     ['Edad', String(data.age)],
     ['Medicamentos', safeMedications],
@@ -111,7 +116,7 @@ export function buildBookingNotificationEmail(data: BookingEmailData): {
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             ${healthRows}
           </table>
-          <p style="color: #4A5568;">El retiro de 7 días y 6 noches cuesta $2,000 USD. El saldo se paga al llegar. El depósito de $100 USD se devuelve si la solicitud se rechaza por seguridad. La plaza no está confirmada. El botón de PayPal no adjunta la referencia solo: el huésped debe usar el mismo nombre y el mismo correo, y pegar ${safeRef} si PayPal deja una nota.</p>
+          <p style="color: #4A5568;">El retiro de ${escapeHtml(program.es.duration)} cuesta ${escapeHtml(programPrice)}. El saldo (${escapeHtml(formatUsd(program.balanceUsd))}) se paga al llegar. El depósito de $100 USD se devuelve si la solicitud se rechaza por seguridad. La plaza no está confirmada. El botón de PayPal no adjunta la referencia solo: el huésped debe usar el mismo nombre y el mismo correo, y pegar ${safeRef} si PayPal deja una nota.</p>
           ${preferredDatesHtml}
 
           <div style="background: #f7fafc; padding: 20px; border-radius: 8px; border-left: 4px solid #D99D55;">
@@ -139,6 +144,8 @@ export function buildBookingConfirmationEmail(data: BookingEmailData): {
   subject: string;
   html: string;
 } {
+  const program = getProgramById(data.programId ?? DEFAULT_PROGRAM_ID);
+  const programPrice = formatUsd(program.priceUsd);
   const safeFirstName = escapeHtml(data.firstName);
   const safeRef = escapeHtml(data.applicationId);
   const phoneTel = data.businessPhoneTel ?? '+51917811803';
@@ -149,8 +156,8 @@ export function buildBookingConfirmationEmail(data: BookingEmailData): {
       ? `<div style="background: #fffbf0; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
           <strong>Preferred dates (subject to confirmation):</strong>
           <p>Arrival: ${escapeHtml(formatRetreatDate(data.arrivalDate, 'en'))}<br>
-          Departure: ${escapeHtml(formatRetreatDate(getDepartureDate(data.arrivalDate), 'en'))}<br>
-          7 days and 6 nights</p>
+          Departure: ${escapeHtml(formatRetreatDate(getDepartureDate(data.arrivalDate, program.nights), 'en'))}<br>
+          ${escapeHtml(program.en.duration)} (${escapeHtml(programPrice)})</p>
         </div>`
       : '';
 
@@ -169,7 +176,7 @@ export function buildBookingConfirmationEmail(data: BookingEmailData): {
             </h2>
 
             <p style="color: #4A5568; line-height: 1.6; margin-bottom: 20px;">
-              We received your health application for the 7-day, 6-night ayahuasca retreat ($2,000 USD). Dr. Jairo Zorrilla, a general doctor in Iquitos, will review it before your place is confirmed. The refundable $100 USD deposit reserves your spot once your application is accepted, and the remaining balance is paid when you arrive at the center. If the ceremony is not safe for you, we refund the $100 USD in full.
+              We received your health application for the ${escapeHtml(program.en.duration)} ayahuasca retreat (${escapeHtml(programPrice)}). Dr. Jairo Zorrilla, a general doctor in Iquitos, will review it before your place is confirmed. The refundable $100 USD deposit reserves your spot once your application is accepted, and the remaining balance (${escapeHtml(formatUsd(program.balanceUsd))}) is paid when you arrive at the center. If the ceremony is not safe for you, we refund the $100 USD in full.
             </p>
             <p style="margin: 0 0 16px;"><strong>Application reference:</strong> ${safeRef}</p>
             <p style="color: #4A5568; line-height: 1.6;">
@@ -221,8 +228,8 @@ export function buildBookingConfirmationEmail(data: BookingEmailData): {
     ? `<div style="background: #fffbf0; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
         <strong>Fechas preferidas (sujetas a confirmación):</strong>
         <p>Llegada: ${escapeHtml(formatRetreatDate(data.arrivalDate, 'es'))}<br>
-        Salida: ${escapeHtml(formatRetreatDate(getDepartureDate(data.arrivalDate), 'es'))}<br>
-        7 días y 6 noches</p>
+        Salida: ${escapeHtml(formatRetreatDate(getDepartureDate(data.arrivalDate, program.nights), 'es'))}<br>
+        ${escapeHtml(program.es.duration)} (${escapeHtml(programPrice)})</p>
       </div>`
     : '';
 
@@ -241,7 +248,7 @@ export function buildBookingConfirmationEmail(data: BookingEmailData): {
           </h2>
 
           <p style="color: #4A5568; line-height: 1.6; margin-bottom: 20px;">
-            Recibimos tu solicitud de salud para el retiro de 7 días y 6 noches ($2,000 USD). El Dr. Jairo Zorrilla, médico general en Iquitos, va a revisarla antes de confirmar la plaza. El depósito reembolsable de $100 USD reserva tu lugar cuando aceptamos la solicitud y el saldo se paga al llegar al centro. Si la ceremonia no es segura para ti, devolvemos los $100 USD completos.
+            Recibimos tu solicitud de salud para el retiro de ${escapeHtml(program.es.duration)} (${escapeHtml(programPrice)}). El Dr. Jairo Zorrilla, médico general en Iquitos, va a revisarla antes de confirmar la plaza. El depósito reembolsable de $100 USD reserva tu lugar cuando aceptamos la solicitud y el saldo (${escapeHtml(formatUsd(program.balanceUsd))}) se paga al llegar al centro. Si la ceremonia no es segura para ti, devolvemos los $100 USD completos.
           </p>
           <p style="margin: 0 0 16px;"><strong>Referencia de la solicitud:</strong> ${safeRef}</p>
           <p style="color: #4A5568; line-height: 1.6;">

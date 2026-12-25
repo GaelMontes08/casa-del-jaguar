@@ -1,22 +1,25 @@
 ---
-import { getLangFromUrl, translatePath, useTranslations } from '@/i18n/utils';
+import { getLangFromUrl, translatePath } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
 const es = lang !== 'en';
+const bookingHref = translatePath('/booking', lang);
+const whatsappHref = es
+  ? 'https://wa.me/51917811803?text=Hola%20Casa%20del%20Jaguar%2C%20quisiera%20consultar%20sobre%20sus%20retiros%20de%20ayahuasca%20en%20Iquitos.'
+  : 'https://wa.me/51917811803?text=Hello%20Casa%20del%20Jaguar%2C%20I%20would%20like%20to%20ask%20about%20your%20ayahuasca%20retreats%20in%20Iquitos.';
 ---
 
-<section class="hero-section relative -mt-16">
+<section class="hero-section relative -mt-16 bg-[#1A110B] text-[#F2E8D5]">
   <img
     src="/img/maloca-ceremonial.webp"
-    alt={es ? 'Maloca ceremonial de Casa del Jaguar en Iquitos' : 'Casa del Jaguar ceremonial maloca in Iquitos'}
+    alt={es ? 'Maloca ceremonial de Casa del Jaguar en Iquitos, Perú' : 'Casa del Jaguar ceremonial maloca in Iquitos, Peru'}
     width="942"
     height="628"
     class="hero-media"
     fetchpriority="high"
     decoding="async"
   />
-  <div class="photo-scrim" aria-hidden="true"></div>
+  <div class="hero-vignette" aria-hidden="true"></div>
   <video
     id="hero-video"
     class="hero-media hidden"
@@ -25,68 +28,93 @@ const es = lang !== 'en';
     playsinline
     preload="none"
     poster="/img/maloca-ceremonial.webp"
-    aria-label={es ? 'Video de presentación de Casa del Jaguar' : 'Casa del Jaguar presentation video'}
+    aria-label={es ? 'Video del santuario Casa del Jaguar' : 'Casa del Jaguar sanctuary film'}
   ></video>
 
-  <div class="relative z-20 w-full max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-12 pt-28 pb-12 md:pt-36 md:pb-20">
-    <div class="max-w-3xl lg:max-w-[46rem]">
-      <h1 class="text-[clamp(1.65rem,2.3vw,3rem)] leading-[1.15] font-bold font-georgia text-white">
-        {es ? (
-          <>
-            <span class="text-balance">Casa del Jaguar – Ayahuasca Iquitos</span>
-            <span class="mt-1 block text-brand-gold text-balance md:whitespace-nowrap">7 días y 6 noches de ceremonia</span>
-          </>
-        ) : (
-          <>
-            <span class="text-balance">Casa del Jaguar – Ayahuasca Iquitos</span>
-            <span class="mt-1 block text-brand-gold text-balance md:whitespace-nowrap">7 days and 6 nights in ceremony</span>
-          </>
-        )}
-      </h1>
+  <div class="relative z-20 w-full flex flex-col justify-between min-h-[calc(100svh-3.25rem)]">
+    <div class="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-36 pb-12 md:pt-44 md:pb-16 my-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-10">
+        <div class="lg:col-span-8 max-w-2xl">
+          <h1 class="hero-stagger-1 font-editorial text-[clamp(2.25rem,4.6vw,3.85rem)] leading-[1.08] font-normal text-[#F2E8D5]">
+            {es
+              ? 'Cuando estás listo para soltar lo que llevas años cargando.'
+              : 'When you’re ready to put down what you’ve carried for years.'}
+          </h1>
 
-      <p class="mt-5 text-base sm:text-lg md:text-xl font-gotham leading-relaxed text-white/95 max-w-xl">
-        {es
-          ? 'Ceremonias de ayahuasca en Iquitos, en Calle Jaén 454, a minutos del aeropuerto. 7 días y 6 noches, $2,000 USD, grupo de máximo 8. Chamanes indígenas y Denis Montes. En inglés, Denis traduce. Es un retiro ceremonial de trabajo personal y espiritual, no un tratamiento médico.'
-          : 'Ayahuasca ceremonies in Iquitos, at Calle Jaén 454, minutes from the airport. 7 days and 6 nights, $2,000 USD, groups of 8 at most. Indigenous shamans and Denis Montes. In English, Denis translates. It is a ceremonial retreat for personal and spiritual work, not medical treatment.'}
-      </p>
+          <p class="hero-stagger-2 mt-6 text-base sm:text-lg md:text-[1.15rem] font-gotham leading-relaxed text-[#E5D5BE] max-w-xl">
+            {es
+              ? 'Retiros guiados de ayahuasca de 2, 5 y 7 días en Iquitos para trabajar la carga emocional, el duelo, el trauma pasado y los patrones repetitivos—en un santuario privado con ceremonia shipibo, Hemi-Sync e integración real.'
+              : 'Guided 2-, 5-, and 7-day ayahuasca retreats in Iquitos for working through emotional weight, grief, past trauma, and repeating life patterns—inside a private sanctuary combining Shipibo ceremony, Hemi-Sync, and calm integration.'}
+          </p>
 
-      <div class="mt-6 flex flex-col items-stretch gap-3 pr-16 sm:pr-0 sm:flex-row sm:flex-wrap sm:items-center">
-        <a
-          href={translatePath('/booking', lang)}
-          class="book-now bg-brand-gold text-brand-dark px-6 py-3.5 rounded-lg font-bold text-base sm:text-lg text-center font-gotham shadow-lg uppercase"
-        >
-          {es ? 'Reserva Ahora' : 'Book Now'}
-        </a>
-        <button
-          id="watch-video-btn"
-          type="button"
-          class="inline-flex items-center justify-center gap-2 bg-white text-brand-dark px-6 py-3.5 rounded-lg font-semibold text-base sm:text-lg font-gotham uppercase"
-          aria-label={es ? 'Reproducir video de presentación de Casa del Jaguar' : 'Play Casa del Jaguar presentation video'}
-          aria-pressed="false"
-          data-play-label={es ? 'Mira el video' : 'Watch the Video'}
-          data-pause-label={es ? 'Pausar video' : 'Pause Video'}
-        >
-          <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
-          </svg>
-          <span id="watch-video-label">{es ? 'Mira el video' : 'Watch the Video'}</span>
-        </button>
+          <div class="hero-stagger-3 mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a
+              href={bookingHref}
+              class="inline-flex min-h-12 items-center justify-center rounded-md bg-brand-gold px-6 py-3.5 text-sm sm:text-base font-semibold font-gotham text-[#1A110B] shadow-lg transition-colors duration-200 hover:bg-[#f7bb47]"
+            >
+              {es ? 'Iniciar postulación confidencial' : 'Start confidential application'}
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center text-sm sm:text-base font-gotham text-[#F2E8D5] border-b border-[#F2E8D5]/55 pb-0.5 transition-colors duration-200 hover:border-brand-gold hover:text-brand-gold"
+            >
+              {es ? 'O escríbenos por WhatsApp' : 'Or speak with us on WhatsApp'}
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stagger-4 lg:col-span-4 flex lg:justify-end">
+          <button
+            id="watch-video-btn"
+            type="button"
+            class="group inline-flex items-center gap-3.5 text-left text-[#E5D5BE] transition-colors duration-200 hover:text-brand-gold cursor-pointer"
+            aria-label={es ? 'Reproducir video del santuario Casa del Jaguar' : 'Play Casa del Jaguar sanctuary film'}
+            aria-pressed="false"
+            data-play-label={es ? 'Ver video del santuario' : 'Watch sanctuary film'}
+            data-pause-label={es ? 'Pausar video' : 'Pause film'}
+          >
+            <span class="w-11 h-11 rounded-full border border-[#F2E8D5]/40 group-hover:border-brand-gold flex items-center justify-center transition-colors duration-200">
+              <svg class="w-4 h-4 translate-x-0.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M4 3.2v9.6L12.5 8 4 3.2z" />
+              </svg>
+            </span>
+            <span class="text-sm font-gotham">
+              <span id="watch-video-label" class="block text-[#F2E8D5] font-medium">
+                {es ? 'Ver video del santuario' : 'Watch sanctuary film'}
+              </span>
+              <span class="block text-xs text-[#D5C5AE]">Iquitos, Perú</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stagger-4 w-full border-t border-[#F2E8D5]/20 bg-[#1A110B]/60">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm font-gotham text-[#D5C5AE]">
+        <span>{es ? 'Casa del Jaguar · Iquitos, Perú — Desde 2008' : 'Casa del Jaguar · Iquitos, Peru — Established 2008'}</span>
+        <span class="tabular-nums">
+          {es
+            ? 'Retiros de 2, 5 y 7 días  |  Máximo 8 personas  |  Habitaciones privadas  |  Desde $550 USD'
+            : '2-, 5-, and 7-day retreats  |  Maximum 8 guests  |  Private A/C rooms  |  From $550 USD'}
+        </span>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
+  document.addEventListener('DOMContentLoaded', function () {
     const button = document.getElementById('watch-video-btn');
     const label = document.getElementById('watch-video-label');
     const video = document.getElementById('hero-video') as HTMLVideoElement | null;
     if (!button || !video) return;
 
-    const playText = button.getAttribute('data-play-label') || 'Watch the Video';
-    const pauseText = button.getAttribute('data-pause-label') || 'Pause Video';
+    const playText = button.getAttribute('data-play-label') || 'Watch sanctuary film';
+    const pauseText = button.getAttribute('data-pause-label') || 'Pause film';
 
-    button.addEventListener('click', function() {
+    button.addEventListener('click', function () {
       const isPlaying = !video.classList.contains('hidden') && !video.paused;
       if (isPlaying) {
         video.pause();
@@ -100,13 +128,16 @@ const es = lang !== 'en';
         video.src = '/hero.mp4';
       }
       video.classList.remove('hidden');
-      video.play().then(function() {
-        button.setAttribute('aria-pressed', 'true');
-        if (label) label.textContent = pauseText;
-      }).catch(function() {
-        video.classList.add('hidden');
-        button.setAttribute('aria-pressed', 'false');
-      });
+      video
+        .play()
+        .then(function () {
+          button.setAttribute('aria-pressed', 'true');
+          if (label) label.textContent = pauseText;
+        })
+        .catch(function () {
+          video.classList.add('hidden');
+          button.setAttribute('aria-pressed', 'false');
+        });
     });
   });
 </script>
@@ -115,15 +146,7 @@ const es = lang !== 'en';
   .hero-section {
     position: relative;
     min-height: calc(100svh - 3.25rem);
-    display: flex;
-    align-items: flex-end;
-  }
-
-  @media (min-width: 768px) {
-    .hero-section {
-      align-items: center;
-      min-height: 42rem;
-    }
+    overflow: hidden;
   }
 
   .hero-media {
@@ -132,10 +155,7 @@ const es = lang !== 'en';
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     z-index: 0;
-  }
-
-  .book-now:hover {
-    background-color: #F2CF8D;
   }
 </style>
