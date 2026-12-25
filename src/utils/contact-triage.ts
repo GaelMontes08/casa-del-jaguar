@@ -60,11 +60,11 @@ export const CONTACT_TRIAGE_QUESTIONS = {
     },
   ),
   has_retreat_inquiry_intent: noul(
-    'Is `message` a genuine inquiry related to Casa del Jaguar retreats, ceremonies, health safety, booking, pricing, excursions, or partnerships?',
+    'Is `message` a genuine inquiry for Casa del Jaguar about its retreats, ceremonies, health safety, booking, pricing, excursions, media interviews, or partnerships?',
     {
-      true: 'The sender is asking a question, requesting information, coordinating a stay, or proposing a legitimate retreat-related collaboration with Casa del Jaguar.',
+      true: 'The sender is asking a question, requesting information, coordinating a stay, requesting a media or podcast interview, or proposing a legitimate collaboration with Casa del Jaguar.',
       false:
-        'The message is unsolicited spam, gibberish, a scam, or unrelated to Casa del Jaguar and its services.',
+        'The message is unsolicited spam, gibberish, a scam, or asks about unrelated products or services that Casa del Jaguar does not offer.',
     },
   ),
   inquiry_topic: choice(
