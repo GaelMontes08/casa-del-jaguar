@@ -1,23 +1,18 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
-import { escapeHtml } from '@/utils/html';
 import {
   checkRateLimit,
   isAllowedOrigin,
   readEnv,
   verifyTurnstile,
 } from '@/utils/api-guard';
+import {
+  buildContactNotificationEmail,
+  type ContactEmailTriageState,
+} from '@/utils/contact-emails';
+import { triageContactMessage } from '@/utils/contact-triage';
 
 export const prerender = false;
-
-function isSpam(message: string): boolean {
-  if ((message.match(/https?:\/\/|www\./gi) || []).length > 2) return true;
-  const words = message.toLowerCase().split(/\s+/).filter((w) => w.length > 2);
-  if (words.length > 10 && new Set(words).size / words.length < 0.3) return true;
-  const letters = message.replace(/[^a-zA-Z]/g, '');
-  if (letters.length > 20 && (message.match(/[A-Z]/g) || []).length / letters.length > 0.7) return true;
-  return false;
-}
 
 function jsonResponse(status: number, body: Record<string, unknown>): Response {
   return new Response(JSON.stringify(body), {
@@ -49,7 +44,7 @@ export const POST: APIRoute = async ({ request }) => {
     const subject = String(data.subject ?? '');
     const message = String(data.message ?? '');
     const honeypot = String(data.honeypot ?? '');
-    const language = data.language === 'en' ? 'en' : 'es';
+    const language: 'es' | 'en' = data.language === 'en' ? 'en' : 'es';
     const turnstileToken = String(data['cf-turnstile-response'] ?? data.turnstileToken ?? '');
 
     if (honeypot) {
@@ -88,81 +83,78 @@ export const POST: APIRoute = async ({ request }) => {
       return jsonResponse(400, { error: 'Message must not exceed 2000 characters' });
     }
 
-    if (isSpam(trimmedMessage)) {
-      return jsonResponse(400, {
-        error: 'Your message was flagged as spam. Please review and try again.',
-      });
+    const isSpanish = language === 'es';
+    const typesafeApiKey = readEnv('TYPESAFE_API_KEY');
+    const typesafeModel = readEnv('TYPESAFE_DEFAULT_MODEL') || undefined;
+    const typesafeBaseUrl = readEnv('TYPESAFE_BASE_URL') || undefined;
+
+    let triageState: ContactEmailTriageState = { status: 'unconfigured' };
+    let shouldSyncAudience = true;
+
+    if (typesafeApiKey && typesafeApiKey !== 'placeholder') {
+      const triageResult = await triageContactMessage(
+        {
+          name,
+          subject,
+          message: trimmedMessage,
+          language,
+        },
+        {
+          apiKey: typesafeApiKey,
+          model: typesafeModel,
+          baseURL: typesafeBaseUrl,
+        },
+      );
+
+      if (!triageResult.ok) {
+        console.error('TypeSafe contact triage failed:', {
+          error: triageResult.error,
+          requestPayload: triageResult.requestPayload,
+        });
+        triageState = { status: 'error', error: triageResult.error };
+        shouldSyncAudience = false;
+      } else {
+        if (triageResult.decision.action === 'reject_spam') {
+          console.info('Contact message rejected by TypeSafe triage:', {
+            model: triageResult.model,
+            requestId: triageResult.requestId,
+            spamSignals: triageResult.decision.flags.spamSignals,
+            scores: triageResult.decision.scores,
+            requestPayload: triageResult.requestPayload,
+          });
+          return jsonResponse(400, {
+            error: isSpanish
+              ? 'Tu mensaje fue marcado como spam. Por favor revísalo e inténtalo de nuevo.'
+              : 'Your message was flagged as spam. Please review and try again.',
+          });
+        }
+
+        triageState = {
+          status: 'ok',
+          model: triageResult.model,
+          decision: triageResult.decision,
+        };
+        shouldSyncAudience = triageResult.decision.action === 'deliver';
+      }
     }
 
-    const safeName = escapeHtml(name.trim());
-    const safeEmail = escapeHtml(email.trim());
-    const safePhone = escapeHtml(phone.trim());
-    const safeSubject = escapeHtml(subject.trim());
-    const safeMessage = escapeHtml(trimmedMessage).replace(/\n/g, '<br>');
-
-    const isSpanish = language === 'es';
-    const safeSubjectLine = subject.replace(/[\r\n]/g, ' ').slice(0, 200);
-    const emailSubject = isSpanish
-      ? `Nuevo mensaje de contacto: ${safeSubjectLine}`
-      : `New contact message: ${safeSubjectLine}`;
-
-    const emailTemplate = isSpanish
-      ? `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f9f9f9;">
-        <div style="background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-          <div style="text-align: center; margin-bottom: 30px;">
-            <h1 style="color: #D99D55; margin: 0; font-size: 24px;">Casa del Jaguar</h1>
-            <p style="color: #666; margin: 5px 0 0 0;">Nuevo mensaje de contacto</p>
-          </div>
-          <div style="background-color: #f8f8f8; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-            <h2 style="color: #333; margin: 0 0 15px 0; font-size: 18px;">Información de contacto</h2>
-            <p style="margin: 8px 0; color: #555;"><strong>Nombre:</strong> ${safeName}</p>
-            <p style="margin: 8px 0; color: #555;"><strong>Email:</strong> <a href="mailto:${safeEmail}" style="color: #D99D55;">${safeEmail}</a></p>
-            <p style="margin: 8px 0; color: #555;"><strong>Teléfono:</strong> ${safePhone || 'No proporcionado'}</p>
-            <p style="margin: 8px 0; color: #555;"><strong>Asunto:</strong> ${safeSubject}</p>
-          </div>
-          <div style="background-color: #fff; padding: 20px; border-left: 4px solid #D99D55;">
-            <h3 style="color: #333; margin: 0 0 10px 0; font-size: 16px;">Mensaje:</h3>
-            <p style="color: #555; line-height: 1.6; margin: 0;">${safeMessage}</p>
-          </div>
-          <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
-            <p style="color: #999; font-size: 12px; margin: 0;">Este mensaje fue enviado desde el formulario de contacto de Casa del Jaguar</p>
-          </div>
-        </div>
-      </div>
-    `
-      : `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f9f9f9;">
-        <div style="background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-          <div style="text-align: center; margin-bottom: 30px;">
-            <h1 style="color: #D99D55; margin: 0; font-size: 24px;">Casa del Jaguar</h1>
-            <p style="color: #666; margin: 5px 0 0 0;">New contact message</p>
-          </div>
-          <div style="background-color: #f8f8f8; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-            <h2 style="color: #333; margin: 0 0 15px 0; font-size: 18px;">Contact Information</h2>
-            <p style="margin: 8px 0; color: #555;"><strong>Name:</strong> ${safeName}</p>
-            <p style="margin: 8px 0; color: #555;"><strong>Email:</strong> <a href="mailto:${safeEmail}" style="color: #D99D55;">${safeEmail}</a></p>
-            <p style="margin: 8px 0; color: #555;"><strong>Phone:</strong> ${safePhone || 'Not provided'}</p>
-            <p style="margin: 8px 0; color: #555;"><strong>Subject:</strong> ${safeSubject}</p>
-          </div>
-          <div style="background-color: #fff; padding: 20px; border-left: 4px solid #D99D55;">
-            <h3 style="color: #333; margin: 0 0 10px 0; font-size: 16px;">Message:</h3>
-            <p style="color: #555; line-height: 1.6; margin: 0;">${safeMessage}</p>
-          </div>
-          <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
-            <p style="color: #999; font-size: 12px; margin: 0;">This message was sent from the Casa del Jaguar contact form</p>
-          </div>
-        </div>
-      </div>
-    `;
+    const emailContent = buildContactNotificationEmail({
+      name,
+      email,
+      phone,
+      subject,
+      message: trimmedMessage,
+      language,
+      triage: triageState,
+    });
 
     const resend = new Resend(apiKey);
     const sendResult = await resend.emails.send({
       from: 'Casa del Jaguar <noreply@casadeljaguariquitos.com>',
       to: ['info@casadeljaguariquitos.com'],
       replyTo: email.trim(),
-      subject: emailSubject,
-      html: emailTemplate,
+      subject: emailContent.subject,
+      html: emailContent.html,
     });
 
     if (sendResult.error || !sendResult.data?.id) {
@@ -175,7 +167,7 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     const audienceId = readEnv('RESEND_AUDIENCE_ID');
-    if (audienceId) {
+    if (audienceId && shouldSyncAudience) {
       try {
         await resend.contacts.create({
           email: email.trim(),
