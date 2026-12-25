@@ -271,14 +271,14 @@ const content = footerContent[lang] || footerContent.es;
       </div>
     </div>
 
-    <div class="max-w-[1500px] mx-auto mt-12 mb-8">
+    <div class="max-w-[1500px] mx-auto mt-12 mb-10">
       <div class="h-px bg-brand-light opacity-20"></div>
     </div>
 
-    <div class="max-w-[1500px] mx-auto">
-      <div class="flex flex-col lg:flex-row items-center justify-between space-y-6 lg:space-y-0">
+    <div class="max-w-[1500px] mx-auto pb-8 lg:pb-0">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-6">
         
-        <div class="flex space-x-6 order-1 lg:order-1">
+        <div class="flex items-center gap-6 order-1 lg:order-1">
           <a href="https://www.facebook.com/ayahuascamadreiquitos" target="_blank" rel="noopener noreferrer" 
              class="social-icon" 
              aria-label="Facebook">
@@ -295,14 +295,14 @@ const content = footerContent[lang] || footerContent.es;
           </a>
         </div>
 
-        <div class="text-sm font-gotham text-brand-cream opacity-90 text-center order-3 lg:order-2">
+        <div class="text-sm font-gotham text-brand-cream/85 text-center leading-relaxed order-3 lg:order-2">
           {content.copyright}
         </div>
 
-        <div class="flex space-x-6 text-sm font-gotham order-2 lg:order-3">
-          <a href={lang === 'en' ? '/en/terms/' : '/terms/'} class="footer-link">{content.legal.terms}</a>
-          <a href={lang === 'en' ? '/en/privacy/' : '/privacy/'} class="footer-link">{content.legal.privacy}</a>
-          <button type="button" id="cookie-settings" class="footer-link cursor-pointer border-0 bg-transparent p-0" aria-label={lang === 'en' ? 'Open cookie choices' : 'Abrir preferencias de cookies'}>
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-gotham order-2 lg:order-3">
+          <a href={lang === 'en' ? '/en/terms/' : '/terms/'} class="footer-link whitespace-nowrap">{content.legal.terms}</a>
+          <a href={lang === 'en' ? '/en/privacy/' : '/privacy/'} class="footer-link whitespace-nowrap">{content.legal.privacy}</a>
+          <button type="button" id="cookie-settings" class="footer-link whitespace-nowrap cursor-pointer border-0 bg-transparent p-0" aria-label={lang === 'en' ? 'Open cookie choices' : 'Abrir preferencias de cookies'}>
             Cookies
           </button>
         </div>
