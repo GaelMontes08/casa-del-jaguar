@@ -285,19 +285,30 @@ import { SEO } from 'astro-seo';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     
-    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
-    
-    <link rel="stylesheet" href="https://use.typekit.net/qtd6stw.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://use.typekit.net/qtd6stw.css"></noscript>
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
+    <script is:inline>
+      (function () {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced && 'IntersectionObserver' in window) {
+          document.documentElement.classList.add('has-motion');
+        }
+      })();
+    </script>
+
     <style>
+      html {
+        background-color: #402A1E;
+      }
+
       body { 
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        margin: 0;
-        background-color: white;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        margin: 0 auto;
+        background-color: #ffffff;
         color: #1a202c;
         max-width: 1920px;
-        margin: 0 auto;
       }
       
       .header-nav {
@@ -306,17 +317,12 @@ import { SEO } from 'astro-seo';
         z-index: 50;
       }
       
-      .scroll-animate {
-        opacity: 1;
-        transform: none;
-      }
-      
       .hero-section {
         position: relative;
       }
       
       h1, h2, h3, h4, h5, h6 {
-        font-family: Georgia, serif;
+        font-family: 'Lora', Georgia, serif;
         font-display: swap;
       }
       
@@ -376,7 +382,8 @@ import { SEO } from 'astro-seo';
 
     <script type="application/ld+json" set:html={businessJsonLd} />
   </head>
-  <body class="bg-white text-gray-900 w-full max-w-[1920px] mx-auto pb-24">
+  <body class="bg-white text-gray-900 w-full max-w-[1920px] mx-auto">
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[10001] focus:rounded-lg focus:bg-[#F2AB27] focus:px-4 focus:py-2 focus:font-gotham focus:font-bold focus:text-[#402A1E] focus:shadow-lg"

@@ -1,18 +1,5 @@
 @import "tailwindcss";
 
-/* Font Face Declarations with font-display: swap for better performance */
-@font-face {
-  font-family: 'gotham-fallback';
-  src: local('Arial'), local('Helvetica');
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'georgia-fallback';
-  src: local('Georgia'), local('Times New Roman');
-  font-display: swap;
-}
-
 /* Custom CSS Variables for Casa del Jaguar */
 :root {
   --color-brand-cream: #F2E8D5;
@@ -20,69 +7,53 @@
   --color-brand-gold: #F2AB27;
   --color-brand-brown: #D99D55;
   --color-brand-dark: #402A1E;
-}
-
-/* Typography Settings with fallback fonts */
-body {
-  font-family: 'gotham', 'gotham-fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-display: swap;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Georgia', 'georgia-fallback', serif;
-  font-display: swap;
-}
-
-/* Custom utility classes */
-.font-gotham {
-  font-family: 'gotham', 'gotham-fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-.font-georgia {
-  font-family: 'Georgia', 'georgia-fallback', serif;
-}
-
-.text-brand-cream {
-  color: var(--color-brand-cream);
-}
-
-.text-brand-gold {
-  color: var(--color-brand-gold);
-}
-
-.bg-brand-gold {
-  background-color: var(--color-brand-gold);
-}
-
-.text-brand-dark {
-  color: var(--color-brand-dark);
-}
-
-.bg-brand-dark {
-  background-color: var(--color-brand-dark);
-}
-
-.bg-brand-cream {
-  background-color: var(--color-brand-cream);
-}
-
-.bg-brand-light {
-  background-color: var(--color-brand-light);
-}
-
-.border-brand-gold {
-  border-color: var(--color-brand-gold);
-}
-
-/* Editorial & sanctuary surface tokens */
-:root {
   --color-brand-obsidian: #1A110B;
   --color-brand-earth: #251810;
   --color-brand-linen: #FAF6EE;
   --color-brand-paper: #FDFBF7;
   --color-brand-muted: #5C4435;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Iowan Old Style', serif;
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* Crisp, legible typography with unmistakable lowercase i and accented Spanish glyphs */
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+/* Custom utility classes (keeps .font-gotham & .font-georgia compatible across all 54 pages) */
+.font-gotham {
+  font-family: var(--font-sans);
+}
+
+.font-georgia {
+  font-family: var(--font-serif);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-brand-cream { color: var(--color-brand-cream); }
+.text-brand-gold { color: var(--color-brand-gold); }
+.bg-brand-gold { background-color: var(--color-brand-gold); }
+.text-brand-dark { color: var(--color-brand-dark); }
+.bg-brand-dark { background-color: var(--color-brand-dark); }
+.bg-brand-cream { background-color: var(--color-brand-cream); }
+.bg-brand-light { background-color: var(--color-brand-light); }
+.border-brand-gold { border-color: var(--color-brand-gold); }
 
 ::selection {
   background-color: var(--color-brand-gold);
@@ -95,17 +66,22 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-.font-editorial {
-  font-family: 'Georgia', 'georgia-fallback', 'Iowan Old Style', serif;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+/* Subtle top warm-gold scroll progress hairline */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #D99D55 0%, #F2AB27 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 9998;
+  pointer-events: none;
+  will-change: transform;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Dark layer so type on photographs stays readable. */
+/* Dark layer so type on photographs stays readable */
 .photo-scrim {
   position: absolute;
   inset: 0;
@@ -129,53 +105,76 @@ button:focus-visible {
     linear-gradient(180deg, rgba(20, 12, 7, 0.58) 0%, rgba(20, 12, 7, 0.08) 38%, rgba(20, 12, 7, 0.88) 100%);
 }
 
-/* Progressive-enhancement reveals: always visible without JS or under reduced motion */
+/* =========================================================
+   PROGRESSIVE-ENHANCEMENT MOTION SYSTEM
+   Always visible without JS or when reduced motion is enabled.
+   ========================================================= */
 .scroll-animate,
 [data-reveal] {
   opacity: 1;
   transform: none;
 }
 
-html.has-motion [data-reveal] {
+html.has-motion [data-reveal],
+html.has-motion .scroll-animate {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 34px, 0);
   transition:
-    opacity 680ms var(--ease-editorial),
-    transform 760ms var(--ease-editorial);
+    opacity 800ms var(--ease-editorial),
+    transform 860ms var(--ease-editorial);
 }
 
 html.has-motion [data-reveal="fade"] {
   transform: none;
 }
 
-html.has-motion [data-reveal="left"] {
-  transform: translate3d(-22px, 0, 0);
+html.has-motion [data-reveal="left"],
+html.has-motion .scroll-animate.fade-left {
+  transform: translate3d(-32px, 0, 0);
 }
 
-html.has-motion [data-reveal="right"] {
-  transform: translate3d(22px, 0, 0);
+html.has-motion [data-reveal="right"],
+html.has-motion .scroll-animate.fade-right {
+  transform: translate3d(32px, 0, 0);
 }
 
-html.has-motion [data-reveal="scale"] {
-  transform: scale(0.97);
+html.has-motion [data-reveal="scale"],
+html.has-motion .scroll-animate.scale-up {
+  transform: scale(0.95);
 }
 
-html.has-motion [data-reveal].is-revealed {
+html.has-motion [data-reveal].is-revealed,
+html.has-motion .scroll-animate.is-revealed,
+html.has-motion .scroll-animate.animate-in {
   opacity: 1;
   transform: none;
 }
 
 /* Capped sibling stagger delays */
-html.has-motion [data-delay="1"] { transition-delay: 70ms; }
-html.has-motion [data-delay="2"] { transition-delay: 140ms; }
-html.has-motion [data-delay="3"] { transition-delay: 210ms; }
-html.has-motion [data-delay="4"] { transition-delay: 280ms; }
+html.has-motion [data-delay="1"] { transition-delay: 80ms; }
+html.has-motion [data-delay="2"] { transition-delay: 160ms; }
+html.has-motion [data-delay="3"] { transition-delay: 240ms; }
+html.has-motion [data-delay="4"] { transition-delay: 320ms; }
 
-/* Orchestrated Hero Entrance */
+/* Orchestrated Hero Entrance + Slow Atmospheric Ken Burns */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 11s var(--ease-editorial) forwards;
+  will-change: transform;
+}
+
 @keyframes heroRise {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 28px, 0);
   }
   to {
     opacity: 1;
@@ -183,34 +182,50 @@ html.has-motion [data-delay="4"] { transition-delay: 280ms; }
   }
 }
 
-.hero-stagger-1 { animation: heroRise 700ms var(--ease-editorial) 40ms both; }
-.hero-stagger-2 { animation: heroRise 700ms var(--ease-editorial) 140ms both; }
-.hero-stagger-3 { animation: heroRise 700ms var(--ease-editorial) 240ms both; }
-.hero-stagger-4 { animation: heroRise 700ms var(--ease-editorial) 340ms both; }
+.hero-stagger-1 { animation: heroRise 820ms var(--ease-editorial) 80ms both; }
+.hero-stagger-2 { animation: heroRise 820ms var(--ease-editorial) 200ms both; }
+.hero-stagger-3 { animation: heroRise 820ms var(--ease-editorial) 320ms both; }
+.hero-stagger-4 { animation: heroRise 820ms var(--ease-editorial) 440ms both; }
+
+/* Smooth subtle zoom for editorial photographs */
+.editorial-photo-hover {
+  transition: transform 700ms var(--ease-editorial), opacity 300ms ease;
+}
+
+.editorial-photo-wrap:hover .editorial-photo-hover {
+  transform: scale(1.035);
+}
 
 /* Counter morph animation on program tab switch */
 @keyframes counterPop {
   0% {
-    opacity: 0.35;
-    transform: translate3d(0, 6px, 0);
+    opacity: 0.25;
+    transform: translate3d(0, 10px, 0) scale(0.94);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 .counter-pop {
-  animation: counterPop 280ms var(--ease-editorial) both;
+  animation: counterPop 340ms var(--ease-editorial) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar {
+    display: none;
+  }
+
   html.has-motion [data-reveal],
+  html.has-motion .scroll-animate,
+  .hero-ken-burns,
   .hero-stagger-1,
   .hero-stagger-2,
   .hero-stagger-3,
   .hero-stagger-4,
-  .counter-pop {
+  .counter-pop,
+  .editorial-photo-hover {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;

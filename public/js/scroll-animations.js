@@ -1,4 +1,4 @@
-// Purposeful progressive-enhancement scroll reveals with IntersectionObserver
+// Purposeful IntersectionObserver scroll reveals + top reading progress bar
 (function () {
   'use strict';
 
@@ -6,54 +6,98 @@
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (reducedMotion || !('IntersectionObserver' in window)) {
+  if (reducedMotion) {
     return;
   }
 
-  document.documentElement.classList.add('has-motion');
+  function initProgressBar() {
+    var bar = document.getElementById('scroll-progress-bar');
+    if (!bar) return;
+
+    var rafId = 0;
+    function updateBar() {
+      rafId = 0;
+      var doc = document.documentElement;
+      var maxScroll = doc.scrollHeight - window.innerHeight;
+      var progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      bar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+    }
+
+    function onScroll() {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateBar);
+      }
+    }
+
+    updateBar();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  }
 
   function initReveals() {
-    var targets = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('has-motion');
+
+    var targets = document.querySelectorAll('[data-reveal], .scroll-animate');
     if (!targets.length) return;
 
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
+            entry.target.classList.add('is-revealed', 'animate-in');
             observer.unobserve(entry.target);
           }
         });
       },
       {
-        rootMargin: '0px 0px -8% 0px',
-        threshold: 0.08,
+        rootMargin: '0px 0px -60px 0px',
+        threshold: 0.12,
       },
     );
 
     targets.forEach(function (el) {
       var rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92) {
-        el.classList.add('is-revealed');
+      // Reveal elements already above the fold; observe everything below
+      if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
+        window.requestAnimationFrame(function () {
+          el.classList.add('is-revealed', 'animate-in');
+        });
       } else {
         observer.observe(el);
       }
     });
 
-    // Safety net: ensure no element stays hidden if layout shifts dramatically
-    window.setTimeout(function () {
-      targets.forEach(function (el) {
-        var rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight) {
-          el.classList.add('is-revealed');
-        }
-      });
-    }, 900);
+    // Fail-safe on scroll: ensure anything scrolled past never stays hidden
+    var fallbackTimer = 0;
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (fallbackTimer) return;
+        fallbackTimer = window.setTimeout(function () {
+          fallbackTimer = 0;
+          targets.forEach(function (el) {
+            if (el.classList.contains('is-revealed')) return;
+            var rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.94) {
+              el.classList.add('is-revealed', 'animate-in');
+              observer.unobserve(el);
+            }
+          });
+        }, 120);
+      },
+      { passive: true },
+    );
+  }
+
+  function boot() {
+    initReveals();
+    initProgressBar();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initReveals);
+    document.addEventListener('DOMContentLoaded', boot);
   } else {
-    initReveals();
+    boot();
   }
 })();

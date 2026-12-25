@@ -237,8 +237,8 @@ const sanctuaryPhotos = es
   <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
       <!-- Maestro Denis Montes Portrait + Pull Quote -->
-      <div data-reveal class="lg:col-span-5">
-        <figure class="overflow-hidden rounded-xl bg-[#E9DEC8] aspect-[4/5] max-w-md">
+      <div data-reveal="left" class="lg:col-span-5">
+        <figure class="editorial-photo-wrap overflow-hidden rounded-xl bg-[#E9DEC8] aspect-[4/5] max-w-md">
           <img
             src="/img/maestro-chaman-denis-montes.webp"
             alt={es ? 'Maestro Denis Montes en Casa del Jaguar, Iquitos' : 'Maestro Denis Montes at Casa del Jaguar in Iquitos'}
@@ -246,7 +246,7 @@ const sanctuaryPhotos = es
             height="618"
             loading="lazy"
             decoding="async"
-            class="w-full h-full object-cover object-top"
+            class="editorial-photo-hover w-full h-full object-cover object-top"
           />
         </figure>
         <blockquote class="mt-8 font-editorial text-2xl sm:text-[1.65rem] leading-[1.3] text-brand-dark">
@@ -276,7 +276,7 @@ const sanctuaryPhotos = es
       </div>
 
       <!-- Interactive Urban Sanctuary Showcase -->
-      <div data-reveal data-delay="1" class="lg:col-span-7 lg:pt-6">
+      <div data-reveal="right" data-delay="1" class="lg:col-span-7 lg:pt-6">
         <h2 class="font-editorial text-3xl sm:text-4xl leading-[1.14] text-brand-dark">
           {es ? 'Comodidad privada sin perder la autenticidad.' : 'Private comfort without giving up authenticity.'}
         </h2>
@@ -286,7 +286,7 @@ const sanctuaryPhotos = es
             : 'Located at Calle Jaén 454, minutes from Iquitos airport (IQT) and eight minutes from Hospital Regional de Loreto. Calm rest between ceremony nights matters as much as the ceremony itself.'}
         </p>
 
-        <div class="mt-8 overflow-hidden rounded-xl bg-[#E9DEC8] aspect-[16/10]">
+        <div class="editorial-photo-wrap mt-8 overflow-hidden rounded-xl bg-[#E9DEC8] aspect-[16/10]">
           <img
             data-sanctuary-main
             src={sanctuaryPhotos[0].src}
@@ -295,7 +295,7 @@ const sanctuaryPhotos = es
             height="600"
             loading="lazy"
             decoding="async"
-            class="w-full h-full object-cover transition-opacity duration-300"
+            class="editorial-photo-hover w-full h-full object-cover"
           />
         </div>
 

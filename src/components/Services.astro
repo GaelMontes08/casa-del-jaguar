@@ -237,12 +237,32 @@ const instanceId = `services-${Math.random().toString(36).slice(2, 8)}`;
           durationEl.classList.add('counter-pop');
         }
 
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         Object.keys(prog.counts).forEach(function (key) {
           var val = prog.counts[key];
           var numEl = root.querySelector('[data-srv-count="' + key + '"]');
           var cardEl = root.querySelector('[data-srv-card="' + key + '"]');
           if (numEl) {
-            numEl.textContent = val > 0 ? String(val) : '—';
+            var currentNum = parseInt(numEl.textContent || '0', 10);
+            if (val === 0 || reduced || Number.isNaN(currentNum) || currentNum === val) {
+              numEl.textContent = val > 0 ? String(val) : '—';
+            } else {
+              var startTime = performance.now();
+              var duration = 320;
+              var from = currentNum;
+              var to = val;
+              function step(now) {
+                var t = Math.min(1, (now - startTime) / duration);
+                var eased = 1 - Math.pow(1 - t, 3);
+                numEl.textContent = String(Math.round(from + (to - from) * eased));
+                if (t < 1) {
+                  window.requestAnimationFrame(step);
+                } else {
+                  numEl.textContent = String(to);
+                }
+              }
+              window.requestAnimationFrame(step);
+            }
             numEl.classList.remove('counter-pop');
             void numEl.offsetWidth;
             numEl.classList.add('counter-pop');
