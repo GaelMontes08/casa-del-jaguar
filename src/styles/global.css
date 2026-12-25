@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-cream: #F2E8D5;
+  --color-brand-light: #F2CF8D;
+  --color-brand-gold: #F2AB27;
+  --color-brand-brown: #D99D55;
+  --color-brand-dark: #402A1E;
+}
+
 /* Custom CSS Variables for Casa del Jaguar */
 :root {
   --color-brand-cream: #F2E8D5;
