@@ -1,0 +1,851 @@
+---
+import { translatePath } from '@/i18n/utils';
+import { answerBlocks } from '@/data/answers';
+
+export interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const es = lang !== 'en';
+
+const bookingHref = translatePath('/booking', lang);
+const pricingHref = translatePath('/pricing', lang);
+const safetyHref = translatePath('/safety', lang);
+const dietHref = translatePath('/diet', lang);
+
+const faqs = es ? answerBlocks.es.ceremonies : answerBlocks.en.ceremonies;
+
+const nightPhases = es
+  ? [
+      {
+        time: '7:00 PM',
+        short: 'Llegada',
+        title: 'Silencio e intención en la maloca',
+        body: 'Nos reunimos sin prisa antes del anochecer. El Maestro Denis explica cada etapa con claridad, responde tus dudas y traduce todo al idioma que necesites.',
+        tag: 'Orientación clara',
+      },
+      {
+        time: '8:00 PM',
+        short: 'La Copa',
+        title: 'Bendición y servicio de la medicina',
+        body: 'Los maestros shipibo Sara y Richard cantan sobre la medicina y sirven cada dosis de forma personalizada según tu historia, sensibilidad y experiencia previa.',
+        tag: 'Dosis personalizada',
+      },
+      {
+        time: '9:30 PM',
+        short: 'Ícaros',
+        title: 'Cantos shipibo y trabajo interior profundo',
+        body: 'Los ícaros tradicionales guían el ritmo emocional de la noche. El equipo sobrio (2 huéspedes por acompañante) permanece despierto a tu lado en todo momento.',
+        tag: 'Apoyo sobrio 2:1',
+      },
+      {
+        time: '12:00 AM',
+        short: 'Claridad',
+        title: 'Liberación emocional y perspectiva',
+        body: 'Lo que llevaba años guardado suele ordenarse con calma. Si necesitas agua, baño o contención, un acompañante sobrio te asiste de inmediato y en silencio.',
+        tag: 'Cuidado continuo',
+      },
+      {
+        time: '2:30 AM',
+        short: 'Cierre',
+        title: 'Cierre ceremonial y descanso en privado',
+        body: 'La ceremonia cierra con suavidad y caminas unos pocos pasos hasta tu habitación privada con aire acondicionado y baño propio—sin senderos oscuros de selva.',
+        tag: 'Habitación privada con A/C',
+      },
+    ]
+  : [
+      {
+        time: '7:00 PM',
+        short: 'Arrival',
+        title: 'Silence & intention inside the maloca',
+        body: 'We gather unhurriedly as evening falls. Maestro Denis walks through every stage clearly, answers any last question, and translates everything into English.',
+        tag: 'Clear orientation',
+      },
+      {
+        time: '8:00 PM',
+        short: 'Serving',
+        title: 'Blessing & personalized serving',
+        body: 'Shipibo healers Sara and Richard bless the medicine and serve each cup individually—tailored to your sensitivity, intentions, and prior experience.',
+        tag: 'Tailored dosage',
+      },
+      {
+        time: '9:30 PM',
+        short: 'Icaros',
+        title: 'Traditional icaros & deep inner work',
+        body: 'Ancestral Shipibo songs guide the emotional arc of the night while our sober support staff (2 guests per facilitator) stay awake beside you.',
+        tag: '2:1 sober support',
+      },
+      {
+        time: '12:00 AM',
+        short: 'Clarity',
+        title: 'Emotional release & quiet perspective',
+        body: 'What you have carried for years begins to soften and come into view. Whenever you need water, the restroom, or calm reassurance, sober support is right there.',
+        tag: 'Continuous care',
+      },
+      {
+        time: '2:30 AM',
+        short: 'Closing',
+        title: 'Gentle closing & private rest',
+        body: 'Once the ceremony closes, your private air-conditioned room and ensuite bathroom are just steps away across our lit courtyard—no dark jungle trails.',
+        tag: 'Private A/C room',
+      },
+    ];
+
+const fourNights = es
+  ? [
+      {
+        num: 'Noche 1',
+        title: 'Primer Encuentro',
+        programs: 'Incluida en retiros de 2, 5 y 7 días',
+        img: '/img/ayahuasca.webp',
+        alt: 'Primera ceremonia de ayahuasca en Casa del Jaguar',
+        summary: 'Una apertura suave para conocer la medicina, soltar el miedo inicial y entrar en confianza con la maloca, los maestros y tu propio ritmo.',
+        cues: ['Dosis calibrada con cuidado', 'Conexión inicial y limpieza suave', 'Conversación 1 a 1 al despertar'],
+      },
+      {
+        num: 'Noche 2',
+        title: 'Ir a la Raíz',
+        programs: 'Incluida en retiros de 5 y 7 días',
+        img: '/img/denis-montes-holding-ayahuasca-cup-ceremony-room.webp',
+        alt: 'Maestro Denis Montes sosteniendo la copa en la sala ceremonial',
+        summary: 'Con la confianza ya construida, la segunda noche suele ir más hondo: memorias, duelos o patrones repetitivos salen a la luz para ser comprendidos.',
+        cues: ['Trabajo emocional más profundo', 'Ícaros personalizados de Sara y Richard', 'Día siguiente de descanso y Hemi-Sync'],
+      },
+      {
+        num: 'Noche 3',
+        title: 'Compasión y Equilibrio',
+        programs: 'Incluida en retiros de 5 y 7 días',
+        img: '/img/centro-maloca.webp',
+        alt: 'Maloca ceremonial de Casa del Jaguar en Iquitos',
+        summary: 'Una noche enfocada en el perdón, la autocompasión y la calma interior—reemplazando la carga vieja por espacio real para respirar.',
+        cues: ['Armonización emocional y apertura', 'Integración con yoga y baño floral', 'Claridad sobre relaciones y límites'],
+      },
+      {
+        num: 'Noche 4',
+        title: 'Cierre e Integración',
+        programs: 'Incluida en el retiro completo de 7 días',
+        img: '/img/dan-reynolds-singing-in-ceremony.webp',
+        alt: 'Canto ceremonial de cierre en Casa del Jaguar',
+        summary: 'La cuarta noche consolida lo vivido durante la semana en gratitud, dejándote tiempo de descanso e integración práctica antes de volver a casa.',
+        cues: ['Cierre sereno del ciclo semanal', 'Plan práctico para volver a tu vida diaria', 'Seguimiento de integración post-retiro'],
+      },
+    ]
+  : [
+      {
+        num: 'Night 1',
+        title: 'First Encounter',
+        programs: 'Included in 2-, 5-, and 7-day retreats',
+        img: '/img/ayahuasca.webp',
+        alt: 'First ayahuasca ceremony at Casa del Jaguar',
+        summary: 'A gentle opening to meet the medicine, release initial nerves, and settle into genuine trust with the maloca, our guides, and your own pace.',
+        cues: ['Carefully calibrated opening dose', 'Gentle clearing & grounding', 'Next-morning 1-on-1 conversation'],
+      },
+      {
+        num: 'Night 2',
+        title: 'Meeting the Root',
+        programs: 'Included in 5- and 7-day retreats',
+        img: '/img/denis-montes-holding-ayahuasca-cup-ceremony-room.webp',
+        alt: 'Maestro Denis Montes holding the ceremony cup inside the maloca',
+        summary: 'With trust already established, the second night often reaches deeper—bringing old grief, past trauma, or repeating patterns into clear view.',
+        cues: ['Deeper emotional inner work', 'Personal icaros from Sara & Richard', 'Rest day with Hemi-Sync & quiet time'],
+      },
+      {
+        num: 'Night 3',
+        title: 'Compassion & Balance',
+        programs: 'Included in 5- and 7-day retreats',
+        img: '/img/centro-maloca.webp',
+        alt: 'Casa del Jaguar ceremonial maloca in Iquitos',
+        summary: 'A softer, restorative night centered on self-compassion, forgiveness, and emotional balance—making room for what comes next.',
+        cues: ['Heart-centered clarity & calm', 'Paired with yoga & floral bath', 'Clearer boundaries & perspective'],
+      },
+      {
+        num: 'Night 4',
+        title: 'Closing & Integration',
+        programs: 'Included in the 7-day flagship retreat',
+        img: '/img/dan-reynolds-singing-in-ceremony.webp',
+        alt: 'Closing ceremony song at Casa del Jaguar',
+        summary: 'The fourth night seals the week in grounded gratitude, followed by unhurried rest and practical integration before your flight home.',
+        cues: ['Calm closure to the week’s work', 'Grounded take-home integration steps', 'Post-retreat follow-up support'],
+      },
+    ];
+---
+
+<!-- =========================================================
+     SECTION 1: DARK HERO WITH ANIMATED SHIPIBO KENÉ SVG
+     ========================================================= -->
+<section class="relative -mt-16 min-h-[82svh] flex flex-col justify-between bg-[#1A110B] text-[#F2E8D5] overflow-hidden">
+  <img
+    src="/img/maloca-ceremonial.webp"
+    width="942"
+    height="628"
+    alt={es ? 'Maloca ceremonial de Casa del Jaguar en Iquitos' : 'Casa del Jaguar ceremonial maloca in Iquitos'}
+    class="absolute inset-0 w-full h-full object-cover hero-ken-burns"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <!-- Animated Geometric Shipibo Kené Linework SVG (Right Atmospheric Accent) -->
+  <svg
+    class="kene-hero-svg pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-[340px] md:w-[460px] h-auto opacity-30 hidden sm:block z-10"
+    viewBox="0 0 360 360"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <g stroke="#F2AB27" stroke-width="1.2" stroke-linecap="square">
+      <polygon class="svg-draw-1" points="180,20 340,180 180,340 20,180" />
+      <polygon class="svg-draw-2" points="180,58 302,180 180,302 58,180" />
+      <polygon class="svg-draw-3" points="180,96 264,180 180,264 96,180" />
+      <path class="svg-draw-2" d="M180 20 V96 M340 180 H264 M180 340 V264 M20 180 H96" />
+      <path class="svg-draw-3" d="M100 100 L140 140 M260 100 L220 140 M260 260 L220 220 M100 260 L140 220" />
+      <circle class="svg-pulse-ring" cx="180" cy="180" r="32" />
+      <circle cx="180" cy="180" r="6" fill="#F2AB27" />
+    </g>
+  </svg>
+
+  <div class="relative z-20 max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 pt-36 pb-12 md:pt-44 md:pb-16 my-auto">
+    <div class="max-w-2xl">
+      <h1 class="hero-stagger-1 font-editorial text-[clamp(2.3rem,4.6vw,3.9rem)] leading-[1.08] font-normal text-[#F2E8D5]">
+        {es ? 'Ceremonias de Ayahuasca en la Maloca.' : 'Ayahuasca Ceremonies inside the Maloca.'}
+      </h1>
+      <p class="hero-stagger-2 mt-6 text-base sm:text-lg font-gotham leading-relaxed text-[#E5D5BE] max-w-xl">
+        {es
+          ? 'Un espacio íntimo, oscuro y silencioso en Iquitos, guiado por los maestros shipibo Sara y Richard junto al Maestro Denis Montes—con descanso real entre cada noche.'
+          : 'An intimate, quiet ceremonial space in Iquitos led by Shipibo healers Sara and Richard alongside Maestro Denis Montes—with real private rest between every night.'}
+      </p>
+      <div class="hero-stagger-3 mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a
+          href="#inside-night"
+          class="inline-flex min-h-12 items-center justify-center rounded-md bg-brand-gold px-6 py-3 text-sm sm:text-base font-semibold font-gotham text-[#1A110B] hover:bg-[#f7bb47] transition-colors"
+        >
+          {es ? 'Ver cómo es una noche' : 'See how a night unfolds'}
+        </a>
+        <a
+          href={bookingHref}
+          class="inline-flex min-h-11 items-center text-sm sm:text-base font-gotham text-[#F2E8D5] border-b border-[#F2E8D5]/55 pb-0.5 hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Iniciar postulación confidencial' : 'Start confidential application'}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Visual Telemetry Ledger -->
+  <div class="hero-stagger-4 relative z-20 w-full border-t border-[#F2E8D5]/20 bg-[#1A110B]/65">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs sm:text-sm font-gotham">
+      <div>
+        <span class="block text-brand-gold font-bold text-base sm:text-lg tabular-nums">6–8 h</span>
+        <span class="text-[#D5C5AE]">{es ? 'Duración de cada noche' : 'Duration per ceremony'}</span>
+      </div>
+      <div>
+        <span class="block text-brand-gold font-bold text-base sm:text-lg tabular-nums">{es ? 'Máx. 8' : 'Max 8'}</span>
+        <span class="text-[#D5C5AE]">{es ? 'Personas por grupo' : 'Guests per retreat'}</span>
+      </div>
+      <div>
+        <span class="block text-brand-gold font-bold text-base sm:text-lg tabular-nums">2:1</span>
+        <span class="text-[#D5C5AE]">{es ? 'Personal sobrio toda la noche' : 'Sober support all night'}</span>
+      </div>
+      <div>
+        <span class="block text-brand-gold font-bold text-base sm:text-lg tabular-nums">1 · 3 · 4</span>
+        <span class="text-[#D5C5AE]">{es ? 'Noches según programa' : 'Ceremonies by program'}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SECTION 2: INTERACTIVE SVG MOON-ARC TIMELINE (7 PM → 3 AM)
+     ========================================================= -->
+<section
+  id="inside-night"
+  class="bg-[#1A110B] text-[#F2E8D5] py-20 md:py-28 border-t border-[#F2E8D5]/10"
+  data-night-arc
+  data-phases={JSON.stringify(nightPhases)}
+>
+  <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div data-reveal class="max-w-2xl">
+      <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.12] text-[#F2E8D5]">
+        {es ? 'Cómo transcurre una noche en la maloca.' : 'How one night unfolds inside the maloca.'}
+      </h2>
+      <p class="mt-4 text-base font-gotham text-[#D5C5AE]">
+        {es
+          ? 'Toca cada momento del arco nocturno para ver qué ocurre desde el inicio hasta el descanso.'
+          : 'Tap each hour along the night arc to see what happens from arrival until rest.'}
+      </p>
+    </div>
+
+    <!-- Interactive Animated SVG Night-Sky Arc -->
+    <div data-reveal data-delay="1" class="mt-12">
+      <div class="relative max-w-4xl mx-auto">
+        <svg viewBox="0 0 800 170" class="w-full h-auto overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Subtle starry dots -->
+          <circle cx="95" cy="36" r="1.5" fill="#F2E8D5" opacity="0.35" />
+          <circle cx="240" cy="22" r="1.5" fill="#F2CF8D" opacity="0.45" />
+          <circle cx="400" cy="14" r="2" fill="#F2AB27" opacity="0.55" />
+          <circle cx="565" cy="26" r="1.5" fill="#F2CF8D" opacity="0.4" />
+          <circle cx="710" cy="40" r="1.5" fill="#F2E8D5" opacity="0.35" />
+
+          <!-- Base dormant arc -->
+          <path
+            d="M 60 142 Q 400 -20 740 142"
+            stroke="rgba(242,232,213,0.18)"
+            stroke-width="2"
+            stroke-dasharray="4 6"
+          />
+          <!-- Glowing animated progress arc -->
+          <path
+            data-arc-progress
+            d="M 60 142 Q 400 -20 740 142"
+            stroke="#F2AB27"
+            stroke-width="3"
+            stroke-linecap="round"
+            pathLength="100"
+            stroke-dasharray="100"
+            stroke-dashoffset="100"
+            class="transition-[stroke-dashoffset] duration-500 ease-out"
+          />
+          <!-- Glowing orb moving along the arc -->
+          <circle data-arc-orb cx="60" cy="142" r="9" fill="#F2AB27" opacity="0.22" class="transition-all duration-500" />
+          <circle data-arc-orb-core cx="60" cy="142" r="4.5" fill="#F2AB27" class="transition-all duration-500" />
+        </svg>
+
+        <!-- 5 Interactive Hour Buttons -->
+        <div class="grid grid-cols-5 gap-1.5 sm:gap-3 -mt-3 sm:-mt-5 relative z-10" role="tablist" aria-label={es ? 'Etapas de la noche' : 'Ceremony night stages'}>
+          {nightPhases.map((phase, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-arc-tab={String(idx)}
+              class={`flex flex-col items-center rounded-xl px-1.5 sm:px-3 py-3 text-center transition-all duration-200 cursor-pointer border ${
+                idx === 0
+                  ? 'bg-[#2B1B12] border-brand-gold text-[#F2E8D5]'
+                  : 'bg-[#21150E]/80 border-[#F2E8D5]/12 text-[#D5C5AE] hover:border-[#F2E8D5]/35'
+              }`}
+            >
+              <span class={`text-[11px] sm:text-xs font-gotham font-bold tabular-nums ${idx === 0 ? 'text-brand-gold' : 'text-[#D5C5AE]'}`} data-arc-time>
+                {phase.time}
+              </span>
+              <span class="mt-0.5 text-[11px] sm:text-sm font-editorial leading-tight">
+                {phase.short}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Active Phase Visual Stage + Animated SVG Icaro Soundwave -->
+      <div class="mt-8 max-w-4xl mx-auto rounded-2xl border border-[#F2E8D5]/15 bg-[#231710] p-6 sm:p-9">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-8">
+            <div class="flex flex-wrap items-center gap-3">
+              <span data-arc-badge class="px-3 py-1 rounded-full text-xs font-gotham font-semibold bg-brand-gold/15 text-brand-gold tabular-nums">
+                {nightPhases[0].time} · {nightPhases[0].tag}
+              </span>
+            </div>
+            <h3 data-arc-title class="mt-4 font-editorial text-2xl sm:text-3xl text-[#F2E8D5]">
+              {nightPhases[0].title}
+            </h3>
+            <p data-arc-body class="mt-3 text-sm sm:text-base font-gotham leading-relaxed text-[#D5C5AE]">
+              {nightPhases[0].body}
+            </p>
+          </div>
+
+          <!-- Animated SVG Icaro Acoustic Wave Motif -->
+          <div class="md:col-span-4 flex flex-col items-center justify-center py-2">
+            <svg viewBox="0 0 180 80" class="w-40 h-20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <line x1="12" y1="40" x2="168" y2="40" stroke="rgba(242,232,213,0.16)" stroke-width="1" />
+              <rect class="icaro-bar icaro-b1" x="28" y="28" width="4" height="24" rx="2" fill="#D99D55" />
+              <rect class="icaro-bar icaro-b2" x="44" y="18" width="4" height="44" rx="2" fill="#F2AB27" />
+              <rect class="icaro-bar icaro-b3" x="60" y="24" width="4" height="32" rx="2" fill="#F2CF8D" />
+              <rect class="icaro-bar icaro-b4" x="76" y="10" width="4" height="60" rx="2" fill="#F2AB27" />
+              <rect class="icaro-bar icaro-b5" x="92" y="16" width="4" height="48" rx="2" fill="#D99D55" />
+              <rect class="icaro-bar icaro-b2" x="108" y="22" width="4" height="36" rx="2" fill="#F2CF8D" />
+              <rect class="icaro-bar icaro-b4" x="124" y="14" width="4" height="52" rx="2" fill="#F2AB27" />
+              <rect class="icaro-bar icaro-b1" x="140" y="26" width="4" height="28" rx="2" fill="#D99D55" />
+            </svg>
+            <span class="mt-2 text-xs font-gotham text-[#D5C5AE]/75">
+              {es ? 'Ícaros en vivo · Sara y Richard' : 'Live Shipibo icaros · Sara & Richard'}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SECTION 3: INTERACTIVE 4-NIGHT VISUAL JOURNEY (Warm Cream)
+     Replaces 4 repetitive stacked text-heavy sections!
+     ========================================================= -->
+<section
+  class="bg-brand-cream text-brand-dark py-20 md:py-28"
+  data-nights-explorer
+  data-nights={JSON.stringify(fourNights)}
+>
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div data-reveal class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <div class="max-w-2xl">
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.12] text-brand-dark">
+          {es ? 'La progresión de las cuatro noches.' : 'The progression across four nights.'}
+        </h2>
+        <p class="mt-3 text-base font-gotham text-[#5C4435]">
+          {es
+            ? 'Cada noche tiene un ritmo distinto, siempre con un día de descanso e integración entre ceremonias.'
+            : 'Each ceremony carries a different depth—always spaced with quiet integration and rest between nights.'}
+        </p>
+      </div>
+      <a
+        href={pricingHref}
+        class="inline-flex min-h-11 items-center text-sm font-gotham font-semibold text-brand-dark border-b border-[#402A1E]/45 pb-0.5 hover:border-brand-gold hover:text-[#9a6b12] transition-colors self-start lg:self-end"
+      >
+        {es ? 'Comparar programas de 2, 5 y 7 días' : 'Compare 2-, 5-, and 7-day programs'}
+      </a>
+    </div>
+
+    <!-- 4-Night Connected SVG Step Switcher -->
+    <div data-reveal data-delay="1" class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3" role="tablist" aria-label={es ? 'Noches de ceremonia' : 'Ceremony nights'}>
+      {fourNights.map((night, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-night-tab={String(idx)}
+          class={`flex items-center gap-3 rounded-xl px-4 py-3.5 text-left transition-all duration-200 cursor-pointer border ${
+            idx === 0
+              ? 'bg-brand-dark text-[#F2E8D5] border-brand-dark shadow-md'
+              : 'bg-white/75 text-brand-dark border-[#402A1E]/12 hover:bg-white'
+          }`}
+        >
+          <!-- Geometric Moon-Phase SVG Icon -->
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.5" opacity="0.45" />
+            {idx === 0 && <path d="M14 5 A9 9 0 0 1 14 23 A5.5 9 0 0 0 14 5 Z" fill="#F2AB27" />}
+            {idx === 1 && <path d="M14 5 A9 9 0 0 1 14 23 Z" fill="#F2AB27" />}
+            {idx === 2 && <path d="M14 5 A9 9 0 1 1 10 22 A7 9 0 0 0 14 5 Z" fill="#F2AB27" />}
+            {idx === 3 && <circle cx="14" cy="14" r="7.5" fill="#F2AB27" />}
+          </svg>
+          <span class="min-w-0">
+            <span data-night-num class={`block text-xs font-gotham font-semibold ${idx === 0 ? 'text-brand-gold' : 'text-[#5C4435]'}`}>
+              {night.num}
+            </span>
+            <span class="block font-editorial text-sm sm:text-base leading-tight truncate">
+              {night.title}
+            </span>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Visual Showcase Stage -->
+    <div data-reveal data-delay="2" class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-7">
+        <div class="editorial-photo-wrap overflow-hidden rounded-2xl bg-[#E4D5BC] aspect-[16/10] shadow-lg">
+          <img
+            data-night-img
+            src={fourNights[0].img}
+            alt={fourNights[0].alt}
+            width="960"
+            height="600"
+            loading="lazy"
+            decoding="async"
+            class="editorial-photo-hover w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <span data-night-programs class="inline-block px-3 py-1 rounded-full text-xs font-gotham font-semibold bg-brand-dark/10 text-brand-dark">
+          {fourNights[0].programs}
+        </span>
+        <h3 data-night-title class="mt-4 font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {fourNights[0].num}: {fourNights[0].title}
+        </h3>
+        <p data-night-summary class="mt-4 text-base font-gotham leading-relaxed text-[#5C4435]">
+          {fourNights[0].summary}
+        </p>
+
+        <ul data-night-cues class="mt-6 space-y-3 border-t border-[#402A1E]/15 pt-5 text-sm sm:text-base font-gotham text-brand-dark">
+          {fourNights[0].cues.map((cue) => (
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 mt-1 shrink-0 text-[#9a6b12]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <span>{cue}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SECTION 4: ANIMATED SVG "CIRCLE OF CARE" DIAGRAM (Linen)
+     ========================================================= -->
+<section class="bg-[#FAF6EE] text-brand-dark py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Animated Concentric Sanctuary SVG -->
+      <div data-reveal="left" class="lg:col-span-5 flex flex-col items-center">
+        <svg viewBox="0 0 340 340" class="w-full max-w-[320px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={es ? 'Diagrama del círculo de cuidado en ceremonia' : 'Diagram of the ceremony circle of care'}>
+          <!-- Outer rotating geometric sanctuary ring -->
+          <g class="circle-slow-spin" style="transform-origin: 170px 170px;">
+            <circle cx="170" cy="170" r="146" stroke="#D99D55" stroke-width="1.2" stroke-dasharray="6 8" />
+            <circle cx="170" cy="24" r="5" fill="#F2AB27" />
+            <circle cx="316" cy="170" r="5" fill="#F2AB27" />
+            <circle cx="170" cy="316" r="5" fill="#F2AB27" />
+            <circle cx="24" cy="170" r="5" fill="#F2AB27" />
+          </g>
+          <!-- Middle ring -->
+          <circle cx="170" cy="170" r="102" stroke="#402A1E" stroke-opacity="0.22" stroke-width="1.5" />
+          <!-- Inner breathing ring -->
+          <circle class="svg-pulse-ring" cx="170" cy="170" r="62" stroke="#F2AB27" stroke-width="2" fill="#F2E8D5" />
+          <text x="170" y="164" text-anchor="middle" fill="#402A1E" font-family="Lora, Georgia, serif" font-size="16" font-weight="600">
+            {es ? 'Máx. 8' : 'Max 8'}
+          </text>
+          <text x="170" y="185" text-anchor="middle" fill="#5C4435" font-family="Plus Jakarta Sans, sans-serif" font-size="12">
+            {es ? 'huéspedes' : 'guests'}
+          </text>
+          <!-- Layer labels -->
+          <text x="170" y="92" text-anchor="middle" fill="#402A1E" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">
+            {es ? 'Maestros Shipibo' : 'Shipibo Healers'}
+          </text>
+          <text x="170" y="256" text-anchor="middle" fill="#402A1E" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">
+            {es ? 'Apoyo Sobrio 2:1' : '2:1 Sober Staff'}
+          </text>
+        </svg>
+      </div>
+
+      <!-- Concise 3-Layer Breakdown (No walls of text) -->
+      <div data-reveal="right" data-delay="1" class="lg:col-span-7">
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {es ? 'Nunca atraviesas la noche solo.' : 'You never walk through the night alone.'}
+        </h2>
+        <p class="mt-4 text-base font-gotham text-[#5C4435] max-w-xl">
+          {es
+            ? 'Cada ceremonia mantiene una estructura humana pequeña y dedicada para que puedas soltar con tranquilidad.'
+            : 'Every ceremony stays deliberately small and staffed so you can focus completely on your inner work.'}
+        </p>
+
+        <div class="mt-8 border-t border-[#402A1E]/15 divide-y divide-[#402A1E]/15">
+          <div class="py-5">
+            <h3 class="font-editorial text-xl text-brand-dark">
+              {es ? 'Maestros shipibo Sara y Richard' : 'Shipibo healers Sara & Richard'}
+            </h3>
+            <p class="mt-1.5 text-sm sm:text-base font-gotham text-[#5C4435]">
+              {es
+                ? 'Sostienen la ceremonia con ícaros ancestrales y atención energética individual para cada participante.'
+                : 'Hold the ceremony with traditional icaros and individualized energetic care throughout the night.'}
+            </p>
+          </div>
+          <div class="py-5">
+            <h3 class="font-editorial text-xl text-brand-dark">
+              {es ? 'Maestro Denis Montes y traducción clara' : 'Maestro Denis Montes & full translation'}
+            </h3>
+            <p class="mt-1.5 text-sm sm:text-base font-gotham text-[#5C4435]">
+              {es
+                ? 'Guía ceremonias desde 2014, dirige todo el programa y traduce cada indicación entre español e inglés.'
+                : 'Leading ceremonies since 2014, directing the entire program and translating every instruction clearly.'}
+            </p>
+          </div>
+          <div class="py-5">
+            <h3 class="font-editorial text-xl text-brand-dark">
+              {es ? 'Personal de apoyo sobrio (proporción 2:1)' : 'Sober support staff (2:1 ratio)'}
+            </h3>
+            <p class="mt-1.5 text-sm sm:text-base font-gotham text-[#5C4435]">
+              {es
+                ? 'Acompañantes sobrios y atentos durante las 6–8 horas, más atención hospitalaria a solo 8 minutos en Iquitos.'
+                : 'Awake, attentive sober facilitators for the entire 6–8 hours, with hospital care just 8 minutes away in Iquitos.'}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SECTION 5: COMPACT EXPANDABLE FAQ (SEO-Safe, Zero Text Wall)
+     ========================================================= -->
+<section class="bg-[#FDFBF7] text-brand-dark py-20">
+  <div class="max-w-4xl mx-auto px-6 sm:px-8">
+    <div data-reveal class="mb-8">
+      <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark">
+        {es ? 'Preguntas frecuentes sobre las ceremonias' : 'Common questions about ceremonies'}
+      </h2>
+      <p class="mt-2 text-sm sm:text-base font-gotham text-[#5C4435]">
+        {es
+          ? 'Toca cualquier pregunta para ver los detalles prácticos.'
+          : 'Expand any question below for full practical details.'}
+      </p>
+    </div>
+
+    <div class="border-t border-[#402A1E]/15 divide-y divide-[#402A1E]/15">
+      {faqs.map((item, idx) => (
+        <details data-reveal data-delay={String((idx % 3) + 1)} class="group py-5">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-editorial text-lg sm:text-xl text-brand-dark">
+            <span>{item.q}</span>
+            <svg
+              class="w-5 h-5 shrink-0 text-[#9a6b12] transition-transform duration-300 group-open:rotate-45"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M10 4v12M4 10h12" stroke-linecap="round" />
+            </svg>
+          </summary>
+          <p class="mt-4 text-sm sm:text-base font-gotham leading-relaxed text-[#5C4435] pr-6">
+            {item.a}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SECTION 6: FINAL CONVERSION BAND
+     ========================================================= -->
+<section class="bg-[#251810] text-[#F2E8D5] py-20">
+  <div data-reveal class="max-w-3xl mx-auto px-6 sm:px-8 text-center">
+    <h2 class="font-editorial text-3xl sm:text-4xl text-[#F2E8D5] leading-tight">
+      {es ? '¿Listo para dar el siguiente paso con tranquilidad?' : 'Ready to take the next step with clarity?'}
+    </h2>
+    <p class="mt-4 text-base font-gotham text-[#D5C5AE]">
+      {es
+        ? 'Elige entre 2, 5 o 7 días—todos con revisión previa de salud y depósito reembolsable de $100 USD.'
+        : 'Choose 2, 5, or 7 days—every program includes confidential health screening and the same $100 USD refundable deposit.'}
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a
+        href={bookingHref}
+        class="inline-flex min-h-12 items-center justify-center rounded-md bg-brand-gold px-7 py-3.5 text-sm sm:text-base font-semibold font-gotham text-[#1A110B] hover:bg-[#f7bb47] transition-colors"
+      >
+        {es ? 'Iniciar postulación confidencial' : 'Start confidential application'}
+      </a>
+      <a
+        href={pricingHref}
+        class="inline-flex min-h-12 items-center justify-center rounded-md border border-[#F2E8D5]/35 px-6 py-3.5 text-sm sm:text-base font-medium font-gotham text-[#F2E8D5] hover:border-brand-gold hover:text-brand-gold transition-colors"
+      >
+        {es ? 'Ver programas y precios' : 'See programs & pricing'}
+      </a>
+    </div>
+    <div class="mt-8 flex flex-wrap justify-center gap-6 text-xs sm:text-sm font-gotham text-[#D5C5AE]">
+      <a href={safetyHref} class="hover:text-brand-gold underline-offset-4 hover:underline">
+        {es ? 'Protocolo de seguridad y medicamentos' : 'Safety & medication protocol'}
+      </a>
+      <a href={dietHref} class="hover:text-brand-gold underline-offset-4 hover:underline">
+        {es ? 'Dieta preparatoria de 14 días' : '14-day preparation diet'}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Hero Shipibo geometric line-draw animations */
+  .svg-draw-1 {
+    stroke-dasharray: 920;
+    stroke-dashoffset: 920;
+    animation: drawStroke 2.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  }
+  .svg-draw-2 {
+    stroke-dasharray: 760;
+    stroke-dashoffset: 760;
+    animation: drawStroke 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+  }
+  .svg-draw-3 {
+    stroke-dasharray: 560;
+    stroke-dashoffset: 560;
+    animation: drawStroke 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
+  }
+
+  @keyframes drawStroke {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .svg-pulse-ring {
+    transform-origin: center;
+    animation: gentleBreath 5.5s ease-in-out infinite;
+  }
+
+  @keyframes gentleBreath {
+    0%, 100% { opacity: 0.72; }
+    50% { opacity: 1; }
+  }
+
+  .circle-slow-spin {
+    animation: slowSpin 48s linear infinite;
+  }
+
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Gentle Shipibo Icaro acoustic wave bars */
+  .icaro-bar {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .icaro-b1 { animation: icaroWave 2.8s ease-in-out infinite; }
+  .icaro-b2 { animation: icaroWave 2.2s ease-in-out 0.3s infinite; }
+  .icaro-b3 { animation: icaroWave 3.1s ease-in-out 0.6s infinite; }
+  .icaro-b4 { animation: icaroWave 2.5s ease-in-out 0.15s infinite; }
+  .icaro-b5 { animation: icaroWave 2.9s ease-in-out 0.45s infinite; }
+
+  @keyframes icaroWave {
+    0%, 100% { transform: scaleY(0.55); opacity: 0.65; }
+    50% { transform: scaleY(1.12); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .svg-draw-1, .svg-draw-2, .svg-draw-3 {
+      stroke-dashoffset: 0 !important;
+      animation: none !important;
+    }
+    .svg-pulse-ring, .circle-slow-spin, .icaro-bar {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    // 1) Interactive Night-Arc Timeline (7 PM -> 3 AM)
+    var arcPoints = [
+      { offset: 100, cx: 60, cy: 142 },
+      { offset: 75, cx: 218, cy: 84 },
+      { offset: 50, cx: 400, cy: 61 },
+      { offset: 25, cx: 582, cy: 84 },
+      { offset: 0, cx: 740, cy: 142 },
+    ];
+
+    document.querySelectorAll('[data-night-arc]').forEach(function (section) {
+      if (section.getAttribute('data-bound') === 'true') return;
+      section.setAttribute('data-bound', 'true');
+      var phases = JSON.parse(section.getAttribute('data-phases') || '[]');
+      var progressPath = section.querySelector('[data-arc-progress]');
+      var orb = section.querySelector('[data-arc-orb]');
+      var orbCore = section.querySelector('[data-arc-orb-core]');
+      var badge = section.querySelector('[data-arc-badge]');
+      var title = section.querySelector('[data-arc-title]');
+      var body = section.querySelector('[data-arc-body]');
+      var tabs = section.querySelectorAll('[data-arc-tab]');
+
+      function activatePhase(idx) {
+        var phase = phases[idx];
+        var pt = arcPoints[idx];
+        if (!phase || !pt) return;
+
+        if (progressPath) progressPath.setAttribute('stroke-dashoffset', String(pt.offset));
+        if (orb) { orb.setAttribute('cx', String(pt.cx)); orb.setAttribute('cy', String(pt.cy)); }
+        if (orbCore) { orbCore.setAttribute('cx', String(pt.cx)); orbCore.setAttribute('cy', String(pt.cy)); }
+        if (badge) badge.textContent = phase.time + ' · ' + phase.tag;
+        if (title) {
+          title.textContent = phase.title;
+          title.classList.remove('counter-pop');
+          void title.offsetWidth;
+          title.classList.add('counter-pop');
+        }
+        if (body) body.textContent = phase.body;
+
+        tabs.forEach(function (btn, bIdx) {
+          var active = bIdx === idx;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = active
+            ? 'flex flex-col items-center rounded-xl px-1.5 sm:px-3 py-3 text-center transition-all duration-200 cursor-pointer border bg-[#2B1B12] border-brand-gold text-[#F2E8D5]'
+            : 'flex flex-col items-center rounded-xl px-1.5 sm:px-3 py-3 text-center transition-all duration-200 cursor-pointer border bg-[#21150E]/80 border-[#F2E8D5]/12 text-[#D5C5AE] hover:border-[#F2E8D5]/35';
+          var timeSpan = btn.querySelector('[data-arc-time]');
+          if (timeSpan) {
+            timeSpan.className = active
+              ? 'text-[11px] sm:text-xs font-gotham font-bold tabular-nums text-brand-gold'
+              : 'text-[11px] sm:text-xs font-gotham font-bold tabular-nums text-[#D5C5AE]';
+          }
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activatePhase(Number(tab.getAttribute('data-arc-tab')));
+        });
+      });
+
+      // Default softly to Phase 3 (Icaros) when user scrolls into view, or start at Phase 0
+      activatePhase(0);
+    });
+
+    // 2) Interactive 4-Night Visual Explorer
+    document.querySelectorAll('[data-nights-explorer]').forEach(function (section) {
+      if (section.getAttribute('data-bound') === 'true') return;
+      section.setAttribute('data-bound', 'true');
+      var nights = JSON.parse(section.getAttribute('data-nights') || '[]');
+      var img = section.querySelector('[data-night-img]');
+      var progEl = section.querySelector('[data-night-programs]');
+      var titleEl = section.querySelector('[data-night-title]');
+      var summaryEl = section.querySelector('[data-night-summary]');
+      var cuesEl = section.querySelector('[data-night-cues]');
+      var tabs = section.querySelectorAll('[data-night-tab]');
+
+      function selectNight(idx) {
+        var n = nights[idx];
+        if (!n) return;
+
+        tabs.forEach(function (btn, bIdx) {
+          var active = bIdx === idx;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = active
+            ? 'flex items-center gap-3 rounded-xl px-4 py-3.5 text-left transition-all duration-200 cursor-pointer border bg-brand-dark text-[#F2E8D5] border-brand-dark shadow-md'
+            : 'flex items-center gap-3 rounded-xl px-4 py-3.5 text-left transition-all duration-200 cursor-pointer border bg-white/75 text-brand-dark border-[#402A1E]/12 hover:bg-white';
+          var numEl = btn.querySelector('[data-night-num]');
+          if (numEl) {
+            numEl.className = active
+              ? 'block text-xs font-gotham font-semibold text-brand-gold'
+              : 'block text-xs font-gotham font-semibold text-[#5C4435]';
+          }
+        });
+
+        if (img) {
+          img.style.opacity = '0.35';
+          window.setTimeout(function () {
+            img.setAttribute('src', n.img);
+            img.setAttribute('alt', n.alt);
+            img.style.opacity = '1';
+          }, 120);
+        }
+        if (progEl) progEl.textContent = n.programs;
+        if (titleEl) {
+          titleEl.textContent = n.num + ': ' + n.title;
+          titleEl.classList.remove('counter-pop');
+          void titleEl.offsetWidth;
+          titleEl.classList.add('counter-pop');
+        }
+        if (summaryEl) summaryEl.textContent = n.summary;
+        if (cuesEl && Array.isArray(n.cues)) {
+          cuesEl.innerHTML = n.cues
+            .map(function (cue) {
+              return (
+                '<li class="flex items-start gap-2.5">' +
+                '<svg class="w-4 h-4 mt-1 shrink-0 text-[#9a6b12]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">' +
+                '<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />' +
+                '</svg><span>' +
+                cue +
+                '</span></li>'
+              );
+            })
+            .join('');
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          selectNight(Number(tab.getAttribute('data-night-tab')));
+        });
+      });
+    });
+  })();
+</script>

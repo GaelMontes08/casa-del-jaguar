@@ -1,158 +1,20 @@
 ---
 import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
-import AnswerBlocks from '@/components/AnswerBlocks.astro';
-import { answerBlocks } from '@/data/answers';
-import Separator from '@/components/Separator.astro';
-import { useTranslations } from '@/i18n/utils';
-
-const t = useTranslations('es');
+import CeremoniesVisual from '@/components/CeremoniesVisual.astro';
 
 const seo = pageMeta.es.ceremonies;
-const pageKeywords = "ceremonias ayahuasca, medicina ancestral, chamanes amazónicos, ayahuasca Iquitos, medicina sagrada, sanación espiritual, Casa del Jaguar, retiro ayahuasca Perú, medicina vegetal, transformación espiritual";
+const pageKeywords = "ceremonias ayahuasca, medicina ancestral, chamanes shipibo, ayahuasca Iquitos, Casa del Jaguar, retiro ayahuasca Perú, ícaros, maloca Iquitos";
 
 export const prerender = true;
 ---
 
-<Layout 
+<Layout
   title={seo.title}
   description={seo.description}
   keywords={pageKeywords}
 >
   <main>
-  <section class="hero relative min-h-[32rem] -mt-16 pt-24 pb-12 flex items-center justify-center">
-    <div class="absolute inset-0 z-0">
-      <img 
-        src="/img/maloca-ceremonial.webp" width="942" height="628" 
-        alt="Ceremonias de ayahuasca en maloca ceremonial"
-        class="w-full h-full object-cover"
-      />
-    <div class="photo-scrim" aria-hidden="true"></div>
-    </div>
-
-    <div class="relative z-10 max-w-6xl mx-auto px-4 md:px-8 text-center">
-      <h1 class="scroll-animate text-5xl md:text-7xl font-bold text-white font-georgia mb-8 leading-tight">
-        Casa del Jaguar – Ayahuasca Iquitos
-      </h1>
-      
-      <p class="scroll-animate text-xl md:text-[19px] text-white brand-cream mb-12 max-w-4xl mx-auto font-gotham leading-relaxed">
-        Son cuatro noches de ayahuasca, con descanso entre cada una. Las ceremonias las guían chamanes indígenas junto con el Maestro Denis Montes. Denis dirige el programa. Las ceremonias son en inglés y Denis traduce. Cada noche dura de 6 a 8 horas.
-      </p>
-    </div>
-  </section>
-
-  <AnswerBlocks items={[...answerBlocks.es.ceremonies]} />
-
-  <Separator />
-
-  <section class="py-16 bg-[#fffcf6] scroll-animate">
-    <div class="max-w-[1500px] mx-auto px-4 md:px-8">
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <div class="space-y-6">
-          <h2 class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia">
-            Noche Uno: <span class="text-brand-gold">Introducción a la Medicina Vegetal</span>
-          </h2>
-          <p class="text-lg text-brand-dark font-gotham leading-relaxed">
-            Tu primera experiencia con la ayahuasca es un encuentro sagrado con la medicina ancestral. En esta noche inicial, te introducimos suavemente al mundo de la medicina vegetal, estableciendo una conexión profunda con las plantas maestras y abriendo tu corazón a la sabiduría ancestral.
-          </p>
-          <p class="text-lg text-brand-dark font-gotham leading-relaxed">
-            Denis y los chamanes están en la maloca. La primera noche es de encuentro. No prometemos un resultado. Si la solicitud de salud no es segura, no confirmamos la plaza.
-          </p>
-        </div>
-        <div>
-          <img 
-            src="/img/ayahuasca.webp" width="960" height="640" 
-            alt="Primera ceremonia de ayahuasca - Introducción a la medicina vegetal"
-            class="w-full h-[400px] object-cover rounded-lg shadow-lg"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <Separator />
-
-  <section class="py-16 bg-white scroll-animate">
-    <div class="max-w-[1500px] mx-auto px-4 md:px-8">
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <div class="order-2 md:order-1">
-          <img 
-            src="/img/maloca-ceremonial.webp" width="942" height="628" 
-            alt="Segunda ceremonia - Profundizando en la experiencia"
-            class="w-full h-[400px] object-cover rounded-lg shadow-lg"
-          />
-        </div>
-        <div class="space-y-6 order-1 md:order-2">
-          <h2 class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia">
-            Noche Dos: <span class="text-brand-gold">Profundizando</span>
-          </h2>
-          <p class="text-lg text-brand-dark font-gotham leading-relaxed">
-            Con la confianza establecida en tu primera ceremonia, la segunda noche te invita a explorar capas más profundas de consciencia. La medicina te lleva más allá de las barreras superficiales, revelando aspectos ocultos de tu psique y permitiendo una sanación más intensa.
-          </p>
-          <p class="text-lg text-brand-dark font-gotham leading-relaxed">
-            Esta experiencia profundiza tu conexión con la sabiduría ancestral, permitiendo que emerjan memorias, emociones y comprensiones que necesitan ser procesadas y sanadas.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <Separator />
-
-  <section class="py-16 bg-[#fffcf6] scroll-animate">
-    <div class="max-w-[1500px] mx-auto px-4 md:px-8">
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <div class="space-y-6">
-          <h2 class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia">
-            Noche Tres: <span class="text-brand-gold">Lo Divino Femenino</span>
-          </h2>
-          <p class="text-lg text-brand-dark font-gotham leading-relaxed">
-            La tercera ceremonia honra la energía sagrada del divino femenino. Esta noche especial se dedica a conectar con la sabiduría maternal de la Pachamama y las energías nutritivas que sostienen toda la vida en el cosmos.
-          </p>
-          <p class="text-lg text-brand-dark font-gotham leading-relaxed">
-            Experimentarás una sanación profunda que equilibra las energías masculinas y femeninas dentro de ti, conectándote con la compasión, la intuición y la sabiduría ancestral femenina que reside en cada ser humano.
-          </p>
-        </div>
-        <div>
-          <img 
-            src="/img/centro-maloca.webp" width="1448" height="1086" 
-            alt="Tercera ceremonia - Conexión con lo divino femenino"
-            class="w-full h-[400px] object-cover rounded-lg shadow-lg"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <Separator />
-
-  <section class="py-16 bg-white scroll-animate">
-    <div class="max-w-[1500px] mx-auto px-4 md:px-8">
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <div class="order-2 md:order-1">
-          <img 
-            src="/img/centro-pasadiso.webp" width="1448" height="1086" 
-            alt="Cuarta ceremonia - Celebración celestial"
-            class="w-full h-[400px] object-cover rounded-lg shadow-lg"
-          />
-        </div>
-        <div class="space-y-6 order-1 md:order-2">
-          <h2 class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia">
-            Noche Cuatro: <span class="text-brand-gold">Fiesta Celestial</span>
-          </h2>
-          <p class="text-lg text-brand-dark font-gotham leading-relaxed">
-            La cuarta noche cierra la semana. Después hay tiempo para descansar e integrar antes de salir de Iquitos.
-          </p>
-          <p class="text-lg text-brand-dark font-gotham leading-relaxed">
-            Celebras tu renacimiento espiritual en comunidad con otros buscadores, honrando el viaje sagrado que has completado y llevando contigo las enseñanzas y sanaciones recibidas para integrarlas en tu vida cotidiana.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <Separator />
-
-
+    <CeremoniesVisual lang="es" />
   </main>
 </Layout>
