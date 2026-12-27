@@ -16,11 +16,10 @@ const lang = getLangFromUrl(Astro.url);
   title={(lang === 'en' ? pageMeta.en : pageMeta.es).calendar.title}
   description={(lang === 'en' ? pageMeta.en : pageMeta.es).calendar.description}
   keywords={lang === 'en'
-    ? 'retreat calendar, ayahuasca retreat dates, Iquitos, Casa del Jaguar, 7 days 6 nights'
-    : 'calendario retiros, fechas retiro ayahuasca, Iquitos, Casa del Jaguar, 7 días 6 noches'}
+    ? 'ayahuasca retreat calendar, retreat dates Iquitos, Casa del Jaguar, 2 day retreat, 5 day retreat, 7 day retreat'
+    : 'calendario retiros ayahuasca, fechas retiro Iquitos, Casa del Jaguar, retiro 2 días, retiro 5 días, retiro 7 días'}
 >
   <main>
-  <CalendarContent lang={lang} />
-
+    <CalendarContent lang={lang} />
   </main>
 </Layout>

@@ -2,97 +2,497 @@
 import RetreatCalendar from '@/components/RetreatCalendar.astro';
 import { translatePath } from '@/i18n/utils';
 
-interface Props {
+export interface Props {
   lang: 'es' | 'en';
 }
+
 const { lang } = Astro.props;
-const es = lang === 'es';
+const es = lang !== 'en';
+
+const bookingHref = translatePath('/booking', lang);
+const pricingHref = translatePath('/pricing', lang);
+const dietHref = translatePath('/diet', lang);
+const resortHref = translatePath('/resort', lang);
+const safetyHref = translatePath('/safety', lang);
+
+const whatsappHref = es
+  ? 'https://wa.me/51917811803?text=Hola%20Casa%20del%20Jaguar%2C%20quisiera%20consultar%20pr%C3%B3ximas%20fechas%20disponibles%20para%20un%20retiro.'
+  : 'https://wa.me/51917811803?text=Hello%20Casa%20del%20Jaguar%2C%20I%20would%20like%20to%20ask%20about%20upcoming%20available%20retreat%20dates.';
+
+const steps = es
+  ? [
+      {
+        num: '01',
+        title: 'Elige programa y llegada',
+        desc: 'Selecciona 2, 5 o 7 días y el día en que te gustaría llegar a Iquitos. Calculamos tu salida y el ritmo de ceremonias al instante.',
+      },
+      {
+        num: '02',
+        title: 'Evaluación sin cobro',
+        desc: 'Envías tus fechas tentativas por el formulario o WhatsApp. Confirmamos cupo (máximo 8 huéspedes) y revisamos tu salud de forma confidencial.',
+      },
+      {
+        num: '03',
+        title: 'Reserva con $100 USD',
+        desc: 'Solo tras confirmar disponibilidad y seguridad aseguras tu habitación privada con $100 USD reembolsables por PayPal; el saldo se paga al llegar.',
+      },
+    ]
+  : [
+      {
+        num: '01',
+        title: 'Pick program & arrival',
+        desc: 'Choose 2, 5, or 7 days and your preferred arrival day in Iquitos. We calculate your departure and ceremony cadence right away.',
+      },
+      {
+        num: '02',
+        title: 'No-cost review',
+        desc: 'Send your tentative dates via our form or WhatsApp. We confirm space (max 8 guests) and complete your confidential health screening first.',
+      },
+      {
+        num: '03',
+        title: 'Reserve with $100 USD',
+        desc: 'Only after dates and screening are approved do you lock in your private room with a refundable $100 USD PayPal deposit; balance on arrival.',
+      },
+    ];
+
+const seasons = es
+  ? [
+      {
+        period: 'Dic – May',
+        name: 'Estación creciente (río alto)',
+        desc: 'Bosques inundables exuberantes y acceso en bote a lagunas internas del Amazonas. Lluvias tropicales cálidas y pasajeras.',
+      },
+      {
+        period: 'Jun – Nov',
+        name: 'Estación vaciante (río bajo)',
+        desc: 'Días más despejados, playas de arena blanca a lo largo del río y senderos firmes en la Reserva Allpahuayo-Mishana.',
+      },
+    ]
+  : [
+      {
+        period: 'Dec – May',
+        name: 'High-water season',
+        desc: 'Lush flooded forests and deeper boat navigation into hidden Amazon lagoons, accompanied by brief warm tropical showers.',
+      },
+      {
+        period: 'Jun – Nov',
+        name: 'Low-water season',
+        desc: 'Brighter skies, exposed white-sand riverbanks, and dry walking trails across the Allpahuayo-Mishana National Reserve.',
+      },
+    ];
+
+const countdown = es
+  ? [
+      {
+        when: '14 días antes',
+        title: 'Dieta suave y revisión médica',
+        desc: 'Reduces alcohol, estimulantes y comidas muy procesadas; confirmamos cualquier medicación contigo.',
+      },
+      {
+        when: '3 días antes',
+        title: 'Coordinación de vuelo a IQT',
+        desc: 'Compartes tu horario de llegada al Aeropuerto de Iquitos para organizar tu recogida sin contratiempos.',
+      },
+      {
+        when: 'Día 1 en Iquitos',
+        title: 'Llegada y habitación privada',
+        desc: 'Te instalamos en tu habitación con A/C, conversas con el equipo y te preparas sin prisa para tu primera noche.',
+      },
+    ]
+  : [
+      {
+        when: '14 days before',
+        title: 'Gentle dieta & screening',
+        desc: 'Ease off alcohol, stimulants, and heavy processed foods while we finalize any medication guidance.',
+      },
+      {
+        when: '3 days before',
+        title: 'IQT flight coordination',
+        desc: 'Share your Iquitos International Airport landing time so our driver meets you right at arrivals.',
+      },
+      {
+        when: 'Day 1 in Iquitos',
+        title: 'Check-in & private rest',
+        desc: 'Settle into your cool private A/C room, meet the team, and prepare calmly for your first evening.',
+      },
+    ];
 ---
 
-<section
-  class="hero relative -mt-16 flex min-h-[420px] items-center justify-center overflow-hidden pt-16"
->
-  <img
-    src="/img/maloca-ceremonial.webp" width="942" height="628"
-    alt={es
-      ? 'Maloca ceremonial de Casa del Jaguar'
-      : 'Casa del Jaguar ceremonial maloca'}
-    class="absolute inset-0 h-full w-full object-cover"
-  />
-  <div class="absolute inset-0 bg-black/55"></div>
-  <div class="relative mx-auto max-w-4xl px-6 py-20 text-center text-white">
-    <p class="mb-5 text-sm font-bold tracking-[0.2em] text-[#F2CF8D] uppercase">
-      Iquitos, Perú · Casa del Jaguar
-    </p>
-    <h1 class="font-georgia text-4xl leading-tight font-bold md:text-6xl">
-      {
-        es
-          ? 'Tu viaje empieza con una fecha'
-          : 'Your journey starts with a date'
-      }
-    </h1>
-    <p class="mt-6 text-lg leading-relaxed text-white/90">
-      {
-        es
-          ? 'Planifica 7 días y 6 noches de ceremonia, descanso e integración. Cuéntanos cuándo te gustaría venir y coordinaremos tu retiro contigo.'
-          : 'Plan 7 days and 6 nights of ceremony, rest, and integration. Tell us when you would like to visit and we will coordinate your retreat with you.'
-      }
-    </p>
-    <a
-      href="#retreat-dates"
-      class="text-brand-dark mt-8 inline-block rounded-lg bg-[#F2CF8D] px-7 py-4 font-bold"
-    >
-      {es ? 'Planificar mis fechas' : 'Plan my dates'}
-    </a>
-  </div>
-</section>
+<div class="calendar-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: HERO — LUNAR ORBIT SVG + ATMOSPHERIC MALOCA
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="relative min-h-[78vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/img/centro-maloca.webp"
+        width="1448"
+        height="1086"
+        alt={es ? 'Interior de la Maloca ceremonial de Casa del Jaguar en Iquitos' : 'Interior of Casa del Jaguar ceremonial Maloca in Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/70 via-[#1A110B]/45 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
 
-<main class="bg-[#fffcf6]">
-  <section id="retreat-dates" class="scroll-mt-24 py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <RetreatCalendar lang={lang} />
-      <div class="text-brand-dark mt-12 grid gap-6 md:grid-cols-3">
-        {
-          [
-            [
-              es ? '01 · Elige tus fechas' : '01 · Choose your dates',
-              es
-                ? 'Selecciona la llegada; calculamos tu salida después de 6 noches.'
-                : 'Choose your arrival; we calculate your departure after 6 nights.',
-            ],
-            [
-              es ? '02 · Consulta disponibilidad' : '02 · Check availability',
-              es
-                ? 'Envía tus fechas por el formulario o WhatsApp. No se realiza ningún cobro.'
-                : 'Send your dates through the form or WhatsApp. No payment is taken.',
-            ],
-            [
-              es ? '03 · Confirma con el equipo' : '03 · Confirm with our team',
-              es
-                ? 'Revisamos la disponibilidad, tu preparación y los detalles antes de confirmar la reserva.'
-                : 'We review availability, preparation, and the details before confirming your booking.',
-            ],
-          ].map(([title, description]) => (
-            <div class="border-t border-[#d5c8b3] pt-5">
-              <h2 class="font-georgia text-xl font-bold">{title}</h2>
-              <p class="text-brand-secondary mt-3 leading-relaxed">
-                {description}
-              </p>
-            </div>
-          ))
-        }
+    <!-- Animated Celestial Moon-Phase & Calendar Orbit SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-3rem] top-20 w-[320px] h-[320px] md:w-[440px] md:h-[440px] text-brand-gold/30 z-[1] hidden sm:block"
+      viewBox="0 0 340 340"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="170" cy="170" r="146" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 7" class="cal-orbit-slow" />
+      <circle cx="170" cy="170" r="108" stroke="currentColor" stroke-width="1" opacity="0.7" class="cal-ring-draw" />
+      <circle cx="170" cy="170" r="68" stroke="currentColor" stroke-width="0.75" opacity="0.45" />
+      <!-- Cardinal compass hairlines -->
+      <line x1="170" y1="20" x2="170" y2="320" stroke="currentColor" stroke-width="0.6" opacity="0.3" />
+      <line x1="20" y1="170" x2="320" y2="170" stroke="currentColor" stroke-width="0.6" opacity="0.3" />
+      <!-- Full moon at top -->
+      <circle cx="170" cy="62" r="12" fill="currentColor" opacity="0.75" class="cal-moon-glow" />
+      <!-- Waxing crescent on right -->
+      <path d="M278 158 A12 12 0 1 1 278 182 A8.5 12 0 1 0 278 158 Z" fill="currentColor" opacity="0.55" />
+      <!-- Waning crescent on left -->
+      <path d="M62 158 A12 12 0 1 0 62 182 A8.5 12 0 1 1 62 158 Z" fill="currentColor" opacity="0.55" />
+      <!-- New moon outline at bottom -->
+      <circle cx="170" cy="278" r="10" stroke="currentColor" stroke-width="1.2" opacity="0.6" />
+      <!-- Center glowing star -->
+      <circle cx="170" cy="170" r="4" fill="currentColor" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-14">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {es ? 'Calendario de retiros · Iquitos, Perú' : 'Retreat calendar · Iquitos, Peru'}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold text-white leading-[1.08] tracking-tight mb-6">
+          {es ? (
+            <>
+              Tu viaje empieza<br />
+              <span class="text-brand-gold italic font-normal">con una fecha real</span>
+            </>
+          ) : (
+            <>
+              Your journey begins<br />
+              <span class="text-brand-gold italic font-normal">with a real date</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg md:text-xl text-brand-cream/90 font-gotham leading-relaxed max-w-2xl mb-9">
+          {es
+            ? 'Planifica un retiro de 2, 5 o 7 días en Iquitos según tu momento de vida. Elige tu llegada para ver tu salida al instante y consultar disponibilidad sin compromiso ni cobro inmediato.'
+            : 'Plan a 2-, 5-, or 7-day retreat in Iquitos around your own schedule. Pick an arrival date to preview your departure and check availability with zero upfront charge.'}
+        </p>
+        <div class="hero-stagger-4 flex flex-wrap items-center gap-4">
+          <a
+            href="#retreat-dates"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+          >
+            <span>{es ? 'Elegir mis fechas' : 'Choose my dates'}</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 4v12m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            href={pricingHref}
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-brand-cream/35 bg-white/5 backdrop-blur-sm text-brand-cream font-gotham font-medium text-sm sm:text-base transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            {es ? 'Comparar programas' : 'Compare programs'}
+          </a>
+        </div>
       </div>
-      <p class="text-brand-secondary mt-10 text-center">
-        {es ? '¿Todavía no tienes fechas?' : 'Not sure about your dates yet?'}{
-          ' '
-        }
-        <a
-          href={translatePath('/booking', lang)}
-          class="text-brand-dark font-bold underline"
-        >
-          {es ? 'Conversa con nuestro equipo' : 'Talk to our team'}
-        </a>
-      </p>
+    </div>
+
+    <!-- Bottom editorial telemetry strip -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-brand-cream/15 pt-6">
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white tabular-nums">
+            {es ? '2 · 5 · 7 días' : '2 · 5 · 7 days'}
+          </p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Tres duraciones flexibles' : 'Three flexible retreat lengths'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-brand-gold tabular-nums">
+            {es ? 'Máx. 8' : 'Max 8'}
+          </p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Huéspedes por grupo' : 'Guests per retreat group'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white tabular-nums">$100 USD</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Depósito reembolsable al confirmar' : 'Refundable deposit after approval'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white">PET (UTC-5)</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Calendario en hora de Iquitos' : 'Dates synced to Iquitos time'}
+          </p>
+        </div>
+      </div>
     </div>
   </section>
-</main>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: INTERACTIVE 3-PROGRAM DATE PLANNER (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="retreat-dates" class="scroll-mt-20 py-20 md:py-28 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+            {es ? 'Planificador en vivo' : 'Live date planner'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-brand-dark leading-tight">
+            {es ? 'Calcula tu estadía en segundos' : 'Map out your stay in seconds'}
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-brand-dark/75 font-gotham max-w-md leading-relaxed">
+          {es
+            ? 'Cambia entre 2, 5 y 7 días para ver exactamente cuántas noches, ceremonias y días de descanso abarca tu viaje.'
+            : 'Switch between 2, 5, and 7 days to preview exact nights, ceremonies, and pricing before sending a request.'}
+        </p>
+      </div>
+
+      <div data-reveal="fade" data-delay="1">
+        <RetreatCalendar lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: HOW BOOKING WORKS + AMAZON SEASONS (DEEP OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-28 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+          {es ? 'Sin presiones ni cobros automáticos' : 'No pressure, no instant charge'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-white leading-tight">
+          {es ? 'Cómo confirmamos tu lugar en 3 pasos' : 'How your dates are confirmed in 3 steps'}
+        </h2>
+      </div>
+
+      <!-- Animated SVG 3-Step Connecting Path -->
+      <div class="hidden md:block mb-8" data-reveal="fade" data-delay="1">
+        <svg viewBox="0 0 900 72" class="w-full h-auto" aria-hidden="true">
+          <path
+            d="M 110 36 C 240 12, 320 60, 450 36 C 580 12, 660 60, 790 36"
+            fill="none"
+            stroke="rgba(242,232,213,0.16)"
+            stroke-width="1.5"
+          />
+          <path
+            d="M 110 36 C 240 12, 320 60, 450 36 C 580 12, 660 60, 790 36"
+            fill="none"
+            stroke="#F2AB27"
+            stroke-width="2"
+            stroke-dasharray="9 14"
+            class="cal-path-flow"
+          />
+          <circle cx="110" cy="36" r="10" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+          <circle cx="110" cy="36" r="3.5" fill="#F2AB27" />
+          <circle cx="450" cy="36" r="10" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+          <circle cx="450" cy="36" r="3.5" fill="#F2AB27" />
+          <circle cx="790" cy="36" r="10" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+          <circle cx="790" cy="36" r="3.5" fill="#F2AB27" />
+        </svg>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 border-t border-brand-cream/12 pt-8" data-reveal="fade" data-delay="2">
+        {steps.map((step) => (
+          <div class="space-y-2.5">
+            <span class="text-xs font-gotham font-semibold tracking-[0.2em] text-brand-gold tabular-nums">
+              {step.num}
+            </span>
+            <h3 class="font-editorial text-2xl text-white">{step.title}</h3>
+            <p class="text-sm sm:text-[15px] text-brand-cream/75 font-gotham leading-relaxed">
+              {step.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Amazon Seasons Visual Block -->
+      <div class="mt-20 pt-16 border-t border-brand-cream/12 grid lg:grid-cols-12 gap-10 items-center" data-reveal="fade">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold">
+            {es ? 'Cuándo viajar a Iquitos' : 'When to visit Iquitos'}
+          </p>
+          <h3 class="font-editorial text-2xl sm:text-3xl text-white leading-snug">
+            {es
+              ? 'Ceremonias todo el año, dos caras del río Amazonas'
+              : 'Ceremonies year-round, two moods of the Amazon'}
+          </h3>
+          <p class="text-sm sm:text-base text-brand-cream/75 font-gotham leading-relaxed">
+            {es
+              ? 'Como nuestras ceremonias se realizan en nuestra Maloca cubierta y duermes en habitación privada con A/C, cualquier mes del año es seguro y cómodo.'
+              : 'Because ceremonies take place in our sheltered indoor Maloca and every room has A/C, every month of the year is comfortable and safe.'}
+          </p>
+
+          <!-- Animated SVG River Wave Motif -->
+          <svg viewBox="0 0 320 44" class="w-64 h-auto pt-2 text-brand-gold" fill="none" aria-hidden="true">
+            <path
+              d="M2 22 Q 42 4, 82 22 T 162 22 T 242 22 T 318 22"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-dasharray="6 8"
+              class="cal-path-flow"
+            />
+            <path
+              d="M2 32 Q 42 18, 82 32 T 162 32 T 242 32 T 318 32"
+              stroke="rgba(242,232,213,0.28)"
+              stroke-width="1.2"
+            />
+          </svg>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+          {seasons.map((season) => (
+            <div class="rounded-2xl bg-[#22160F] border border-brand-cream/12 p-6 sm:p-7 space-y-3">
+              <span class="inline-block text-xs font-gotham font-semibold tracking-[0.16em] uppercase text-brand-gold px-3 py-1 rounded-full bg-brand-gold/12 border border-brand-gold/25">
+                {season.period}
+              </span>
+              <h4 class="font-editorial text-xl text-white">{season.name}</h4>
+              <p class="text-sm text-brand-cream/75 font-gotham leading-relaxed">
+                {season.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: PRE-RETREAT COUNTDOWN + FINAL CONVERSION (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5" data-reveal="left">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+            {es ? 'Antes de volar a Iquitos' : 'Before flying to Iquitos'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-white leading-tight mb-4">
+            {es
+              ? 'Una cuenta regresiva simple para llegar en calma'
+              : 'A simple countdown so you arrive grounded'}
+          </h2>
+          <p class="text-sm sm:text-base text-brand-cream/75 font-gotham leading-relaxed mb-7">
+            {es
+              ? '¿Aún no tienes vuelos comprados o dudas sobre la fecha ideal? Escríbenos y te ayudamos a cuadrar días de descanso antes y después del retiro.'
+              : 'Haven’t booked flights yet or unsure which date fits best? Reach out and we’ll help you pace rest days before and after your retreat.'}
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <a
+              href={bookingHref}
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/25"
+            >
+              {es ? 'Postular a un retiro' : 'Apply for a retreat'}
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm hover:border-brand-gold hover:text-brand-gold transition-colors"
+            >
+              {es ? 'Escribir por WhatsApp' : 'Message on WhatsApp'}
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7" data-reveal="right">
+          <ol class="divide-y divide-brand-cream/12 border-t border-b border-brand-cream/12">
+            {countdown.map((item) => (
+              <li class="py-5 grid sm:grid-cols-12 gap-3 items-baseline">
+                <span class="sm:col-span-4 text-xs uppercase tracking-[0.16em] text-brand-gold font-gotham font-semibold tabular-nums">
+                  {item.when}
+                </span>
+                <div class="sm:col-span-8">
+                  <h3 class="font-editorial text-xl text-white">{item.title}</h3>
+                  <p class="text-sm text-brand-cream/75 font-gotham leading-relaxed mt-1">
+                    {item.desc}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div class="mt-6 flex flex-wrap gap-x-7 gap-y-2.5 text-xs sm:text-sm font-gotham text-brand-cream/70">
+            <a href={dietHref} class="hover:text-brand-gold transition-colors">
+              {es ? 'Ver dieta y preparación →' : 'View dieta & preparation →'}
+            </a>
+            <a href={safetyHref} class="hover:text-brand-gold transition-colors">
+              {es ? 'Protocolo de seguridad →' : 'Safety protocol →'}
+            </a>
+            <a href={resortHref} class="hover:text-brand-gold transition-colors">
+              {es ? 'Recorrer el santuario →' : 'Tour the sanctuary →'}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .cal-orbit-slow {
+    transform-origin: center;
+    animation: calOrbit 75s linear infinite;
+  }
+
+  .cal-ring-draw {
+    stroke-dasharray: 680;
+    stroke-dashoffset: 680;
+    animation: calDraw 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .cal-moon-glow {
+    animation: calPulse 4s ease-in-out infinite;
+  }
+
+  .cal-path-flow {
+    animation: calFlow 18s linear infinite;
+  }
+
+  @keyframes calOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes calDraw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes calPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.95; }
+  }
+
+  @keyframes calFlow {
+    from { stroke-dashoffset: 240; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cal-orbit-slow,
+    .cal-ring-draw,
+    .cal-moon-glow,
+    .cal-path-flow {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+  }
+</style>
