@@ -237,13 +237,13 @@ const cancellationEs: PolicyPage = {
   title: 'Precio, depósito y cancelación',
   description: pageMeta.es.cancellation.description,
   lede:
-    'El retiro de 7 días y 6 noches cuesta $2,000 USD. La habitación es privada por defecto. El grupo es de máximo 8 personas.',
+    'Ofrecemos tres programas en Iquitos: 2 días/1 noche ($550 USD), 5 días/4 noches ($1,450 USD) y 7 días/6 noches ($2,000 USD). Los tres reservan con el mismo depósito reembolsable de $100 USD, habitación privada por defecto y máximo 8 personas.',
   sections: [
     {
       heading: 'Depósito',
       paragraphs: [
         'El depósito reembolsable de $100 USD por PayPal reserva la plaza cuando aceptamos la solicitud. Si la rechazamos porque la ceremonia no es segura para ti, devolvemos los $100 completos.',
-        'Si retiras la solicitud antes de que confirmemos la plaza, también devolvemos los $100. El saldo se paga al llegar al centro.',
+        'Si retiras la solicitud antes de que confirmemos la plaza, también devolvemos los $100. El saldo restante se paga al llegar al centro en Iquitos.',
       ],
     },
     {
@@ -258,7 +258,7 @@ const cancellationEs: PolicyPage = {
     {
       heading: 'Qué cubre el precio',
       paragraphs: [
-        'Los $2,000 incluyen la habitación, las comidas, 4 ceremonias de ayahuasca, el traslado desde el aeropuerto de Iquitos y de regreso, y las dos excursiones amazónicas del programa. La habitación es privada por defecto. Solo se comparte si vienes con un amigo, una amiga o tu pareja. Quien elige compartir recibe un descuento de habitación compartida que Casa del Jaguar envía y aplica antes de pagar el saldo al llegar.',
+        'El precio incluye la habitación privada con aire acondicionado, comidas según dieta ceremonial (4, 13 o 21 comidas), ceremonias de ayahuasca (1, 3 o 4 noches), traslado de ida y vuelta al aeropuerto de Iquitos, y en los programas de 5 y 7 días: masaje, baño floral, yoga y excursiones amazónicas guiadas (sin baño floral ni excursiones en el programa de 2 días). La habitación solo se comparte si vienes con un amigo, una amiga o tu pareja, aplicando un descuento por escrito antes del saldo.',
         'No incluyen vuelos, visa ni seguro de viaje.',
       ],
     },
@@ -269,13 +269,13 @@ const cancellationEn: PolicyPage = {
   title: 'Price, deposit, and cancellation',
   description: pageMeta.en.cancellation.description,
   lede:
-    'The 7-day, 6-night retreat costs $2,000 USD. The room is private by default. Groups are a maximum of 8 people.',
+    'We offer three retreat programs in Iquitos: 2 days/1 night ($550 USD), 5 days/4 nights ($1,450 USD), and 7 days/6 nights ($2,000 USD). All three reserve with the same refundable $100 USD deposit, a private room by default, and a maximum of 8 guests.',
   sections: [
     {
       heading: 'Deposit',
       paragraphs: [
         'The refundable $100 USD PayPal deposit reserves the place when we accept the application. If we decline it because the ceremony is not safe for you, we refund the $100 in full.',
-        'If you withdraw the application before we confirm your place, we also refund the $100. The remaining balance is paid when you arrive at the center.',
+        'If you withdraw the application before we confirm your place, we also refund the $100. The remaining balance is paid when you arrive at the center in Iquitos.',
       ],
     },
     {
@@ -290,7 +290,7 @@ const cancellationEn: PolicyPage = {
     {
       heading: 'What the price covers',
       paragraphs: [
-        'The $2,000 includes the room, meals, 4 ayahuasca ceremonies, the transfer from Iquitos airport and back, and the two Amazon excursions in the programme. The room is private by default. It is shared only if you come with a friend or a partner. Guests who choose to share receive a shared-room discount that Casa del Jaguar sends and applies before you pay the remaining balance on arrival.',
+        'Pricing covers your private A/C room, ceremonial dieta meals (4, 13, or 21 meals), ayahuasca ceremonies (1, 3, or 4 nights), round-trip Iquitos airport transfers, plus massage, floral bath, yoga, and guided Amazon excursions on 5- and 7-day stays (no floral bath or excursions on the 2-day stay). Rooms are shared only if you arrive with your own friend or partner, with a written shared-room discount applied before paying your balance on arrival.',
         'Flights, visas, and travel insurance are not included.',
       ],
     },

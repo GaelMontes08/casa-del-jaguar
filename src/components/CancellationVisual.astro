@@ -1,0 +1,1239 @@
+---
+import { translatePath } from '@/i18n/utils';
+import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+import type { PolicyPage } from '@/data/policies';
+
+export interface Props {
+  page: PolicyPage;
+  lang: 'es' | 'en';
+}
+
+const { page, lang } = Astro.props;
+const es = lang !== 'en';
+
+const canonical = canonicalUrl(Astro.url.pathname);
+const heroSrc = '/img/centro-pileta.webp';
+const heroUrl = new URL(heroSrc, SITE_ORIGIN).href;
+
+const bookingHref = translatePath('/booking', lang);
+const pricingHref = translatePath('/pricing', lang);
+const calendarHref = translatePath('/calendar', lang);
+const safetyHref = translatePath('/safety', lang);
+const termsHref = translatePath('/terms', lang);
+
+const faqs = es
+  ? [
+      {
+        question: '¿Cuándo debo pagar el saldo restante del retiro?',
+        answer:
+          'Solo pagas el depósito reembolsable de $100 USD por PayPal para reservar tu plaza cuando aceptamos tu solicitud. El saldo restante ($450 USD en 2 días, $1,350 USD en 5 días o $1,900 USD en 7 días) se paga al llegar al centro en Iquitos.',
+      },
+      {
+        question: '¿Qué pasa con mi depósito si el médico dice que no puedo asistir o si cambio de opinión antes de confirmar?',
+        answer:
+          'Si el Dr. Jairo Zorrilla concluye que la ceremonia no es segura para ti, o si retiras tu solicitud antes de que confirmemos tu plaza, devolvemos el 100% de los $100 USD sin penalidad.',
+      },
+      {
+        question: '¿Puedo mover mi reserva a otra fecha si surge un imprevisto con menos de 30 días?',
+        answer:
+          'Sí. Con menos de 30 días antes de la llegada no hay reembolso en efectivo, pero puedes trasladar tu reserva a otra fecha disponible sin costo extra.',
+      },
+      {
+        question: '¿Cómo funciona una emergencia médica documentada?',
+        answer:
+          'Las emergencias médicas documentadas se revisan siempre caso por caso con nuestro equipo en info@casadeljaguariquitos.com o al +51 917 811 803 para ofrecer una solución justa.',
+      },
+      {
+        question: '¿Cómo se aplica el descuento si comparto habitación con mi pareja o un amigo?',
+        answer:
+          'La habitación es privada por defecto y nunca se comparte con desconocidos. Si viajas con tu pareja o un amigo y deciden compartir cuarto, te enviamos el descuento por escrito y lo restamos antes de pagar el saldo al llegar.',
+      },
+    ]
+  : [
+      {
+        question: 'When do I pay the remaining balance of my retreat?',
+        answer:
+          'You only pay the refundable $100 USD PayPal deposit online to hold your place once accepted. The remaining balance ($450 USD for 2 days, $1,350 USD for 5 days, or $1,900 USD for 7 days) is paid upon arrival at the center in Iquitos.',
+      },
+      {
+        question: 'What happens to my $100 deposit if medical screening declines me or I withdraw before confirmation?',
+        answer:
+          'If Dr. Jairo Zorrilla advises that ceremony is not safe for you, or if you withdraw your application before we confirm your place, we refund 100% of the $100 USD deposit.',
+      },
+      {
+        question: 'Can I move my booking to another date if something comes up within 30 days?',
+        answer:
+          'Yes. While cancellations under 30 days before arrival are non-refundable, you can move your reservation to another available retreat date at zero extra cost.',
+      },
+      {
+        question: 'How are documented medical emergencies handled?',
+        answer:
+          'Documented medical emergencies are always reviewed individually by our team via info@casadeljaguariquitos.com or +51 917 811 803 to find a fair resolution.',
+      },
+      {
+        question: 'How does the shared-room discount work when traveling with a companion?',
+        answer:
+          'Rooms are private by default and never shared with strangers. If you travel with your own friend or partner and choose to share, Casa del Jaguar sends a written shared-room discount and deducts it before you pay your balance on arrival.',
+      },
+    ];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline: page.title,
+      description: page.description,
+      inLanguage: lang,
+      datePublished: '2026-12-11',
+      dateModified: '2026-12-27',
+      mainEntityOfPage: canonical,
+      image: heroUrl,
+      author: { '@type': 'Organization', name: RETREAT_NAME, url: `${SITE_ORIGIN}/` },
+      publisher: { '@id': `${SITE_ORIGIN}/#casa-del-jaguar` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      url: canonical,
+      inLanguage: lang,
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
+}).replace(/</g, '\\u003c');
+
+const facts = es
+  ? [
+      { label: 'Depósito único', value: '$100 USD vía PayPal (todos los programas)' },
+      { label: 'Si no es seguro', value: 'Reembolso del 100% garantizado' },
+      { label: 'Saldo restante', value: 'Se paga al llegar a Iquitos' },
+      { label: 'Cambio de fecha', value: 'Sin costo extra (<30 días)' },
+    ]
+  : [
+      { label: 'Unified deposit', value: '$100 USD via PayPal (all 3 programs)' },
+      { label: 'If not safe', value: '100% deposit refund guaranteed' },
+      { label: 'Remaining balance', value: 'Paid upon arrival in Iquitos' },
+      { label: 'Date transfer', value: 'Free reschedule under 30 days' },
+    ];
+
+const windows = es
+  ? [
+      {
+        num: '01',
+        short: 'Antes de confirmar',
+        badge: '100% reembolsable',
+        tag: 'Revisión médica o retiro previo',
+        title: 'Devolución del 100% antes de confirmar o por seguridad médica',
+        body: 'Tu depósito de $100 USD está protegido durante todo el proceso de revisión. Si el Dr. Jairo Zorrilla indica que la ceremonia no es segura para ti, o si decides retirarte antes de que confirmemos tu plaza, devolvemos los $100 completos.',
+        bullets: [
+          'Reembolso íntegro de $100 USD ($0 de penalidad)',
+          'Enviar el formulario de salud nunca te obliga a viajar sin aprobación médica',
+          'El saldo restante nunca se cobra por adelantado: se paga al llegar a Iquitos',
+        ],
+        img: '/img/evaluacion-medica.webp',
+        w: 1024,
+        h: 868,
+        alt: 'Revisión médica confidencial antes de confirmar tu plaza en La Casa del Jaguar',
+        linkHref: safetyHref,
+        linkLabel: 'Ver quién puede asistir y revisión médica →',
+      },
+      {
+        num: '02',
+        short: 'Más de 60 días',
+        badge: '90% reembolso',
+        tag: 'Cancelación anticipada (+60 días)',
+        title: 'Reembolso del 90% si cancelas con más de 60 días de aviso',
+        body: 'Si ya confirmaste tu fecha pero tus planes cambian con más de 60 días antes de la llegada, devolvemos el 90% del depósito ($90 USD) o puedes mover tu fecha sin costo.',
+        bullets: [
+          'Aplica a los tres programas: 2 días, 5 días y 7 días',
+          'Proceso directo escribiendo a info@casadeljaguariquitos.com',
+          'Opción alternativa: mover tu reserva a otra fecha disponible sin recargo',
+        ],
+        img: '/img/centro-pileta.webp',
+        w: 1600,
+        h: 900,
+        alt: 'Fachada real iluminada de La Casa del Jaguar en Calle Jaén 454, Iquitos',
+        linkHref: calendarHref,
+        linkLabel: 'Consultar próximas fechas disponibles →',
+      },
+      {
+        num: '03',
+        short: '30 a 60 días',
+        badge: '50% reembolso',
+        tag: 'Ventana intermedia (30–60 días)',
+        title: 'Reembolso del 50% entre 30 y 60 días antes de llegar',
+        body: 'Dado que trabajamos con grupos íntimos de máximo 8 personas y solo 4 habitaciones privadas, entre 30 y 60 días antes de la llegada reembolsamos el 50% ($50 USD) si decides cancelar.',
+        bullets: [
+          'Reembolso del 50% si cancelas definitivamente',
+          'También puedes consultar cambio a una fecha futura para conservar tu crédito',
+          'Nunca pierdes el saldo total del programa porque se paga recién al llegar',
+        ],
+        img: '/img/pasadiso-casa-del-jaguar.webp',
+        w: 1600,
+        h: 1200,
+        alt: 'Sala de descanso interior real en La Casa del Jaguar, Iquitos',
+        linkHref: pricingHref,
+        linkLabel: 'Ver detalle de los 3 programas →',
+      },
+      {
+        num: '04',
+        short: 'Menos de 30 días',
+        badge: 'Cambio gratis',
+        tag: 'Flexibilidad (<30 días y emergencias)',
+        title: 'Cambio a otra fecha sin costo extra + evaluación médica caso por caso',
+        body: 'A menos de 30 días de tu llegada no hay reembolso en efectivo, pero puedes trasladar tu reserva a otra fecha disponible sin pagar recargos. Si ocurre una emergencia médica documentada, revisamos tu caso individualmente.',
+        bullets: [
+          'Traslado de reserva a otra fecha disponible con $0 de cargo adicional',
+          'Emergencia médica documentada: revisión humana y flexible caso por caso',
+          'Recomendamos siempre contar con seguro de viaje para vuelos e imprevistos',
+        ],
+        img: '/img/habitacion-casa-del-jaguar.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Habitación privada real en La Casa del Jaguar en Iquitos',
+        linkHref: bookingHref,
+        linkLabel: 'Solicitar plaza o consultar fechas →',
+      },
+    ]
+  : [
+      {
+        num: '01',
+        short: 'Before confirmation',
+        badge: '100% refundable',
+        tag: 'Medical screen or early withdrawal',
+        title: '100% deposit refund before confirmation or if medically declined',
+        body: 'Your $100 USD deposit stays protected throughout health review. If Dr. Jairo Zorrilla advises that ceremony is not safe for you, or if you withdraw before we confirm your spot, we refund the full $100.',
+        bullets: [
+          'Full $100 USD refund ($0 cancellation penalty)',
+          'Submitting the health application never locks you in without medical clearance',
+          'The remaining balance is never charged upfront—you pay upon arrival in Iquitos',
+        ],
+        img: '/img/evaluacion-medica.webp',
+        w: 1024,
+        h: 868,
+        alt: 'Confidential pre-retreat medical review at La Casa del Jaguar in Iquitos',
+        linkHref: safetyHref,
+        linkLabel: 'Read medical screening & safety criteria →',
+      },
+      {
+        num: '02',
+        short: '60+ days out',
+        badge: '90% refund',
+        tag: 'Early cancellation (60+ days)',
+        title: '90% refund when cancelling more than 60 days before arrival',
+        body: 'If your place is confirmed and plans change more than 60 days prior to arrival, we refund 90% of your deposit ($90 USD)—or you may reschedule to another open date at no fee.',
+        bullets: [
+          'Applies identically across our 2-day, 5-day, and 7-day retreats',
+          'Straightforward request by emailing info@casadeljaguariquitos.com',
+          'Alternative option: transfer your reservation to a later date with zero fee',
+        ],
+        img: '/img/centro-pileta.webp',
+        w: 1600,
+        h: 900,
+        alt: 'Real illuminated evening facade of La Casa del Jaguar on Calle Jaén 454 in Iquitos',
+        linkHref: calendarHref,
+        linkLabel: 'Check upcoming open retreat dates →',
+      },
+      {
+        num: '03',
+        short: '30–60 days out',
+        badge: '50% refund',
+        tag: 'Mid-window (30–60 days)',
+        title: '50% refund between 30 and 60 days before arrival',
+        body: 'Because we host intimate retreats capped at 8 guests across just 4 private rooms, cancellations between 30 and 60 days before arrival receive a 50% refund ($50 USD).',
+        bullets: [
+          '50% refund if cancelling outright',
+          'Ask our team about moving to a future date to keep your deposit credit',
+          'Your remaining retreat balance stays with you until arrival in Iquitos',
+        ],
+        img: '/img/pasadiso-casa-del-jaguar.webp',
+        w: 1600,
+        h: 1200,
+        alt: 'Real indoor lounge area at La Casa del Jaguar in Iquitos',
+        linkHref: pricingHref,
+        linkLabel: 'Compare all 3 retreat programs →',
+      },
+      {
+        num: '04',
+        short: 'Under 30 days',
+        badge: 'Free date move',
+        tag: 'Flexibility (<30 days & emergencies)',
+        title: 'Free date transfer + case-by-case medical emergency review',
+        body: 'Less than 30 days before arrival there is no cash refund, yet you can transfer your booking to another available date at no extra cost. Documented medical emergencies are always reviewed case by case.',
+        bullets: [
+          'Move your reservation to another open retreat date for $0 extra fee',
+          'Documented medical emergencies reviewed humanely on an individual basis',
+          'Travel insurance covering Peru flights & medical events is strongly recommended',
+        ],
+        img: '/img/habitacion-casa-del-jaguar.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Real private guest bedroom at La Casa del Jaguar in Iquitos',
+        linkHref: bookingHref,
+        linkLabel: 'Apply for a place or ask about dates →',
+      },
+    ];
+
+const windowNodes = [
+  { x: 110, y: 34 },
+  { x: 310, y: 46 },
+  { x: 510, y: 60 },
+  { x: 710, y: 42 },
+];
+
+const programs = es
+  ? [
+      { id: '2d', label: '2 días / 1 noche', total: 550, deposit: 100, balance: 450, summary: '1 ceremonia · 4 comidas · habitación privada · traslados IQT (sin baño floral ni excursiones)' },
+      { id: '5d', label: '5 días / 4 noches', total: 1450, deposit: 100, balance: 1350, summary: '3 ceremonias · 13 comidas · masaje · baño floral · 2 yoga · 1 excursión · habitación privada' },
+      { id: '7d', label: '7 días / 6 noches', total: 2000, deposit: 100, balance: 1900, summary: '4 ceremonias · 21 comidas · masaje · baño floral · 3 yoga · 2 excursiones · habitación privada' },
+    ]
+  : [
+      { id: '2d', label: '2 days / 1 night', total: 550, deposit: 100, balance: 450, summary: '1 ceremony · 4 meals · private A/C room · IQT transfers (no floral bath or excursions)' },
+      { id: '5d', label: '5 days / 4 nights', total: 1450, deposit: 100, balance: 1350, summary: '3 ceremonies · 13 meals · massage · floral bath · 2 yoga · 1 excursion · private A/C room' },
+      { id: '7d', label: '7 days / 6 nights', total: 2000, deposit: 100, balance: 1900, summary: '4 ceremonies · 21 meals · massage · floral bath · 3 yoga · 2 excursions · private A/C room' },
+    ];
+
+const scenarios = es
+  ? [
+      {
+        id: 'pre',
+        label: 'Antes de confirmar / Rechazo médico',
+        refundLabel: '$100 USD reembolsados (100%)',
+        detail: 'Si el Dr. Jairo Zorrilla determina que no es seguro asistir o retiras tu solicitud antes de confirmar, recuperas el 100% del depósito. Nunca pagas el saldo restante.',
+      },
+      {
+        id: 'gt60',
+        label: 'Cancelación con +60 días de aviso',
+        refundLabel: '$90 USD reembolsados (90%)',
+        detail: 'Recuperas el 90% del depósito pagado ($90 USD). El saldo restante que ibas a pagar al llegar nunca se cobró. También puedes cambiar de fecha sin costo.',
+      },
+      {
+        id: '30to60',
+        label: 'Cancelación entre 30 y 60 días',
+        refundLabel: '$50 USD reembolsados (50%)',
+        detail: 'Recuperas el 50% del depósito ($50 USD). El saldo restante del retiro nunca se cobró por adelantado.',
+      },
+      {
+        id: 'lt30',
+        label: 'Menos de 30 días antes de llegar',
+        refundLabel: 'Cambio de fecha gratis ($0 recargo)',
+        detail: 'No hay reembolso en efectivo del depósito de $100 USD, pero puedes mover tu reserva a otra fecha disponible sin costo extra.',
+      },
+      {
+        id: 'medical',
+        label: 'Emergencia médica documentada',
+        refundLabel: 'Revisión individual caso por caso',
+        detail: 'Escríbenos con tu respaldo médico a info@casadeljaguariquitos.com o al +51 917 811 803 para evaluar reembolso o cambio flexible.',
+      },
+    ]
+  : [
+      {
+        id: 'pre',
+        label: 'Before confirmation / Medical decline',
+        refundLabel: '$100 USD refunded (100%)',
+        detail: 'If Dr. Jairo Zorrilla advises ceremony is not safe or you withdraw prior to confirmation, 100% of your deposit is returned. You never pay the arrival balance.',
+      },
+      {
+        id: 'gt60',
+        label: 'Cancelling 60+ days before arrival',
+        refundLabel: '$90 USD refunded (90%)',
+        detail: '90% of your deposit ($90 USD) is refunded. Your arrival balance was never charged upfront. You may also opt for a free date move.',
+      },
+      {
+        id: '30to60',
+        label: 'Cancelling 30–60 days before arrival',
+        refundLabel: '$50 USD refunded (50%)',
+        detail: '50% of your deposit ($50 USD) is refunded. The remaining balance due on arrival was never charged in advance.',
+      },
+      {
+        id: 'lt30',
+        label: 'Less than 30 days before arrival',
+        refundLabel: 'Free date transfer ($0 fee)',
+        detail: 'No cash refund on the $100 USD deposit, but you can move your reservation to another open retreat date at no extra charge.',
+      },
+      {
+        id: 'medical',
+        label: 'Documented medical emergency',
+        refundLabel: 'Case-by-case individual review',
+        detail: 'Email your medical documentation to info@casadeljaguariquitos.com or message +51 917 811 803 so our team can assist fairly.',
+      },
+    ];
+---
+
+<script is:inline type="application/ld+json" set:html={jsonLd} />
+
+<article class="cancellation-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: HERO — REAL SANCTUARY FACADE + PROTECTED DEPOSIT RING SVG
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="relative min-h-[80vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src={heroSrc}
+        width="1600"
+        height="900"
+        alt={es ? 'Fachada real iluminada de La Casa del Jaguar en Calle Jaén 454, Iquitos' : 'Real illuminated evening facade of La Casa del Jaguar on Calle Jaén 454 in Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/74 via-[#1A110B]/48 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated Deposit Shield & Flexible Calendar Ring SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-2.5rem] top-20 w-[320px] h-[320px] md:w-[430px] md:h-[430px] text-brand-gold/30 z-[1] hidden sm:block"
+      viewBox="0 0 340 340"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="170" cy="170" r="142" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 8" class="cn-orbit-slow" />
+      <circle cx="170" cy="170" r="102" stroke="currentColor" stroke-width="1" stroke-dasharray="220 90" class="cn-orbit-rev" />
+      <!-- Minimalist calendar + check glyph -->
+      <rect x="116" y="116" width="108" height="108" rx="18" stroke="currentColor" stroke-width="1.3" class="cn-draw" />
+      <path d="M116 148 H224" stroke="currentColor" stroke-width="1" opacity="0.7" />
+      <path d="M148 184 L164 200 L196 168" stroke="#F2AB27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cn-draw-check" />
+      <circle cx="170" cy="28" r="4" fill="#F2AB27" class="cn-pulse" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-14">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {es ? 'Políticas transparentes · Iquitos, Perú' : 'Transparent policies · Iquitos, Peru'}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.1rem] font-semibold text-white leading-[1.08] tracking-tight mb-6">
+          {es ? (
+            <>
+              Depósito de $100 USD,<br />
+              <span class="text-brand-gold italic font-normal">reembolsos y cambios claros</span>
+            </>
+          ) : (
+            <>
+              $100 USD deposit,<br />
+              <span class="text-brand-gold italic font-normal">clear refunds &amp; date moves</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg md:text-xl text-brand-cream/90 font-gotham leading-relaxed max-w-2xl mb-9">
+          {page.lede}
+        </p>
+        <div class="hero-stagger-4 flex flex-wrap items-center gap-4">
+          <a
+            href="#refund-simulator"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+          >
+            <span>{es ? 'Simular depósito y reembolso' : 'Check refund simulator'}</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 4v12m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            href={bookingHref}
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-brand-cream/35 bg-white/5 backdrop-blur-sm text-brand-cream font-gotham font-medium text-sm sm:text-base transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            {es ? 'Enviar solicitud de salud' : 'Send health application'}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Telemetry strip -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 border-t border-brand-cream/15 pt-6">
+        {facts.map((fact) => (
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-brand-gold font-gotham font-semibold">
+              {fact.label}
+            </p>
+            <p class="text-xs sm:text-sm text-brand-cream/90 font-gotham mt-1 leading-snug">
+              {fact.value}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: INTERACTIVE 4-WINDOW REFUND TIMELINE SVG (OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="refund-windows" class="scroll-mt-20 py-20 md:py-28 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+            {es ? 'Reglas simples sin sorpresas' : 'Simple rules, zero surprises'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight">
+            {es ? 'Cómo funciona cada ventana de cancelación' : 'How every refund & reschedule window works'}
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-brand-cream/75 font-gotham max-w-md leading-relaxed">
+          {es
+            ? 'Como el saldo principal se paga recién al llegar a Iquitos, tu exposición anticipada es únicamente el depósito de $100 USD.'
+            : 'Because the main balance is paid only upon arrival in Iquitos, your upfront commitment is solely the $100 USD deposit.'}
+        </p>
+      </div>
+
+      <!-- Animated 4-Node Refund Curve SVG -->
+      <div class="mb-10" data-reveal="fade" data-delay="1">
+        <div class="hidden md:block mb-5">
+          <svg viewBox="0 0 820 112" class="w-full h-auto overflow-visible" role="presentation">
+            <path
+              d="M 110 34 C 190 34, 230 46, 310 46 C 390 46, 430 60, 510 60 C 590 60, 630 42, 710 42"
+              fill="none"
+              stroke="rgba(242,232,213,0.18)"
+              stroke-width="1.5"
+            />
+            <path
+              d="M 110 34 C 190 34, 230 46, 310 46 C 390 46, 430 60, 510 60 C 590 60, 630 42, 710 42"
+              fill="none"
+              stroke="#F2AB27"
+              stroke-width="2"
+              stroke-dasharray="9 14"
+              class="cn-path-flow"
+            />
+
+            <g id="cn-active-beacon" transform={`translate(${windowNodes[0].x}, ${windowNodes[0].y})`} class="cn-beacon-move">
+              <circle r="20" fill="none" stroke="#F2AB27" stroke-width="1" opacity="0.45" class="cn-beacon-ring" />
+              <circle r="11" fill="#F2AB27" fill-opacity="0.18" stroke="#F2AB27" stroke-width="1.5" />
+            </g>
+
+            {windows.map((win, idx) => {
+              const pt = windowNodes[idx];
+              return (
+                <g
+                  class="cn-svg-node cursor-pointer"
+                  data-cn-node={idx}
+                  transform={`translate(${pt.x}, ${pt.y})`}
+                >
+                  <circle r="26" fill="transparent" />
+                  <circle
+                    r="5.5"
+                    class="cn-node-core transition-all duration-300"
+                    fill={idx === 0 ? '#F2AB27' : '#2A1D15'}
+                    stroke={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.45)'}
+                    stroke-width="1.5"
+                  />
+                  <text
+                    y="30"
+                    text-anchor="middle"
+                    class="cn-node-label font-gotham text-[12px] font-semibold tracking-[0.04em] transition-colors duration-300"
+                    fill={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.82)'}
+                  >
+                    {`${win.num} · ${win.short}`}
+                  </text>
+                  <text
+                    y="46"
+                    text-anchor="middle"
+                    class="font-gotham text-[10.5px] tracking-[0.04em]"
+                    fill="rgba(242,232,213,0.55)"
+                  >
+                    {win.badge}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div class="flex flex-wrap gap-2 md:justify-center" role="tablist">
+          {windows.map((win, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-cn-tab={idx}
+              class:list={[
+                'cn-tab inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-gotham font-medium transition-all duration-300 border cursor-pointer',
+                idx === 0
+                  ? 'bg-brand-gold text-[#1A110B] border-brand-gold shadow-md'
+                  : 'bg-white/[0.03] text-brand-cream/80 border-brand-cream/15 hover:border-brand-gold/50 hover:text-white',
+              ]}
+            >
+              <span class="tabular-nums opacity-75">{win.num}</span>
+              <span>{win.short}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Active Window Stage -->
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center" data-reveal="fade" data-delay="2">
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden bg-[#120B07] border border-brand-cream/12 aspect-[4/3]">
+            <img
+              id="cn-stage-img"
+              src={windows[0].img}
+              width={windows[0].w}
+              height={windows[0].h}
+              alt={windows[0].alt}
+              class="w-full h-full object-cover transition-opacity duration-300"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <span
+              id="cn-stage-badge"
+              class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-sm border border-brand-gold/40 text-brand-gold font-gotham text-xs font-semibold uppercase tracking-wider"
+            >
+              {windows[0].tag}
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[#22160F] border border-brand-cream/10 rounded-2xl p-7 sm:p-9 space-y-5">
+          <div class="flex items-center justify-between gap-4">
+            <span id="cn-stage-num" class="font-editorial text-lg text-brand-gold tabular-nums">
+              {windows[0].num} / 0{windows.length}
+            </span>
+            <a
+              id="cn-stage-link"
+              href={windows[0].linkHref}
+              class="text-xs sm:text-sm font-gotham font-semibold text-brand-gold hover:text-white transition-colors"
+            >
+              {windows[0].linkLabel}
+            </a>
+          </div>
+
+          <h3 id="cn-stage-title" class="font-editorial text-2xl sm:text-3xl text-white leading-snug">
+            {windows[0].title}
+          </h3>
+
+          <p id="cn-stage-body" class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed">
+            {windows[0].body}
+          </p>
+
+          <ul id="cn-stage-bullets" class="divide-y divide-brand-cream/10 border-t border-b border-brand-cream/10">
+            {windows[0].bullets.map((b) => (
+              <li class="py-3 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0" aria-hidden="true"></span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex items-center justify-between pt-2">
+            <button
+              type="button"
+              id="cn-prev-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham text-brand-cream/75 hover:text-brand-gold transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12.5 15L7.5 10l5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{es ? 'Anterior' : 'Previous'}</span>
+            </button>
+            <button
+              type="button"
+              id="cn-next-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham font-medium text-brand-gold hover:text-white transition-colors cursor-pointer"
+            >
+              <span>{es ? 'Siguiente plazo' : 'Next window'}</span>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M7.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: INTERACTIVE DEPOSIT & REFUND SIMULATOR (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="refund-simulator" class="scroll-mt-20 py-20 md:py-28 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+          {es ? 'Simulador transparente' : 'Transparent simulator'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {es ? 'Calcula tu depósito, saldo y política exacta' : 'Check your exact deposit, balance & refund outcome'}
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start" data-reveal="fade" data-delay="1">
+        <!-- Interactive Selector -->
+        <div class="lg:col-span-7 rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 p-6 sm:p-8 shadow-sm space-y-7">
+          <div>
+            <p class="text-xs uppercase tracking-[0.16em] text-brand-brown font-gotham font-bold mb-3">
+              {es ? '1. Elige tu programa' : '1. Choose your program'}
+            </p>
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              {programs.map((prog, idx) => (
+                <button
+                  type="button"
+                  data-sim-prog={prog.id}
+                  class:list={[
+                    'sim-prog-btn text-left p-3.5 rounded-xl border transition-all cursor-pointer font-gotham',
+                    idx === 2
+                      ? 'bg-[#1A110B] text-white border-[#1A110B] shadow-sm'
+                      : 'bg-white/80 text-brand-dark border-brand-dark/15 hover:border-brand-brown',
+                  ]}
+                >
+                  <span class="block text-xs font-semibold">{prog.label}</span>
+                  <span class:list={['block font-editorial text-xl mt-0.5', idx === 2 ? 'text-brand-gold' : 'text-brand-dark']}>
+                    ${prog.total.toLocaleString('en-US')} USD
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs uppercase tracking-[0.16em] text-brand-brown font-gotham font-bold mb-3">
+              {es ? '2. Elige el escenario' : '2. Choose the scenario'}
+            </p>
+            <div class="flex flex-wrap gap-2">
+              {scenarios.map((sc, idx) => (
+                <button
+                  type="button"
+                  data-sim-scen={sc.id}
+                  class:list={[
+                    'sim-scen-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-gotham font-medium border transition-colors cursor-pointer',
+                    idx === 0
+                      ? 'bg-[#1A110B] text-brand-gold border-[#1A110B]'
+                      : 'bg-white/80 text-brand-dark border-brand-dark/20 hover:border-brand-brown',
+                  ]}
+                >
+                  {sc.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Live Result Output -->
+          <div class="rounded-2xl bg-[#1A110B] text-brand-cream p-6 sm:p-7 space-y-5">
+            <div class="grid sm:grid-cols-3 gap-4 border-b border-brand-cream/15 pb-5">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-brand-cream/60 font-gotham">
+                  {es ? 'Depósito online' : 'Online deposit'}
+                </p>
+                <p class="font-editorial text-2xl text-white mt-0.5">$100 USD</p>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-brand-cream/60 font-gotham">
+                  {es ? 'Saldo al llegar' : 'Balance on arrival'}
+                </p>
+                <p id="sim-balance" class="font-editorial text-2xl text-brand-gold mt-0.5">$1,900 USD</p>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-brand-cream/60 font-gotham">
+                  {es ? 'Total programa' : 'Program total'}
+                </p>
+                <p id="sim-total" class="font-editorial text-2xl text-white mt-0.5">$2,000 USD</p>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-brand-gold font-gotham font-semibold">
+                {es ? 'Resultado en este escenario' : 'Outcome in this scenario'}
+              </p>
+              <p id="sim-outcome" class="font-editorial text-2xl text-white">
+                {scenarios[0].refundLabel}
+              </p>
+              <p id="sim-detail" class="text-sm text-brand-cream/80 font-gotham leading-relaxed">
+                {scenarios[0].detail}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Published Summary Card -->
+        <div class="lg:col-span-5 rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 p-6 sm:p-8 shadow-sm space-y-5">
+          <p class="text-xs uppercase tracking-[0.18em] text-brand-brown font-gotham font-bold">
+            {page.sections[1]?.heading ?? (es ? 'Después de confirmar' : 'After we confirm')}
+          </p>
+          <ul class="divide-y divide-brand-dark/10">
+            {(page.sections[1]?.items ?? []).map((item) => (
+              <li class="py-3.5 flex items-start gap-3 text-sm sm:text-[15px] font-gotham text-brand-dark/90 leading-relaxed">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-brown shrink-0" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="rounded-xl bg-[#F2E8D5] border border-brand-dark/10 p-4 text-xs font-gotham text-brand-dark/80 leading-relaxed">
+            {es
+              ? 'Recuerda: el depósito de $100 USD siempre se devuelve al 100% si el Dr. Jairo Zorrilla determina que la ceremonia no es segura para ti o si retiras tu solicitud antes de la confirmación.'
+              : 'Remember: the $100 USD deposit is always refunded 100% if Dr. Jairo Zorrilla determines ceremony is not safe for you or if you withdraw before confirmation.'}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: WHAT YOUR PROGRAM COVERS + SHARED ROOM DISCOUNT (WARM LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="cobertura" class="scroll-mt-20 py-20 md:py-28 bg-[#FAF6EE] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5" data-reveal="left">
+          <div class="rounded-2xl overflow-hidden border border-brand-dark/15 shadow-lg aspect-[4/3]">
+            <img
+              src="/img/habitacion-casa-del-jaguar3.webp"
+              width="1448"
+              height="1086"
+              alt={es ? 'Habitación privada real en La Casa del Jaguar incluida por defecto en tu retiro' : 'Real private guest bedroom at La Casa del Jaguar included by default in your retreat'}
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <p class="mt-3 text-xs font-gotham text-brand-dark/65">
+            {es
+              ? 'Tu habitación privada con A/C, baño privado y WiFi Starlink viene incluida por defecto en los 3 programas.'
+              : 'Your private A/C room with en-suite bathroom and Starlink WiFi is included by default in all 3 programs.'}
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6" data-reveal="right">
+          <div>
+            <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2">
+              {es ? 'Qué cubre tu tarifa' : 'What your tuition covers'}
+            </p>
+            <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+              {page.sections[2]?.heading ?? (es ? 'Qué cubre el precio' : 'What the price covers')}
+            </h2>
+          </div>
+
+          <div class="space-y-3">
+            {programs.map((prog) => (
+              <div class="rounded-xl bg-[#F2E8D5]/75 border border-brand-dark/12 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <p class="font-editorial text-lg font-semibold text-brand-dark">{prog.label}</p>
+                  <p class="text-xs sm:text-sm font-gotham text-brand-dark/80 mt-0.5">{prog.summary}</p>
+                </div>
+                <span class="shrink-0 font-editorial text-xl font-semibold text-brand-brown">
+                  ${prog.total.toLocaleString('en-US')} USD
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="rounded-xl bg-white/80 border border-brand-dark/12 p-5 space-y-1.5">
+              <p class="text-xs uppercase tracking-[0.16em] text-brand-brown font-gotham font-bold">
+                {es ? 'Descuento habitación compartida' : 'Shared-room discount'}
+              </p>
+              <p class="text-xs sm:text-sm font-gotham text-brand-dark/80 leading-relaxed">
+                {es
+                  ? 'Solo si vienes con tu pareja o un amigo. Te enviamos el descuento por escrito y lo aplicamos antes de pagar el saldo al llegar.'
+                  : 'Only if you arrive with your own partner or friend. We put the discount in writing and deduct it before your arrival balance.'}
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-white/80 border border-brand-dark/12 p-5 space-y-1.5">
+              <p class="text-xs uppercase tracking-[0.16em] text-brand-brown font-gotham font-bold">
+                {es ? 'No incluido' : 'Not included'}
+              </p>
+              <p class="text-xs sm:text-sm font-gotham text-brand-dark/80 leading-relaxed">
+                {es
+                  ? 'Vuelos internacionales o domésticos, visados (si aplican) y seguro médico de viaje para el Perú.'
+                  : 'International or domestic flights, visas (if applicable), and travel medical insurance covering Peru.'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 5: DIRECT FAQS (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="preguntas" class="scroll-mt-20 py-20 md:py-24 bg-[#F2E8D5] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10">
+      <div class="mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+          {es ? 'Preguntas frecuentes' : 'Common questions'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {es ? 'Dudas habituales sobre depósitos y reembolsos' : 'Common questions on deposits & refunds'}
+        </h2>
+      </div>
+
+      <div class="divide-y divide-brand-dark/12 rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 overflow-hidden shadow-sm" data-reveal="fade" data-delay="1">
+        {faqs.map((item, idx) => (
+          <details open={idx === 0} class="group">
+            <summary class="cursor-pointer list-none px-6 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 hover:bg-brand-dark/[0.025] transition-colors">
+              <h3 class="font-editorial text-lg sm:text-xl text-brand-dark leading-snug pr-2">
+                {item.question}
+              </h3>
+              <span
+                class="w-8 h-8 rounded-full border border-brand-dark/20 bg-white/70 text-brand-dark flex items-center justify-center shrink-0 transition-all duration-200 group-open:bg-[#1A110B] group-open:text-brand-gold group-open:border-[#1A110B]"
+                aria-hidden="true"
+              >
+                <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 4v12M4 10h12" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+            <div class="px-6 pb-6 sm:px-7 sm:pb-7 pt-1 text-sm sm:text-[15.5px] text-brand-dark/80 font-gotham leading-relaxed">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 6: FINAL CTA & RELATED LINKS (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+      <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+        {es ? 'Reserva sin riesgo anticipado' : 'Apply without upfront risk'}
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5">
+        {es ? 'Envía tu solicitud de salud primero' : 'Send your health application first'}
+      </h2>
+      <p class="text-base sm:text-lg text-brand-cream/80 font-gotham max-w-2xl mx-auto leading-relaxed mb-9">
+        {es
+          ? 'Solo pagas el saldo al llegar a Iquitos. Si la ceremonia no es segura para ti tras la evaluación del Dr. Jairo Zorrilla, recuperas el 100% de tu depósito de $100 USD.'
+          : 'You only pay your remaining balance upon arrival in Iquitos. If Dr. Jairo Zorrilla advises ceremony is not safe for you, 100% of your $100 USD deposit is refunded.'}
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+        <a
+          href={bookingHref}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          {es ? 'Enviar solicitud de salud' : 'Send health application'}
+        </a>
+        <a
+          href={pricingHref}
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Ver programas y precios' : 'See programs & pricing'}
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5 text-xs sm:text-sm font-gotham text-brand-cream/70 pt-6 border-t border-brand-cream/10">
+        <a href={calendarHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Calendario de fechas →' : 'Retreat calendar →'}
+        </a>
+        <a href={safetyHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Protocolo de seguridad →' : 'Safety protocol →'}
+        </a>
+        <a href={termsHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Términos y condiciones →' : 'Terms & conditions →'}
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
+
+<script
+  is:inline
+  define:vars={{
+    windowsData: windows,
+    nodesData: windowNodes,
+    programsData: programs,
+    scenariosData: scenarios,
+  }}
+>
+  (() => {
+    // 1. Interactive 4-window refund timeline SVG
+    const tabs = Array.from(document.querySelectorAll('[data-cn-tab]'));
+    const svgNodes = Array.from(document.querySelectorAll('[data-cn-node]'));
+    const beacon = document.getElementById('cn-active-beacon');
+    const stageImg = document.getElementById('cn-stage-img');
+    const stageBadge = document.getElementById('cn-stage-badge');
+    const stageNum = document.getElementById('cn-stage-num');
+    const stageLink = document.getElementById('cn-stage-link');
+    const stageTitle = document.getElementById('cn-stage-title');
+    const stageBody = document.getElementById('cn-stage-body');
+    const stageBullets = document.getElementById('cn-stage-bullets');
+    const prevBtn = document.getElementById('cn-prev-btn');
+    const nextBtn = document.getElementById('cn-next-btn');
+
+    let currentIdx = 0;
+
+    function selectWindow(index) {
+      if (!stageImg || !stageTitle) return;
+      const total = windowsData.length;
+      currentIdx = ((index % total) + total) % total;
+      const item = windowsData[currentIdx];
+
+      tabs.forEach((tab, idx) => {
+        const active = idx === currentIdx;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.classList.toggle('bg-brand-gold', active);
+        tab.classList.toggle('text-[#1A110B]', active);
+        tab.classList.toggle('border-brand-gold', active);
+        tab.classList.toggle('shadow-md', active);
+        tab.classList.toggle('bg-white/[0.03]', !active);
+        tab.classList.toggle('text-brand-cream/80', !active);
+        tab.classList.toggle('border-brand-cream/15', !active);
+      });
+
+      svgNodes.forEach((node, idx) => {
+        const active = idx === currentIdx;
+        const core = node.querySelector('.cn-node-core');
+        const label = node.querySelector('.cn-node-label');
+        if (core) {
+          core.setAttribute('fill', active ? '#F2AB27' : '#2A1D15');
+          core.setAttribute('stroke', active ? '#F2AB27' : 'rgba(242,232,213,0.45)');
+        }
+        if (label) {
+          label.setAttribute('fill', active ? '#F2AB27' : 'rgba(242,232,213,0.82)');
+        }
+      });
+
+      if (beacon && nodesData[currentIdx]) {
+        const pt = nodesData[currentIdx];
+        beacon.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+      }
+
+      stageImg.style.opacity = '0.35';
+      window.setTimeout(() => {
+        stageImg.src = item.img;
+        stageImg.alt = item.alt;
+        stageImg.width = item.w;
+        stageImg.height = item.h;
+        stageImg.style.opacity = '1';
+      }, 110);
+
+      if (stageBadge) stageBadge.textContent = item.tag;
+      if (stageNum) stageNum.textContent = `${item.num} / 0${total}`;
+      if (stageLink) {
+        stageLink.setAttribute('href', item.linkHref);
+        stageLink.textContent = item.linkLabel;
+      }
+      stageTitle.textContent = item.title;
+      if (stageBody) stageBody.textContent = item.body;
+
+      if (stageBullets) {
+        stageBullets.replaceChildren();
+        item.bullets.forEach((text) => {
+          const li = document.createElement('li');
+          li.className = 'py-3 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed';
+          const dot = document.createElement('span');
+          dot.className = 'mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0';
+          dot.setAttribute('aria-hidden', 'true');
+          const span = document.createElement('span');
+          span.textContent = text;
+          li.append(dot, span);
+          stageBullets.appendChild(li);
+        });
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.getAttribute('data-cn-tab'));
+        if (!Number.isNaN(idx)) selectWindow(idx);
+      });
+    });
+
+    svgNodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        const idx = Number(node.getAttribute('data-cn-node'));
+        if (!Number.isNaN(idx)) selectWindow(idx);
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => selectWindow(currentIdx - 1));
+    nextBtn?.addEventListener('click', () => selectWindow(currentIdx + 1));
+
+    // 2. Interactive Deposit & Refund Simulator
+    const progBtns = Array.from(document.querySelectorAll('[data-sim-prog]'));
+    const scenBtns = Array.from(document.querySelectorAll('[data-sim-scen]'));
+    const simBalance = document.getElementById('sim-balance');
+    const simTotal = document.getElementById('sim-total');
+    const simOutcome = document.getElementById('sim-outcome');
+    const simDetail = document.getElementById('sim-detail');
+
+    let selectedProg = '7d';
+    let selectedScen = 'pre';
+
+    function renderSim() {
+      const prog = programsData.find((p) => p.id === selectedProg) || programsData[2];
+      const scen = scenariosData.find((s) => s.id === selectedScen) || scenariosData[0];
+
+      if (simBalance) simBalance.textContent = `$${prog.balance.toLocaleString('en-US')} USD`;
+      if (simTotal) simTotal.textContent = `$${prog.total.toLocaleString('en-US')} USD`;
+      if (simOutcome) simOutcome.textContent = scen.refundLabel;
+      if (simDetail) simDetail.textContent = scen.detail;
+    }
+
+    progBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedProg = btn.getAttribute('data-sim-prog') || '7d';
+        progBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-[#1A110B]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border-[#1A110B]', active);
+          b.classList.toggle('shadow-sm', active);
+          b.classList.toggle('bg-white/80', !active);
+          b.classList.toggle('text-brand-dark', !active);
+          b.classList.toggle('border-brand-dark/15', !active);
+          const priceEl = b.querySelector('span:last-child');
+          if (priceEl) {
+            priceEl.classList.toggle('text-brand-gold', active);
+            priceEl.classList.toggle('text-brand-dark', !active);
+          }
+        });
+        renderSim();
+      });
+    });
+
+    scenBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedScen = btn.getAttribute('data-sim-scen') || 'pre';
+        scenBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-[#1A110B]', active);
+          b.classList.toggle('text-brand-gold', active);
+          b.classList.toggle('border-[#1A110B]', active);
+          b.classList.toggle('bg-white/80', !active);
+          b.classList.toggle('text-brand-dark', !active);
+          b.classList.toggle('border-brand-dark/20', !active);
+        });
+        renderSim();
+      });
+    });
+  })();
+</script>
+
+<style>
+  @keyframes cn-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes cn-orbit-r {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes cn-draw-box {
+    from {
+      stroke-dashoffset: 440;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes cn-draw-ck {
+    from {
+      stroke-dashoffset: 90;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes cn-flow {
+    from {
+      stroke-dashoffset: 46;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes cn-pulse-dot {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+  }
+
+  @keyframes cn-beacon-ring-anim {
+    0% {
+      opacity: 0.55;
+      transform: scale(0.85);
+    }
+    70% {
+      opacity: 0;
+      transform: scale(1.45);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.45);
+    }
+  }
+
+  .cn-orbit-slow {
+    transform-origin: 170px 170px;
+    animation: cn-orbit 64s linear infinite;
+  }
+
+  .cn-orbit-rev {
+    transform-origin: 170px 170px;
+    animation: cn-orbit-r 48s linear infinite;
+  }
+
+  .cn-draw {
+    stroke-dasharray: 440;
+    animation: cn-draw-box 2s ease-out forwards;
+  }
+
+  .cn-draw-check {
+    stroke-dasharray: 90;
+    animation: cn-draw-ck 1.4s ease-out 0.6s both;
+  }
+
+  .cn-path-flow {
+    animation: cn-flow 2.8s linear infinite;
+  }
+
+  .cn-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cn-pulse-dot 3.2s ease-in-out infinite;
+  }
+
+  .cn-beacon-move {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cn-beacon-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cn-beacon-ring-anim 2.4s ease-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cn-orbit-slow,
+    .cn-orbit-rev,
+    .cn-draw,
+    .cn-draw-check,
+    .cn-path-flow,
+    .cn-pulse,
+    .cn-beacon-ring {
+      animation: none;
+    }
+    .cn-draw,
+    .cn-draw-check {
+      stroke-dashoffset: 0;
+    }
+    .cn-beacon-move {
+      transition: none;
+    }
+  }
+</style>

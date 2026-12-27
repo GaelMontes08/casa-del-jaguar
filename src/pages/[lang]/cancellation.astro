@@ -1,7 +1,7 @@
 ---
 import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
-import PolicyArticle from '@/components/PolicyArticle.astro';
+import CancellationVisual from '@/components/CancellationVisual.astro';
 import { policies } from '@/data/policies';
 import { getStaticPaths } from '@/i18n/utils';
 
@@ -11,8 +11,13 @@ export const prerender = true;
 const page = policies.en.cancellation;
 ---
 
-<Layout title={pageMeta.en.cancellation.title} description={pageMeta.en.cancellation.description} keywords="ayahuasca retreat cancellation, Casa del Jaguar price, deposit">
-  <main class="bg-[#fffcf6] -mt-16 pt-24">
-    <PolicyArticle page={page} />
+<Layout
+  title={pageMeta.en.cancellation.title}
+  description={pageMeta.en.cancellation.description}
+  keywords="ayahuasca retreat cancellation, Casa del Jaguar price, deposit"
+  ogImage="/img/centro-pileta.webp"
+>
+  <main>
+    <CancellationVisual page={page} lang="en" />
   </main>
 </Layout>
