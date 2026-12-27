@@ -1,0 +1,1160 @@
+---
+import { translatePath } from '@/i18n/utils';
+import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+import type { PolicyPage } from '@/data/policies';
+import type { AnswerItem } from '@/data/answers';
+
+export interface Props {
+  page: PolicyPage;
+  answers: readonly AnswerItem[];
+  lang: 'es' | 'en';
+}
+
+const { page, answers, lang } = Astro.props;
+const es = lang !== 'en';
+
+const canonical = canonicalUrl(Astro.url.pathname);
+const heroSrc = '/img/centro-maloca.webp';
+const heroUrl = new URL(heroSrc, SITE_ORIGIN).href;
+
+const bookingHref = translatePath('/booking', lang);
+const dietHref = translatePath('/diet', lang);
+const firstTimeHref = translatePath('/guia-primera-vez', lang);
+const womenHref = translatePath('/seguridad-mujeres', lang);
+const compareHref = translatePath('/iquitos-vs-valle-sagrado', lang);
+
+const contraindications = page.sections[4]?.items ?? [];
+
+const declaredSubstances = es
+  ? [
+      { name: 'Antidepresivos ISRS / IRSN / Tricíclicos', note: 'Pausa solo con tu médico (habitualmente 4 a 6 semanas antes).' },
+      { name: 'IMAO (inhibidores de la monoaminooxidasa)', note: 'Riesgo serio de interacción; nunca combinar con ayahuasca.' },
+      { name: 'Ansiolíticos y otros psicotrópicos', note: 'Declara nombre exacto, dosis y fecha de inicio.' },
+      { name: 'Hierba de San Juan (St. John’s wort)', note: 'Suplemento serotoninérgico: debe declararse y pausarse con tiempo.' },
+      { name: '5-HTP y suplementos de serotonina', note: 'Interactúan con los IMAO naturales de la ayahuasca.' },
+      { name: 'Tramadol y analgésicos opioides', note: 'Contraindicación grave por riesgo de síndrome serotoninérgico.' },
+    ]
+  : [
+      { name: 'SSRIs / SNRIs / Tricyclic antidepressants', note: 'Pause only with your prescribing doctor (generally 4 to 6 weeks prior).' },
+      { name: 'MAOIs (monoamine oxidase inhibitors)', note: 'Serious interaction risk; never combine with ayahuasca.' },
+      { name: 'Anxiolytics & other psychiatric medicines', note: 'Disclose exact name, dose, and start date on your form.' },
+      { name: 'St. John’s wort', note: 'Serotonergic herbal supplement; must be disclosed and paused early.' },
+      { name: '5-HTP & serotonin precursors', note: 'Interact with the natural MAO inhibitors in ayahuasca.' },
+      { name: 'Tramadol & serotonergic painkillers', note: 'Serious contraindication due to serotonin syndrome risk.' },
+    ];
+
+const faqs = es
+  ? [
+      ...(answers.map((a) => ({ question: a.q, answer: a.a }))),
+      {
+        question: '¿Qué pasa con mi depósito de $100 USD si el médico dice que no es seguro asistir?',
+        answer:
+          'Si el Dr. Jairo Zorrilla concluye que la ceremonia no es segura para ti, te lo comunicamos con honestidad y devolvemos el 100% del depósito de $100 USD. También devolvemos el depósito si retiras tu solicitud antes de que confirmemos tu plaza.',
+      },
+      {
+        question: '¿Debo llevar seguro médico de viaje a Iquitos?',
+        answer:
+          'Sí. Casa del Jaguar no es un hospital y no incluye seguro médico en el precio del retiro. Recomendamos contratar un seguro de viaje internacional que cubra emergencias médicas en el Perú.',
+      },
+      {
+        question: '¿Quién puede enviar una solicitud?',
+        answer:
+          'Adultos de 18 años o más. Cada solicitud de salud se lee de forma individual y confidencial. Enviar el formulario no reserva la plaza automáticamente hasta recibir la confirmación del equipo.',
+      },
+    ]
+  : [
+      ...(answers.map((a) => ({ question: a.q, answer: a.a }))),
+      {
+        question: 'What happens to my $100 USD deposit if the doctor says ceremony is not safe for me?',
+        answer:
+          'If Dr. Jairo Zorrilla advises that ceremony is not safe for you, we tell you plainly and refund 100% of your $100 USD deposit. We also refund the deposit if you withdraw before we confirm your place.',
+      },
+      {
+        question: 'Do I need travel medical insurance for Iquitos?',
+        answer:
+          'Yes. Casa del Jaguar is not a hospital and does not provide medical insurance. Please bring international travel insurance that covers medical emergencies in Peru.',
+      },
+      {
+        question: 'Who is eligible to apply?',
+        answer:
+          'Adults aged 18 or older. Every health application is read individually and confidentially. Submitting the form does not reserve a spot on its own until our team confirms clearance.',
+      },
+    ];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline: page.title,
+      description: page.description,
+      inLanguage: lang,
+      datePublished: '2026-12-11',
+      dateModified: '2026-12-27',
+      mainEntityOfPage: canonical,
+      image: heroUrl,
+      author: { '@type': 'Organization', name: RETREAT_NAME, url: `${SITE_ORIGIN}/` },
+      publisher: { '@id': `${SITE_ORIGIN}/#casa-del-jaguar` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      url: canonical,
+      inLanguage: lang,
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
+}).replace(/</g, '\\u003c');
+
+const facts = es
+  ? [
+      { label: 'Revisión previa', value: 'Dr. Jairo Zorrilla (Iquitos)' },
+      { label: 'Personal sobrio', value: '2 huéspedes por cuidador' },
+      { label: 'Hospital cercano', value: '8 min (Hospital Regional)' },
+      { label: 'Edad mínima', value: 'Adultos de 18 años o más' },
+      { label: 'Pausa ISRS (médico)', value: '4 a 6 semanas aprobadas' },
+      { label: 'Si no es seguro', value: 'Reembolso 100% del depósito' },
+    ]
+  : [
+      { label: 'Health review', value: 'Dr. Jairo Zorrilla (Iquitos)' },
+      { label: 'Sober night staff', value: '2 guests per staff member' },
+      { label: 'Nearest hospital', value: '8 min (Hospital Regional)' },
+      { label: 'Minimum age', value: 'Adults aged 18 or older' },
+      { label: 'SSRI pause (doctor)', value: '4 to 6 weeks approved' },
+      { label: 'If not safe', value: '100% deposit refunded' },
+    ];
+
+const layers = es
+  ? [
+      {
+        num: '01',
+        short: 'Revisión médica',
+        tag: 'Antes de confirmar plaza',
+        title: 'Cada solicitud la revisa individualmente el Dr. Jairo Zorrilla',
+        body: 'Nadie queda confirmado automáticamente al llenar un formulario. El Dr. Jairo Zorrilla, médico general en Iquitos, lee tu historial de salud, dosis y antecedentes antes de aprobar tu plaza.',
+        bullets: [
+          'Evaluación confidencial caso por caso para mayores de 18 años',
+          'Si la ceremonia no es segura para ti, te lo decimos directo y devolvemos los $100 USD completos',
+          'Es un filtro de seguridad previo, no un tratamiento médico ni psiquiátrico',
+        ],
+        img: '/img/evaluacion-medica.webp',
+        w: 1024,
+        h: 868,
+        alt: 'Revisión médica individual previa en La Casa del Jaguar, Iquitos',
+        linkHref: bookingHref,
+        linkLabel: 'Enviar solicitud confidencial de salud →',
+      },
+      {
+        num: '02',
+        short: 'Fármacos e ISRS',
+        tag: 'Cero atajos con interacciones',
+        title: 'Control estricto de antidepresivos, IMAO y suplementos',
+        body: 'Si tomas antidepresivos o ISRS actualmente, no podemos aceptarte. Nunca los suspendas por tu cuenta: habla primero con el médico que los recetó. Cuando tu médico autoriza una pausa, el plazo habitual es de 4 a 6 semanas antes del retiro.',
+        bullets: [
+          'Declara IMAO, ISRS, tricíclicos, antipsicóticos, estabilizadores y ansiolíticos con dosis',
+          'Incluye también hierba de San Juan, 5-HTP y tramadol con fecha de inicio',
+          'Sigue además la dieta preparatoria de al menos 14 días antes de viajar',
+        ],
+        img: '/img/denis-montes-holding-ayahuasca-cup-ceremony-room.webp',
+        w: 1254,
+        h: 1254,
+        alt: 'Maestro Denis Montes en la maloca ceremonial de La Casa del Jaguar',
+        linkHref: dietHref,
+        linkLabel: 'Ver la dieta preparatoria de 14 días →',
+      },
+      {
+        num: '03',
+        short: 'Apoyo sobrio 2:1',
+        tag: 'Presencia toda la noche',
+        title: 'Personal sobrio en proporción 2:1 dentro de la maloca',
+        body: 'Durante cada ceremonia de 6 a 8 horas hay personal de apoyo completamente sobrio (2 huéspedes por cada cuidador). Los chamanes indígenas guían los cantos junto al Maestro Denis Montes, quien traduce todo al inglés.',
+        bullets: [
+          'Grupos pequeños de máximo 8 adultos en 4 habitaciones privadas',
+          'Asistencia tranquila para hidratarte, caminar al baño o volver a tu cuarto',
+          'Entorno estrictamente ceremonial y respetuoso —nunca recreativo ni de fiesta',
+        ],
+        img: '/img/centro-maloca.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Interior real de la maloca ceremonial de La Casa del Jaguar en Iquitos',
+        linkHref: womenHref,
+        linkLabel: 'Ver guía de seguridad para mujeres y viajeros solos →',
+      },
+      {
+        num: '04',
+        short: 'Hospital a 8 min',
+        tag: 'Ubicación urbana en Iquitos',
+        title: 'Clínicas y Hospital Regional de Loreto a minutos por vía pavimentada',
+        body: 'Operamos en Calle Jaén 454, dentro de la ciudad de Iquitos —no en un lodge remoto a horas de bote. Si alguna vez surge una emergencia, hay acceso rápido a clínicas y hospitales, electricidad estable y señal permanente.',
+        bullets: [
+          'Hospital Regional de Loreto a 8 minutos en auto desde la puerta de la casa',
+          'No somos un hospital ni ofrecemos seguro médico; trae seguro de viaje para Perú',
+          'Visitas la selva de día en excursiones guiadas y duermes en un cuarto privado con A/C',
+        ],
+        img: '/img/centro-pileta.webp',
+        w: 1600,
+        h: 900,
+        alt: 'Fachada real iluminada de La Casa del Jaguar en Calle Jaén 454, Iquitos',
+        linkHref: compareHref,
+        linkLabel: 'Por qué elegir Iquitos urbano vs. lodge remoto →',
+      },
+    ]
+  : [
+      {
+        num: '01',
+        short: 'Medical review',
+        tag: 'Before confirming your spot',
+        title: 'Every application is read individually by Dr. Jairo Zorrilla',
+        body: 'No spot is confirmed automatically when you submit a form. Dr. Jairo Zorrilla, a general doctor in Iquitos, reviews your health history, medications, and doses before approving your stay.',
+        bullets: [
+          'Confidential case-by-case review for adults aged 18 or older',
+          'If ceremony is not safe for you, we say so plainly and refund your $100 USD deposit in full',
+          'This is a pre-retreat safety screen—not medical or psychiatric treatment',
+        ],
+        img: '/img/evaluacion-medica.webp',
+        w: 1024,
+        h: 868,
+        alt: 'Individual pre-retreat medical screening review at La Casa del Jaguar in Iquitos',
+        linkHref: bookingHref,
+        linkLabel: 'Submit confidential health application →',
+      },
+      {
+        num: '02',
+        short: 'Meds & SSRIs',
+        tag: 'Zero shortcuts on interactions',
+        title: 'Strict screening for antidepressants, MAOIs & supplements',
+        body: 'If you currently take antidepressants or SSRIs, we cannot accept you. Never stop them on your own—consult your prescribing doctor first. When your doctor approves a pause, the published window is generally 4 to 6 weeks prior.',
+        bullets: [
+          'Disclose MAOIs, SSRIs, tricyclics, antipsychotics, mood stabilizers, and anxiolytics with doses',
+          'Also report St. John’s wort, 5-HTP, and tramadol with start dates',
+          'Pair medical clearance with the 14-day pre-retreat ceremonial dieta',
+        ],
+        img: '/img/denis-montes-holding-ayahuasca-cup-ceremony-room.webp',
+        w: 1254,
+        h: 1254,
+        alt: 'Maestro Denis Montes inside the ceremonial Maloca at La Casa del Jaguar',
+        linkHref: dietHref,
+        linkLabel: 'Read the 14-day preparation dieta →',
+      },
+      {
+        num: '03',
+        short: '2:1 sober staff',
+        tag: 'Held throughout the night',
+        title: 'Sober support staff at a 2:1 ratio inside the Maloca',
+        body: 'Sober support staff remain present throughout every 6-to-8-hour ceremony (2 guests per staff member). Indigenous shamans lead ceremonies alongside Maestro Denis Montes, who translates everything clearly in English.',
+        bullets: [
+          'Intimate groups capped at 8 adults across 4 private rooms',
+          'Calm assistance whenever you need water, the restroom, or grounding',
+          'Strictly ceremonial and respectful setting—never recreational or party-oriented',
+        ],
+        img: '/img/centro-maloca.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Real ceremonial Maloca interior at La Casa del Jaguar in Iquitos',
+        linkHref: womenHref,
+        linkLabel: 'Read safety guide for women & solo travelers →',
+      },
+      {
+        num: '04',
+        short: 'Hospital 8 min',
+        tag: 'Urban Iquitos location',
+        title: 'Clinics & Hospital Regional de Loreto minutes away by paved road',
+        body: 'We operate at Calle Jaén 454 inside the city of Iquitos—not hours upriver by boat. Should an emergency ever occur, city clinics and hospitals are minutes away, backed by steady power and reliable connectivity.',
+        bullets: [
+          'Hospital Regional de Loreto is 8 minutes by car from our front gate',
+          'We are not a hospital and do not provide insurance; bring travel medical insurance covering Peru',
+          'Visit the Amazon by day on guided excursions and sleep in a private A/C room',
+        ],
+        img: '/img/centro-pileta.webp',
+        w: 1600,
+        h: 900,
+        alt: 'Real illuminated evening facade of La Casa del Jaguar on Calle Jaén 454 in Iquitos',
+        linkHref: compareHref,
+        linkLabel: 'Why urban Iquitos vs. a remote jungle lodge →',
+      },
+    ];
+
+const layerNodes = [
+  { x: 110, y: 58 },
+  { x: 310, y: 34 },
+  { x: 510, y: 60 },
+  { x: 710, y: 34 },
+];
+
+const weGuarantee = es
+  ? [
+      'Revisión médica confidencial de cada solicitud por el Dr. Jairo Zorrilla',
+      'Personal de apoyo sobrio durante toda la ceremonia (proporción 2:1)',
+      'Habitación privada con A/C por defecto y máximo 8 adultos por retiro',
+      'Traducción clara al inglés y guía constante del Maestro Denis Montes',
+      'Reembolso del 100% del depósito de $100 USD si la ceremonia no es segura para ti',
+    ]
+  : [
+      'Confidential medical review of every application by Dr. Jairo Zorrilla',
+      'Sober support staff present all night throughout every ceremony (2:1 ratio)',
+      'Private A/C bedroom by default and a hard cap of 8 adults per retreat',
+      'Clear English translation and continuous guidance from Maestro Denis Montes',
+      '100% refund of your $100 USD deposit if ceremony is not safe for you',
+    ];
+
+const weDoNotClaim = es
+  ? [
+      'No somos un hospital, clínica psiquiátrica ni servicio médico de urgencias',
+      'La ayahuasca aquí es trabajo ceremonial personal y espiritual —no tratamiento médico',
+      'No incluimos seguro médico ni seguro de viaje (debes traer cobertura para Perú)',
+      'Enviar el formulario no reserva automáticamente tu plaza hasta aprobar la revisión',
+      'Nunca te pediremos suspender un medicamento psiquiátrico sin tu propio médico',
+    ]
+  : [
+      'We are not a hospital, psychiatric clinic, or emergency medical facility',
+      'Ayahuasca here is ceremonial personal & spiritual work—never medical treatment',
+      'Retreat pricing does not include travel or medical insurance (bring Peru coverage)',
+      'Submitting the form does not automatically reserve a spot until health clearance',
+      'We will never ask you to stop psychiatric medication without your own doctor',
+    ];
+---
+
+<script is:inline type="application/ld+json" set:html={jsonLd} />
+
+<article class="safety-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: HERO — REAL MALOCA + PROTECTIVE PULSE & SHIELD SVG
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="relative min-h-[82vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src={heroSrc}
+        width="1448"
+        height="1086"
+        alt={es ? 'Interior real de la maloca ceremonial de La Casa del Jaguar en Iquitos' : 'Real ceremonial Maloca interior at La Casa del Jaguar in Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/76 via-[#1A110B]/52 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated Protective Shield & Vital Pulse SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-2.5rem] top-20 w-[330px] h-[330px] md:w-[440px] md:h-[440px] text-brand-gold/30 z-[1] hidden sm:block"
+      viewBox="0 0 360 360"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="180" cy="180" r="148" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 7" class="sf-orbit-slow" />
+      <circle cx="180" cy="180" r="108" stroke="currentColor" stroke-width="0.9" opacity="0.65" />
+      <path
+        d="M180 78 L250 110 V182 C250 228 218 262 180 280 C142 262 110 228 110 182 V110 Z"
+        stroke="currentColor"
+        stroke-width="1.3"
+        class="sf-draw"
+      />
+      <!-- Vital pulse line across center of shield -->
+      <path
+        d="M126 180 H152 L164 152 L178 206 L192 164 L204 180 H234"
+        stroke="#F2AB27"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="sf-pulse-line"
+      />
+      <circle cx="180" cy="180" r="4" fill="#F2AB27" class="sf-pulse" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-14">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {es ? 'Protocolo médico y ceremonial · Iquitos' : 'Medical & ceremonial protocol · Iquitos'}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.15rem] font-semibold text-white leading-[1.08] tracking-tight mb-6">
+          {es ? (
+            <>
+              Seguridad real y<br />
+              <span class="text-brand-gold italic font-normal">quién no puede asistir</span>
+            </>
+          ) : (
+            <>
+              Real safety &amp;<br />
+              <span class="text-brand-gold italic font-normal">who cannot attend</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg md:text-xl text-brand-cream/90 font-gotham leading-relaxed max-w-2xl mb-9">
+          {page.lede}
+        </p>
+        <div class="hero-stagger-4 flex flex-wrap items-center gap-4">
+          <a
+            href="#contraindicaciones"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+          >
+            <span>{es ? 'Revisar contraindicaciones' : 'Check contraindications'}</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 4v12m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            href={bookingHref}
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-brand-cream/35 bg-white/5 backdrop-blur-sm text-brand-cream font-gotham font-medium text-sm sm:text-base transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            {es ? 'Enviar solicitud de salud' : 'Send health application'}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key telemetry bar -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 border-t border-brand-cream/15 pt-6">
+        {facts.map((fact) => (
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-brand-gold font-gotham font-semibold">
+              {fact.label}
+            </p>
+            <p class="text-xs sm:text-sm text-brand-cream/90 font-gotham mt-1 leading-snug">
+              {fact.value}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: INTERACTIVE 4-LAYER SAFETY ARCHITECTURE SVG (OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="protocolo" class="scroll-mt-20 py-20 md:py-28 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+            {es ? 'Cuatro capas de protección' : 'Four layers of protection'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight">
+            {es ? 'Cómo cuidamos cada ceremonia antes y durante tu estadía' : 'How we safeguard every stay before and during ceremony'}
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-brand-cream/75 font-gotham max-w-md leading-relaxed">
+          {es
+            ? 'La seguridad empieza semanas antes de aterrizar en Iquitos y continúa cada noche dentro de la maloca.'
+            : 'Safety starts weeks before you land in Iquitos and stays active throughout every ceremony night.'}
+        </p>
+      </div>
+
+      <!-- Animated 4-Node SVG Safeguards Curve -->
+      <div class="mb-10" data-reveal="fade" data-delay="1">
+        <div class="hidden md:block mb-5">
+          <svg viewBox="0 0 820 104" class="w-full h-auto overflow-visible" role="presentation">
+            <path
+              d="M 110 58 C 185 58, 235 34, 310 34 C 385 34, 435 60, 510 60 C 585 60, 635 34, 710 34"
+              fill="none"
+              stroke="rgba(242,232,213,0.18)"
+              stroke-width="1.5"
+            />
+            <path
+              d="M 110 58 C 185 58, 235 34, 310 34 C 385 34, 435 60, 510 60 C 585 60, 635 34, 710 34"
+              fill="none"
+              stroke="#F2AB27"
+              stroke-width="2"
+              stroke-dasharray="9 14"
+              class="sf-path-flow"
+            />
+
+            <g id="sf-active-beacon" transform={`translate(${layerNodes[0].x}, ${layerNodes[0].y})`} class="sf-beacon-move">
+              <circle r="20" fill="none" stroke="#F2AB27" stroke-width="1" opacity="0.45" class="sf-beacon-ring" />
+              <circle r="11" fill="#F2AB27" fill-opacity="0.18" stroke="#F2AB27" stroke-width="1.5" />
+            </g>
+
+            {layers.map((ly, idx) => {
+              const pt = layerNodes[idx];
+              return (
+                <g
+                  class="sf-svg-node cursor-pointer"
+                  data-sf-node={idx}
+                  transform={`translate(${pt.x}, ${pt.y})`}
+                >
+                  <circle r="24" fill="transparent" />
+                  <circle
+                    r="5.5"
+                    class="sf-node-core transition-all duration-300"
+                    fill={idx === 0 ? '#F2AB27' : '#2A1D15'}
+                    stroke={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.45)'}
+                    stroke-width="1.5"
+                  />
+                  <text
+                    y={idx % 2 === 0 ? '30' : '-20'}
+                    text-anchor="middle"
+                    class="sf-node-label font-gotham text-[12px] tracking-[0.05em] transition-colors duration-300"
+                    fill={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.78)'}
+                  >
+                    {`${ly.num} · ${ly.short}`}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div class="flex flex-wrap gap-2 md:justify-center" role="tablist">
+          {layers.map((ly, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-sf-tab={idx}
+              class:list={[
+                'sf-tab inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-gotham font-medium transition-all duration-300 border cursor-pointer',
+                idx === 0
+                  ? 'bg-brand-gold text-[#1A110B] border-brand-gold shadow-md'
+                  : 'bg-white/[0.03] text-brand-cream/80 border-brand-cream/15 hover:border-brand-gold/50 hover:text-white',
+              ]}
+            >
+              <span class="tabular-nums opacity-75">{ly.num}</span>
+              <span>{ly.short}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Active Safety Layer Stage -->
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center" data-reveal="fade" data-delay="2">
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden bg-[#120B07] border border-brand-cream/12 aspect-[4/3]">
+            <img
+              id="sf-stage-img"
+              src={layers[0].img}
+              width={layers[0].w}
+              height={layers[0].h}
+              alt={layers[0].alt}
+              class="w-full h-full object-cover transition-opacity duration-300"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <span
+              id="sf-stage-badge"
+              class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-sm border border-brand-gold/40 text-brand-gold font-gotham text-xs font-semibold uppercase tracking-wider"
+            >
+              {layers[0].tag}
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[#22160F] border border-brand-cream/10 rounded-2xl p-7 sm:p-9 space-y-5">
+          <div class="flex items-center justify-between gap-4">
+            <span id="sf-stage-num" class="font-editorial text-lg text-brand-gold tabular-nums">
+              {layers[0].num} / 0{layers.length}
+            </span>
+            <a
+              id="sf-stage-link"
+              href={layers[0].linkHref}
+              class="text-xs sm:text-sm font-gotham font-semibold text-brand-gold hover:text-white transition-colors"
+            >
+              {layers[0].linkLabel}
+            </a>
+          </div>
+
+          <h3 id="sf-stage-title" class="font-editorial text-2xl sm:text-3xl text-white leading-snug">
+            {layers[0].title}
+          </h3>
+
+          <p id="sf-stage-body" class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed">
+            {layers[0].body}
+          </p>
+
+          <ul id="sf-stage-bullets" class="divide-y divide-brand-cream/10 border-t border-b border-brand-cream/10">
+            {layers[0].bullets.map((b) => (
+              <li class="py-3 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0" aria-hidden="true"></span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex items-center justify-between pt-2">
+            <button
+              type="button"
+              id="sf-prev-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham text-brand-cream/75 hover:text-brand-gold transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12.5 15L7.5 10l5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{es ? 'Anterior' : 'Previous'}</span>
+            </button>
+            <button
+              type="button"
+              id="sf-next-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham font-medium text-brand-gold hover:text-white transition-colors cursor-pointer"
+            >
+              <span>{es ? 'Siguiente capa' : 'Next layer'}</span>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M7.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: SEARCHABLE CONTRAINDICATIONS & MEDICATIONS BOARD (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="contraindicaciones" class="scroll-mt-20 py-20 md:py-28 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+            {es ? 'Filtro médico obligatorio' : 'Mandatory medical screening'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+            {es ? 'Contraindicaciones y medicamentos a declarar' : 'Contraindications & medications to disclose'}
+          </h2>
+        </div>
+
+        <label class="relative w-full lg:w-80">
+          <span class="sr-only">{es ? 'Buscar condición o medicamento' : 'Search condition or medication'}</span>
+          <svg
+            class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-dark/50"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="9" r="6" />
+            <path d="M13.5 13.5L17 17" stroke-linecap="round" />
+          </svg>
+          <input
+            id="safety-search"
+            type="search"
+            placeholder={es ? 'Buscar (ej. ISRS, corazón, embarazo, tramadol)...' : 'Search (e.g. SSRI, heart, pregnancy, tramadol)...'}
+            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#FAF6EE] border border-brand-dark/20 text-sm font-gotham text-brand-dark placeholder:text-brand-dark/45 focus:outline-none focus:border-brand-brown"
+          />
+        </label>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8" data-reveal="fade" data-delay="1">
+        <!-- Left: Hard Contraindications -->
+        <div class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 overflow-hidden shadow-sm flex flex-col">
+          <div class="px-6 py-5 sm:px-7 bg-[#3A1E15] text-white flex items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-[#F5B096] font-gotham font-semibold">
+                {es ? 'Límite estricto de seguridad' : 'Hard safety boundary'}
+              </p>
+              <h3 class="font-editorial text-2xl mt-0.5">
+                {page.sections[4]?.heading ?? (es ? 'No podemos aceptarte si ahora mismo tienes' : 'We cannot accept you if you currently have')}
+              </h3>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-white/10 text-[#F5B096] flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 6v5M10 14h.01" stroke-linecap="round" />
+                <circle cx="10" cy="10" r="8" />
+              </svg>
+            </span>
+          </div>
+
+          <ul class="divide-y divide-brand-dark/10 px-6 sm:px-7 py-2 flex-1">
+            {contraindications.map((item) => (
+              <li
+                data-safety-item
+                data-safety-text={item.toLowerCase()}
+                class="py-3.5 flex items-start gap-3 text-sm sm:text-[15px] font-gotham text-brand-dark/90 leading-relaxed"
+              >
+                <span class="mt-1 w-5 h-5 rounded-full bg-[#7A2E1B]/12 text-[#7A2E1B] flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M6 6l8 8M14 6l-8 8" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="px-6 py-4 sm:px-7 bg-[#7A2E1B]/[0.06] border-t border-brand-dark/10 text-xs font-gotham text-brand-dark/80 leading-relaxed">
+            {es
+              ? 'Si tienes dudas sobre un diagnóstico pasado o una condición controlada, descríbela con detalle en el formulario para que el Dr. Jairo Zorrilla la evalúe.'
+              : 'If you are unsure about a past diagnosis or controlled condition, describe it fully on your application so Dr. Jairo Zorrilla can evaluate it individually.'}
+          </div>
+        </div>
+
+        <!-- Right: Medications & Supplements Protocol -->
+        <div class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 overflow-hidden shadow-sm flex flex-col">
+          <div class="px-6 py-5 sm:px-7 bg-[#1A110B] text-white flex items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold">
+                {es ? 'Declarar dosis y fecha de inicio' : 'Disclose dose & start date'}
+              </p>
+              <h3 class="font-editorial text-2xl mt-0.5">
+                {page.sections[0]?.heading ?? (es ? 'Antidepresivos, ISRS y otros fármacos' : 'Antidepressants, SSRIs & medicines')}
+              </h3>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-brand-gold/15 text-brand-gold flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 3h2v6h6v2h-6v6H9v-6H3V9h6V3z" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </div>
+
+          <div class="px-6 sm:px-7 py-5 bg-brand-gold/[0.11] border-b border-brand-dark/10">
+            <p class="text-xs uppercase tracking-[0.16em] text-brand-brown font-gotham font-bold mb-1">
+              {es ? 'Regla innegociable' : 'Non-negotiable rule'}
+            </p>
+            <p class="text-sm font-gotham text-brand-dark/90 leading-relaxed">
+              {es
+                ? 'Nunca suspendas antidepresivos ni psicotrópicos por tu cuenta. Consulta al médico que te los recetó. Cuando autoriza una pausa segura, el plazo habitual es de 4 a 6 semanas antes del retiro.'
+                : 'Never stop antidepressants or psychiatric medicines on your own. Talk to your prescribing doctor first. When a safe pause is approved, the usual window is 4 to 6 weeks before the retreat.'}
+            </p>
+          </div>
+
+          <ul class="divide-y divide-brand-dark/10 px-6 sm:px-7 py-2 flex-1">
+            {declaredSubstances.map((sub) => (
+              <li
+                data-safety-item
+                data-safety-text={`${sub.name} ${sub.note}`.toLowerCase()}
+                class="py-3.5 space-y-0.5"
+              >
+                <p class="text-sm sm:text-[15px] font-gotham font-semibold text-brand-dark">{sub.name}</p>
+                <p class="text-xs sm:text-sm font-gotham text-brand-dark/75 leading-relaxed">{sub.note}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <p id="safety-no-results" class="hidden mt-6 text-center text-sm font-gotham text-brand-dark/75">
+        {es
+          ? 'No apareció coincidencia exacta en esta lista resumida. Nombra igualmente cualquier medicamento, dosis o condición en tu solicitud confidencial.'
+          : 'No exact match in this summary list. Still disclose every medication, dose, and health condition on your confidential health form.'}
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: HONEST BOUNDARIES — WHAT WE ARE & ARE NOT (WARM LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="limites" class="scroll-mt-20 py-20 md:py-28 bg-[#FAF6EE] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center mb-14">
+        <div class="lg:col-span-5" data-reveal="left">
+          <div class="rounded-2xl overflow-hidden border border-brand-dark/15 shadow-lg aspect-[4/3]">
+            <img
+              src="/img/habitacion-casa-del-jaguar.webp"
+              width="1448"
+              height="1086"
+              alt={es ? 'Habitación privada real con aire acondicionado en La Casa del Jaguar, Iquitos' : 'Real private guest bedroom with air conditioning at La Casa del Jaguar in Iquitos'}
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <p class="mt-3 text-xs font-gotham text-brand-dark/65">
+            {es
+              ? 'Descanso privado en Calle Jaén 454, a 8 minutos de clínicas y del Hospital Regional de Loreto.'
+              : 'Private rest at Calle Jaén 454, 8 minutes from clinics and Hospital Regional de Loreto.'}
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4" data-reveal="right">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold">
+            {es ? 'Transparencia sin promesas falsas' : 'Transparency without false promises'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+            {es ? 'Qué garantizamos y qué no somos' : 'What we guarantee & what we are not'}
+          </h2>
+          <p class="text-sm sm:text-base text-brand-dark/80 font-gotham leading-relaxed">
+            {es
+              ? 'La confianza real nace de decir claramente dónde están los límites. Casa del Jaguar ofrece un espacio ceremonial serio, íntimo y en zona urbana —no una clínica médica ni una cura garantizada.'
+              : 'Real trust comes from stating boundaries clearly. Casa del Jaguar offers a serious, intimate urban ceremonial space—not a medical clinic or guaranteed cure.'}
+          </p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-7" data-reveal="fade" data-delay="1">
+        <div class="rounded-2xl bg-[#1A110B] text-brand-cream border border-brand-gold/35 p-7 sm:p-8 space-y-4 shadow-md">
+          <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold">
+            {es ? 'Lo que sí garantizamos' : 'What we guarantee'}
+          </p>
+          <ul class="space-y-3">
+            {weGuarantee.map((item) => (
+              <li class="flex items-start gap-3 text-sm font-gotham text-brand-cream/90 leading-relaxed">
+                <svg class="w-4 h-4 mt-1 shrink-0 text-brand-gold" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-[#F2E8D5]/80 text-brand-dark border border-brand-dark/15 p-7 sm:p-8 space-y-4">
+          <p class="text-xs uppercase tracking-[0.18em] text-brand-brown font-gotham font-bold">
+            {es ? 'Lo que dejamos claro que no somos' : 'What we clearly do not claim'}
+          </p>
+          <ul class="space-y-3">
+            {weDoNotClaim.map((item) => (
+              <li class="flex items-start gap-3 text-sm font-gotham text-brand-dark/85 leading-relaxed">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-brown shrink-0" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 5: DIRECT ANSWERS & SAFETY FAQS (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="preguntas" class="scroll-mt-20 py-20 md:py-24 bg-[#F2E8D5] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10">
+      <div class="mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+          {es ? 'Respuestas directas' : 'Straight answers'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {es ? 'Preguntas frecuentes sobre seguridad médica' : 'Common medical safety questions'}
+        </h2>
+      </div>
+
+      <div class="divide-y divide-brand-dark/12 rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 overflow-hidden shadow-sm" data-reveal="fade" data-delay="1">
+        {faqs.map((item, idx) => (
+          <details open={idx === 0} class="group">
+            <summary class="cursor-pointer list-none px-6 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 hover:bg-brand-dark/[0.025] transition-colors">
+              <h3 class="font-editorial text-lg sm:text-xl text-brand-dark leading-snug pr-2">
+                {item.question}
+              </h3>
+              <span
+                class="w-8 h-8 rounded-full border border-brand-dark/20 bg-white/70 text-brand-dark flex items-center justify-center shrink-0 transition-all duration-200 group-open:bg-[#1A110B] group-open:text-brand-gold group-open:border-[#1A110B]"
+                aria-hidden="true"
+              >
+                <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 4v12M4 10h12" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+            <div class="px-6 pb-6 sm:px-7 sm:pb-7 pt-1 text-sm sm:text-[15.5px] text-brand-dark/80 font-gotham leading-relaxed">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 6: FINAL CTA & RELATED BUYER GUIDES (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+      <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+        {es ? 'Revisión confidencial sin riesgo' : 'Risk-free confidential screening'}
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5">
+        {es ? 'Envía tu solicitud de salud antes de comprar vuelos' : 'Send your health application before booking flights'}
+      </h2>
+      <p class="text-base sm:text-lg text-brand-cream/80 font-gotham max-w-2xl mx-auto leading-relaxed mb-9">
+        {es
+          ? 'El Dr. Jairo Zorrilla revisa cada caso por separado. Si la ceremonia no es segura para ti, te lo decimos con claridad y devolvemos el 100% del depósito de $100 USD.'
+          : 'Dr. Jairo Zorrilla reviews each application individually. If ceremony is not safe for you, we tell you plainly and refund 100% of your $100 USD deposit.'}
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+        <a
+          href={bookingHref}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          {es ? 'Enviar solicitud de salud' : 'Send health application'}
+        </a>
+        <a
+          href={dietHref}
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Ver dieta preparatoria de 14 días' : 'Read the 14-day preparation dieta'}
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5 text-xs sm:text-sm font-gotham text-brand-cream/70 pt-6 border-t border-brand-cream/10">
+        <a href={firstTimeHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Guía para la primera vez →' : "First-timer's guide →"}
+        </a>
+        <a href={womenHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Seguridad para mujeres y viajeros solos →' : 'Safety for women & solo travelers →'}
+        </a>
+        <a href={compareHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Iquitos, selva o Valle Sagrado →' : 'Iquitos, jungle, or Sacred Valley →'}
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
+
+<script
+  is:inline
+  define:vars={{
+    layersData: layers,
+    nodesData: layerNodes,
+  }}
+>
+  (() => {
+    // 1. Interactive 4-layer SVG safety architecture
+    const tabs = Array.from(document.querySelectorAll('[data-sf-tab]'));
+    const svgNodes = Array.from(document.querySelectorAll('[data-sf-node]'));
+    const beacon = document.getElementById('sf-active-beacon');
+    const stageImg = document.getElementById('sf-stage-img');
+    const stageBadge = document.getElementById('sf-stage-badge');
+    const stageNum = document.getElementById('sf-stage-num');
+    const stageLink = document.getElementById('sf-stage-link');
+    const stageTitle = document.getElementById('sf-stage-title');
+    const stageBody = document.getElementById('sf-stage-body');
+    const stageBullets = document.getElementById('sf-stage-bullets');
+    const prevBtn = document.getElementById('sf-prev-btn');
+    const nextBtn = document.getElementById('sf-next-btn');
+
+    let currentIdx = 0;
+
+    function selectLayer(index) {
+      if (!stageImg || !stageTitle) return;
+      const total = layersData.length;
+      currentIdx = ((index % total) + total) % total;
+      const item = layersData[currentIdx];
+
+      tabs.forEach((tab, idx) => {
+        const active = idx === currentIdx;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.classList.toggle('bg-brand-gold', active);
+        tab.classList.toggle('text-[#1A110B]', active);
+        tab.classList.toggle('border-brand-gold', active);
+        tab.classList.toggle('shadow-md', active);
+        tab.classList.toggle('bg-white/[0.03]', !active);
+        tab.classList.toggle('text-brand-cream/80', !active);
+        tab.classList.toggle('border-brand-cream/15', !active);
+      });
+
+      svgNodes.forEach((node, idx) => {
+        const active = idx === currentIdx;
+        const core = node.querySelector('.sf-node-core');
+        const label = node.querySelector('.sf-node-label');
+        if (core) {
+          core.setAttribute('fill', active ? '#F2AB27' : '#2A1D15');
+          core.setAttribute('stroke', active ? '#F2AB27' : 'rgba(242,232,213,0.45)');
+        }
+        if (label) {
+          label.setAttribute('fill', active ? '#F2AB27' : 'rgba(242,232,213,0.78)');
+        }
+      });
+
+      if (beacon && nodesData[currentIdx]) {
+        const pt = nodesData[currentIdx];
+        beacon.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+      }
+
+      stageImg.style.opacity = '0.35';
+      window.setTimeout(() => {
+        stageImg.src = item.img;
+        stageImg.alt = item.alt;
+        stageImg.width = item.w;
+        stageImg.height = item.h;
+        stageImg.style.opacity = '1';
+      }, 110);
+
+      if (stageBadge) stageBadge.textContent = item.tag;
+      if (stageNum) stageNum.textContent = `${item.num} / 0${total}`;
+      if (stageLink) {
+        stageLink.setAttribute('href', item.linkHref);
+        stageLink.textContent = item.linkLabel;
+      }
+      stageTitle.textContent = item.title;
+      if (stageBody) stageBody.textContent = item.body;
+
+      if (stageBullets) {
+        stageBullets.replaceChildren();
+        item.bullets.forEach((text) => {
+          const li = document.createElement('li');
+          li.className = 'py-3 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed';
+          const dot = document.createElement('span');
+          dot.className = 'mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0';
+          dot.setAttribute('aria-hidden', 'true');
+          const span = document.createElement('span');
+          span.textContent = text;
+          li.append(dot, span);
+          stageBullets.appendChild(li);
+        });
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.getAttribute('data-sf-tab'));
+        if (!Number.isNaN(idx)) selectLayer(idx);
+      });
+    });
+
+    svgNodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        const idx = Number(node.getAttribute('data-sf-node'));
+        if (!Number.isNaN(idx)) selectLayer(idx);
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => selectLayer(currentIdx - 1));
+    nextBtn?.addEventListener('click', () => selectLayer(currentIdx + 1));
+
+    // 2. Instant search across contraindications and medications
+    const searchInput = document.getElementById('safety-search');
+    const items = Array.from(document.querySelectorAll('[data-safety-item]'));
+    const noResults = document.getElementById('safety-no-results');
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    searchInput?.addEventListener('input', () => {
+      const q = normalizeText(searchInput.value.trim());
+      let visibleCount = 0;
+
+      items.forEach((li) => {
+        const text = normalizeText(li.getAttribute('data-safety-text'));
+        const show = !q || text.includes(q);
+        li.classList.toggle('hidden', !show);
+        if (show) visibleCount += 1;
+      });
+
+      if (noResults) {
+        noResults.classList.toggle('hidden', visibleCount > 0);
+      }
+    });
+  })();
+</script>
+
+<style>
+  @keyframes sf-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes sf-draw-line {
+    from {
+      stroke-dashoffset: 620;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes sf-pulse-trace {
+    0% {
+      stroke-dashoffset: 220;
+      opacity: 0.4;
+    }
+    55% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0.65;
+    }
+  }
+
+  @keyframes sf-flow {
+    from {
+      stroke-dashoffset: 46;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes sf-pulse-dot {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+  }
+
+  @keyframes sf-beacon-ring-anim {
+    0% {
+      opacity: 0.55;
+      transform: scale(0.85);
+    }
+    70% {
+      opacity: 0;
+      transform: scale(1.45);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.45);
+    }
+  }
+
+  .sf-orbit-slow {
+    transform-origin: 180px 180px;
+    animation: sf-orbit 62s linear infinite;
+  }
+
+  .sf-draw {
+    stroke-dasharray: 620;
+    animation: sf-draw-line 2.2s ease-out forwards;
+  }
+
+  .sf-pulse-line {
+    stroke-dasharray: 220;
+    animation: sf-pulse-trace 3.2s ease-in-out infinite;
+  }
+
+  .sf-path-flow {
+    animation: sf-flow 2.8s linear infinite;
+  }
+
+  .sf-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sf-pulse-dot 3.2s ease-in-out infinite;
+  }
+
+  .sf-beacon-move {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sf-beacon-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sf-beacon-ring-anim 2.4s ease-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sf-orbit-slow,
+    .sf-draw,
+    .sf-pulse-line,
+    .sf-path-flow,
+    .sf-pulse,
+    .sf-beacon-ring {
+      animation: none;
+    }
+    .sf-draw,
+    .sf-pulse-line {
+      stroke-dashoffset: 0;
+    }
+    .sf-beacon-move {
+      transition: none;
+    }
+  }
+</style>

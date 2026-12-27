@@ -1,10 +1,8 @@
 ---
 import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
-import AnswerBlocks from '@/components/AnswerBlocks.astro';
+import SafetyVisual from '@/components/SafetyVisual.astro';
 import { answerBlocks } from '@/data/answers';
-import PolicyArticle from '@/components/PolicyArticle.astro';
-import RelatedGuides from '@/components/RelatedGuides.astro';
 import { policies } from '@/data/policies';
 import { getStaticPaths } from '@/i18n/utils';
 
@@ -14,10 +12,13 @@ export const prerender = true;
 const page = policies.en.safety;
 ---
 
-<Layout title={pageMeta.en.safety.title} description={pageMeta.en.safety.description} keywords="ayahuasca safety, contraindications, Iquitos, Casa del Jaguar">
-  <main class="bg-[#fffcf6] -mt-16 pt-24">
-    <PolicyArticle page={page} />
-    <AnswerBlocks items={[...answerBlocks.en.safety]} />
-    <RelatedGuides />
+<Layout
+  title={pageMeta.en.safety.title}
+  description={pageMeta.en.safety.description}
+  keywords="ayahuasca safety, contraindications, Iquitos, Casa del Jaguar"
+  ogImage="/img/centro-maloca.webp"
+>
+  <main>
+    <SafetyVisual page={page} answers={answerBlocks.en.safety} lang="en" />
   </main>
 </Layout>
