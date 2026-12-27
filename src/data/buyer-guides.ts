@@ -329,10 +329,10 @@ const compareEs: BuyerGuide = {
   lede:
     'Esta comparación es para quien está eligiendo dónde sentarse con ayahuasca en el Perú. Casa del Jaguar es una de esas opciones: un centro ceremonial en la ciudad de Iquitos. Los otros dos perfiles son tipos de lugar, no centros que operemos nosotros. Los números de precio y de traslado que no son nuestros no los inventamos: pregúntaselos a cada centro.',
   hero: {
-    src: '/img/excursiones.webp',
-    alt: 'Salida al río Amazonas desde Iquitos',
-    width: 980,
-    height: 880,
+    src: '/img/centro-pileta.webp',
+    alt: 'Fachada real iluminada de La Casa del Jaguar en Calle Jaén 454, Iquitos urbano',
+    width: 1600,
+    height: 900,
   },
   notice: {
     title: 'Sobre el nombre',
@@ -340,10 +340,10 @@ const compareEs: BuyerGuide = {
     link: { href: 'https://hotelcasadeljaguar.com/', label: 'Hotel Casa del Jaguar' },
   },
   facts: [
-    { label: 'Casa del Jaguar', value: 'Ciudad de Iquitos, Calle Jaén 454' },
-    { label: 'Traslado', value: 'Pocos minutos desde el aeropuerto' },
-    { label: 'Salud', value: 'Hospitales a minutos. Revisa el Dr. Jairo Zorrilla' },
-    { label: 'Precio', value: '$2,000 USD' },
+    { label: 'Ubicación', value: 'Ciudad de Iquitos, Calle Jaén 454 (106 m)' },
+    { label: 'Traslado', value: 'Pocos minutos desde el aeropuerto IQT' },
+    { label: 'Salud', value: 'Hospital a 8 min · Revisa Dr. Jairo Zorrilla' },
+    { label: 'Programas', value: '2, 5 o 7 días ($550 – $2,000 USD)' },
   ],
   sections: [
     {
@@ -369,15 +369,15 @@ const compareEs: BuyerGuide = {
       {
         topic: 'Salud y revisión médica',
         cells: [
-          'Clínicas y hospitales de Iquitos a minutos del centro. El Dr. Jairo Zorrilla, médico general en Iquitos, revisa cada solicitud de Casa del Jaguar. No somos un hospital.',
+          'Clínicas y el Hospital Regional de Loreto a 8 minutos del centro. El Dr. Jairo Zorrilla, médico general en Iquitos, revisa cada solicitud de Casa del Jaguar. No somos un hospital.',
           'Un hospital no queda a minutos. El Dr. Jairo revisa las solicitudes de Casa del Jaguar en Iquitos; no es el médico de esos lodges. Pregunta quién revisa la salud y cómo llegan a un hospital.',
-          'Cusco tiene hospitales. El valle está a un trayecto por carretera, y la altura es un tema aparte. El Dr. Jairo está en Iquitos y no revisa esas solicitudes.',
+          'Cusco tiene hospitales. El valle está a un trayecto por carretera, y la altura (más de 2,800 m) es un tema aparte. El Dr. Jairo está en Iquitos y no revisa esas solicitudes.',
         ],
       },
       {
         topic: 'Entorno de la ceremonia',
         cells: [
-          'Maloca dentro de la ciudad. Chamanes indígenas guían las ceremonias junto con el Maestro Denis Montes. Son en inglés y Denis traduce. Cuatro ceremonias en la semana, de 6 a 8 horas. Personal de apoyo sobrio: 2 huéspedes por cada miembro del equipo.',
+          'Maloca dentro de la ciudad. Chamanes indígenas shipibo guían las ceremonias junto con el Maestro Denis Montes (traducción al inglés). 1, 3 o 4 ceremonias según el programa (6 a 8 horas). Personal de apoyo sobrio: 2 huéspedes por cada miembro del equipo.',
           'Suele ser una maloca en el bosque, con más insectos, humedad y distancia de la ciudad. Es la región de la planta. Cada lodge define su propio formato.',
           'Es un entorno andino, no la selva amazónica. Algunos centros sirven ayahuasca allí. El paisaje, la altura y la forma de trabajar son distintos. Pregunta cómo lo hacen.',
         ],
@@ -385,7 +385,7 @@ const compareEs: BuyerGuide = {
       {
         topic: 'Comodidad y habitación',
         cells: [
-          'Habitación privada por defecto, en 4 habitaciones, máximo 8 huéspedes. Solo se comparte con un amigo, una amiga o tu pareja. Aire acondicionado, televisor, wifi, baño privado, ventilador y dos camas. No se fuma. Hay electricidad y agua.',
+          'Habitación privada por defecto, en 4 habitaciones, máximo 8 huéspedes. Solo se comparte con un amigo, una amiga o tu pareja. Aire acondicionado, televisor, WiFi Starlink, baño privado, ventilador y dos camas. No se fuma. Hay electricidad y agua.',
           'La comodidad varía. Luz, agua y una habitación privada no están garantizadas. Pregunta qué es la habitación en la práctica.',
           'El valle tiene infraestructura turística y suele ser cómodo. La habitación privada es frecuente y no es universal. Pregunta.',
         ],
@@ -393,7 +393,7 @@ const compareEs: BuyerGuide = {
       {
         topic: 'Precio que se puede verificar',
         cells: [
-          'El retiro de 7 días y 6 noches cuesta $2,000 USD. Depósito reembolsable de $100 USD. El saldo se paga al llegar. Si compartes con alguien que ya viene contigo, el descuento se aplica antes de ese saldo. Vuelos, visa y seguro no están incluidos.',
+          'Tres programas con precios públicos: 2 días/1 noche ($550 USD), 5 días/4 noches ($1,450 USD) y 7 días/6 noches ($2,000 USD). Todos se reservan con el mismo depósito reembolsable de $100 USD y el saldo se paga al llegar. Descuento por habitación compartida con acompañante aplicado antes del saldo. Vuelos, visa y seguro no están incluidos.',
           'Cada lodge pone su precio. Compara el costo completo: bote, comidas y si la habitación es privada. Este sitio no publica los precios de otros lodges.',
           'Cada centro pone su precio y la duración. Este sitio no publica esos precios. Compara qué incluye del mismo modo.',
         ],
@@ -407,7 +407,7 @@ const compareEs: BuyerGuide = {
     {
       question: '¿Casa del Jaguar está en la selva?',
       answer:
-        'No. Está en la ciudad de Iquitos, en Calle Jaén 454, a pocos minutos del aeropuerto. Las ceremonias son en la maloca del centro. La Amazonía se visita en dos excursiones guiadas, en días sin ceremonia.',
+        'No. Está en la ciudad de Iquitos, en Calle Jaén 454, a pocos minutos del aeropuerto. Las ceremonias son en la maloca del centro. La Amazonía se visita en excursiones guiadas en días sin ceremonia (1 excursión en 5 días y 2 excursiones en 7 días).',
     },
     {
       question: '¿Cuánto tarda el traslado desde el aeropuerto?',
@@ -427,7 +427,7 @@ const compareEs: BuyerGuide = {
     {
       question: '¿Cuánto cuesta Casa del Jaguar?',
       answer:
-        'El retiro cuesta $2,000 USD por 7 días y 6 noches. El depósito reembolsable de $100 USD reserva la plaza cuando aceptamos la solicitud, y el saldo se paga al llegar.',
+        'Ofrecemos tres programas: 2 días / 1 noche ($550 USD), 5 días / 4 noches ($1,450 USD) y 7 días / 6 noches ($2,000 USD). En los tres casos, el mismo depósito reembolsable de $100 USD reserva tu plaza cuando aceptamos la solicitud, y el saldo se paga al llegar.',
     },
   ],
   ctaTitle: 'Si Iquitos urbano es la opción, sigue por la solicitud',
@@ -722,10 +722,10 @@ const compareEn: BuyerGuide = {
   lede:
     'This comparison is for someone choosing where in Peru to sit with ayahuasca. Casa del Jaguar is one of those options: a ceremonial center in the city of Iquitos. The other two columns are kinds of place, not centers we operate. We do not invent transfer times or prices that are not ours. Ask each center for its own.',
   hero: {
-    src: '/img/excursiones.webp',
-    alt: 'A trip on the Amazon River from Iquitos',
-    width: 980,
-    height: 880,
+    src: '/img/centro-pileta.webp',
+    alt: 'Real illuminated evening facade of La Casa del Jaguar on Calle Jaén 454 in urban Iquitos',
+    width: 1600,
+    height: 900,
   },
   notice: {
     title: 'About the name',
@@ -733,10 +733,10 @@ const compareEn: BuyerGuide = {
     link: { href: 'https://hotelcasadeljaguar.com/', label: 'Hotel Casa del Jaguar' },
   },
   facts: [
-    { label: 'Casa del Jaguar', value: 'City of Iquitos, Calle Jaén 454' },
-    { label: 'Transfer', value: 'A few minutes from the airport' },
-    { label: 'Health', value: 'Hospitals minutes away. Dr. Jairo Zorrilla reviews' },
-    { label: 'Price', value: '$2,000 USD' },
+    { label: 'Location', value: 'City of Iquitos, Calle Jaén 454 (106 m)' },
+    { label: 'Transfer', value: 'Minutes from IQT Airport by car' },
+    { label: 'Health', value: 'Hospital 8 min away · Dr. Jairo Zorrilla reviews' },
+    { label: 'Programs', value: '2, 5, or 7 days ($550 – $2,000 USD)' },
   ],
   sections: [
     {
@@ -762,15 +762,15 @@ const compareEn: BuyerGuide = {
       {
         topic: 'Health care and screening',
         cells: [
-          'Iquitos clinics and hospitals are minutes from the center. Dr. Jairo Zorrilla, a general doctor in Iquitos, reviews every Casa del Jaguar application. We are not a hospital.',
+          'Iquitos clinics and Hospital Regional de Loreto are 8 minutes from the center. Dr. Jairo Zorrilla, a general doctor in Iquitos, reviews every Casa del Jaguar application. We are not a hospital.',
           'A hospital is not minutes away. Dr. Jairo reviews applications for Casa del Jaguar in Iquitos. He is not the doctor for those lodges. Ask who reviews health and how they reach a hospital.',
-          'Cusco has hospitals. The valley is a road trip from the city, and altitude is a separate issue. Dr. Jairo is in Iquitos and does not review those applications.',
+          'Cusco has hospitals. The valley is a road trip from the city, and altitude (over 2,800 m) is a separate issue. Dr. Jairo is in Iquitos and does not review those applications.',
         ],
       },
       {
         topic: 'Ceremony setting',
         cells: [
-          'A maloca inside the city. Indigenous shamans lead the ceremonies with Maestro Denis Montes. They are in English, and Denis translates. Four ceremonies in the week, 6 to 8 hours each. Sober support staff: 2 guests for each staff member.',
+          'A maloca inside the city. Indigenous Shipibo shamans lead the ceremonies with Maestro Denis Montes (translated into English). 1, 3, or 4 ceremonies depending on program (6 to 8 hours each). Sober support staff: 2 guests for each staff member.',
           'Often a maloca in the forest, with more insects, humidity, and distance from the city. It is the plant’s home region. Each lodge sets its own format.',
           'An Andean setting, not the Amazon rainforest. Some centers serve ayahuasca there. The landscape, the altitude, and the way of working are different. Ask how they work.',
         ],
@@ -778,7 +778,7 @@ const compareEn: BuyerGuide = {
       {
         topic: 'Comfort and the room',
         cells: [
-          'A private room by default, in 4 rooms, 8 guests at most. Shared only with your own friend or partner. Air conditioning, TV, WiFi, a private bathroom, a ceiling fan, and two beds. No smoking. Electricity and water are on site.',
+          'A private room by default, in 4 rooms, 8 guests at most. Shared only with your own friend or partner. Air conditioning, TV, Starlink WiFi, a private bathroom, a ceiling fan, and two beds. No smoking. Electricity and water are on site.',
           'Comfort varies. Power, water, and a private room are not a given. Ask what the room actually is.',
           'The valley has tourist infrastructure and is generally comfortable. A private room is common and not universal. Ask.',
         ],
@@ -786,7 +786,7 @@ const compareEn: BuyerGuide = {
       {
         topic: 'Price you can verify',
         cells: [
-          '$2,000 USD for 7 days and 6 nights. Refundable $100 USD deposit. The remaining balance is paid on arrival. If you share with someone already coming with you, the discount is applied before that balance. Flights, a visa, and insurance are not included.',
+          'Three programs with public pricing: 2 days/1 night ($550 USD), 5 days/4 nights ($1,450 USD), and 7 days/6 nights ($2,000 USD). All reserve with the same refundable $100 USD deposit and balance paid on arrival. Shared-room discount with your companion applies before the balance. Flights, visa, and insurance are not included.',
           'Each lodge sets its price. Compare the full cost: the boat, meals, and whether the room is private. This site does not publish other lodges’ prices.',
           'Each center sets its price and the length of the stay. This site does not publish those prices. Compare what is included in the same way.',
         ],
@@ -800,7 +800,7 @@ const compareEn: BuyerGuide = {
     {
       question: 'Is Casa del Jaguar in the jungle?',
       answer:
-        'No. It is in the city of Iquitos, at Calle Jaén 454, a few minutes from the airport. Ceremonies are in the maloca at the center. You visit the Amazon on two guided excursions, on days without a ceremony.',
+        'No. It is in the city of Iquitos, at Calle Jaén 454, a few minutes from the airport. Ceremonies are in the maloca at the center. You visit the Amazon on guided excursions on non-ceremony days (1 excursion in the 5-day stay and 2 in the 7-day stay).',
     },
     {
       question: 'How long is the airport transfer?',
@@ -820,7 +820,7 @@ const compareEn: BuyerGuide = {
     {
       question: 'What does Casa del Jaguar cost?',
       answer:
-        'The retreat costs $2,000 USD for 7 days and 6 nights. The refundable $100 USD deposit reserves the place when we accept the application, and the remaining balance is paid on arrival.',
+        'We offer three retreat lengths: 2 days / 1 night ($550 USD), 5 days / 4 nights ($1,450 USD), and 7 days / 6 nights ($2,000 USD). All three reserve with the same refundable $100 USD deposit once accepted, with the balance paid on arrival.',
     },
   ],
   ctaTitle: 'If urban Iquitos is the fit, continue with the application',
