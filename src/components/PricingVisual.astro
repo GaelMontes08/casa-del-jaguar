@@ -1,0 +1,681 @@
+---
+import { translatePath } from '@/i18n/utils';
+import { RETREAT_PROGRAMS, formatUsd } from '@/data/programs';
+import GoogleReviews from '@/components/GoogleReviews.astro';
+import { reviewsFor } from '@/data/reviews';
+
+export interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const es = lang !== 'en';
+
+const bookingHref = translatePath('/booking', lang);
+const calendarHref = translatePath('/calendar', lang);
+const safetyHref = translatePath('/safety', lang);
+const cancellationHref = translatePath('/cancellation', lang);
+const resortHref = translatePath('/resort', lang);
+
+const whatsappHref = es
+  ? 'https://wa.me/51917811803?text=Hola%20Casa%20del%20Jaguar%2C%20quisiera%20ayuda%20para%20elegir%20entre%20los%20retiros%20de%202%2C%205%20o%207%20d%C3%ADas.'
+  : 'https://wa.me/51917811803?text=Hello%20Casa%20del%20Jaguar%2C%20I%20would%20like%20help%20choosing%20between%20your%202-%2C%205-%2C%20and%207-day%20retreats.';
+
+const matrixRows = es
+  ? [
+      { label: 'Ceremonias de ayahuasca', values: ['1', '3', '4'] },
+      { label: 'Noches en habitación privada A/C', values: ['1 noche', '4 noches', '6 noches'] },
+      { label: 'Comidas orgánicas de dieta', values: ['4 comidas', '13 comidas', '21 comidas'] },
+      { label: 'Evaluación confidencial de salud', values: ['Incluida', 'Incluida', 'Incluida'] },
+      { label: 'Apoyo sobrio 2:1 y traducción', values: ['Incluido', 'Incluido', 'Incluido'] },
+      { label: 'Traslados Aeropuerto IQT', values: ['Ida y vuelta', 'Ida y vuelta', 'Ida y vuelta'] },
+      { label: 'Masaje terapéutico', values: ['—', '1 sesión', '1 sesión'] },
+      { label: 'Baño floral amazónico', values: ['—', '1 baño', '1 baño'] },
+      { label: 'Sesiones de yoga restaurativo', values: ['—', '2 sesiones', '3 sesiones'] },
+      { label: 'Excursiones guiadas al Amazonas', values: ['—', '1 excursión', '2 excursiones'] },
+      { label: 'Depósito reembolsable (PayPal)', values: ['$100 USD', '$100 USD', '$100 USD'] },
+      { label: 'Saldo al llegar a Iquitos', values: ['$450 USD', '$1,350 USD', '$1,900 USD'] },
+    ]
+  : [
+      { label: 'Ayahuasca ceremonies', values: ['1', '3', '4'] },
+      { label: 'Private A/C room nights', values: ['1 night', '4 nights', '6 nights'] },
+      { label: 'Organic dieta meals', values: ['4 meals', '13 meals', '21 meals'] },
+      { label: 'Confidential health review', values: ['Included', 'Included', 'Included'] },
+      { label: '2:1 sober night staff & translation', values: ['Included', 'Included', 'Included'] },
+      { label: 'IQT Airport pickup & drop-off', values: ['Round-trip', 'Round-trip', 'Round-trip'] },
+      { label: 'Therapeutic massage', values: ['—', '1 session', '1 session'] },
+      { label: 'Amazonian floral bath', values: ['—', '1 bath', '1 bath'] },
+      { label: 'Restorative yoga sessions', values: ['—', '2 sessions', '3 sessions'] },
+      { label: 'Guided Amazon excursions', values: ['—', '1 excursion', '2 excursions'] },
+      { label: 'Refundable PayPal deposit', values: ['$100 USD', '$100 USD', '$100 USD'] },
+      { label: 'Balance on arrival in Iquitos', values: ['$450 USD', '$1,350 USD', '$1,900 USD'] },
+    ];
+
+const paymentSteps = es
+  ? [
+      {
+        stage: 'Paso 01',
+        amount: '$0 USD',
+        title: 'Evaluación de salud primero',
+        desc: 'Completas tu solicitud confidencial sin ingresar tarjeta. Revisamos tu perfil y confirmamos si el retiro es seguro para ti.',
+      },
+      {
+        stage: 'Paso 02',
+        amount: '$100 USD',
+        title: 'Depósito reembolsable por PayPal',
+        desc: 'Al aprobar tu perfil, aseguras tu habitación privada con $100 USD. Si por motivos de seguridad no es viable, se devuelve al 100%.',
+      },
+      {
+        stage: 'Paso 03',
+        amount: 'Saldo al llegar',
+        title: 'Resto en persona en Iquitos',
+        desc: 'Pagas el saldo ($450, $1,350 o $1,900 USD menos cualquier descuento por habitación compartida) cuando llegas a Casa del Jaguar.',
+      },
+    ]
+  : [
+      {
+        stage: 'Step 01',
+        amount: '$0 USD',
+        title: 'Health review first',
+        desc: 'Submit your confidential application with no card required. We review your screening before confirming your place.',
+      },
+      {
+        stage: 'Step 02',
+        amount: '$100 USD',
+        title: 'Refundable PayPal deposit',
+        desc: 'Once approved, reserve your private room with $100 USD. If ceremony is not safe for you, the deposit is refunded in full.',
+      },
+      {
+        stage: 'Step 03',
+        amount: 'On arrival',
+        title: 'Remaining balance in Iquitos',
+        desc: 'Pay the balance ($450, $1,350, or $1,900 USD minus any shared-room discount) only after you arrive at Casa del Jaguar.',
+      },
+    ];
+
+const notIncluded = es
+  ? [
+      'Vuelos nacionales o internacionales hasta el Aeropuerto de Iquitos (IQT).',
+      'Seguro de viaje y salud internacional (recomendamos viajar siempre con cobertura).',
+      'Gastos personales fuera del centro o noches extra opcionales en Iquitos.',
+    ]
+  : [
+      'Domestic or international flights into Iquitos International Airport (IQT).',
+      'Travel and medical insurance (strongly recommended for every trip).',
+      'Personal purchases outside the sanctuary or optional extra nights in Iquitos.',
+    ];
+---
+
+<div class="pricing-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: HERO — HARMONIC THREE-RING SVG + SANCTUARY COURTYARD
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="relative min-h-[78vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/img/centro-sala.webp"
+        width="1448"
+        height="1086"
+        alt={es ? 'Patio interior y pasillo tropical de Casa del Jaguar en Iquitos' : 'Indoor tropical courtyard and walkway at Casa del Jaguar in Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/72 via-[#1A110B]/48 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated 3-Program Harmonic Concentric Rings SVG (2D · 5D · 7D) -->
+    <svg
+      class="pointer-events-none absolute right-[-3.5rem] top-20 w-[320px] h-[320px] md:w-[440px] md:h-[440px] text-brand-gold/30 z-[1] hidden sm:block"
+      viewBox="0 0 340 340"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="170" cy="170" r="146" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 7" class="pr-orbit-slow" />
+      <circle cx="170" cy="170" r="106" stroke="currentColor" stroke-width="1.1" class="pr-ring-draw" />
+      <circle cx="170" cy="170" r="66" stroke="currentColor" stroke-width="1" opacity="0.7" class="pr-ring-draw-delay" />
+      <!-- Three program harmonic nodes -->
+      <circle cx="170" cy="24" r="5" fill="currentColor" />
+      <circle cx="276" cy="170" r="5" fill="currentColor" opacity="0.85" />
+      <circle cx="170" cy="236" r="5" fill="currentColor" opacity="0.7" />
+      <!-- Center $100 anchor -->
+      <circle cx="170" cy="170" r="18" stroke="currentColor" stroke-width="1" opacity="0.6" />
+      <circle cx="170" cy="170" r="4.5" fill="currentColor" class="pr-pulse" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-14">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {es ? 'Precios y programas · Iquitos, Perú' : 'Pricing & programs · Iquitos, Peru'}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold text-white leading-[1.08] tracking-tight mb-6">
+          {es ? (
+            <>
+              Inversión clara,<br />
+              <span class="text-brand-gold italic font-normal">sin sorpresas al llegar</span>
+            </>
+          ) : (
+            <>
+              Clear pricing,<br />
+              <span class="text-brand-gold italic font-normal">no surprises on arrival</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg md:text-xl text-brand-cream/90 font-gotham leading-relaxed max-w-2xl mb-9">
+          {es
+            ? 'Tres duraciones —2, 5 y 7 días— desde $550 hasta $2,000 USD. Todos incluyen habitación privada con A/C por defecto y se reservan con el mismo depósito reembolsable de $100 USD.'
+            : 'Three retreat lengths—2, 5, and 7 days—from $550 to $2,000 USD. Every stay includes a private A/C room by default and reserves with the same refundable $100 USD deposit.'}
+        </p>
+        <div class="hero-stagger-4 flex flex-wrap items-center gap-4">
+          <a
+            href="#compare-programs"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+          >
+            <span>{es ? 'Comparar los 3 programas' : 'Compare all 3 programs'}</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 4v12m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            href={bookingHref}
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-brand-cream/35 bg-white/5 backdrop-blur-sm text-brand-cream font-gotham font-medium text-sm sm:text-base transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            {es ? 'Enviar solicitud de salud' : 'Submit health application'}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom editorial telemetry strip -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-brand-cream/15 pt-6">
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white tabular-nums">$550 – $2,000</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Programas de 2, 5 y 7 días' : '2-, 5-, and 7-day programs'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-brand-gold tabular-nums">$100 USD</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Depósito reembolsable único' : 'Same refundable deposit'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white tabular-nums">100%</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Habitación privada con A/C' : 'Private A/C room by default'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white tabular-nums">2 : 1</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Apoyo sobrio por huésped' : 'Sober staff ratio in ceremony'}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: 3-PROGRAM ARCHITECTURAL CARDS + SCANNABLE MATRIX (CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="compare-programs" class="scroll-mt-20 py-20 md:py-28 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+            {es ? 'Elige la profundidad de tu proceso' : 'Choose the depth of your stay'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-brand-dark leading-tight">
+            {es ? 'Tres duraciones, un mismo estándar de cuidado' : 'Three retreat lengths, one standard of care'}
+          </h2>
+        </div>
+        <a
+          href={calendarHref}
+          class="shrink-0 text-xs sm:text-sm font-gotham font-semibold text-brand-brown underline underline-offset-4 hover:text-brand-dark transition-colors"
+        >
+          {es ? 'Planificar fechas en el calendario →' : 'Plan dates on the calendar →'}
+        </a>
+      </div>
+
+      <!-- 3 Program Cards (Flagship 7D/6N elevated in Deep Obsidian) -->
+      <div class="grid lg:grid-cols-3 gap-6 items-stretch">
+        {RETREAT_PROGRAMS.map((program, idx) => {
+          const loc = es ? program.es : program.en;
+          const isFeatured = Boolean(program.recommended);
+          return (
+            <article
+              data-reveal="fade"
+              data-delay={String(idx + 1)}
+              class:list={[
+                'rounded-2xl p-7 sm:p-8 flex flex-col justify-between border transition-transform duration-300 hover:-translate-y-1',
+                isFeatured
+                  ? 'bg-[#1A110B] text-brand-cream border-brand-gold/50 shadow-2xl shadow-black/25'
+                  : 'bg-[#FAF6EE] text-brand-dark border-brand-dark/15 shadow-sm',
+              ]}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-2">
+                  <span
+                    class:list={[
+                      'text-xs uppercase tracking-[0.16em] font-gotham font-semibold',
+                      isFeatured ? 'text-brand-gold' : 'text-brand-brown',
+                    ]}
+                  >
+                    {loc.shortDuration}
+                  </span>
+                  {loc.badge && (
+                    <span class="px-3 py-1 rounded-full text-[11px] font-gotham font-bold uppercase tracking-wider bg-brand-gold text-[#1A110B]">
+                      {loc.badge}
+                    </span>
+                  )}
+                </div>
+
+                <h3
+                  class:list={[
+                    'font-editorial text-2xl sm:text-[1.75rem] leading-snug',
+                    isFeatured ? 'text-white' : 'text-brand-dark',
+                  ]}
+                >
+                  {loc.name}
+                </h3>
+
+                <div
+                  class:list={[
+                    'mt-5 pb-5 border-b',
+                    isFeatured ? 'border-brand-cream/15' : 'border-brand-dark/12',
+                  ]}
+                >
+                  <p
+                    class:list={[
+                      'font-editorial text-4xl sm:text-[2.85rem] leading-none tabular-nums',
+                      isFeatured ? 'text-white' : 'text-brand-dark',
+                    ]}
+                  >
+                    {formatUsd(program.priceUsd)}
+                  </p>
+                  <p
+                    class:list={[
+                      'mt-2.5 text-xs sm:text-sm font-gotham tabular-nums',
+                      isFeatured ? 'text-brand-cream/75' : 'text-brand-dark/70',
+                    ]}
+                  >
+                    {es
+                      ? `$${program.depositUsd} USD depósito · ${formatUsd(program.balanceUsd)} al llegar`
+                      : `$${program.depositUsd} USD deposit · ${formatUsd(program.balanceUsd)} on arrival`}
+                  </p>
+                </div>
+
+                <p
+                  class:list={[
+                    'mt-5 text-sm font-gotham leading-relaxed',
+                    isFeatured ? 'text-brand-cream/80' : 'text-brand-dark/80',
+                  ]}
+                >
+                  {loc.summary}
+                </p>
+
+                <ul class="mt-6 space-y-2.5 text-sm font-gotham">
+                  {loc.highlights.map((item) => (
+                    <li class="flex items-start gap-2.5 leading-snug">
+                      <svg
+                        class:list={[
+                          'w-4 h-4 mt-0.5 shrink-0',
+                          isFeatured ? 'text-brand-gold' : 'text-brand-brown',
+                        ]}
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                      <span class={isFeatured ? 'text-brand-cream/90' : 'text-brand-dark/90'}>
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                {program.id === '2d1n' && (
+                  <p class="mt-4 text-xs font-gotham text-brand-dark/65 italic">
+                    {es
+                      ? 'Enfocado en la ceremonia y el descanso: no incluye baño floral, masaje, yoga ni excursiones.'
+                      : 'Focused on ceremony & rest: does not include floral bath, massage, yoga, or excursions.'}
+                  </p>
+                )}
+              </div>
+
+              <div
+                class:list={[
+                  'mt-8 pt-5 border-t space-y-2.5',
+                  isFeatured ? 'border-brand-cream/12' : 'border-brand-dark/12',
+                ]}
+              >
+                <a
+                  href={`${bookingHref}?program=${program.id}`}
+                  class:list={[
+                    'flex items-center justify-center w-full py-3.5 px-5 rounded-full text-sm font-gotham font-semibold transition-all duration-300',
+                    isFeatured
+                      ? 'bg-brand-gold text-[#1A110B] hover:bg-[#f7be4f]'
+                      : 'bg-[#1A110B] text-brand-cream hover:bg-brand-dark',
+                  ]}
+                >
+                  {es ? `Postular a ${program.days} días` : `Apply for ${program.days} days`}
+                </a>
+                <a
+                  href={`${calendarHref}?program=${program.id}`}
+                  class:list={[
+                    'flex items-center justify-center w-full py-2 text-xs font-gotham font-medium transition-colors',
+                    isFeatured
+                      ? 'text-brand-cream/75 hover:text-brand-gold'
+                      : 'text-brand-brown hover:text-brand-dark',
+                  ]}
+                >
+                  {es ? 'Elegir fecha en el calendario →' : 'Pick dates on calendar →'}
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- Compact Side-by-Side Comparison Matrix -->
+      <div class="mt-16 rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 overflow-hidden" data-reveal="fade">
+        <div class="px-6 py-5 border-b border-brand-dark/12 flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-editorial text-xl sm:text-2xl text-brand-dark">
+            {es ? 'Comparación detallada línea por línea' : 'Line-by-line comparison'}
+          </h3>
+          <span class="text-xs font-gotham text-brand-dark/65">
+            {es ? 'Precios en dólares americanos (USD)' : 'All prices in US dollars (USD)'}
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse font-gotham text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-brand-dark/15 bg-brand-dark/[0.04]">
+                <th class="py-3.5 px-5 sm:px-6 font-semibold text-brand-dark">
+                  {es ? 'Qué incluye' : 'What is included'}
+                </th>
+                <th class="py-3.5 px-4 text-center font-semibold text-brand-dark tabular-nums whitespace-nowrap">
+                  2D / 1N · $550
+                </th>
+                <th class="py-3.5 px-4 text-center font-semibold text-brand-dark tabular-nums whitespace-nowrap">
+                  5D / 4N · $1,450
+                </th>
+                <th class="py-3.5 px-4 text-center font-semibold text-[#1A110B] bg-brand-gold/20 tabular-nums whitespace-nowrap">
+                  7D / 6N · $2,000
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-brand-dark/10">
+              {matrixRows.map((row) => (
+                <tr class="hover:bg-brand-dark/[0.02] transition-colors">
+                  <td class="py-3.5 px-5 sm:px-6 font-medium text-brand-dark/90">
+                    {row.label}
+                  </td>
+                  {row.values.map((val, cIdx) => (
+                    <td
+                      class:list={[
+                        'py-3.5 px-4 text-center tabular-nums whitespace-nowrap',
+                        cIdx === 2 ? 'bg-brand-gold/[0.08] font-semibold text-brand-dark' : 'text-brand-dark/80',
+                        val === '—' && 'text-brand-dark/35',
+                      ]}
+                    >
+                      {val}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: ANIMATED PAYMENT FLOW + TRANSPARENT POLICIES (OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-28 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+          {es ? 'Cómo funciona el pago' : 'How payment works'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-white leading-tight">
+          {es
+            ? 'Pagas $0 al postular y el saldo recién en Iquitos'
+            : 'Pay $0 to apply, and your balance only in Iquitos'}
+        </h2>
+      </div>
+
+      <!-- Animated SVG 3-Stage Payment Flow Arc -->
+      <div class="hidden md:block mb-8" data-reveal="fade" data-delay="1">
+        <svg viewBox="0 0 860 74" class="w-full h-auto" aria-hidden="true">
+          <path
+            d="M 100 37 C 225 14, 305 60, 430 37 C 555 14, 635 60, 760 37"
+            fill="none"
+            stroke="rgba(242,232,213,0.16)"
+            stroke-width="1.5"
+          />
+          <path
+            d="M 100 37 C 225 14, 305 60, 430 37 C 555 14, 635 60, 760 37"
+            fill="none"
+            stroke="#F2AB27"
+            stroke-width="2"
+            stroke-dasharray="9 14"
+            class="pr-path-flow"
+          />
+          <circle cx="100" cy="37" r="10" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+          <circle cx="100" cy="37" r="3.5" fill="#F2AB27" />
+          <circle cx="430" cy="37" r="10" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+          <circle cx="430" cy="37" r="3.5" fill="#F2AB27" />
+          <circle cx="760" cy="37" r="10" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+          <circle cx="760" cy="37" r="3.5" fill="#F2AB27" />
+        </svg>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 border-t border-brand-cream/12 pt-8" data-reveal="fade" data-delay="2">
+        {paymentSteps.map((step) => (
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-gotham font-semibold tracking-[0.18em] uppercase text-brand-cream/55">
+                {step.stage}
+              </span>
+              <span class="text-sm font-gotham font-semibold text-brand-gold tabular-nums">
+                {step.amount}
+              </span>
+            </div>
+            <h3 class="font-editorial text-2xl text-white">{step.title}</h3>
+            <p class="text-sm sm:text-[15px] text-brand-cream/75 font-gotham leading-relaxed">
+              {step.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Hairline 2-column Transparency Details -->
+      <div class="mt-16 pt-14 border-t border-brand-cream/12 grid lg:grid-cols-12 gap-10 items-start" data-reveal="fade">
+        <div class="lg:col-span-6 space-y-5">
+          <p class="text-xs tracking-[0.18em] uppercase text-brand-gold font-gotham font-semibold">
+            {es ? 'Habitación y descuentos' : 'Rooms & shared discount'}
+          </p>
+          <h3 class="font-editorial text-2xl text-white leading-snug">
+            {es
+              ? 'Privada por defecto; descuento si viajas acompañado'
+              : 'Private by default; discount if traveling together'}
+          </h3>
+          <p class="text-sm sm:text-base text-brand-cream/80 font-gotham leading-relaxed">
+            {es
+              ? 'Cada participante recibe su propia habitación con aire acondicionado, ventilador de techo, baño privado con agua caliente, TV, WiFi Starlink y dos camas. Solo compartes habitación si vienes con tu pareja o un amigo —en ese caso aplicamos un descuento de habitación compartida antes de pagar tu saldo al llegar.'
+              : 'Every guest gets a private room with air conditioning, ceiling fan, hot-water ensuite bath, TV, Starlink WiFi, and two beds. Rooms are shared only if you travel with a partner or friend—in which case we send and apply a shared-room discount before you pay your balance on arrival.'}
+          </p>
+          <p class="text-sm text-brand-cream/70 font-gotham leading-relaxed border-l-2 border-brand-gold/60 pl-4">
+            {es
+              ? 'Seguridad ante todo: si tomas antidepresivos o ISRS, no podemos aceptarte y nunca debes suspenderlos por tu cuenta. Si tras revisar tu solicitud vemos que el retiro no es seguro para ti, devolvemos el 100% de tu depósito.'
+              : 'Safety first: if you take antidepressants or SSRIs, we cannot accept you and you should never stop them on your own. If health screening shows ceremony is not safe for you, we refund 100% of your $100 USD deposit.'}
+          </p>
+          <div class="flex flex-wrap gap-6 pt-1 text-xs sm:text-sm font-gotham">
+            <a href={safetyHref} class="text-brand-gold underline underline-offset-4 hover:text-white transition-colors">
+              {es ? 'Protocolo de seguridad →' : 'Read safety protocol →'}
+            </a>
+            <a href={cancellationHref} class="text-brand-cream/75 underline underline-offset-4 hover:text-brand-gold transition-colors">
+              {es ? 'Política de cancelación →' : 'Cancellation & refund policy →'}
+            </a>
+            <a href={resortHref} class="text-brand-cream/75 underline underline-offset-4 hover:text-brand-gold transition-colors">
+              {es ? 'Ver habitaciones e instalaciones →' : 'Tour rooms & sanctuary →'}
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 rounded-2xl bg-[#22160F] border border-brand-cream/12 p-7 sm:p-8">
+          <p class="text-xs tracking-[0.18em] uppercase text-brand-gold font-gotham font-semibold mb-2">
+            {es ? 'Transparencia total' : 'Full transparency'}
+          </p>
+          <h3 class="font-editorial text-2xl text-white mb-5">
+            {es ? 'Qué debes contemplar aparte' : 'What is not included'}
+          </h3>
+          <ul class="divide-y divide-brand-cream/10 border-t border-b border-brand-cream/10">
+            {notIncluded.map((item) => (
+              <li class="py-3.5 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-cream/45 shrink-0" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-5 text-xs sm:text-sm text-brand-cream/70 font-gotham leading-relaxed">
+            {es
+              ? 'Guía en tu idioma: Denis Montes dirige el programa completo y traduce todas las ceremonias e integraciones entre español e inglés.'
+              : 'Guided in your language: Denis Montes leads the full program and translates ceremonies and integration sessions seamlessly between English and Spanish.'}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: REAL GOOGLE REVIEWS (WARM LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 bg-[#FAF6EE]">
+    <div class="max-w-6xl mx-auto px-6 md:px-10" data-reveal="fade">
+      <GoogleReviews
+        title={es ? 'Lo que dicen quienes ya vinieron' : 'Verified Google reviews'}
+        note={es
+          ? 'Textos copiados a mano desde reseñas reales de Google. Se muestra el idioma original y su traducción cuando aplica.'
+          : 'Copied directly from Google reviews. Original wording is preserved alongside a translation when needed.'}
+        reviews={reviewsFor(lang)}
+        autoplay={true}
+        autoplayDelay={7000}
+      />
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 5: FINAL CONVERSION BAND (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+      <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+        {es ? 'Da el primer paso sin compromiso' : 'Take the first step with zero pressure'}
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5">
+        {es
+          ? '¿Dudas entre 2, 5 o 7 días? Te ayudamos a elegir'
+          : 'Deciding between 2, 5, or 7 days? We’ll help you choose'}
+      </h2>
+      <p class="text-base sm:text-lg text-brand-cream/80 font-gotham max-w-2xl mx-auto leading-relaxed mb-9">
+        {es
+          ? 'Envía tu solicitud confidencial sin costo o escríbenos por WhatsApp para conversar sobre tus fechas, tu salud y qué duración encaja mejor contigo.'
+          : 'Submit your confidential application at zero cost, or message us on WhatsApp to talk through dates, screening, and which length fits you best.'}
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href={bookingHref}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          {es ? 'Enviar solicitud de salud' : 'Submit health application'}
+        </a>
+        <a
+          href={calendarHref}
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Ver calendario de fechas' : 'View retreat calendar'}
+        </a>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-4 rounded-full border border-brand-cream/20 text-brand-cream/85 font-gotham font-medium text-sm hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Hablar por WhatsApp' : 'Ask on WhatsApp'}
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .pr-orbit-slow {
+    transform-origin: center;
+    animation: prOrbit 72s linear infinite;
+  }
+
+  .pr-ring-draw {
+    stroke-dasharray: 670;
+    stroke-dashoffset: 670;
+    animation: prDraw 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .pr-ring-draw-delay {
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+    animation: prDraw 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+  }
+
+  .pr-pulse {
+    animation: prPulse 3.6s ease-in-out infinite;
+  }
+
+  .pr-path-flow {
+    animation: prFlow 18s linear infinite;
+  }
+
+  @keyframes prOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes prDraw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes prPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes prFlow {
+    from { stroke-dashoffset: 240; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pr-orbit-slow,
+    .pr-ring-draw,
+    .pr-ring-draw-delay,
+    .pr-pulse,
+    .pr-path-flow {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+  }
+</style>
