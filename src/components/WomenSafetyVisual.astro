@@ -1,0 +1,908 @@
+---
+import { translatePath } from '@/i18n/utils';
+import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+import type { BuyerGuide } from '@/data/buyer-guides';
+
+export interface Props {
+  guide: BuyerGuide;
+  lang: 'es' | 'en';
+}
+
+const { guide, lang } = Astro.props;
+const es = lang !== 'en';
+
+const canonical = canonicalUrl(Astro.url.pathname);
+const heroUrl = new URL(guide.hero.src, SITE_ORIGIN).href;
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline: guide.h1,
+      description: guide.description,
+      inLanguage: lang,
+      datePublished: '2026-12-11',
+      dateModified: '2026-12-27',
+      mainEntityOfPage: canonical,
+      image: heroUrl,
+      author: { '@type': 'Organization', name: RETREAT_NAME, url: `${SITE_ORIGIN}/` },
+      publisher: { '@id': `${SITE_ORIGIN}/#casa-del-jaguar` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      url: canonical,
+      inLanguage: lang,
+      mainEntity: guide.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
+}).replace(/</g, '\\u003c');
+
+const bookingHref = translatePath('/booking', lang);
+const safetyHref = translatePath('/safety', lang);
+const resortHref = translatePath('/resort', lang);
+const firstTimeHref = translatePath('/guia-primera-vez', lang);
+const compareHref = translatePath('/iquitos-vs-valle-sagrado', lang);
+
+const pillars = es
+  ? [
+      {
+        num: '01',
+        short: 'Habitación privada',
+        tag: 'Tu espacio cerrado',
+        title: 'Habitación privada por defecto, nunca con desconocidos',
+        body: 'Si viajas sola o solo, tu habitación es exclusivamente tuya. Jamás emparejamos a huéspedes que no se conocen. Solo se comparte si vienes con tu pareja o un amigo —con descuento por escrito antes del saldo.',
+        bullets: [
+          'Aire acondicionado, ventilador de techo, baño privado con agua caliente y WiFi Starlink',
+          'Puerta propia dentro de un centro íntimo de 4 habitaciones y máximo 8 adultos',
+          'Ambiente 100% libre de humo y silencioso para descansar después de cada ceremonia',
+        ],
+        img: '/img/habitacion-casa-del-jaguar1.webp',
+        w: 1254,
+        h: 1254,
+        alt: 'Habitación privada real en La Casa del Jaguar con cama cómoda, aire acondicionado y espacio exclusivo',
+        linkHref: resortHref,
+        linkLabel: 'Ver fotos reales de las habitaciones →',
+      },
+      {
+        num: '02',
+        short: 'Apoyo sobrio 2:1',
+        tag: 'Presencia toda la noche',
+        title: 'Personal sobrio en proporción 2:1 y entorno ceremonial',
+        body: 'Durante toda la noche hay personal de apoyo completamente sobrio (2 huéspedes por cada cuidador). Las ceremonias las guían Sara y Richard (linaje shipibo) junto al Maestro Denis Montes, quien traduce cada palabra.',
+        bullets: [
+          'Entorno estrictamente ceremonial y respetuoso —nunca ambiente de fiesta ni recreativo',
+          'Si algo no se siente bien, hablas directo con Denis, escribes a info@casadeljaguariquitos.com o llamas al +51 917 811 803',
+          'Asistencia inmediata para ir al baño, hidratarte o volver en calma a tu cuarto',
+        ],
+        img: '/img/centro-maloca.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Interior real de la maloca ceremonial de La Casa del Jaguar preparada para las ceremonias nocturnas',
+        linkHref: safetyHref,
+        linkLabel: 'Ver protocolo completo de seguridad →',
+      },
+      {
+        num: '03',
+        short: 'Llegada urbana',
+        tag: 'Sin aislamientos ni botes nocturnos',
+        title: 'Recogida directa en el aeropuerto IQT hacia Calle Jaén 454',
+        body: 'Nuestro equipo te recibe al aterrizar en el Aeropuerto de Iquitos y te lleva en pocos minutos a nuestra casa en zona urbana. No dependes de botes hacia lodges aislados ni carreteras sin señal.',
+        bullets: [
+          'Hospital Regional de Loreto y clínicas a 8 minutos por vía pavimentada',
+          'Electricidad estable, agua corriente, aire acondicionado y acceso controlado',
+          'La selva la visitas de día en excursiones guiadas (en programas de 5 y 7 días), y regresas a dormir segura',
+        ],
+        img: '/img/centro-pileta.webp',
+        w: 1600,
+        h: 900,
+        alt: 'Fachada iluminada real de La Casa del Jaguar en Calle Jaén 454, Iquitos, con portón de seguridad Chakana',
+        linkHref: compareHref,
+        linkLabel: 'Por qué estamos en Iquitos ciudad →',
+      },
+      {
+        num: '04',
+        short: 'Conexión y control',
+        tag: 'Autonomía real',
+        title: 'Siempre conectada con tu familia y dueña de tu tiempo',
+        body: 'En los días libres entre ceremonias tienes WiFi Starlink para hablar con tu familia o amigos, descansar en el patio o salir a caminar por Iquitos con total libertad.',
+        bullets: [
+          'El Dr. Jairo Zorrilla revisa cada solicitud de salud antes de confirmar cualquier plaza',
+          'Si la ceremonia no es segura para ti, devolvemos el 100% del depósito de $100 USD',
+          'Recomendamos viajar con seguro médico internacional (no incluido en el precio)',
+        ],
+        img: '/img/centro-sala.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Patio interior y pasillo tropical real de La Casa del Jaguar donde descansar con WiFi Starlink',
+        linkHref: bookingHref,
+        linkLabel: 'Enviar solicitud confidencial →',
+      },
+    ]
+  : [
+      {
+        num: '01',
+        short: 'Private room',
+        tag: 'Your own closed door',
+        title: 'Private room by default—never paired with a stranger',
+        body: 'If you travel solo, your room belongs strictly to you. We never pair guests who do not know each other. Rooms are shared only if you arrive with your own friend or partner—with a written discount before your balance.',
+        bullets: [
+          'Air conditioning, ceiling fan, hot-water private bath, TV, and Starlink WiFi',
+          'Private door inside an intimate 4-room sanctuary capped at 8 adults',
+          '100% smoke-free, quiet space to decompress right after ceremony',
+        ],
+        img: '/img/habitacion-casa-del-jaguar1.webp',
+        w: 1254,
+        h: 1254,
+        alt: 'Real private guest bedroom at La Casa del Jaguar with comfortable bedding and air conditioning',
+        linkHref: resortHref,
+        linkLabel: 'See real photos of our rooms →',
+      },
+      {
+        num: '02',
+        short: '2:1 sober staff',
+        tag: 'Held all night long',
+        title: 'Sober night staff at a 2:1 ratio in a respectful setting',
+        body: 'Sober support staff remain present throughout every ceremony (2 guests per staff member). Ceremonies are led by Shipibo singers Sara and Richard alongside Maestro Denis Montes, who translates everything clearly.',
+        bullets: [
+          'Strictly ceremonial and respectful—never a party or recreational scene',
+          'If anything ever feels off, tell Denis directly, email info@casadeljaguariquitos.com, or call +51 917 811 803',
+          'Quiet help whenever you need water, the restroom, or calm grounding',
+        ],
+        img: '/img/centro-maloca.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Real ceremonial Maloca interior at La Casa del Jaguar prepared for evening ceremonies',
+        linkHref: safetyHref,
+        linkLabel: 'Read full safety protocol →',
+      },
+      {
+        num: '03',
+        short: 'Urban arrival',
+        tag: 'No isolation or night boats',
+        title: 'Direct IQT Airport pickup straight to Calle Jaén 454',
+        body: 'Our team meets you when you land at Iquitos International Airport and drives you minutes away to our urban sanctuary—no isolated river crossings or remote lodges hours from help.',
+        bullets: [
+          'Hospital Regional de Loreto and city clinics are 8 minutes away on paved roads',
+          'Steady power, clean running water, A/C, and a controlled private entrance',
+          'Explore the jungle by day on guided outings (5- and 7-day stays), and sleep safely in town',
+        ],
+        img: '/img/centro-pileta.webp',
+        w: 1600,
+        h: 900,
+        alt: 'Real illuminated evening facade of La Casa del Jaguar on Calle Jaén 454 in Iquitos with private Chakana gate',
+        linkHref: compareHref,
+        linkLabel: 'Why our sanctuary is in Iquitos →',
+      },
+      {
+        num: '04',
+        short: 'Stay connected',
+        tag: 'Real autonomy',
+        title: 'Stay in touch with family & move freely on rest days',
+        body: 'On non-ceremony days you have reliable Starlink WiFi to check in with loved ones, read quietly in the courtyard, or explore Iquitos at your own pace.',
+        bullets: [
+          'Dr. Jairo Zorrilla reviews every health application before any spot is confirmed',
+          'If ceremony is not safe for you, your $100 USD deposit is refunded in full',
+          'Bring travel medical insurance covering Peru (not included in retreat pricing)',
+        ],
+        img: '/img/centro-sala.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Real indoor tropical courtyard and walkway inside La Casa del Jaguar with Starlink WiFi',
+        linkHref: bookingHref,
+        linkLabel: 'Submit confidential application →',
+      },
+    ];
+
+const pillarNodes = [
+  { x: 110, y: 58 },
+  { x: 310, y: 34 },
+  { x: 510, y: 60 },
+  { x: 710, y: 36 },
+];
+
+const roomChecks = es
+  ? [
+      'Puerta y baño privado dentro de tu propia habitación',
+      'Aire acondicionado regulable y ventilador de techo',
+      'Dos camas cómodas y ambiente 100% libre de humo',
+      'WiFi Starlink estable y televisor cuando desees desconectar',
+      'Nunca te asignamos a compartir cuarto con una persona desconocida',
+    ]
+  : [
+      'Your own private bedroom door and en-suite hot-water bathroom',
+      'Adjustable air conditioning plus ceiling fan',
+      'Two comfortable beds in a 100% smoke-free setting',
+      'Reliable Starlink WiFi and TV whenever you wish to unwind',
+      'Never paired with a stranger—shared only by choice with your own companion',
+    ];
+---
+
+<script type="application/ld+json" set:html={jsonLd} />
+
+<article class="women-safety-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: HERO — REAL SANCTUARY ROOM + PROTECTIVE SHIELD SVG
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="relative min-h-[82vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/img/habitacion-casa-del-jaguar.webp"
+        width="1448"
+        height="1086"
+        alt={guide.hero.alt}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/70 via-[#1A110B]/44 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated Protective Circle & Shield Geometry SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-3rem] top-20 w-[320px] h-[320px] md:w-[440px] md:h-[440px] text-brand-gold/30 z-[1] hidden sm:block"
+      viewBox="0 0 340 340"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="170" cy="170" r="144" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 7" class="ws-orbit-slow" />
+      <circle cx="170" cy="170" r="102" stroke="currentColor" stroke-width="1" class="ws-draw" />
+      <path
+        d="M170 76 L236 106 V174 C236 218 206 250 170 266 C134 250 104 218 104 174 V106 Z"
+        stroke="currentColor"
+        stroke-width="1.2"
+        class="ws-draw-delay"
+      />
+      <circle cx="170" cy="168" r="5" fill="currentColor" class="ws-pulse" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-14">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {guide.eyebrow} · Iquitos, Perú
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.15rem] font-semibold text-white leading-[1.08] tracking-tight mb-6">
+          {es ? (
+            <>
+              Seguridad real para mujeres<br />
+              <span class="text-brand-gold italic font-normal">y viajeros solos</span>
+            </>
+          ) : (
+            <>
+              Real safety for women<br />
+              <span class="text-brand-gold italic font-normal">&amp; solo travelers</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg md:text-xl text-brand-cream/90 font-gotham leading-relaxed max-w-2xl mb-9">
+          {guide.lede}
+        </p>
+        <div class="hero-stagger-4 flex flex-wrap items-center gap-4">
+          <a
+            href="#safety-pillars"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+          >
+            <span>{es ? 'Ver los 4 pilares de cuidado' : 'Explore the 4 safeguards'}</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 4v12m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            href={bookingHref}
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-brand-cream/35 bg-white/5 backdrop-blur-sm text-brand-cream font-gotham font-medium text-sm sm:text-base transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            {guide.ctaPrimary}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key facts telemetry bar -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 border-t border-brand-cream/15 pt-6">
+        {guide.facts.map((fact) => (
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-brand-gold font-gotham font-semibold">
+              {fact.label}
+            </p>
+            <p class="text-xs sm:text-sm text-brand-cream/90 font-gotham mt-1 leading-snug">
+              {fact.value}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: HONEST BOUNDARY NOTE + INTERACTIVE 4-PILLAR SVG EXPLORER
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="safety-pillars" class="scroll-mt-20 py-20 md:py-28 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <!-- Transparent Boundary Callout -->
+      {guide.notice && (
+        <aside
+          role="note"
+          data-reveal="fade"
+          class="mb-14 rounded-2xl bg-[#22160F] border border-brand-gold/35 p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-5"
+        >
+          <div class="shrink-0 w-11 h-11 rounded-full bg-brand-gold/15 border border-brand-gold/40 text-brand-gold flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" />
+              <path d="M10 9v4M10 6.5h.01" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-1">
+              {guide.notice.title}
+            </p>
+            <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed">
+              {guide.notice.text}
+            </p>
+          </div>
+        </aside>
+      )}
+
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+            {es ? 'Protección verificable' : 'Verifiable safeguards'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight">
+            {es ? 'Cómo cuidamos tu estadía de principio a fin' : 'Four safeguards built into every stay'}
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-brand-cream/75 font-gotham max-w-md leading-relaxed">
+          {es
+            ? 'Cada medida aplica por igual a cualquier huésped, sin letras pequeñas ni requisitos extra.'
+            : 'Every safeguard applies automatically to every guest, with zero fine print or extra fees.'}
+        </p>
+      </div>
+
+      <!-- Animated 4-Node SVG Safeguards Path -->
+      <div class="mb-10" data-reveal="fade" data-delay="1">
+        <div class="hidden md:block mb-5">
+          <svg viewBox="0 0 820 104" class="w-full h-auto overflow-visible" role="presentation">
+            <path
+              d="M 110 58 C 185 58, 235 34, 310 34 C 385 34, 435 60, 510 60 C 585 60, 635 36, 710 36"
+              fill="none"
+              stroke="rgba(242,232,213,0.18)"
+              stroke-width="1.5"
+            />
+            <path
+              d="M 110 58 C 185 58, 235 34, 310 34 C 385 34, 435 60, 510 60 C 585 60, 635 36, 710 36"
+              fill="none"
+              stroke="#F2AB27"
+              stroke-width="2"
+              stroke-dasharray="9 14"
+              class="ws-path-flow"
+            />
+
+            <g id="ws-active-beacon" transform={`translate(${pillarNodes[0].x}, ${pillarNodes[0].y})`} class="ws-beacon-move">
+              <circle r="20" fill="none" stroke="#F2AB27" stroke-width="1" opacity="0.45" class="ws-beacon-ring" />
+              <circle r="11" fill="#F2AB27" fill-opacity="0.18" stroke="#F2AB27" stroke-width="1.5" />
+            </g>
+
+            {pillars.map((pl, idx) => {
+              const pt = pillarNodes[idx];
+              return (
+                <g
+                  class="ws-svg-node cursor-pointer"
+                  data-ws-node={idx}
+                  transform={`translate(${pt.x}, ${pt.y})`}
+                >
+                  <circle r="22" fill="transparent" />
+                  <circle
+                    r="5.5"
+                    class="ws-node-core transition-all duration-300"
+                    fill={idx === 0 ? '#F2AB27' : '#2A1D15'}
+                    stroke={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.45)'}
+                    stroke-width="1.5"
+                  />
+                  <text
+                    y={idx % 2 === 0 ? '30' : '-20'}
+                    text-anchor="middle"
+                    class="ws-node-label font-gotham text-[12px] tracking-[0.05em] transition-colors duration-300"
+                    fill={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.75)'}
+                  >
+                    {`${pl.num} · ${pl.short}`}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div class="flex flex-wrap gap-2 md:justify-center" role="tablist">
+          {pillars.map((pl, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-ws-tab={idx}
+              class:list={[
+                'ws-tab inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-gotham font-medium transition-all duration-300 border cursor-pointer',
+                idx === 0
+                  ? 'bg-brand-gold text-[#1A110B] border-brand-gold shadow-md'
+                  : 'bg-white/[0.03] text-brand-cream/80 border-brand-cream/15 hover:border-brand-gold/50 hover:text-white',
+              ]}
+            >
+              <span class="tabular-nums opacity-75">{pl.num}</span>
+              <span>{pl.short}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Active Pillar Stage -->
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center" data-reveal="fade" data-delay="2">
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden bg-[#120B07] border border-brand-cream/12 aspect-[4/3]">
+            <img
+              id="ws-stage-img"
+              src={pillars[0].img}
+              width={pillars[0].w}
+              height={pillars[0].h}
+              alt={pillars[0].alt}
+              class="w-full h-full object-cover transition-opacity duration-300"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <span
+              id="ws-stage-badge"
+              class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-sm border border-brand-gold/40 text-brand-gold font-gotham text-xs font-semibold uppercase tracking-wider"
+            >
+              {pillars[0].tag}
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[#22160F] border border-brand-cream/10 rounded-2xl p-7 sm:p-9 space-y-5">
+          <div class="flex items-center justify-between gap-4">
+            <span id="ws-stage-num" class="font-editorial text-lg text-brand-gold tabular-nums">
+              {pillars[0].num} / 0{pillars.length}
+            </span>
+            <a
+              id="ws-stage-link"
+              href={pillars[0].linkHref}
+              class="text-xs sm:text-sm font-gotham font-semibold text-brand-gold hover:text-white transition-colors"
+            >
+              {pillars[0].linkLabel}
+            </a>
+          </div>
+
+          <h3 id="ws-stage-title" class="font-editorial text-2xl sm:text-3xl text-white leading-snug">
+            {pillars[0].title}
+          </h3>
+
+          <p id="ws-stage-body" class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed">
+            {pillars[0].body}
+          </p>
+
+          <ul id="ws-stage-bullets" class="divide-y divide-brand-cream/10 border-t border-b border-brand-cream/10">
+            {pillars[0].bullets.map((b) => (
+              <li class="py-3 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0" aria-hidden="true"></span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex items-center justify-between pt-2">
+            <button
+              type="button"
+              id="ws-prev-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham text-brand-cream/75 hover:text-brand-gold transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12.5 15L7.5 10l5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{es ? 'Anterior' : 'Previous'}</span>
+            </button>
+            <button
+              type="button"
+              id="ws-next-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham font-medium text-brand-gold hover:text-white transition-colors cursor-pointer"
+            >
+              <span>{es ? 'Siguiente pilar' : 'Next safeguard'}</span>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M7.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: PRIVATE ROOM GUARANTEE + DIRECT ESCALATION (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="habitacion" class="scroll-mt-20 py-20 md:py-28 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-5" data-reveal="left">
+          <div class="rounded-2xl overflow-hidden border border-brand-dark/15 shadow-lg aspect-[4/3]">
+            <img
+              src="/img/habitacion-casa-del-jaguar3.webp"
+              width="1448"
+              height="1086"
+              alt={es ? 'Habitación privada real en La Casa del Jaguar con cama cómoda y aire acondicionado' : 'Real private guest bedroom at La Casa del Jaguar with comfortable bedding and air conditioning'}
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <p class="mt-3 text-xs font-gotham text-brand-dark/65">
+            {es
+              ? 'Tu habitación es tu refugio privado desde la primera noche hasta la salida.'
+              : 'Your room is your private refuge from night one through checkout.'}
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6" data-reveal="right">
+          <div>
+            <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+              {es ? 'Privacidad y límites claros' : 'Privacy & clear boundaries'}
+            </p>
+            <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+              {es ? 'Una puerta que solo abres tú' : 'A door only you open'}
+            </h2>
+          </div>
+
+          <ul class="divide-y divide-brand-dark/12 border-t border-b border-brand-dark/12">
+            {roomChecks.map((item) => (
+              <li class="py-3.5 flex items-start gap-3 text-sm sm:text-[15px] text-brand-dark/90 font-gotham leading-relaxed">
+                <svg class="w-4 h-4 mt-1 shrink-0 text-brand-brown" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 p-6 space-y-2">
+            <p class="text-xs uppercase tracking-[0.16em] text-brand-brown font-gotham font-bold">
+              {es ? 'Línea directa si algo no se siente bien' : 'Direct escalation if anything feels wrong'}
+            </p>
+            <p class="text-sm font-gotham text-brand-dark/80 leading-relaxed">
+              {es
+                ? 'Habla en el momento con Denis o cualquier integrante del equipo en la casa, escríbenos a info@casadeljaguariquitos.com o llama/escribe directo al +51 917 811 803.'
+                : 'Speak immediately with Denis or any staff member at the center, email info@casadeljaguariquitos.com, or call/message +51 917 811 803 directly.'}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: URBAN ARRIVAL & STAYING CONNECTED DUO (WARM LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="llegada" class="scroll-mt-20 py-20 md:py-28 bg-[#FAF6EE] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-12" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+          {es ? 'Iquitos urbano · Autonomía' : 'Urban Iquitos · Autonomy'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {es
+            ? 'Por qué muchas viajeras prefieren un santuario en la ciudad'
+            : 'Why solo travelers choose an urban sanctuary'}
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8" data-reveal="fade" data-delay="1">
+        <div class="space-y-4">
+          <div class="rounded-2xl overflow-hidden border border-brand-dark/15 shadow-md aspect-[4/3]">
+            <img
+              src="/img/centro-pileta.webp"
+              width="1600"
+              height="900"
+              alt={es ? 'Fachada iluminada real de La Casa del Jaguar en Calle Jaén 454, Iquitos' : 'Real illuminated evening facade of La Casa del Jaguar on Calle Jaén 454, Iquitos'}
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <h3 class="font-editorial text-2xl text-brand-dark">
+            {es ? 'A minutos del aeropuerto IQT y del hospital' : 'Minutes from IQT Airport & hospital care'}
+          </h3>
+          <p class="text-sm sm:text-base text-brand-dark/80 font-gotham leading-relaxed">
+            {es
+              ? 'Te recogemos en el aeropuerto Coronel FAP Francisco Secada Vignetta y en minutos llegas a Calle Jaén 454. Sin trayectos largos en bote ni dependencia de un lodge remoto, y con el Hospital Regional de Loreto a 8 minutos.'
+              : 'We meet you at Coronel FAP Francisco Secada Vignetta Airport and drive you minutes away to Calle Jaén 454—no remote riverboats, and Hospital Regional de Loreto is 8 minutes away on paved roads.'}
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="rounded-2xl overflow-hidden border border-brand-dark/15 shadow-md aspect-[4/3]">
+            <img
+              src="/img/pasadiso-casa-del-jaguar.webp"
+              width="1600"
+              height="1200"
+              alt={es ? 'Sala de descanso y galería interior real de La Casa del Jaguar para leer y comunicarte con tu familia' : 'Real indoor lounge and integration area at La Casa del Jaguar to rest and stay in touch with family'}
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <h3 class="font-editorial text-2xl text-brand-dark">
+            {es ? 'Conectividad real y libertad en días de descanso' : 'Real connectivity & freedom on rest days'}
+          </h3>
+          <p class="text-sm sm:text-base text-brand-dark/80 font-gotham leading-relaxed">
+            {es
+              ? 'Nunca quedas incomunicada. Tienes electricidad estable, agua caliente y WiFi Starlink para llamar a tu familia cuando quieras, mientras disfrutas la selva en excursiones guiadas durante los días sin ceremonia.'
+              : 'You are never cut off from home. Enjoy steady power, hot water, and Starlink WiFi to message or call family anytime, while visiting the rainforest on guided excursions during non-ceremony days.'}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 5: DIRECT QUESTIONS (WARM CREAM) + CONVERSION (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="preguntas" class="scroll-mt-20 py-20 md:py-24 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-4xl mx-auto px-6 md:px-10">
+      <div class="mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+          {es ? 'Respuestas sin rodeos' : 'Straight answers'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {guide.faqHeading}
+        </h2>
+      </div>
+
+      <div class="divide-y divide-brand-dark/12 rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 overflow-hidden shadow-sm" data-reveal="fade" data-delay="1">
+        {guide.faqs.map((item, idx) => (
+          <details open={idx === 0} class="group">
+            <summary class="cursor-pointer list-none px-6 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 hover:bg-brand-dark/[0.025] transition-colors">
+              <h3 class="font-editorial text-lg sm:text-xl text-brand-dark leading-snug pr-2">
+                {item.question}
+              </h3>
+              <span
+                class="w-8 h-8 rounded-full border border-brand-dark/20 bg-white/70 text-brand-dark flex items-center justify-center shrink-0 transition-all duration-200 group-open:bg-[#1A110B] group-open:text-brand-gold group-open:border-[#1A110B]"
+                aria-hidden="true"
+              >
+                <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 4v12M4 10h12" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+            <div class="px-6 pb-6 sm:px-7 sm:pb-7 pt-1 text-sm sm:text-[15.5px] text-brand-dark/80 font-gotham leading-relaxed">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA & Related Guides -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+      <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+        {es ? 'Evaluación confidencial previa' : 'Confidential screening first'}
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5">
+        {guide.ctaTitle}
+      </h2>
+      <p class="text-base sm:text-lg text-brand-cream/80 font-gotham max-w-2xl mx-auto leading-relaxed mb-9">
+        {guide.ctaText}
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+        <a
+          href={bookingHref}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          {guide.ctaPrimary}
+        </a>
+        <a
+          href={safetyHref}
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {guide.ctaSecondary}
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5 text-xs sm:text-sm font-gotham text-brand-cream/70 pt-6 border-t border-brand-cream/10">
+        <a href={firstTimeHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Guía para la primera vez →' : "First-timer's guide →"}
+        </a>
+        <a href={compareHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Iquitos, selva o Valle Sagrado →' : 'Iquitos, jungle, or Sacred Valley →'}
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
+
+<script
+  is:inline
+  define:vars={{
+    pillarsData: pillars,
+    nodesData: pillarNodes,
+  }}
+>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('[data-ws-tab]'));
+    const svgNodes = Array.from(document.querySelectorAll('[data-ws-node]'));
+    const beacon = document.getElementById('ws-active-beacon');
+    const stageImg = document.getElementById('ws-stage-img');
+    const stageBadge = document.getElementById('ws-stage-badge');
+    const stageNum = document.getElementById('ws-stage-num');
+    const stageLink = document.getElementById('ws-stage-link');
+    const stageTitle = document.getElementById('ws-stage-title');
+    const stageBody = document.getElementById('ws-stage-body');
+    const stageBullets = document.getElementById('ws-stage-bullets');
+    const prevBtn = document.getElementById('ws-prev-btn');
+    const nextBtn = document.getElementById('ws-next-btn');
+
+    if (!stageImg || !stageTitle) return;
+
+    let currentIdx = 0;
+
+    function selectPillar(index) {
+      const total = pillarsData.length;
+      currentIdx = ((index % total) + total) % total;
+      const item = pillarsData[currentIdx];
+
+      tabs.forEach((tab, idx) => {
+        const active = idx === currentIdx;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.classList.toggle('bg-brand-gold', active);
+        tab.classList.toggle('text-[#1A110B]', active);
+        tab.classList.toggle('border-brand-gold', active);
+        tab.classList.toggle('shadow-md', active);
+        tab.classList.toggle('bg-white/[0.03]', !active);
+        tab.classList.toggle('text-brand-cream/80', !active);
+        tab.classList.toggle('border-brand-cream/15', !active);
+      });
+
+      svgNodes.forEach((node, idx) => {
+        const active = idx === currentIdx;
+        const core = node.querySelector('.ws-node-core');
+        const label = node.querySelector('.ws-node-label');
+        if (core) {
+          core.setAttribute('fill', active ? '#F2AB27' : '#2A1D15');
+          core.setAttribute('stroke', active ? '#F2AB27' : 'rgba(242,232,213,0.45)');
+        }
+        if (label) {
+          label.setAttribute('fill', active ? '#F2AB27' : 'rgba(242,232,213,0.75)');
+        }
+      });
+
+      if (beacon && nodesData[currentIdx]) {
+        const pt = nodesData[currentIdx];
+        beacon.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+      }
+
+      stageImg.style.opacity = '0.35';
+      window.setTimeout(() => {
+        stageImg.src = item.img;
+        stageImg.alt = item.alt;
+        stageImg.width = item.w;
+        stageImg.height = item.h;
+        stageImg.style.opacity = '1';
+      }, 120);
+
+      if (stageBadge) stageBadge.textContent = item.tag;
+      if (stageNum) stageNum.textContent = `${item.num} / 0${total}`;
+      if (stageLink) {
+        stageLink.setAttribute('href', item.linkHref);
+        stageLink.textContent = item.linkLabel;
+      }
+      if (stageTitle) stageTitle.textContent = item.title;
+      if (stageBody) stageBody.textContent = item.body;
+
+      if (stageBullets) {
+        stageBullets.innerHTML = '';
+        item.bullets.forEach((b) => {
+          const li = document.createElement('li');
+          li.className = 'py-3 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed';
+          const dot = document.createElement('span');
+          dot.className = 'mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0';
+          dot.setAttribute('aria-hidden', 'true');
+          const span = document.createElement('span');
+          span.textContent = b;
+          li.append(dot, span);
+          stageBullets.append(li);
+        });
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => selectPillar(Number(tab.getAttribute('data-ws-tab') || 0)));
+    });
+    svgNodes.forEach((node) => {
+      node.addEventListener('click', () => selectPillar(Number(node.getAttribute('data-ws-node') || 0)));
+    });
+    if (prevBtn) prevBtn.addEventListener('click', () => selectPillar(currentIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => selectPillar(currentIdx + 1));
+  })();
+</script>
+
+<style>
+  .women-safety-visual summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ws-orbit-slow {
+    transform-origin: center;
+    animation: wsOrbit 74s linear infinite;
+  }
+
+  .ws-draw {
+    stroke-dasharray: 650;
+    stroke-dashoffset: 650;
+    animation: wsDraw 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .ws-draw-delay {
+    stroke-dasharray: 760;
+    stroke-dashoffset: 760;
+    animation: wsDraw 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+  }
+
+  .ws-pulse {
+    animation: wsPulse 3.6s ease-in-out infinite;
+  }
+
+  .ws-path-flow {
+    animation: wsFlow 18s linear infinite;
+  }
+
+  .ws-beacon-move {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ws-beacon-ring {
+    transform-origin: 0 0;
+    animation: wsBeacon 2.8s ease-out infinite;
+  }
+
+  @keyframes wsOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes wsDraw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes wsPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes wsFlow {
+    from { stroke-dashoffset: 240; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes wsBeacon {
+    0% { transform: scale(0.85); opacity: 0.65; }
+    100% { transform: scale(1.65); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ws-orbit-slow,
+    .ws-draw,
+    .ws-draw-delay,
+    .ws-pulse,
+    .ws-path-flow,
+    .ws-beacon-ring {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+    .ws-beacon-move {
+      transition: none !important;
+    }
+  }
+</style>

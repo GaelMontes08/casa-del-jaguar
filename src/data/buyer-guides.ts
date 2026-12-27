@@ -219,10 +219,10 @@ const womenEs: BuyerGuide = {
   lede:
     'Esta página responde lo que suelen preguntar las mujeres y quienes viajan solos antes de reservar. No es un retiro solo para mujeres. El grupo es mixto, de adultos de 18 años o más, con un máximo de 8 personas. Lo que sigue es cómo funciona la estadía para cualquier huésped.',
   hero: {
-    src: '/img/habitacion-casa-del-jaguar.webp',
-    alt: 'Habitación privada de Casa del Jaguar en Iquitos',
-    width: 1448,
-    height: 1086,
+    src: '/img/guide-women-hero.webp',
+    alt: 'Habitación privada tranquila con luz cálida de atardecer en un santuario amazónico de Iquitos',
+    width: 1344,
+    height: 756,
   },
   notice: {
     title: 'Qué no dice esta página',
@@ -613,7 +613,7 @@ const womenEn: BuyerGuide = {
     'This page answers what women and solo travelers usually ask before they book. It is not a women-only retreat. The group is mixed, adults aged 18 or older, 8 people at most. What follows is how the stay works for every guest.',
   hero: {
     src: '/img/habitacion-casa-del-jaguar.webp',
-    alt: 'Private room at Casa del Jaguar in Iquitos',
+    alt: 'Real private guest room at Casa del Jaguar in Iquitos',
     width: 1448,
     height: 1086,
   },

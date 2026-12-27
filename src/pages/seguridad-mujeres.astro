@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import BuyerGuide from '@/components/BuyerGuide.astro';
+import WomenSafetyVisual from '@/components/WomenSafetyVisual.astro';
 import { buyerGuides } from '@/data/buyer-guides';
 
 export const prerender = true;
@@ -9,7 +9,6 @@ const guide = buyerGuides.es.women;
 
 <Layout title={guide.title} description={guide.description} keywords={guide.keywords} ogImage={guide.hero.src}>
   <main>
-  <BuyerGuide guide={guide} />
-
+    <WomenSafetyVisual guide={guide} lang="es" />
   </main>
 </Layout>
