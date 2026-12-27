@@ -48,26 +48,26 @@ const firstEs: BuyerGuide = {
   id: 'first',
   title: 'Guía para tu primera vez en un retiro de ayahuasca en Iquitos',
   description:
-    'Qué esperar en el retiro de 7 días y 6 noches de Casa del Jaguar en Iquitos: dieta, revisión del Dr. Jairo Zorrilla, ISRS, habitación privada, precio y integración.',
+    'Qué esperar en tu primer retiro en Casa del Jaguar (2, 5 o 7 días en Iquitos): dieta de 14 días, evaluación de salud, ISRS, habitación privada, precios y preparación.',
   keywords:
     'primera vez ayahuasca, retiro ayahuasca Iquitos, guía primera vez, dieta ayahuasca, ISRS ayahuasca, Casa del Jaguar',
   eyebrow: 'Para quien viene por primera vez',
   h1: 'Guía para tu primera vez en un retiro de ayahuasca',
   lede:
-    'Esta página dice, en concreto, qué incluye la semana en Casa del Jaguar, cómo prepararte y qué no podemos aceptar. Es un retiro ceremonial de trabajo personal y espiritual. No es un tratamiento médico y no sustituye a tu médico ni a un psiquiatra.',
+    'Todo lo que necesitas saber en concreto antes de tu primer viaje a Iquitos: programas de 2, 5 o 7 días, preparación de dieta, evaluación de salud, qué ocurre en la ceremonia y cómo integrar al volver. Es un trabajo ceremonial y personal, nunca un tratamiento médico.',
   hero: {
-    src: '/img/maloca-ceremonial.webp',
-    alt: 'Maloca ceremonial de Casa del Jaguar en Iquitos',
-    width: 942,
-    height: 628,
+    src: '/img/guide-first-hero.webp',
+    alt: 'Santuario amazónico de madera iluminado con cálida luz de atardecer antes de la ceremonia',
+    width: 1344,
+    height: 756,
   },
   facts: [
-    { label: 'Duración', value: '7 días y 6 noches' },
-    { label: 'Ceremonias', value: '4, con descanso entre noches' },
-    { label: 'Grupo', value: 'Máximo 8 personas, en 4 habitaciones' },
-    { label: 'Precio', value: '$2,000 USD' },
-    { label: 'Pago', value: 'Depósito de $100 y el saldo al llegar' },
-    { label: 'Habitación', value: 'Privada, salvo que vengas con alguien' },
+    { label: 'Programas', value: '2, 5 o 7 días ($550 – $2,000 USD)' },
+    { label: 'Ceremonias', value: '1, 3 o 4 noches con descanso intermedio' },
+    { label: 'Grupo', value: 'Máximo 8 huéspedes por retiro' },
+    { label: 'Depósito', value: '$100 USD reembolsables · saldo al llegar' },
+    { label: 'Habitación', value: 'Privada con A/C por defecto' },
+    { label: 'Respaldo', value: '2:1 personal sobrio · 8 min al hospital' },
   ],
   sections: [
     {
@@ -162,7 +162,7 @@ const firstEs: BuyerGuide = {
     {
       question: '¿Cuánto dura el retiro y qué incluye?',
       answer:
-        'Son 7 días y 6 noches en la ciudad de Iquitos, con 4 ceremonias de ayahuasca, descanso entre noches, 21 comidas, traslado de aeropuerto y 2 excursiones guiadas. El grupo es de máximo 8 personas. No publicamos un horario hora por hora.',
+        'Ofrecemos tres duraciones en la ciudad de Iquitos: 2 días y 1 noche (1 ceremonia, 4 comidas, sin baño floral ni excursiones), 5 días y 4 noches (3 ceremonias, 13 comidas, masaje, baño floral, 2 yoga y 1 excursión) y 7 días y 6 noches (4 ceremonias, 21 comidas, masaje, baño floral, 3 yoga y 2 excursiones). Todos incluyen habitación privada A/C y traslado de aeropuerto, con máximo 8 personas.',
     },
     {
       question: '¿Qué dieta hay que seguir?',
@@ -187,7 +187,7 @@ const firstEs: BuyerGuide = {
     {
       question: '¿Cuánto cuesta y cuándo se paga el resto?',
       answer:
-        'El retiro cuesta $2,000 USD. El depósito reembolsable de $100 USD reserva la plaza cuando aceptamos la solicitud. El saldo se paga al llegar al centro.',
+        '2 días y 1 noche cuesta $550 USD; 5 días y 4 noches $1,450 USD; y 7 días y 6 noches $2,000 USD. Los tres se reservan con el mismo depósito reembolsable de $100 USD al aprobarse la solicitud, y el saldo se paga al llegar al centro.',
     },
     {
       question: '¿Cuántas personas de apoyo hay en la ceremonia?',
@@ -441,26 +441,26 @@ const firstEn: BuyerGuide = {
   id: 'first',
   title: "First-Timer's Guide to an Ayahuasca Retreat in Iquitos",
   description:
-    'What to expect at the 7-day, 6-night Casa del Jaguar retreat in Iquitos: diet, Dr. Jairo Zorrilla’s screening, SSRIs, a private room, price, and integration.',
+    'What to expect at your first Casa del Jaguar retreat in Iquitos (2, 5, or 7 days): 14-day dieta, health screening, SSRIs, private A/C room, pricing, and integration.',
   keywords:
     'first time ayahuasca, ayahuasca retreat Iquitos, first timer guide, ayahuasca diet, SSRI ayahuasca, Casa del Jaguar',
   eyebrow: 'For a first visit',
   h1: "First-timer's guide to an ayahuasca retreat",
   lede:
-    'This page says, in plain terms, what the week at Casa del Jaguar includes, how to prepare, and who we cannot accept. It is a ceremonial retreat for personal and spiritual work. It is not medical treatment, and it does not replace your doctor or a psychiatrist.',
+    'Everything you need to know plainly before your first trip to Iquitos: 2-, 5-, or 7-day programs, dieta preparation, health screening, what ceremony night feels like, and integration afterward. This is ceremonial personal work—never medical treatment.',
   hero: {
-    src: '/img/maloca-ceremonial.webp',
-    alt: 'Ceremonial maloca at Casa del Jaguar in Iquitos',
-    width: 942,
-    height: 628,
+    src: '/img/guide-first-hero.webp',
+    alt: 'Warm timber Peruvian Amazon sanctuary doorway glowing with lanterns at dusk',
+    width: 1344,
+    height: 756,
   },
   facts: [
-    { label: 'Length', value: '7 days and 6 nights' },
-    { label: 'Ceremonies', value: '4, with rest between nights' },
-    { label: 'Group', value: '8 guests at most, in 4 rooms' },
-    { label: 'Price', value: '$2,000 USD' },
-    { label: 'Payment', value: '$100 deposit, balance on arrival' },
-    { label: 'Room', value: 'Private, unless you arrive together' },
+    { label: 'Programs', value: '2, 5, or 7 days ($550 – $2,000 USD)' },
+    { label: 'Ceremonies', value: '1, 3, or 4 nights with rest between' },
+    { label: 'Group', value: 'Maximum 8 guests per retreat' },
+    { label: 'Deposit', value: '$100 USD refundable · balance on arrival' },
+    { label: 'Room', value: 'Private A/C room by default' },
+    { label: 'Support', value: '2:1 sober staff · 8 min to hospital' },
   ],
   sections: [
     {
@@ -553,9 +553,9 @@ const firstEn: BuyerGuide = {
   faqHeading: 'Questions first-time guests ask',
   faqs: [
     {
-      question: 'How long is the retreat, and what does the week include?',
+      question: 'How long is the retreat, and what does it include?',
       answer:
-        'It is 7 days and 6 nights in the city of Iquitos, with 4 ayahuasca ceremonies, rest between nights, 21 meals, the airport transfer, and 2 guided excursions. Groups are 8 people at most. We do not publish a fixed hour-by-hour timetable.',
+        'We offer three retreat lengths in Iquitos: 2 days / 1 night (1 ceremony, 4 meals, no floral bath or excursions), 5 days / 4 nights (3 ceremonies, 13 meals, massage, floral bath, 2 yoga & 1 excursion), and 7 days / 6 nights (4 ceremonies, 21 meals, massage, floral bath, 3 yoga & 2 excursions). All include a private A/C room and airport transfers, capped at 8 guests.',
     },
     {
       question: 'What diet do I follow?',
@@ -580,7 +580,7 @@ const firstEn: BuyerGuide = {
     {
       question: 'How much does it cost, and when is the rest paid?',
       answer:
-        'The retreat costs $2,000 USD. The refundable $100 USD deposit reserves the place when we accept the application. The remaining balance is paid when you arrive at the center.',
+        '2 days / 1 night is $550 USD; 5 days / 4 nights is $1,450 USD; and 7 days / 6 nights is $2,000 USD. All three reserve with the same refundable $100 USD deposit once your application is accepted, and the balance is paid on arrival.',
     },
     {
       question: 'How many support staff are in the ceremony?',

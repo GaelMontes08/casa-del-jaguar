@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import BuyerGuide from '@/components/BuyerGuide.astro';
+import FirstTimeGuideVisual from '@/components/FirstTimeGuideVisual.astro';
 import { buyerGuides } from '@/data/buyer-guides';
 import { getStaticPaths } from '@/i18n/utils';
 
@@ -12,7 +12,6 @@ const guide = buyerGuides.en.first;
 
 <Layout title={guide.title} description={guide.description} keywords={guide.keywords} ogImage={guide.hero.src}>
   <main>
-  <BuyerGuide guide={guide} />
-
+    <FirstTimeGuideVisual guide={guide} lang="en" />
   </main>
 </Layout>

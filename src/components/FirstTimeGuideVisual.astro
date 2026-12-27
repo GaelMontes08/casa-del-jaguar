@@ -1,0 +1,998 @@
+---
+import { translatePath } from '@/i18n/utils';
+import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+import { RETREAT_PROGRAMS, formatUsd } from '@/data/programs';
+import type { BuyerGuide } from '@/data/buyer-guides';
+
+export interface Props {
+  guide: BuyerGuide;
+  lang: 'es' | 'en';
+}
+
+const { guide, lang } = Astro.props;
+const es = lang !== 'en';
+
+const canonical = canonicalUrl(Astro.url.pathname);
+const heroUrl = new URL(guide.hero.src, SITE_ORIGIN).href;
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline: guide.h1,
+      description: guide.description,
+      inLanguage: lang,
+      datePublished: '2026-12-11',
+      dateModified: '2026-12-27',
+      mainEntityOfPage: canonical,
+      image: heroUrl,
+      author: { '@type': 'Organization', name: RETREAT_NAME, url: `${SITE_ORIGIN}/` },
+      publisher: { '@id': `${SITE_ORIGIN}/#casa-del-jaguar` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      url: canonical,
+      inLanguage: lang,
+      mainEntity: guide.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
+}).replace(/</g, '\\u003c');
+
+const bookingHref = translatePath('/booking', lang);
+const safetyHref = translatePath('/safety', lang);
+const dietHref = translatePath('/diet', lang);
+const pricingHref = translatePath('/pricing', lang);
+const calendarHref = translatePath('/calendar', lang);
+const ceremoniesHref = translatePath('/ayahuasca-ceremonies', lang);
+const womenHref = translatePath('/seguridad-mujeres', lang);
+const compareHref = translatePath('/iquitos-vs-valle-sagrado', lang);
+
+const stages = es
+  ? [
+      {
+        num: '01',
+        short: 'Dieta (14 días)',
+        tag: 'Antes de viajar',
+        title: 'Preparación física y dieta de 14 días',
+        body: 'Dos semanas antes de aterrizar en Iquitos preparas tu cuerpo con una alimentación simple y limpia: pescado fresco, pollo, arroz integral, quinoa, avena, frutas, verduras e infusiones suaves.',
+        bullets: [
+          'Evita alcohol, drogas, carne roja, lácteos, café, picante y fermentados',
+          'Pausa sexual al menos 3 días antes y 3 días después de ceremonia',
+          'Nunca suspendas medicamentos recetados sin hablar primero con tu médico',
+        ],
+        img: '/img/guide-dieta-table.webp',
+        w: 1152,
+        h: 864,
+        alt: 'Mesa amazónica de dieta ceremonial con pescado fresco, papaya, quinoa y té suave',
+        linkHref: dietHref,
+        linkLabel: 'Ver lista completa de dieta →',
+      },
+      {
+        num: '02',
+        short: 'Llegada y salud',
+        tag: 'Seguridad real en Iquitos',
+        title: 'Evaluación médica previa y llegada sin estrés',
+        body: 'Te recogemos en el Aeropuerto de Iquitos (IQT) y en minutos llegas a tu habitación privada con A/C en Calle Jaén 454 —no a un lodge aislado a horas en bote.',
+        bullets: [
+          'El Dr. Jairo Zorrilla revisa cada solicitud de salud antes de confirmar cupo',
+          'Si tomas ISRS o antidepresivos no podemos aceptarte (pausa médica previa de 4–6 semanas)',
+          'Hospital Regional de Loreto a 8 minutos por vía pavimentada',
+        ],
+        img: '/img/guide-first-hero.webp',
+        w: 1344,
+        h: 756,
+        alt: 'Entrada cálida de madera e iluminación de faroles en santuario amazónico de Iquitos',
+        linkHref: safetyHref,
+        linkLabel: 'Leer protocolo de seguridad →',
+      },
+      {
+        num: '03',
+        short: 'La ceremonia',
+        tag: '6 a 8 horas de trabajo interior',
+        title: 'Cómo se vive tu primera noche en la Maloca',
+        body: 'Las ceremonias duran entre 6 y 8 horas en nuestra maloca cubierta. Puede haber visiones, emociones profundas y purga física. Sara y Richard cantan ícaros shipibo mientras Denis guía y traduce.',
+        bullets: [
+          'Grupos pequeños de máximo 8 huéspedes en toda la casa',
+          'Personal de apoyo sobrio toda la noche (proporción 2 huéspedes por cuidador)',
+          'Descanso garantizado entre noches y tu habitación a pocos pasos',
+        ],
+        img: '/img/guide-ceremony-calm.webp',
+        w: 1152,
+        h: 864,
+        alt: 'Interior sereno iluminado con vela sobre textil shipibo kené antes de la ceremonia',
+        linkHref: ceremoniesHref,
+        linkLabel: 'Ver recorrido de la noche →',
+      },
+      {
+        num: '04',
+        short: 'Integración',
+        tag: 'Al amanecer y en casa',
+        title: 'Descanso, claridad e integración real',
+        body: 'El verdadero cambio ocurre al aterrizar lo vivido. Entre ceremonias hay círculos, conversación 1 a 1, Hemi-Sync, y —en retiros de 5 y 7 días— yoga, masaje, baño floral y salidas al Amazonas.',
+        bullets: [
+          'Conversación individual con el equipo y talleres de integración',
+          '3 sesiones de integración en línea tras el retiro de 7 días',
+          'Trabajo personal y espiritual —nunca sustituto de terapia clínica',
+        ],
+        img: '/img/guide-morning-integration.webp',
+        w: 1152,
+        h: 864,
+        alt: 'Diario abierto y taza de infusión caliente con luz de amanecer sobre palmeras amazónicas',
+        linkHref: pricingHref,
+        linkLabel: 'Comparar 2, 5 y 7 días →',
+      },
+    ]
+  : [
+      {
+        num: '01',
+        short: 'Dieta (14 days)',
+        tag: 'Before you fly',
+        title: 'Physical preparation & the 14-day dieta',
+        body: 'Two weeks before landing in Iquitos, simplify your plate to clean, gentle foods: fresh fish, chicken, brown rice, quinoa, oats, fresh fruit, vegetables, water, and mild herbal teas.',
+        bullets: [
+          'Pause alcohol, drugs, red meat, dairy, coffee, chili, and fermented foods',
+          'Sexual abstinence for at least 3 days before and 3 days after ceremony',
+          'Never stop prescribed medication without consulting your prescribing doctor',
+        ],
+        img: '/img/guide-dieta-table.webp',
+        w: 1152,
+        h: 864,
+        alt: 'Clean Amazonian pre-retreat dieta meal with fresh river fish, papaya, quinoa, and herbal tea',
+        linkHref: dietHref,
+        linkLabel: 'See full dieta checklist →',
+      },
+      {
+        num: '02',
+        short: 'Arrival & safety',
+        tag: 'Real safety in Iquitos',
+        title: 'Medical screening first & calm city arrival',
+        body: 'We pick you up at Iquitos International Airport (IQT) and bring you minutes away to your private A/C room on Calle Jaén 454—no hours-long mud tracks or night river boats.',
+        bullets: [
+          'Dr. Jairo Zorrilla reviews every health application before confirming a place',
+          'Current SSRI or antidepressant use cannot be accepted (typical doctor-guided pause: 4–6 weeks)',
+          'Hospital Regional de Loreto is 8 minutes away on paved city streets',
+        ],
+        img: '/img/guide-first-hero.webp',
+        w: 1344,
+        h: 756,
+        alt: 'Warm timber doorway glowing with soft lantern light inside an Amazonian sanctuary',
+        linkHref: safetyHref,
+        linkLabel: 'Read full safety protocol →',
+      },
+      {
+        num: '03',
+        short: 'Ceremony night',
+        tag: '6 to 8 hours of inner work',
+        title: 'What your first night in the Maloca feels like',
+        body: 'Ceremonies last 6 to 8 hours inside our sheltered Maloca. You may experience visions, deep emotions, or physical purging. Sara and Richard sing Shipibo icaros while Denis guides and translates.',
+        bullets: [
+          'Intimate groups capped at 8 guests across the entire house',
+          'Sober support staff present all night (2 guests per staff member)',
+          'Your cool private room and bath are just steps away afterward',
+        ],
+        img: '/img/guide-ceremony-calm.webp',
+        w: 1152,
+        h: 864,
+        alt: 'Quiet candlelit Amazonian ceremonial room with woven Shipibo kene textile on a dark wooden table',
+        linkHref: ceremoniesHref,
+        linkLabel: 'Explore the ceremony night →',
+      },
+      {
+        num: '04',
+        short: 'Integration',
+        tag: 'Next morning & back home',
+        title: 'Rest, clarity & grounded integration',
+        body: 'Real shifts settle in when you have quiet space afterward. Between ceremonies we hold sharing circles, 1-on-1 talks, Hemi-Sync, and—on 5- and 7-day retreats—yoga, massage, floral baths, and river outings.',
+        bullets: [
+          'Personal 1-on-1 integration talk and group circles during your stay',
+          '3 online integration sessions after returning home from the 7-day retreat',
+          'Personal spiritual integration—never a replacement for clinical therapy',
+        ],
+        img: '/img/guide-morning-integration.webp',
+        w: 1152,
+        h: 864,
+        alt: 'Open linen journal and warm herbal tea in golden morning sunlight overlooking Amazonian palms',
+        linkHref: pricingHref,
+        linkLabel: 'Compare 2, 5 & 7 days →',
+      },
+    ];
+
+const stageNodes = [
+  { x: 110, y: 58 },
+  { x: 310, y: 34 },
+  { x: 510, y: 60 },
+  { x: 710, y: 36 },
+];
+
+const eatYes = es
+  ? ['Pescado fresco (no enlatado) y pollo ligero', 'Arroz integral, quinoa y avena natural', 'Frutas y verduras frescas sin salsas', 'Agua pura e infusiones suaves sin cafeína']
+  : ['Fresh fish (not canned) and lean chicken', 'Brown rice, quinoa, and plain oats', 'Fresh fruits and lightly cooked vegetables', 'Pure water and mild caffeine-free herbal teas'];
+
+const eatAvoid = es
+  ? ['Alcohol, drogas recreativas y estimulantes', 'Carne roja (res, cerdo, cordero) y embutidos', 'Lácteos, azúcar refinada, sal en exceso y ultraprocesados', 'Café, té negro, chocolate, picante y alimentos fermentados']
+  : ['Alcohol, recreational drugs, and stimulants', 'Red meat (beef, pork, lamb) and cured meats', 'Dairy, refined sugar, excess salt, and processed food', 'Coffee, black tea, chocolate, chili, and fermented foods'];
+
+const contraindications = es
+  ? [
+      'Antidepresivos (ISRS, IRSN), IMAO, antipsicóticos o estabilizadores del ánimo en uso',
+      'Problemas cardíacos graves o presión arterial alta no controlada',
+      'Historial de psicosis, esquizofrenia o trastorno bipolar',
+      'Epilepsia o trastornos convulsivos, embarazo, lactancia o enfermedad hepática grave',
+      'Declara siempre ansiolíticos, hierba de San Juan, 5-HTP y tramadol con su dosis',
+    ]
+  : [
+      'Current use of antidepressants (SSRIs, SNRIs), MAOIs, antipsychotics, or mood stabilizers',
+      'Serious heart conditions or uncontrolled high blood pressure',
+      'History of psychosis, schizophrenia, or bipolar disorder',
+      'Epilepsy or seizure disorders, pregnancy, breastfeeding, or severe liver disease',
+      'Always disclose anxiolytics, St. John’s wort, 5-HTP, and tramadol with exact doses',
+    ];
+---
+
+<script type="application/ld+json" set:html={jsonLd} />
+
+<article class="first-guide-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: HERO — NANO BANANA SANCTUARY + ANIMATED JOURNEY COMPASS SVG
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="relative min-h-[82vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/img/guide-first-hero.webp"
+        width="1344"
+        height="756"
+        alt={guide.hero.alt}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/70 via-[#1A110B]/44 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated First-Step Guiding Star & Arcs SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-3rem] top-20 w-[320px] h-[320px] md:w-[440px] md:h-[440px] text-brand-gold/30 z-[1] hidden sm:block"
+      viewBox="0 0 340 340"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="170" cy="170" r="144" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 7" class="fg-orbit-slow" />
+      <circle cx="170" cy="170" r="98" stroke="currentColor" stroke-width="1" class="fg-draw" />
+      <path d="M170 46 L170 294 M46 170 L294 170" stroke="currentColor" stroke-width="0.7" opacity="0.45" />
+      <polygon points="170,74 184,156 266,170 184,184 170,266 156,184 74,170 156,156" stroke="currentColor" stroke-width="1.1" class="fg-draw-delay" />
+      <circle cx="170" cy="170" r="5" fill="currentColor" class="fg-pulse" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-14">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {guide.eyebrow} · Iquitos, Perú
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.15rem] font-semibold text-white leading-[1.08] tracking-tight mb-6">
+          {es ? (
+            <>
+              Tu primera vez con ayahuasca<br />
+              <span class="text-brand-gold italic font-normal">sin mitos ni prisas</span>
+            </>
+          ) : (
+            <>
+              Your first ayahuasca retreat<br />
+              <span class="text-brand-gold italic font-normal">calmly explained</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg md:text-xl text-brand-cream/90 font-gotham leading-relaxed max-w-2xl mb-9">
+          {guide.lede}
+        </p>
+        <div class="hero-stagger-4 flex flex-wrap items-center gap-4">
+          <a
+            href="#journey-stages"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+          >
+            <span>{es ? 'Recorrer la guía paso a paso' : 'Walk through step by step'}</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 4v12m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            href={bookingHref}
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-brand-cream/35 bg-white/5 backdrop-blur-sm text-brand-cream font-gotham font-medium text-sm sm:text-base transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            {guide.ctaPrimary}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key facts telemetry bar -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 border-t border-brand-cream/15 pt-6">
+        {guide.facts.map((fact) => (
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-brand-gold font-gotham font-semibold">
+              {fact.label}
+            </p>
+            <p class="text-xs sm:text-sm text-brand-cream/90 font-gotham mt-1 leading-snug">
+              {fact.value}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: INTERACTIVE 4-STAGE JOURNEY EXPLORER WITH NANO BANANA IMAGES
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="journey-stages" class="scroll-mt-20 py-20 md:py-28 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+            {es ? 'De principio a fin' : 'Start to finish'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight">
+            {es ? 'Las 4 etapas de tu primer retiro' : 'The 4 chapters of your first retreat'}
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-brand-cream/75 font-gotham max-w-md leading-relaxed">
+          {es
+            ? 'Explora cada momento clave antes de decidir: qué comes, cómo te cuidamos, qué sucede en la maloca y cómo vuelves a casa.'
+            : 'Walk through each phase before deciding: what you eat, how screening works, what happens in the Maloca, and how you return home.'}
+        </p>
+      </div>
+
+      <!-- Animated 4-Node SVG Journey Arc -->
+      <div class="mb-10" data-reveal="fade" data-delay="1">
+        <div class="hidden md:block mb-5">
+          <svg viewBox="0 0 820 104" class="w-full h-auto overflow-visible" role="presentation">
+            <path
+              d="M 110 58 C 185 58, 235 34, 310 34 C 385 34, 435 60, 510 60 C 585 60, 635 36, 710 36"
+              fill="none"
+              stroke="rgba(242,232,213,0.18)"
+              stroke-width="1.5"
+            />
+            <path
+              d="M 110 58 C 185 58, 235 34, 310 34 C 385 34, 435 60, 510 60 C 585 60, 635 36, 710 36"
+              fill="none"
+              stroke="#F2AB27"
+              stroke-width="2"
+              stroke-dasharray="9 14"
+              class="fg-path-flow"
+            />
+
+            <g id="fg-active-beacon" transform={`translate(${stageNodes[0].x}, ${stageNodes[0].y})`} class="fg-beacon-move">
+              <circle r="20" fill="none" stroke="#F2AB27" stroke-width="1" opacity="0.45" class="fg-beacon-ring" />
+              <circle r="11" fill="#F2AB27" fill-opacity="0.18" stroke="#F2AB27" stroke-width="1.5" />
+            </g>
+
+            {stages.map((st, idx) => {
+              const pt = stageNodes[idx];
+              return (
+                <g
+                  class="fg-svg-node cursor-pointer"
+                  data-fg-node={idx}
+                  transform={`translate(${pt.x}, ${pt.y})`}
+                >
+                  <circle r="22" fill="transparent" />
+                  <circle
+                    r="5.5"
+                    class="fg-node-core transition-all duration-300"
+                    fill={idx === 0 ? '#F2AB27' : '#2A1D15'}
+                    stroke={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.45)'}
+                    stroke-width="1.5"
+                  />
+                  <text
+                    y={idx % 2 === 0 ? '30' : '-20'}
+                    text-anchor="middle"
+                    class="fg-node-label font-gotham text-[12px] tracking-[0.05em] transition-colors duration-300"
+                    fill={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.75)'}
+                  >
+                    {`${st.num} · ${st.short}`}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div class="flex flex-wrap gap-2 md:justify-center" role="tablist">
+          {stages.map((st, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-fg-tab={idx}
+              class:list={[
+                'fg-tab inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-gotham font-medium transition-all duration-300 border cursor-pointer',
+                idx === 0
+                  ? 'bg-brand-gold text-[#1A110B] border-brand-gold shadow-md'
+                  : 'bg-white/[0.03] text-brand-cream/80 border-brand-cream/15 hover:border-brand-gold/50 hover:text-white',
+              ]}
+            >
+              <span class="tabular-nums opacity-75">{st.num}</span>
+              <span>{st.short}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Interactive Stage Card -->
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center" data-reveal="fade" data-delay="2">
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden bg-[#120B07] border border-brand-cream/12 aspect-[4/3]">
+            <img
+              id="fg-stage-img"
+              src={stages[0].img}
+              width={stages[0].w}
+              height={stages[0].h}
+              alt={stages[0].alt}
+              class="w-full h-full object-cover transition-opacity duration-300"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <span
+              id="fg-stage-badge"
+              class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-sm border border-brand-gold/40 text-brand-gold font-gotham text-xs font-semibold uppercase tracking-wider"
+            >
+              {stages[0].tag}
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[#22160F] border border-brand-cream/10 rounded-2xl p-7 sm:p-9 space-y-5">
+          <div class="flex items-center justify-between gap-4">
+            <span id="fg-stage-num" class="font-editorial text-lg text-brand-gold tabular-nums">
+              {stages[0].num} / 0{stages.length}
+            </span>
+            <a
+              id="fg-stage-link"
+              href={stages[0].linkHref}
+              class="text-xs sm:text-sm font-gotham font-semibold text-brand-gold hover:text-white transition-colors"
+            >
+              {stages[0].linkLabel}
+            </a>
+          </div>
+
+          <h3 id="fg-stage-title" class="font-editorial text-2xl sm:text-3xl text-white leading-snug">
+            {stages[0].title}
+          </h3>
+
+          <p id="fg-stage-body" class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed">
+            {stages[0].body}
+          </p>
+
+          <ul id="fg-stage-bullets" class="divide-y divide-brand-cream/10 border-t border-b border-brand-cream/10">
+            {stages[0].bullets.map((b) => (
+              <li class="py-3 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0" aria-hidden="true"></span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex items-center justify-between pt-2">
+            <button
+              type="button"
+              id="fg-prev-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham text-brand-cream/75 hover:text-brand-gold transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12.5 15L7.5 10l5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{es ? 'Anterior' : 'Previous'}</span>
+            </button>
+            <button
+              type="button"
+              id="fg-next-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham font-medium text-brand-gold hover:text-white transition-colors cursor-pointer"
+            >
+              <span>{es ? 'Siguiente etapa' : 'Next chapter'}</span>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M7.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: VISUAL 14-DAY DIETA CHECKLIST (WARM CREAM + NANO BANANA)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="dieta" class="scroll-mt-20 py-20 md:py-28 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-5" data-reveal="left">
+          <div class="rounded-2xl overflow-hidden border border-brand-dark/15 shadow-lg">
+            <img
+              src="/img/guide-dieta-table.webp"
+              width="1152"
+              height="864"
+              alt={es ? 'Alimentos limpios recomendados para la dieta de 14 días previa al retiro' : 'Clean recommended foods for the 14-day pre-retreat ayahuasca dieta'}
+              loading="lazy"
+              class="w-full h-auto object-cover"
+            />
+          </div>
+          <p class="mt-3 text-xs font-gotham text-brand-dark/65">
+            {es
+              ? 'Una alimentación limpia al menos 14 días antes ayuda a que el cuerpo llegue liviano y receptivo.'
+              : 'Simple, clean eating for at least 14 days beforehand helps your body arrive light and settled.'}
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6" data-reveal="right">
+          <div>
+            <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+              {es ? 'Preparación · 14 días antes' : 'Preparation · 14 days before'}
+            </p>
+            <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+              {es ? 'La dieta previa, en una sola vista' : 'The pre-retreat dieta at a glance'}
+            </h2>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 p-6">
+              <p class="text-xs uppercase tracking-[0.16em] text-[#2F6B48] font-gotham font-bold mb-3">
+                {es ? '✓ Sí puedes comer' : '✓ Enjoy freely'}
+              </p>
+              <ul class="space-y-2.5 text-sm font-gotham text-brand-dark/85">
+                {eatYes.map((item) => (
+                  <li class="flex items-start gap-2.5 leading-snug">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#2F6B48] shrink-0" aria-hidden="true"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 p-6">
+              <p class="text-xs uppercase tracking-[0.16em] text-[#8C3D2B] font-gotham font-bold mb-3">
+                {es ? '× Evitar por 14 días' : '× Pause for 14 days'}
+              </p>
+              <ul class="space-y-2.5 text-sm font-gotham text-brand-dark/85">
+                {eatAvoid.map((item) => (
+                  <li class="flex items-start gap-2.5 leading-snug">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#8C3D2B] shrink-0" aria-hidden="true"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 text-sm font-gotham text-brand-dark/80">
+            <p>
+              {es
+                ? 'También pedimos abstinencia sexual 3 días antes y 3 días después de cada ceremonia.'
+                : 'We also ask for sexual abstinence for 3 days before and 3 days after ceremony.'}
+            </p>
+            <a href={dietHref} class="shrink-0 font-semibold text-brand-brown underline underline-offset-4 hover:text-brand-dark transition-colors">
+              {es ? 'Guía completa de dieta →' : 'Full dieta guide →'}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: MEDICAL SCREENING, SSRIs & CEREMONY CALM (WARM LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="salud" class="scroll-mt-20 py-20 md:py-28 bg-[#FAF6EE] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6 order-2 lg:order-1" data-reveal="left">
+          <div>
+            <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+              {es ? 'Revisión médica y seguridad' : 'Medical screening & safety'}
+            </p>
+            <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+              {es ? 'Lo que revisamos antes de confirmar tu lugar' : 'What we screen before confirming your spot'}
+            </h2>
+          </div>
+
+          <p class="text-base text-brand-dark/85 font-gotham leading-relaxed">
+            {es
+              ? 'El Dr. Jairo Zorrilla, médico general en Iquitos, revisa cada solicitud de salud antes de confirmar cualquier reserva. Si tomas antidepresivos o ISRS actualmente, no podemos aceptarte y nunca debes suspenderlos por tu cuenta: solo tu médico puede evaluar una pausa (habitualmente de 4 a 6 semanas previas).'
+              : 'Dr. Jairo Zorrilla, a general physician in Iquitos, reviews every health application before we confirm a spot. If you currently take antidepressants or SSRIs, we cannot accept you and you must never stop them on your own—only your prescribing doctor can evaluate a pause (typically 4 to 6 weeks prior).'}
+          </p>
+
+          <ul class="divide-y divide-brand-dark/12 border-t border-b border-brand-dark/12">
+            {contraindications.map((item) => (
+              <li class="py-3 flex items-start gap-3 text-sm text-brand-dark/85 font-gotham leading-relaxed">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-brown shrink-0" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="rounded-xl bg-[#F2E8D5] border-l-4 border-brand-gold p-4 text-xs sm:text-sm font-gotham text-brand-dark/85 leading-relaxed">
+            {es
+              ? 'Esta evaluación es un filtro de seguridad (no un tratamiento médico). Si la ceremonia no es segura para ti, devolvemos el 100% de tu depósito de $100 USD. Recomendamos viajar con seguro médico internacional.'
+              : 'This review is a safety screen (not medical treatment). If ceremony is not safe for you, your $100 USD deposit is refunded in full. We recommend carrying international travel medical insurance.'}
+          </div>
+
+          <div class="flex flex-wrap gap-6 text-sm font-gotham font-semibold">
+            <a href={safetyHref} class="text-brand-brown underline underline-offset-4 hover:text-brand-dark transition-colors">
+              {es ? 'Leer protocolo completo de seguridad →' : 'Read full safety protocol →'}
+            </a>
+            <a href={bookingHref} class="text-brand-dark underline underline-offset-4 hover:text-brand-brown transition-colors">
+              {es ? 'Enviar solicitud de salud →' : 'Submit health application →'}
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 order-1 lg:order-2" data-reveal="right">
+          <div class="rounded-2xl overflow-hidden border border-brand-dark/15 shadow-lg">
+            <img
+              src="/img/guide-ceremony-calm.webp"
+              width="1152"
+              height="864"
+              alt={es ? 'Ambiente sereno iluminado con vela sobre tela shipibo kené en la maloca' : 'Calm candlelit Shipibo kene altar inside the ceremonial room before nightfall'}
+              loading="lazy"
+              class="w-full h-auto object-cover"
+            />
+          </div>
+          <p class="mt-3 text-xs font-gotham text-brand-dark/65">
+            {es
+              ? 'Personal sobrio presente toda la noche (proporción 2:1) y respaldo del Hospital Regional de Loreto a 8 minutos.'
+              : 'Sober support staff present throughout every night (2:1 ratio), with Hospital Regional de Loreto 8 minutes away.'}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 5: CHOOSING YOUR LENGTH + MORNING INTEGRATION (DEEP OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="integracion" class="scroll-mt-20 py-20 md:py-28 bg-[#1A110B] text-brand-cream">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-5" data-reveal="left">
+          <div class="rounded-2xl overflow-hidden border border-brand-cream/15 shadow-2xl">
+            <img
+              src="/img/guide-morning-integration.webp"
+              width="1152"
+              height="864"
+              alt={es ? 'Diario de integración e infusión caliente en la mañana de Iquitos' : 'Morning integration journal and warm herbal tea in Iquitos sunlight'}
+              loading="lazy"
+              class="w-full h-auto object-cover"
+            />
+          </div>
+          <p class="mt-3 text-xs font-gotham text-brand-cream/65">
+            {es
+              ? 'Habitación privada con A/C por defecto: nunca compartes cuarto con un desconocido.'
+              : 'Private A/C room by default: you are never paired with a stranger.'}
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6" data-reveal="right">
+          <div>
+            <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-2.5">
+              {es ? 'Tres duraciones · Integración real' : 'Three lengths · Real integration'}
+            </p>
+            <h2 class="font-editorial text-3xl sm:text-4xl text-white leading-tight">
+              {es ? 'Elige el ritmo adecuado para tu primera vez' : 'Choose the right length for your first visit'}
+            </h2>
+          </div>
+
+          <div class="divide-y divide-brand-cream/12 border-t border-b border-brand-cream/12">
+            {RETREAT_PROGRAMS.map((p) => {
+              const loc = es ? p.es : p.en;
+              return (
+                <div class="py-4 grid sm:grid-cols-12 gap-2 sm:gap-4 items-center">
+                  <div class="sm:col-span-4">
+                    <p class="font-editorial text-lg text-white">{loc.shortDuration}</p>
+                    <p class="text-xs font-gotham text-brand-gold">{loc.name}</p>
+                  </div>
+                  <div class="sm:col-span-5 text-xs sm:text-sm font-gotham text-brand-cream/75">
+                    {es
+                      ? `${p.counts.ceremonies} ${p.counts.ceremonies === 1 ? 'ceremonia' : 'ceremonias'} · ${p.counts.meals} comidas${p.counts.excursions > 0 ? ` · ${p.counts.excursions} ${p.counts.excursions === 1 ? 'excursión' : 'excursiones'}` : ' · enfoque esencial'}`
+                      : `${p.counts.ceremonies} ${p.counts.ceremonies === 1 ? 'ceremony' : 'ceremonies'} · ${p.counts.meals} meals${p.counts.excursions > 0 ? ` · ${p.counts.excursions} ${p.counts.excursions === 1 ? 'excursion' : 'excursions'}` : ' · focused intro'}`}
+                  </div>
+                  <div class="sm:col-span-3 sm:text-right">
+                    <p class="font-editorial text-xl text-white tabular-nums">{formatUsd(p.priceUsd)}</p>
+                    <a
+                      href={`${bookingHref}?program=${p.id}`}
+                      class="text-xs font-gotham text-brand-gold hover:underline"
+                    >
+                      {es ? 'Postular →' : 'Apply →'}
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <p class="text-sm text-brand-cream/75 font-gotham leading-relaxed">
+            {es
+              ? 'Los tres programas se reservan con el mismo depósito reembolsable de $100 USD por PayPal y el saldo se paga al llegar a Iquitos. Tras el retiro de 7 días incluimos además 3 sesiones de integración en línea (trabajo personal, no terapia clínica).'
+              : 'All three lengths reserve with the same refundable $100 USD PayPal deposit, with the balance paid on arrival in Iquitos. After our 7-day retreat we also include 3 online integration sessions (personal guidance, not clinical therapy).'}
+          </p>
+
+          <div class="flex flex-wrap gap-5 pt-1 text-xs sm:text-sm font-gotham font-semibold">
+            <a href={pricingHref} class="text-brand-gold underline underline-offset-4 hover:text-white transition-colors">
+              {es ? 'Comparar precios en detalle →' : 'Compare pricing in detail →'}
+            </a>
+            <a href={calendarHref} class="text-brand-cream/80 underline underline-offset-4 hover:text-brand-gold transition-colors">
+              {es ? 'Ver fechas disponibles →' : 'Check calendar dates →'}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 6: FIRST-TIMER FAQs (WARM CREAM) + CONVERSION BAND (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="preguntas" class="scroll-mt-20 py-20 md:py-24 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-4xl mx-auto px-6 md:px-10">
+      <div class="mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+          {es ? 'Dudas frecuentes' : 'Common questions'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {guide.faqHeading}
+        </h2>
+      </div>
+
+      <div class="divide-y divide-brand-dark/12 rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 overflow-hidden shadow-sm" data-reveal="fade" data-delay="1">
+        {guide.faqs.map((item, idx) => (
+          <details open={idx === 0} class="group">
+            <summary class="cursor-pointer list-none px-6 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 hover:bg-brand-dark/[0.025] transition-colors">
+              <h3 class="font-editorial text-lg sm:text-xl text-brand-dark leading-snug pr-2">
+                {item.question}
+              </h3>
+              <span
+                class="w-8 h-8 rounded-full border border-brand-dark/20 bg-white/70 text-brand-dark flex items-center justify-center shrink-0 transition-all duration-200 group-open:bg-[#1A110B] group-open:text-brand-gold group-open:border-[#1A110B]"
+                aria-hidden="true"
+              >
+                <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 4v12M4 10h12" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+            <div class="px-6 pb-6 sm:px-7 sm:pb-7 pt-1 text-sm sm:text-[15.5px] text-brand-dark/80 font-gotham leading-relaxed">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA & Related Guides -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+      <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+        {es ? 'Siguiente paso' : 'Next step'}
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5">
+        {guide.ctaTitle}
+      </h2>
+      <p class="text-base sm:text-lg text-brand-cream/80 font-gotham max-w-2xl mx-auto leading-relaxed mb-9">
+        {guide.ctaText}
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+        <a
+          href={bookingHref}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          {guide.ctaPrimary}
+        </a>
+        <a
+          href={safetyHref}
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {guide.ctaSecondary}
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5 text-xs sm:text-sm font-gotham text-brand-cream/70 pt-6 border-t border-brand-cream/10">
+        <a href={womenHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Seguridad para mujeres y viajeros solos →' : 'Women & solo travelers guide →'}
+        </a>
+        <a href={compareHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Iquitos, selva o Valle Sagrado →' : 'Iquitos, jungle, or Sacred Valley →'}
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
+
+<script
+  is:inline
+  define:vars={{
+    stagesData: stages,
+    nodesData: stageNodes,
+  }}
+>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('[data-fg-tab]'));
+    const svgNodes = Array.from(document.querySelectorAll('[data-fg-node]'));
+    const beacon = document.getElementById('fg-active-beacon');
+    const stageImg = document.getElementById('fg-stage-img');
+    const stageBadge = document.getElementById('fg-stage-badge');
+    const stageNum = document.getElementById('fg-stage-num');
+    const stageLink = document.getElementById('fg-stage-link');
+    const stageTitle = document.getElementById('fg-stage-title');
+    const stageBody = document.getElementById('fg-stage-body');
+    const stageBullets = document.getElementById('fg-stage-bullets');
+    const prevBtn = document.getElementById('fg-prev-btn');
+    const nextBtn = document.getElementById('fg-next-btn');
+
+    if (!stageImg || !stageTitle) return;
+
+    let currentIdx = 0;
+
+    function selectStage(index) {
+      const total = stagesData.length;
+      currentIdx = ((index % total) + total) % total;
+      const item = stagesData[currentIdx];
+
+      tabs.forEach((tab, idx) => {
+        const active = idx === currentIdx;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.classList.toggle('bg-brand-gold', active);
+        tab.classList.toggle('text-[#1A110B]', active);
+        tab.classList.toggle('border-brand-gold', active);
+        tab.classList.toggle('shadow-md', active);
+        tab.classList.toggle('bg-white/[0.03]', !active);
+        tab.classList.toggle('text-brand-cream/80', !active);
+        tab.classList.toggle('border-brand-cream/15', !active);
+      });
+
+      svgNodes.forEach((node, idx) => {
+        const active = idx === currentIdx;
+        const core = node.querySelector('.fg-node-core');
+        const label = node.querySelector('.fg-node-label');
+        if (core) {
+          core.setAttribute('fill', active ? '#F2AB27' : '#2A1D15');
+          core.setAttribute('stroke', active ? '#F2AB27' : 'rgba(242,232,213,0.45)');
+        }
+        if (label) {
+          label.setAttribute('fill', active ? '#F2AB27' : 'rgba(242,232,213,0.75)');
+        }
+      });
+
+      if (beacon && nodesData[currentIdx]) {
+        const pt = nodesData[currentIdx];
+        beacon.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+      }
+
+      stageImg.style.opacity = '0.35';
+      window.setTimeout(() => {
+        stageImg.src = item.img;
+        stageImg.alt = item.alt;
+        stageImg.width = item.w;
+        stageImg.height = item.h;
+        stageImg.style.opacity = '1';
+      }, 120);
+
+      if (stageBadge) stageBadge.textContent = item.tag;
+      if (stageNum) stageNum.textContent = `${item.num} / 0${total}`;
+      if (stageLink) {
+        stageLink.setAttribute('href', item.linkHref);
+        stageLink.textContent = item.linkLabel;
+      }
+      if (stageTitle) stageTitle.textContent = item.title;
+      if (stageBody) stageBody.textContent = item.body;
+
+      if (stageBullets) {
+        stageBullets.innerHTML = '';
+        item.bullets.forEach((b) => {
+          const li = document.createElement('li');
+          li.className = 'py-3 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed';
+          const dot = document.createElement('span');
+          dot.className = 'mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0';
+          dot.setAttribute('aria-hidden', 'true');
+          const span = document.createElement('span');
+          span.textContent = b;
+          li.append(dot, span);
+          stageBullets.append(li);
+        });
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => selectStage(Number(tab.getAttribute('data-fg-tab') || 0)));
+    });
+    svgNodes.forEach((node) => {
+      node.addEventListener('click', () => selectStage(Number(node.getAttribute('data-fg-node') || 0)));
+    });
+    if (prevBtn) prevBtn.addEventListener('click', () => selectStage(currentIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => selectStage(currentIdx + 1));
+  })();
+</script>
+
+<style>
+  .first-guide-visual summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .fg-orbit-slow {
+    transform-origin: center;
+    animation: fgOrbit 74s linear infinite;
+  }
+
+  .fg-draw {
+    stroke-dasharray: 620;
+    stroke-dashoffset: 620;
+    animation: fgDraw 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .fg-draw-delay {
+    stroke-dasharray: 760;
+    stroke-dashoffset: 760;
+    animation: fgDraw 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+  }
+
+  .fg-pulse {
+    animation: fgPulse 3.6s ease-in-out infinite;
+  }
+
+  .fg-path-flow {
+    animation: fgFlow 18s linear infinite;
+  }
+
+  .fg-beacon-move {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fg-beacon-ring {
+    transform-origin: 0 0;
+    animation: fgBeacon 2.8s ease-out infinite;
+  }
+
+  @keyframes fgOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes fgDraw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes fgPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes fgFlow {
+    from { stroke-dashoffset: 240; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes fgBeacon {
+    0% { transform: scale(0.85); opacity: 0.65; }
+    100% { transform: scale(1.65); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fg-orbit-slow,
+    .fg-draw,
+    .fg-draw-delay,
+    .fg-pulse,
+    .fg-path-flow,
+    .fg-beacon-ring {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+    .fg-beacon-move {
+      transition: none !important;
+    }
+  }
+</style>
