@@ -1,0 +1,933 @@
+---
+import SanctuaryMap from '@/components/SanctuaryMap';
+import { translatePath } from '@/i18n/utils';
+import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+
+export interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const es = lang !== 'en';
+
+const canonical = canonicalUrl(Astro.url.pathname);
+const heroSrc = '/img/centro-pileta.webp';
+const heroUrl = new URL(heroSrc, SITE_ORIGIN).href;
+
+const bookingHref = translatePath('/booking', lang);
+const pricingHref = translatePath('/pricing', lang);
+const calendarHref = translatePath('/calendar', lang);
+const faqsHref = translatePath('/faqs', lang);
+
+const whatsappMsg = es
+  ? 'Hola, tengo una consulta sobre los retiros en Casa del Jaguar Iquitos.'
+  : 'Hello, I have a question about retreats at Casa del Jaguar in Iquitos.';
+const whatsappHref = `https://wa.me/51917811803?text=${encodeURIComponent(whatsappMsg)}`;
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  '@id': `${canonical}#contact`,
+  url: canonical,
+  name: es ? 'Contacto — Casa del Jaguar Iquitos' : 'Contact — Casa del Jaguar Iquitos',
+  inLanguage: lang,
+  image: heroUrl,
+  mainEntity: {
+    '@id': `${SITE_ORIGIN}/#casa-del-jaguar`,
+    '@type': 'Organization',
+    name: RETREAT_NAME,
+    email: 'info@casadeljaguariquitos.com',
+    telephone: '+51 917 811 803',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Calle Jaén 454',
+      addressLocality: 'Iquitos',
+      addressRegion: 'Loreto',
+      addressCountry: 'PE',
+    },
+  },
+}).replace(/</g, '\\u003c');
+
+const facts = es
+  ? [
+      { label: 'WhatsApp y teléfono', value: '+51 917 811 803' },
+      { label: 'Correo directo', value: 'info@casadeljaguariquitos.com' },
+      { label: 'Dirección urbana', value: 'Calle Jaén 454, Iquitos, Perú' },
+      { label: 'Idiomas', value: 'Español e Inglés (zona PET / UTC-5)' },
+    ]
+  : [
+      { label: 'WhatsApp & phone', value: '+51 917 811 803' },
+      { label: 'Direct email', value: 'info@casadeljaguariquitos.com' },
+      { label: 'Urban address', value: 'Calle Jaén 454, Iquitos, Peru' },
+      { label: 'Languages', value: 'English & Spanish (PET / UTC-5)' },
+    ];
+
+const steps = es
+  ? [
+      {
+        num: '01',
+        tag: 'Tu mensaje',
+        title: 'Cuéntanos qué estás buscando',
+        desc: 'Pregúntanos sobre fechas disponibles, programas de 2, 5 o 7 días, medicación, vuelos a Iquitos o viajes en solitario.',
+      },
+      {
+        num: '02',
+        tag: 'Trato humano',
+        title: 'Respuesta directa de nuestro equipo',
+        desc: 'Te respondemos personalmente por correo o WhatsApp en español o inglés —sin bots ni respuestas genéricas.',
+      },
+      {
+        num: '03',
+        tag: 'Siguiente paso',
+        title: 'Solicitud de salud o llamada 1-a-1',
+        desc: 'Si decides avanzar, envías tu solicitud confidencial para revisión del Dr. Jairo Zorrilla o coordinas una sesión informativa.',
+      },
+    ]
+  : [
+      {
+        num: '01',
+        tag: 'Your message',
+        title: 'Share what you are wondering about',
+        desc: 'Ask about open dates, 2-, 5-, or 7-day stays, medication pauses, flights to Iquitos, or traveling solo.',
+      },
+      {
+        num: '02',
+        tag: 'Human reply',
+        title: 'Direct answer from our Iquitos team',
+        desc: 'We reply personally by email or WhatsApp in English or Spanish—never canned scripts or automated bots.',
+      },
+      {
+        num: '03',
+        tag: 'Next step',
+        title: 'Health screening or 1-on-1 call',
+        desc: 'When ready, submit your confidential health form for Dr. Jairo Zorrilla’s review or schedule a 1-on-1 info session.',
+      },
+    ];
+---
+
+<script is:inline type="application/ld+json" set:html={jsonLd} />
+
+<article class="contact-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: HERO — REAL SANCTUARY FACADE + SIGNAL COMPASS SVG
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="relative min-h-[76vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src={heroSrc}
+        width="1600"
+        height="900"
+        alt={es ? 'Fachada real iluminada de La Casa del Jaguar en Calle Jaén 454, Iquitos' : 'Real illuminated evening facade of La Casa del Jaguar on Calle Jaén 454 in Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/74 via-[#1A110B]/50 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated Signal Ripples & Compass Coordinates SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-2.5rem] top-20 w-[320px] h-[320px] md:w-[430px] md:h-[430px] text-brand-gold/30 z-[1] hidden sm:block"
+      viewBox="0 0 340 340"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="170" cy="170" r="142" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 8" class="ct-orbit-slow" />
+      <circle cx="170" cy="170" r="102" stroke="currentColor" stroke-width="0.9" opacity="0.55" class="ct-ripple" />
+      <circle cx="170" cy="170" r="64" stroke="currentColor" stroke-width="1" opacity="0.7" />
+      <path d="M170 90 V132 M170 208 V250 M90 170 H132 M208 170 H250" stroke="currentColor" stroke-width="1" opacity="0.6" />
+      <circle cx="170" cy="170" r="6" fill="#F2AB27" class="ct-pulse" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-14">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {es ? 'Calle Jaén 454 · Iquitos, Loreto, Perú' : 'Calle Jaén 454 · Iquitos, Loreto, Peru'}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.15rem] font-semibold text-white leading-[1.08] tracking-tight mb-6">
+          {es ? (
+            <>
+              Conversemos sobre<br />
+              <span class="text-brand-gold italic font-normal">tu retiro en Iquitos</span>
+            </>
+          ) : (
+            <>
+              Talk directly with<br />
+              <span class="text-brand-gold italic font-normal">our team in Iquitos</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg md:text-xl text-brand-cream/90 font-gotham leading-relaxed max-w-2xl mb-9">
+          {es
+            ? 'Resolvemos cualquier duda sobre nuestros programas de 2, 5 o 7 días, preparación alimentaria, medicamentos, llegada al aeropuerto IQT o fechas disponibles.'
+            : 'Ask us anything about our 2-, 5-, or 7-day programs, dieta preparation, medications, IQT airport pickup, or open retreat dates.'}
+        </p>
+        <div class="hero-stagger-4 flex flex-wrap items-center gap-4">
+          <a
+            href="#formulario-contacto"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+          >
+            <span>{es ? 'Escribir un mensaje' : 'Send a message'}</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 4v12m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-brand-cream/35 bg-white/5 backdrop-blur-sm text-brand-cream font-gotham font-medium text-sm sm:text-base transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            <span>WhatsApp · +51 917 811 803</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Telemetry bar -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 border-t border-brand-cream/15 pt-6">
+        {facts.map((fact) => (
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-brand-gold font-gotham font-semibold">
+              {fact.label}
+            </p>
+            <p class="text-xs sm:text-sm text-brand-cream/90 font-gotham mt-1 leading-snug">
+              {fact.value}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: CONTACT FORM + DIRECT CHANNELS SPLIT (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="formulario-contacto" class="scroll-mt-20 py-20 md:py-28 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Form Column -->
+        <div class="lg:col-span-7 rounded-3xl bg-[#FAF6EE] border border-brand-dark/15 p-7 sm:p-10 shadow-sm" data-reveal="left">
+          <div class="mb-7">
+            <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2">
+              {es ? 'Mensaje directo' : 'Direct message'}
+            </p>
+            <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+              {es ? 'Envíanos tu consulta' : 'Send us a message'}
+            </h2>
+          </div>
+
+          <div
+            id="success-message"
+            role="status"
+            aria-live="polite"
+            class="mb-6 p-4 bg-[#1E2E22]/10 border-l-4 border-[#1E2E22] text-[#1E2E22] rounded-xl hidden font-gotham text-sm"
+          >
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+              <span id="success-text">
+                {es
+                  ? '¡Mensaje enviado exitosamente! Te contactaremos pronto.'
+                  : 'Message sent successfully! We will contact you soon.'}
+              </span>
+            </div>
+          </div>
+
+          <div
+            id="error-message"
+            role="alert"
+            aria-live="assertive"
+            class="mb-6 p-4 bg-[#7A2E1B]/10 border-l-4 border-[#7A2E1B] text-[#7A2E1B] rounded-xl hidden font-gotham text-sm"
+          >
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+              </svg>
+              <span id="error-text">
+                {es
+                  ? 'Hubo un error al enviar el mensaje. Por favor, intenta de nuevo.'
+                  : 'There was an error sending the message. Please try again.'}
+              </span>
+            </div>
+          </div>
+
+          <form id="contact-form" class="space-y-5">
+            <input type="hidden" name="language" value={lang} />
+            <!-- Honeypot field: must remain empty -->
+            <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
+              <input type="text" name="honeypot" id="honeypot" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-xs uppercase tracking-[0.14em] font-gotham font-semibold text-brand-brown mb-2">
+                  {es ? 'Nombre completo *' : 'Full name *'}
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  placeholder={es ? 'Nombre y apellido' : 'First and last name'}
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-brand-dark/20 text-brand-dark font-gotham text-sm placeholder:text-brand-dark/40 focus:outline-none focus:ring-2 focus:ring-brand-gold focus:border-brand-brown"
+                />
+              </div>
+
+              <div>
+                <label for="email" class="block text-xs uppercase tracking-[0.14em] font-gotham font-semibold text-brand-brown mb-2">
+                  {es ? 'Correo electrónico *' : 'Email *'}
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  placeholder="tu@email.com"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-brand-dark/20 text-brand-dark font-gotham text-sm placeholder:text-brand-dark/40 focus:outline-none focus:ring-2 focus:ring-brand-gold focus:border-brand-brown"
+                />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="phone" class="block text-xs uppercase tracking-[0.14em] font-gotham font-semibold text-brand-brown mb-2">
+                  {es ? 'Teléfono / WhatsApp' : 'Phone / WhatsApp'}
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="+51 ..."
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-brand-dark/20 text-brand-dark font-gotham text-sm placeholder:text-brand-dark/40 focus:outline-none focus:ring-2 focus:ring-brand-gold focus:border-brand-brown"
+                />
+              </div>
+
+              <div>
+                <label for="subject" class="block text-xs uppercase tracking-[0.14em] font-gotham font-semibold text-brand-brown mb-2">
+                  {es ? 'Asunto *' : 'Subject *'}
+                </label>
+                <select
+                  id="subject"
+                  name="subject"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-brand-dark/20 text-brand-dark font-gotham text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold focus:border-brand-brown"
+                >
+                  <option value="">{es ? 'Selecciona un asunto' : 'Select a subject'}</option>
+                  <option value="ceremony">{es ? 'Información sobre ceremonias' : 'Ceremony information'}</option>
+                  <option value="retreat">{es ? 'Programas de 2, 5 o 7 días' : '2-, 5-, or 7-day retreats'}</option>
+                  <option value="integration">{es ? 'Sesiones de integración' : 'Integration sessions'}</option>
+                  <option value="excursions">{es ? 'Excursiones amazónicas' : 'Amazon excursions'}</option>
+                  <option value="other">{es ? 'Otro tema' : 'Other'}</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs uppercase tracking-[0.14em] font-gotham font-semibold text-brand-brown mb-2">
+                {es ? 'Mensaje *' : 'Message *'}
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                minlength="20"
+                maxlength="2000"
+                placeholder={es
+                  ? 'Cuéntanos qué fechas tienes en mente, cuántas personas viajan o cualquier duda sobre preparación...'
+                  : 'Tell us which dates you have in mind, how many guests are traveling, or any questions on preparation...'}
+                class="w-full px-4 py-3 rounded-xl bg-white border border-brand-dark/20 text-brand-dark font-gotham text-sm placeholder:text-brand-dark/40 focus:outline-none focus:ring-2 focus:ring-brand-gold focus:border-brand-brown"
+              ></textarea>
+              <div class="flex justify-between mt-1.5 font-gotham">
+                <span id="message-hint" class="text-xs text-brand-dark/55">
+                  {es ? 'Mínimo 20 caracteres' : 'Minimum 20 characters'}
+                </span>
+                <span id="message-counter" class="text-xs text-brand-dark/50 tabular-nums">0 / 2000</span>
+              </div>
+            </div>
+
+            <button
+              id="submit-btn"
+              type="submit"
+              class="w-full py-4 px-6 rounded-full bg-[#1A110B] text-brand-gold font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#2B1C12] hover:-translate-y-0.5 shadow-lg shadow-black/15 disabled:opacity-55 disabled:cursor-not-allowed cursor-pointer"
+            >
+              <span class="submit-text">{es ? 'Enviar mensaje' : 'Send message'}</span>
+              <span class="loading-text hidden items-center justify-center gap-2">
+                <svg class="animate-spin h-5 w-5 text-brand-gold" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>{es ? 'Enviando...' : 'Sending...'}</span>
+              </span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Direct Contact & Sanctuary Info Column -->
+        <div class="lg:col-span-5 space-y-6" data-reveal="right">
+          <!-- Direct Channels Obsidian Card -->
+          <div class="rounded-3xl bg-[#1A110B] text-brand-cream border border-brand-gold/35 p-7 sm:p-8 space-y-6 shadow-lg">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-brand-gold font-gotham font-semibold mb-1.5">
+                {es ? 'Canales directos' : 'Direct channels'}
+              </p>
+              <h3 class="font-editorial text-2xl text-white">
+                {es ? 'Información de contacto' : 'Contact information'}
+              </h3>
+            </div>
+
+            <div class="space-y-4 divide-y divide-brand-cream/10">
+              <a href="mailto:info@casadeljaguariquitos.com" class="flex items-start gap-3.5 pt-1 group">
+                <span class="w-9 h-9 rounded-full bg-brand-gold/15 text-brand-gold flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-brand-cream/55 font-gotham">Email</p>
+                  <p class="text-sm sm:text-base font-gotham text-white group-hover:text-brand-gold transition-colors break-all">
+                    info@casadeljaguariquitos.com
+                  </p>
+                </div>
+              </a>
+
+              <a href="tel:+51917811803" class="flex items-start gap-3.5 pt-4 group">
+                <span class="w-9 h-9 rounded-full bg-brand-gold/15 text-brand-gold flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-brand-cream/55 font-gotham">
+                    {es ? 'Teléfono / WhatsApp' : 'Phone / WhatsApp'}
+                  </p>
+                  <p class="text-sm sm:text-base font-gotham text-white group-hover:text-brand-gold transition-colors">
+                    +51 917 811 803
+                  </p>
+                </div>
+              </a>
+
+              <div class="flex items-start gap-3.5 pt-4">
+                <span class="w-9 h-9 rounded-full bg-brand-gold/15 text-brand-gold flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-brand-cream/55 font-gotham">
+                    {es ? 'Ubicación' : 'Location'}
+                  </p>
+                  <p class="text-sm font-gotham text-brand-cream/90 leading-relaxed">
+                    Calle Jaén 454, Iquitos, Loreto, Perú<br />
+                    <span class="text-brand-cream/65 text-xs">
+                      {es
+                        ? 'Zona urbana tranquila, a 8 min del hospital y minutos del aeropuerto IQT.'
+                        : 'Quiet urban area, 8 min from hospital care and minutes from IQT Airport.'}
+                    </span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm hover:bg-[#f7be4f] transition-colors"
+            >
+              <span>{es ? 'Abrir chat en WhatsApp' : 'Open WhatsApp chat'}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Real Photo + Hours Card -->
+          <div class="rounded-3xl bg-[#FAF6EE] border border-brand-dark/15 overflow-hidden shadow-sm">
+            <div class="aspect-[16/9] overflow-hidden">
+              <img
+                src="/img/pasadiso-casa-del-jaguar.webp"
+                width="1600"
+                height="1200"
+                alt={es ? 'Sala interior real de La Casa del Jaguar donde recibimos a cada huésped en Iquitos' : 'Real indoor lounge at La Casa del Jaguar where we welcome guests arriving in Iquitos'}
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6 space-y-2.5">
+              <p class="text-xs uppercase tracking-[0.16em] text-brand-brown font-gotham font-bold">
+                {es ? 'Horarios de atención (hora Perú · UTC-5)' : 'Office hours (Peru time · UTC-5)'}
+              </p>
+              <div class="space-y-1 text-sm font-gotham text-brand-dark/85">
+                <p>{es ? 'Lunes a Viernes: 9:00 AM – 6:00 PM' : 'Monday – Friday: 9:00 AM – 6:00 PM'}</p>
+                <p>{es ? 'Sábados: 10:00 AM – 4:00 PM' : 'Saturday: 10:00 AM – 4:00 PM'}</p>
+                <p class="text-brand-dark/65">{es ? 'Domingos: Cerrado (llegadas al aeropuerto atendidas 24/7)' : 'Sunday: Closed (airport pickups coordinated 24/7)'}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: INTERACTIVE MAPCN SANCTUARY MAP (OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="mapa" class="scroll-mt-20 py-20 md:py-28 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10" aria-labelledby="contact-map-heading">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-2.5">
+            {es ? 'Mapa interactivo · Iquitos urbano' : 'Interactive map · Urban Iquitos'}
+          </p>
+          <h2 id="contact-map-heading" class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight">
+            {es ? 'Dónde estamos en Calle Jaén 454' : 'Find Casa del Jaguar on Calle Jaén 454'}
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-brand-cream/75 font-gotham max-w-md leading-relaxed">
+          {es
+            ? 'Explora nuestra ubicación real y la cercanía en auto al Aeropuerto IQT, el Hospital Regional de Loreto y la Plaza de Armas.'
+            : 'Explore our exact urban sanctuary location and real driving distances to IQT Airport, Hospital Regional de Loreto, and Plaza de Armas.'}
+        </p>
+      </div>
+
+      <div data-reveal="fade" data-delay="1">
+        <SanctuaryMap client:visible lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: 3-STEP ANIMATED RESPONSE FLOW (WARM LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#FAF6EE] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+          {es ? 'Qué ocurre al escribirnos' : 'What happens next'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {es ? 'Un proceso claro, humano y sin presión' : 'A clear, human process with zero pressure'}
+        </h2>
+      </div>
+
+      <div class="hidden md:block mb-4 px-12" aria-hidden="true" data-reveal="fade">
+        <svg viewBox="0 0 760 28" class="w-full h-7 overflow-visible" fill="none">
+          <line x1="24" y1="14" x2="736" y2="14" stroke="rgba(42,29,21,0.16)" stroke-width="1.5" />
+          <line x1="24" y1="14" x2="736" y2="14" stroke="#B87A14" stroke-width="2" stroke-dasharray="8 12" class="ct-path-flow" />
+          <circle cx="24" cy="14" r="6" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+          <circle cx="380" cy="14" r="6" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+          <circle cx="736" cy="14" r="6" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6" data-reveal="fade" data-delay="1">
+        {steps.map((st) => (
+          <div class="rounded-2xl bg-[#F2E8D5]/75 border border-brand-dark/12 p-6 sm:p-7 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-gotham">
+              <span class="uppercase tracking-[0.16em] text-brand-brown font-bold">{st.tag}</span>
+              <span class="font-editorial text-base text-brand-dark/45 tabular-nums">{st.num}</span>
+            </div>
+            <h3 class="font-editorial text-2xl text-brand-dark">{st.title}</h3>
+            <p class="text-sm font-gotham text-brand-dark/80 leading-relaxed">{st.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 5: FINAL CTA (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+      <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+        {es ? '¿Listo para dar el primer paso?' : 'Ready for the first step?'}
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5">
+        {es ? 'Solicita tu plaza con revisión médica previa' : 'Apply with pre-retreat medical review'}
+      </h2>
+      <p class="text-base sm:text-lg text-brand-cream/80 font-gotham max-w-2xl mx-auto leading-relaxed mb-9">
+        {es
+          ? 'Si ya tienes claras tus fechas, puedes enviar directamente la solicitud confidencial de salud. Depósito reembolsable de $100 USD.'
+          : 'If you already have dates in mind, submit your confidential health application directly. Refundable $100 USD deposit.'}
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-8">
+        <a
+          href={bookingHref}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          {es ? 'Enviar solicitud de salud' : 'Send health application'}
+        </a>
+        <a
+          href={pricingHref}
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Ver programas y precios' : 'See programs & pricing'}
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs sm:text-sm font-gotham text-brand-cream/70 pt-6 border-t border-brand-cream/10">
+        <a href={calendarHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Calendario de fechas →' : 'Retreat calendar →'}
+        </a>
+        <a href={faqsHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Preguntas frecuentes →' : 'Frequently asked questions →'}
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
+
+<script>
+  declare global {
+    interface Window {
+      trackFormSubmission?: (formType: string, success: boolean) => void;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    if (!form) return;
+
+    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+    const submitText = submitBtn?.querySelector('.submit-text');
+    const loadingText = submitBtn?.querySelector('.loading-text');
+    const successMessage = document.getElementById('success-message');
+    const errorMessage = document.getElementById('error-message');
+    const successTextEl = document.getElementById('success-text');
+    const errorTextEl = document.getElementById('error-text');
+
+    const langInput = form.querySelector('input[name="language"]') as HTMLInputElement | null;
+    const lang = langInput?.value === 'en' ? 'en' : 'es';
+
+    const messages = {
+      es: {
+        nameRequired: 'El nombre es requerido',
+        nameMinWords: 'Por favor escribe al menos un nombre y un apellido',
+        emailRequired: 'El email es requerido',
+        emailInvalid: 'Por favor ingresa un email válido',
+        subjectRequired: 'Por favor selecciona un asunto',
+        messageRequired: 'El mensaje es requerido',
+        messageMinLength: 'El mensaje debe tener al menos 20 caracteres',
+        messageMaxLength: 'El mensaje no puede superar los 2000 caracteres',
+        rateLimited: 'Por favor espera un momento antes de enviar otro mensaje',
+        success: '¡Mensaje enviado exitosamente! Te contactaremos pronto.',
+        error: 'Hubo un error al enviar el mensaje. Por favor, intenta de nuevo.',
+      },
+      en: {
+        nameRequired: 'Name is required',
+        nameMinWords: 'Please write at least a first name and a last name',
+        emailRequired: 'Email is required',
+        emailInvalid: 'Please enter a valid email',
+        subjectRequired: 'Please select a subject',
+        messageRequired: 'Message is required',
+        messageMinLength: 'Message must be at least 20 characters',
+        messageMaxLength: 'Message must not exceed 2000 characters',
+        rateLimited: 'Please wait a moment before sending another message',
+        success: 'Message sent successfully! We will contact you soon.',
+        error: 'There was an error sending the message. Please try again.',
+      },
+    };
+
+    const msg = messages[lang];
+
+    function hideMessages() {
+      successMessage?.classList.add('hidden');
+      errorMessage?.classList.add('hidden');
+    }
+
+    function showSuccess(text: string) {
+      hideMessages();
+      if (successTextEl && successMessage) {
+        successTextEl.textContent = text;
+        successMessage.classList.remove('hidden');
+        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function showError(text: string) {
+      hideMessages();
+      if (errorTextEl && errorMessage) {
+        errorTextEl.textContent = text;
+        errorMessage.classList.remove('hidden');
+        errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function isValidEmail(email: string) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    const RATE_LIMIT_KEY = 'contact_last_submit';
+    const RATE_LIMIT_MS = 24 * 60 * 60 * 1000;
+    const RATE_LIMIT_MAX = 3;
+
+    function isClientRateLimited(): boolean {
+      try {
+        const raw = localStorage.getItem(RATE_LIMIT_KEY);
+        if (!raw) return false;
+        const { count, windowStart } = JSON.parse(raw) as { count: number; windowStart: number };
+        if (Date.now() - windowStart > RATE_LIMIT_MS) return false;
+        return count >= RATE_LIMIT_MAX;
+      } catch {
+        return false;
+      }
+    }
+
+    function recordSubmission() {
+      try {
+        const raw = localStorage.getItem(RATE_LIMIT_KEY);
+        const now = Date.now();
+        if (!raw) {
+          localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify({ count: 1, windowStart: now }));
+          return;
+        }
+        const { count, windowStart } = JSON.parse(raw) as { count: number; windowStart: number };
+        if (now - windowStart > RATE_LIMIT_MS) {
+          localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify({ count: 1, windowStart: now }));
+        } else {
+          localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify({ count: count + 1, windowStart }));
+        }
+      } catch {
+        // Ignore storage errors in private browsing
+      }
+    }
+
+    function validateForm(formData: FormData): boolean {
+      const name = formData.get('name')?.toString().trim() || '';
+      const email = formData.get('email')?.toString().trim() || '';
+      const subject = formData.get('subject')?.toString().trim() || '';
+      const message = formData.get('message')?.toString().trim() || '';
+
+      if (!name) {
+        showError(msg.nameRequired);
+        return false;
+      }
+      const nameWords = name.split(/\s+/).filter((w) => w.length > 0);
+      if (nameWords.length < 2) {
+        showError(msg.nameMinWords);
+        return false;
+      }
+      if (!email) {
+        showError(msg.emailRequired);
+        return false;
+      }
+      if (!isValidEmail(email)) {
+        showError(msg.emailInvalid);
+        return false;
+      }
+      if (!subject) {
+        showError(msg.subjectRequired);
+        return false;
+      }
+      if (!message) {
+        showError(msg.messageRequired);
+        return false;
+      }
+      if (message.length < 20) {
+        showError(msg.messageMinLength);
+        return false;
+      }
+      if (message.length > 2000) {
+        showError(msg.messageMaxLength);
+        return false;
+      }
+      if (isClientRateLimited()) {
+        showError(msg.rateLimited);
+        return false;
+      }
+      return true;
+    }
+
+    function setLoading(loading: boolean) {
+      if (submitBtn && submitText && loadingText) {
+        submitBtn.disabled = loading;
+        if (loading) {
+          submitText.classList.add('hidden');
+          loadingText.classList.remove('hidden');
+          loadingText.classList.add('inline-flex');
+        } else {
+          submitText.classList.remove('hidden');
+          loadingText.classList.add('hidden');
+          loadingText.classList.remove('inline-flex');
+        }
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideMessages();
+
+      const formData = new FormData(form);
+      if (!validateForm(formData)) return;
+
+      const data: Record<string, FormDataEntryValue> = {};
+      formData.forEach((value, key) => {
+        data[key] = value;
+      });
+
+      setLoading(true);
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = (await response.json()) as { message?: string; error?: string };
+
+        if (response.ok) {
+          showSuccess(result.message || msg.success);
+          recordSubmission();
+          form.reset();
+          const subjectSelect = form.querySelector('#subject') as HTMLSelectElement | null;
+          if (subjectSelect) subjectSelect.selectedIndex = 0;
+          const counterEl = document.getElementById('message-counter');
+          if (counterEl) counterEl.textContent = '0 / 2000';
+          if (typeof window.trackFormSubmission === 'function') {
+            window.trackFormSubmission('contact_form', true);
+          }
+        } else {
+          throw new Error(result.error || msg.error);
+        }
+      } catch (error) {
+        console.error('Contact form error:', error);
+        const errMsg = error instanceof Error ? error.message : msg.error;
+        showError(errMsg);
+        if (typeof window.trackFormSubmission === 'function') {
+          window.trackFormSubmission('contact_form', false);
+        }
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    const nameInput = document.getElementById('name') as HTMLInputElement | null;
+    const emailInput = document.getElementById('email') as HTMLInputElement | null;
+    const subjectSelect = document.getElementById('subject') as HTMLSelectElement | null;
+    const messageInput = document.getElementById('message') as HTMLTextAreaElement | null;
+    const messageCounter = document.getElementById('message-counter');
+    const messageHint = document.getElementById('message-hint');
+
+    function removeErrorStyling(input: HTMLElement) {
+      input.classList.remove('border-[#7A2E1B]', 'focus:ring-[#7A2E1B]');
+      input.classList.add('border-brand-dark/20', 'focus:ring-brand-gold');
+    }
+
+    function addErrorStyling(input: HTMLElement) {
+      input.classList.remove('border-brand-dark/20', 'focus:ring-brand-gold');
+      input.classList.add('border-[#7A2E1B]', 'focus:ring-[#7A2E1B]');
+    }
+
+    nameInput?.addEventListener('input', () => {
+      hideMessages();
+      const words = nameInput.value.trim().split(/\s+/).filter((w) => w.length > 0);
+      if (words.length >= 2) removeErrorStyling(nameInput);
+      else if (nameInput.value.trim()) addErrorStyling(nameInput);
+    });
+
+    emailInput?.addEventListener('input', () => {
+      hideMessages();
+      if (emailInput.value.trim() && isValidEmail(emailInput.value.trim())) removeErrorStyling(emailInput);
+      else if (emailInput.value.trim()) addErrorStyling(emailInput);
+    });
+
+    subjectSelect?.addEventListener('change', () => {
+      hideMessages();
+      if (subjectSelect.value) removeErrorStyling(subjectSelect);
+    });
+
+    messageInput?.addEventListener('input', () => {
+      hideMessages();
+      const len = messageInput.value.length;
+      if (messageCounter) messageCounter.textContent = `${len} / 2000`;
+      const trimmedLen = messageInput.value.trim().length;
+      if (trimmedLen >= 20 && len <= 2000) {
+        removeErrorStyling(messageInput);
+        messageHint?.classList.remove('text-[#7A2E1B]');
+      } else if (messageInput.value.trim()) {
+        addErrorStyling(messageInput);
+        if (trimmedLen < 20) messageHint?.classList.add('text-[#7A2E1B]');
+      }
+    });
+  });
+</script>
+
+<style>
+  @keyframes ct-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes ct-ripple-anim {
+    0%,
+    100% {
+      transform: scale(0.95);
+      opacity: 0.4;
+    }
+    50% {
+      transform: scale(1.06);
+      opacity: 0.85;
+    }
+  }
+
+  @keyframes ct-flow {
+    from {
+      stroke-dashoffset: 40;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes ct-pulse-dot {
+    0%,
+    100% {
+      opacity: 0.5;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+  }
+
+  .ct-orbit-slow {
+    transform-origin: 170px 170px;
+    animation: ct-orbit 64s linear infinite;
+  }
+
+  .ct-ripple {
+    transform-origin: 170px 170px;
+    animation: ct-ripple-anim 5.5s ease-in-out infinite;
+  }
+
+  .ct-path-flow {
+    animation: ct-flow 2.8s linear infinite;
+  }
+
+  .ct-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ct-pulse-dot 3.2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ct-orbit-slow,
+    .ct-ripple,
+    .ct-path-flow,
+    .ct-pulse {
+      animation: none;
+    }
+  }
+</style>
