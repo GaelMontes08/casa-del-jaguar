@@ -37,6 +37,12 @@ test('llms.txt and llms-full.txt include core safety differentiators and buyer g
     }
     assert.match(text, /2:1|2 guests per/i, `${filename} must document the 2:1 sober support staff ratio`);
   }
+
+  const llmsTxt = readFileSync(join(ROOT, 'public/llms.txt'), 'utf8');
+  assert.match(llmsTxt, /^#\s+\S/m, 'public/llms.txt must contain an H1 header');
+  assert.match(llmsTxt, /^>\s+\S/m, 'public/llms.txt must contain a blockquote summary');
+  const mdLinks = llmsTxt.match(/^-\s+\[[^\]]+\]\(https:\/\/[^)]+\)/gm) ?? [];
+  assert.ok(mdLinks.length >= 20, `public/llms.txt must contain Markdown links (found ${mdLinks.length})`);
 });
 
 test('no "not a hotel" meta contradictions or Huachuma mentions remain', () => {
