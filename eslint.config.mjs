@@ -7,11 +7,11 @@ import * as astroParser from 'astro-eslint-parser';
 
 export default [
   {
-    ignores: ['dist/**', '.vercel/**', 'node_modules/**', '.astro/**', 'public/js/**', '.agents/**'],
+    ignores: ['dist/**', '.vercel/**', 'node_modules/**', '.astro/**', 'public/js/**', '.agents/**', 'src/components/ui/map.tsx'],
   },
   js.configs.recommended,
   {
-    files: ['**/*.{js,mjs,cjs,ts}'],
+    files: ['**/*.{js,mjs,cjs,ts,tsx}'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

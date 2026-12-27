@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { hreflangPair } from './src/i18n/localized-routes.ts';
 import tailwindcss from '@tailwindcss/vite';
+import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import path from 'path';
@@ -27,6 +28,7 @@ export default defineConfig({
   // /pricing onto /pricing/. 'always' would also rewrite /api/booking.
   trailingSlash: 'ignore',
   integrations: [
+    react(),
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname;

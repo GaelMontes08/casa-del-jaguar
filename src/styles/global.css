@@ -6,6 +6,16 @@
   --color-brand-gold: #F2AB27;
   --color-brand-brown: #D99D55;
   --color-brand-dark: #402A1E;
+  --color-background: #1A110B;
+  --color-foreground: #F2E8D5;
+  --color-popover: #22160F;
+  --color-popover-foreground: #F2E8D5;
+  --color-muted-foreground: #B9A795;
+  --color-border: rgba(242, 232, 213, 0.16);
+  --color-accent: rgba(242, 171, 39, 0.14);
+  --color-accent-foreground: #F2AB27;
+  --color-primary: #F2AB27;
+  --color-primary-foreground: #1A110B;
 }
 
 /* Custom CSS Variables for Casa del Jaguar */
@@ -238,5 +248,40 @@ html.has-motion [data-delay="4"] { transition-delay: 320ms; }
     transform: none !important;
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* mapcn / MapLibre GL popup and attribution styling */
+@layer base {
+  .maplibregl-popup-content {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .maplibregl-popup-tip {
+    display: none !important;
+  }
+
+  .maplibregl-ctrl-attrib {
+    background: rgba(26, 17, 11, 0.85) !important;
+    color: rgba(242, 232, 213, 0.65) !important;
+    border: 1px solid rgba(242, 232, 213, 0.14) !important;
+    border-radius: 0.375rem !important;
+    font-size: 11px !important;
+  }
+
+  .maplibregl-ctrl-attrib a {
+    color: rgba(242, 232, 213, 0.78) !important;
+  }
+
+  .maplibregl-ctrl-attrib a:hover {
+    color: #F2AB27 !important;
+  }
+
+  .maplibregl-ctrl-attrib-button {
+    background-color: transparent !important;
+    filter: invert(1);
   }
 }

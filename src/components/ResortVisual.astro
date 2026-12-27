@@ -1,5 +1,6 @@
 ---
 import { translatePath } from '@/i18n/utils';
+import SanctuaryMap from '@/components/SanctuaryMap';
 
 export interface Props {
   lang: 'es' | 'en';
@@ -14,7 +15,6 @@ const ceremoniesHref = translatePath('/ayahuasca-ceremonies', lang);
 const excursionsHref = translatePath('/excursions', lang);
 const safetyHref = translatePath('/safety', lang);
 
-const mapsHref = 'https://maps.app.goo.gl/25mFXhWBx2a1Pznd8';
 const whatsappHref = es
   ? 'https://wa.me/51917811803?text=Hola%20Casa%20del%20Jaguar%2C%20quisiera%20conocer%20m%C3%A1s%20sobre%20las%20instalaciones%20y%20habitaciones%20del%20centro.'
   : 'https://wa.me/51917811803?text=Hello%20Casa%20del%20Jaguar%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20sanctuary%20and%20private%20rooms.';
@@ -988,56 +988,36 @@ const blueprintNodes = [
               ))}
             </ol>
           </div>
-
-          <!-- Compact Real Map Preview + Semantic Google Maps Link -->
-          <div class="rounded-2xl overflow-hidden border border-brand-dark/15 bg-[#FAF6EE] flex flex-col sm:flex-row items-stretch">
-            <div class="sm:w-44 h-44 sm:h-auto shrink-0 overflow-hidden bg-brand-dark/5">
-              <img
-                src="/img/assets/mapa.webp"
-                width="1080"
-                height="1080"
-                alt={es ? 'Mapa de ubicación de Casa del Jaguar en Iquitos, Perú' : 'Location map of Casa del Jaguar in Iquitos, Peru'}
-                loading="lazy"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <div class="p-5 sm:p-6 flex flex-col justify-between gap-4 flex-1">
-              <div>
-                <p class="text-xs uppercase tracking-[0.16em] text-brand-brown font-gotham font-semibold">
-                  {es ? 'Dirección exacta' : 'Exact address'}
-                </p>
-                <p class="font-editorial text-xl text-brand-dark mt-1">
-                  Calle Jaén 454, Iquitos 16002, Perú
-                </p>
-                <p class="text-xs sm:text-sm text-brand-dark/75 font-gotham mt-1">
-                  {es
-                    ? 'Coordinamos tu llegada desde el Aeropuerto Internacional de Iquitos (IQT).'
-                    : 'We coordinate your arrival directly from Iquitos International Airport (IQT).'}
-                </p>
-              </div>
-              <div class="flex flex-wrap items-center gap-3">
-                <a
-                  href={mapsHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-dark text-brand-cream text-xs sm:text-sm font-gotham font-semibold hover:bg-brand-brown transition-colors"
-                >
-                  <svg class="w-4 h-4 text-brand-gold" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="M10 17.5s6-5.1 6-10a6 6 0 10-12 0c0 4.9 6 10 6 10z" stroke-linecap="round" stroke-linejoin="round" />
-                    <circle cx="10" cy="7.5" r="2" />
-                  </svg>
-                  <span>{es ? 'Abrir en Google Maps' : 'Open in Google Maps'}</span>
-                </a>
-                <a
-                  href={safetyHref}
-                  class="text-xs sm:text-sm font-gotham font-medium text-brand-brown underline underline-offset-4 hover:text-brand-dark transition-colors"
-                >
-                  {es ? 'Ver protocolo de seguridad' : 'View safety protocol'}
-                </a>
-              </div>
-            </div>
-          </div>
         </div>
+      </div>
+
+      <!-- Full-width interactive mapcn location explorer -->
+      <div class="mt-14 pt-12 border-t border-brand-dark/15" data-reveal="fade">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+          <div class="max-w-2xl">
+            <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2">
+              {es ? 'Mapa interactivo · Iquitos' : 'Interactive map · Iquitos'}
+            </p>
+            <h3 class="font-editorial text-2xl sm:text-3xl text-brand-dark leading-tight">
+              {es
+                ? 'Explora nuestra ubicación real en Iquitos'
+                : 'Explore our exact location in Iquitos'}
+            </h3>
+            <p class="text-sm sm:text-base text-brand-dark/75 font-gotham mt-1.5 leading-relaxed">
+              {es
+                ? 'Selecciona cualquier punto de referencia para ver la distancia real desde Calle Jaén 454 al Hospital Regional de Loreto, la Plaza de Armas y el Aeropuerto IQT.'
+                : 'Select any nearby landmark to see real distances from Calle Jaén 454 to Hospital Regional de Loreto, Plaza de Armas, and IQT Airport.'}
+            </p>
+          </div>
+          <a
+            href={safetyHref}
+            class="shrink-0 text-xs sm:text-sm font-gotham font-semibold text-brand-brown underline underline-offset-4 hover:text-brand-dark transition-colors"
+          >
+            {es ? 'Ver protocolo de seguridad →' : 'View safety protocol →'}
+          </a>
+        </div>
+
+        <SanctuaryMap client:visible lang={lang} />
       </div>
     </div>
   </section>

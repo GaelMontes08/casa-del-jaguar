@@ -1,6 +1,7 @@
 ---
 import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
+import SanctuaryMap from '@/components/SanctuaryMap';
 
 export const prerender = true;
 ---
@@ -183,6 +184,21 @@ export const prerender = true;
           </div>
         </div>
       </div>
+
+      <section class="mt-14" aria-labelledby="contact-map-heading">
+        <div class="mb-5">
+          <p class="text-xs uppercase tracking-[0.18em] text-[#8C5A2B] font-gotham font-semibold mb-1.5">
+            Mapa interactivo · Iquitos
+          </p>
+          <h2 id="contact-map-heading" class="font-editorial text-2xl sm:text-3xl font-semibold text-brand-dark">
+            Cómo llegar a Casa del Jaguar
+          </h2>
+          <p class="text-sm sm:text-base text-gray-600 font-gotham mt-1">
+            Explora nuestra ubicación en Calle Jaén 454 y la cercanía real al Hospital Regional de Loreto, la Plaza de Armas y el Aeropuerto IQT.
+          </p>
+        </div>
+        <SanctuaryMap client:visible lang="es" compact />
+      </section>
     </div>
   </main>
 

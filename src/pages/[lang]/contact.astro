@@ -1,6 +1,7 @@
 ---
 import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
+import SanctuaryMap from '@/components/SanctuaryMap';
 import { useTranslations, getStaticPaths } from '@/i18n/utils';
 
 export { getStaticPaths };
@@ -189,6 +190,23 @@ const t = useTranslations(lang as 'es' | 'en');
           </div>
         </div>
       </div>
+
+      <section class="mt-14" aria-labelledby="contact-map-heading">
+        <div class="mb-5">
+          <p class="text-xs uppercase tracking-[0.18em] text-[#8C5A2B] font-gotham font-semibold mb-1.5">
+            {lang === 'en' ? 'Interactive map · Iquitos' : 'Mapa interactivo · Iquitos'}
+          </p>
+          <h2 id="contact-map-heading" class="font-editorial text-2xl sm:text-3xl font-semibold text-brand-dark">
+            {lang === 'en' ? 'Find Casa del Jaguar in Iquitos' : 'Cómo llegar a Casa del Jaguar'}
+          </h2>
+          <p class="text-sm sm:text-base text-gray-600 font-gotham mt-1">
+            {lang === 'en'
+              ? 'Explore our sanctuary on Calle Jaén 454 and real distances to Hospital Regional de Loreto, Plaza de Armas, and IQT Airport.'
+              : 'Explora nuestra ubicación en Calle Jaén 454 y la cercanía real al Hospital Regional de Loreto, la Plaza de Armas y el Aeropuerto IQT.'}
+          </p>
+        </div>
+        <SanctuaryMap client:visible lang={lang as 'es' | 'en'} compact />
+      </section>
     </div>
   </main>
 
