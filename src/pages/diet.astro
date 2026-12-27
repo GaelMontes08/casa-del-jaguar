@@ -1,18 +1,21 @@
 ---
 import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
-import AnswerBlocks from '@/components/AnswerBlocks.astro';
+import DietVisual from '@/components/DietVisual.astro';
 import { answerBlocks } from '@/data/answers';
-import PolicyArticle from '@/components/PolicyArticle.astro';
 import { policies } from '@/data/policies';
 
 export const prerender = true;
 const page = policies.es.diet;
 ---
 
-<Layout title={pageMeta.es.diet.title} description={pageMeta.es.diet.description} keywords="dieta ayahuasca, preparación retiro Iquitos, Casa del Jaguar">
-  <main class="bg-[#fffcf6] -mt-16 pt-24">
-    <PolicyArticle page={page} />
-    <AnswerBlocks items={[...answerBlocks.es.diet]} />
+<Layout
+  title={pageMeta.es.diet.title}
+  description={pageMeta.es.diet.description}
+  keywords="dieta ayahuasca, preparación retiro Iquitos, Casa del Jaguar"
+  ogImage="/img/centro-sala.webp"
+>
+  <main>
+    <DietVisual page={page} answers={answerBlocks.es.diet} lang="es" />
   </main>
 </Layout>

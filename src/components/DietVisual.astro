@@ -1,0 +1,1231 @@
+---
+import { translatePath } from '@/i18n/utils';
+import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+import type { PolicyPage } from '@/data/policies';
+import type { AnswerItem } from '@/data/answers';
+
+export interface Props {
+  page: PolicyPage;
+  answers: readonly AnswerItem[];
+  lang: 'es' | 'en';
+}
+
+const { page, answers, lang } = Astro.props;
+const es = lang !== 'en';
+
+const canonical = canonicalUrl(Astro.url.pathname);
+const heroSrc = '/img/centro-sala.webp';
+const heroUrl = new URL(heroSrc, SITE_ORIGIN).href;
+
+const bookingHref = translatePath('/booking', lang);
+const safetyHref = translatePath('/safety', lang);
+const firstTimeHref = translatePath('/guia-primera-vez', lang);
+const ceremoniesHref = translatePath('/ayahuasca-ceremonies', lang);
+const pricingHref = translatePath('/pricing', lang);
+
+const allowedItems = page.sections[1]?.items ?? [];
+const avoidItems = page.sections[2]?.items ?? [];
+
+const faqs = es
+  ? [
+      ...(answers.map((a) => ({ question: a.q, answer: a.a }))),
+      {
+        question: '¿Por qué debo evitar alimentos fermentados, alcohol, café y carnes rojas?',
+        answer:
+          'La ayahuasca contiene inhibidores naturales de la MAO (IMAO). Los alimentos ricos en tiramina (como embutidos, carnes rojas curadas, quesos maduros y fermentados) o los estimulantes fuertes pueden provocar náuseas intensas, dolor de cabeza o malestar físico innecesario durante la ceremonia. Comer simple aligera el cuerpo y aclara la mente.',
+      },
+      {
+        question: '¿Las comidas del retiro ya siguen esta dieta?',
+        answer:
+          'Sí. Todas las comidas incluidas en Casa del Jaguar se preparan diariamente siguiendo la dieta ceremonial: 4 comidas en el programa de 2 días, 13 comidas en el de 5 días y 21 comidas en el de 7 días.',
+      },
+      {
+        question: '¿Qué pasa si tomo antidepresivos u otros medicamentos recetados?',
+        answer:
+          'Nunca suspendas medicamentos por tu cuenta. Consulta siempre con el médico que los recetó. Si tu médico autoriza una pausa segura, el plazo habitual es de 4 a 6 semanas antes del retiro. Además, declara hierba de San Juan, 5-HTP y tramadol con dosis y fecha de inicio en tu solicitud.',
+      },
+    ]
+  : [
+      ...(answers.map((a) => ({ question: a.q, answer: a.a }))),
+      {
+        question: 'Why should I avoid fermented foods, alcohol, coffee, and red meat?',
+        answer:
+          'Ayahuasca contains natural MAO inhibitors (MAOIs). Tyramine-rich foods (aged cheeses, cured or red meats, fermented items) and strong stimulants can trigger unnecessary headaches, heavy nausea, or physical discomfort during ceremony. Eating simply lightens the body and settles the nervous system.',
+      },
+      {
+        question: 'Do the meals served at Casa del Jaguar follow this diet?',
+        answer:
+          'Yes. Every meal prepared at our Iquitos sanctuary follows the ceremonial dieta—4 meals in the 2-day stay, 13 meals in the 5-day stay, and 21 meals in the 7-day stay.',
+      },
+      {
+        question: 'What if I take antidepressants or other prescription medications?',
+        answer:
+          'Never stop prescription medication on your own. Speak with the prescribing doctor first. When your doctor approves a safe taper, the published window is generally 4 to 6 weeks before the retreat. Also disclose St. John’s wort, 5-HTP, and tramadol with dose and start date on your application.',
+      },
+    ];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline: page.title,
+      description: page.description,
+      inLanguage: lang,
+      datePublished: '2026-12-11',
+      dateModified: '2026-12-27',
+      mainEntityOfPage: canonical,
+      image: heroUrl,
+      author: { '@type': 'Organization', name: RETREAT_NAME, url: `${SITE_ORIGIN}/` },
+      publisher: { '@id': `${SITE_ORIGIN}/#casa-del-jaguar` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      url: canonical,
+      inLanguage: lang,
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
+}).replace(/</g, '\\u003c');
+
+const facts = es
+  ? [
+      { label: 'Inicio mínimo', value: '14 días antes de llegar' },
+      { label: 'Medicación (con médico)', value: '4 a 6 semanas de pausa aprobada' },
+      { label: 'Abstinencia sexual', value: '3 días antes y 3 días después' },
+      { label: 'En el retiro', value: '4, 13 o 21 comidas incluidas' },
+    ]
+  : [
+      { label: 'Minimum start', value: '14 days before arrival' },
+      { label: 'Medication (with doctor)', value: '4 to 6 weeks approved pause' },
+      { label: 'Sexual abstinence', value: '3 days before & 3 days after' },
+      { label: 'On-site meals', value: '4, 13, or 21 dieta meals included' },
+    ];
+
+const phases = es
+  ? [
+      {
+        num: '01',
+        short: '4–6 semanas',
+        tag: 'Revisión con tu médico',
+        title: 'Revisa medicamentos y suplementos antes de reservar vuelos',
+        body: 'Si tomas antidepresivos (ISRS, IMAO, tricíclicos), ansiolíticos u otros psicotrópicos, nunca los suspendas por tu cuenta. Consulta al médico que te los recetó: cuando autoriza una pausa, el plazo habitual es de 4 a 6 semanas antes del retiro.',
+        bullets: [
+          'Declara también hierba de San Juan, 5-HTP y tramadol con dosis y fecha de inicio',
+          'Envía tu solicitud de salud para revisión confidencial del Dr. Jairo Zorrilla',
+          'Si la ceremonia no es segura para ti, devolvemos el 100% del depósito de $100 USD',
+        ],
+        img: '/img/evaluacion-medica.webp',
+        w: 1024,
+        h: 868,
+        alt: 'Evaluación médica confidencial antes de asistir a una ceremonia en La Casa del Jaguar',
+        linkHref: safetyHref,
+        linkLabel: 'Ver lista completa de contraindicaciones →',
+      },
+      {
+        num: '02',
+        short: 'Día -14',
+        tag: 'Empieza la dieta simple',
+        title: 'Dos semanas de alimentación limpia y ligera',
+        body: 'Al menos 14 días antes de aterrizar en Iquitos, simplifica tu cocina: pescado fresco (no enlatado), pollo, arroz integral, quinoa, avena, frutas y verduras frescas, agua e infusiones suaves.',
+        bullets: [
+          'Elimina carnes rojas (cerdo, res, cordero), lácteos, alcohol y drogas',
+          'Evita café, té negro, chocolate, picante, exceso de sal y azúcar refinada',
+          'Retira comida procesada y alimentos fermentados para una purga más suave',
+        ],
+        img: '/img/centro-sala.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Ambiente sereno y natural dentro de La Casa del Jaguar en Iquitos',
+        linkHref: '#kitchen-guide',
+        linkLabel: 'Ver buscador de alimentos permitidos y a evitar →',
+      },
+      {
+        num: '03',
+        short: 'Día -3',
+        tag: 'Abstinencia y quietud',
+        title: 'Tres días antes: conserva tu energía y calma la mente',
+        body: 'En los 3 días previos a tu primera ceremonia pedimos abstinencia sexual (y 3 días después de la última). Es momento de bajar el ruido digital, hidratarte bien y dormir profundo antes del vuelo.',
+        bullets: [
+          'Abstinencia sexual mínima de 3 días antes y 3 días después de ceremonia',
+          'Mantén cenas muy ligeras, sin frituras ni condimentos fuertes',
+          'Anota tu intención personal con claridad antes de viajar a Iquitos',
+        ],
+        img: '/img/denis-montes-meditating-on-grass.webp',
+        w: 1026,
+        h: 1026,
+        alt: 'Maestro Denis Montes meditando en calma al aire libre como preparación ceremonial',
+        linkHref: firstTimeHref,
+        linkLabel: 'Leer la guía completa para tu primera vez →',
+      },
+      {
+        num: '04',
+        short: 'En el retiro',
+        tag: 'Comidas preparadas en casa',
+        title: 'Cocina ceremonial diaria en Iquitos y reingreso suave',
+        body: 'Desde que llegas a Calle Jaén 454 no tienes que preocuparte por cocinar: todas las comidas incluidas siguen fielmente la dieta amazónica. Al volver a casa, mantén comidas simples y abstinencia al menos 3 días más.',
+        bullets: [
+          '2 días / 1 noche: 4 comidas · 5 días / 4 noches: 13 comidas · 7 días / 6 noches: 21 comidas',
+          'En los días de ceremonia el almuerzo es ligero y se ayuna antes de la maloca nocturna',
+          'Reintroduce café, lácteos o carnes poco a poco tras 3 días posteriores al retiro',
+        ],
+        img: '/img/bano-floral.webp',
+        w: 1069,
+        h: 713,
+        alt: 'Preparación botánica amazónica con flores frescas en La Casa del Jaguar',
+        linkHref: pricingHref,
+        linkLabel: 'Ver qué incluye cada programa →',
+      },
+    ]
+  : [
+      {
+        num: '01',
+        short: '4–6 weeks',
+        tag: 'Doctor consultation',
+        title: 'Review medications & supplements before booking flights',
+        body: 'If you take antidepressants (SSRIs, MAOIs, tricyclics), anxiolytics, or other psychiatric medications, never stop them on your own. Speak with your prescribing doctor—when a pause is approved, the usual window is 4 to 6 weeks before retreat.',
+        bullets: [
+          'Also disclose St. John’s wort, 5-HTP, and tramadol with dose and start date',
+          'Submit your health form for confidential review by Dr. Jairo Zorrilla',
+          'If ceremony is not safe for you, your $100 USD deposit is refunded in full',
+        ],
+        img: '/img/evaluacion-medica.webp',
+        w: 1024,
+        h: 868,
+        alt: 'Confidential medical review before attending a ceremony at La Casa del Jaguar',
+        linkHref: safetyHref,
+        linkLabel: 'See full medical safety & contraindications →',
+      },
+      {
+        num: '02',
+        short: 'Day -14',
+        tag: 'Simple dieta starts',
+        title: 'Two weeks of clean, simple whole-food meals',
+        body: 'Starting at least 14 days before arrival in Iquitos, simplify your plate: fresh fish (not canned), chicken, brown rice, quinoa, oats, fresh fruit, fresh vegetables, water, and mild herbal teas.',
+        bullets: [
+          'Remove red meat (pork, beef, lamb), dairy, alcohol, and recreational drugs',
+          'Pause coffee, black tea, chocolate, chili/strong spices, excess salt, and refined sugar',
+          'Skip processed and fermented foods to keep ceremony nights gentler on your body',
+        ],
+        img: '/img/centro-sala.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Calm natural courtyard interior inside La Casa del Jaguar in Iquitos',
+        linkHref: '#kitchen-guide',
+        linkLabel: 'Jump to searchable Allowed vs. Avoid food list →',
+      },
+      {
+        num: '03',
+        short: 'Day -3',
+        tag: 'Abstinence & stillness',
+        title: 'Three days out: conserve energy & quiet the noise',
+        body: 'We ask for sexual abstinence for at least 3 days before ceremony and 3 days after. Use these final days to sleep well, hydrate steadily, and reduce digital overstimulation before flying into Iquitos.',
+        bullets: [
+          'Sexual abstinence for at least 3 days before and 3 days after ceremony',
+          'Keep dinners light, unspiced, and free of heavy oils',
+          'Write down your personal intentions clearly before departure',
+        ],
+        img: '/img/denis-montes-meditating-on-grass.webp',
+        w: 1026,
+        h: 1026,
+        alt: 'Maestro Denis Montes meditating calmly outdoors in ceremonial preparation',
+        linkHref: firstTimeHref,
+        linkLabel: 'Read the full first-timer preparation guide →',
+      },
+      {
+        num: '04',
+        short: 'At retreat',
+        tag: 'Prepared fresh on site',
+        title: 'Daily ceremonial meals in Iquitos & gentle re-entry',
+        body: 'Once you arrive at Calle Jaén 454, every included meal is cooked fresh to match the ceremonial dieta. After returning home, ease back gently with light food and 3 more days of abstinence.',
+        bullets: [
+          '2 days / 1 night: 4 meals · 5 days / 4 nights: 13 meals · 7 days / 6 nights: 21 meals',
+          'On ceremony days lunch is light, followed by fasting before evening maloca',
+          'Reintroduce coffee, dairy, or heavier foods gradually after 3 post-retreat days',
+        ],
+        img: '/img/bano-floral.webp',
+        w: 1069,
+        h: 713,
+        alt: 'Amazonian botanical floral bath preparation at La Casa del Jaguar',
+        linkHref: pricingHref,
+        linkLabel: 'See what each retreat program includes →',
+      },
+    ];
+
+const phaseNodes = [
+  { x: 110, y: 60 },
+  { x: 310, y: 34 },
+  { x: 510, y: 58 },
+  { x: 710, y: 34 },
+];
+
+const sampleMeals = es
+  ? [
+      {
+        time: 'Desayuno',
+        title: 'Avena tibia con fruta fresca',
+        detail: 'Avena cocida en agua (sin lácteos ni azúcar refinada), papaya o plátano fresco e infusión suave de hierbas.',
+      },
+      {
+        time: 'Almuerzo',
+        title: 'Pescado fresco o pollo a la plancha',
+        detail: 'Pescado fresco (nunca enlatado) o pechuga de pollo con muy poca sal, arroz integral y verduras frescas al vapor.',
+      },
+      {
+        time: 'Cena ligera',
+        title: 'Sopa simple de quinoa y vegetales',
+        detail: 'Caldo suave de verduras frescas con quinoa, sin condimentos picantes ni aceites pesados, acompañado de agua.',
+      },
+    ]
+  : [
+      {
+        time: 'Breakfast',
+        title: 'Warm oats with fresh fruit',
+        detail: 'Oats cooked in water (no dairy or refined sugar), fresh papaya or banana, and a cup of mild herbal tea.',
+      },
+      {
+        time: 'Lunch',
+        title: 'Grilled fresh fish or chicken',
+        detail: 'Fresh fish (never canned) or chicken breast lightly seasoned, paired with brown rice and steamed fresh vegetables.',
+      },
+      {
+        time: 'Light dinner',
+        title: 'Simple quinoa & vegetable soup',
+        detail: 'Gentle broth with quinoa and fresh garden vegetables—no chili, heavy sauces, or excess salt—with plain water.',
+      },
+    ];
+
+const programMeals = es
+  ? [
+      { name: '2 días / 1 noche', meals: '4 comidas', note: '1 ceremonia · llegada a salida' },
+      { name: '5 días / 4 noches', meals: '13 comidas', note: '3 ceremonias · dieta completa' },
+      { name: '7 días / 6 noches', meals: '21 comidas', note: '4 ceremonias · dieta completa' },
+    ]
+  : [
+      { name: '2 days / 1 night', meals: '4 meals', note: '1 ceremony · arrival to checkout' },
+      { name: '5 days / 4 nights', meals: '13 meals', note: '3 ceremonies · full dieta menu' },
+      { name: '7 days / 6 nights', meals: '21 meals', note: '4 ceremonies · full dieta menu' },
+    ];
+---
+
+<script is:inline type="application/ld+json" set:html={jsonLd} />
+
+<article class="diet-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: HERO — REAL SANCTUARY COURTYARD + BOTANICAL DIETA SVG
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="relative min-h-[80vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src={heroSrc}
+        width="1448"
+        height="1086"
+        alt={es ? 'Patio interior y galería tropical real de La Casa del Jaguar en Iquitos' : 'Real sunlit tropical courtyard and sanctuary gallery at La Casa del Jaguar in Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/74 via-[#1A110B]/48 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated Botanical Leaf & 14-Day Cycle SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-2.5rem] top-20 w-[320px] h-[320px] md:w-[430px] md:h-[430px] text-brand-gold/30 z-[1] hidden sm:block"
+      viewBox="0 0 340 340"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="170" cy="170" r="142" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 8" class="dt-orbit-slow" />
+      <circle cx="170" cy="170" r="102" stroke="currentColor" stroke-width="1" opacity="0.65" />
+      <!-- Minimalist botanical leaf + stem -->
+      <path
+        d="M170 86 C214 114, 224 168, 170 242 C116 168, 126 114, 170 86 Z"
+        stroke="currentColor"
+        stroke-width="1.3"
+        class="dt-draw"
+      />
+      <path d="M170 96 V254" stroke="currentColor" stroke-width="1" opacity="0.7" />
+      <path d="M170 142 L198 124 M170 174 L202 156 M170 142 L142 124 M170 174 L138 156" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+      <circle cx="170" cy="170" r="5" fill="#F2AB27" class="dt-pulse" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-14">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {es ? 'Preparación física y ceremonial · 14 días' : 'Physical & ceremonial preparation · 14 days'}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.15rem] font-semibold text-white leading-[1.08] tracking-tight mb-6">
+          {es ? (
+            <>
+              La dieta de ayahuasca,<br />
+              <span class="text-brand-gold italic font-normal">clara y sin mitos</span>
+            </>
+          ) : (
+            <>
+              The ayahuasca dieta,<br />
+              <span class="text-brand-gold italic font-normal">plain &amp; practical</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg md:text-xl text-brand-cream/90 font-gotham leading-relaxed max-w-2xl mb-9">
+          {page.lede}
+        </p>
+        <div class="hero-stagger-4 flex flex-wrap items-center gap-4">
+          <a
+            href="#kitchen-guide"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+          >
+            <span>{es ? 'Ver qué comer y qué evitar' : 'Check allowed & avoid list'}</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 4v12m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            href={safetyHref}
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-brand-cream/35 bg-white/5 backdrop-blur-sm text-brand-cream font-gotham font-medium text-sm sm:text-base transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            {es ? 'Medicamentos y seguridad' : 'Medications & safety'}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key telemetry bar -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 border-t border-brand-cream/15 pt-6">
+        {facts.map((fact) => (
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-brand-gold font-gotham font-semibold">
+              {fact.label}
+            </p>
+            <p class="text-xs sm:text-sm text-brand-cream/90 font-gotham mt-1 leading-snug">
+              {fact.value}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: INTERACTIVE 4-PHASE PREPARATION TIMELINE SVG (OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="timeline" class="scroll-mt-20 py-20 md:py-28 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+            {es ? 'Cuenta regresiva paso a paso' : 'Step-by-step countdown'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight">
+            {es ? 'Cuándo empezar cada parte de la preparación' : 'When to begin each phase of preparation'}
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-brand-cream/75 font-gotham max-w-md leading-relaxed">
+          {es
+            ? 'Explora los 4 hitos desde la revisión de medicamentos con tu médico hasta las comidas en Iquitos.'
+            : 'Explore all four milestones from checking prescriptions with your doctor to daily meals in Iquitos.'}
+        </p>
+      </div>
+
+      <!-- Animated 4-Node Timeline SVG -->
+      <div class="mb-10" data-reveal="fade" data-delay="1">
+        <div class="hidden md:block mb-5">
+          <svg viewBox="0 0 820 104" class="w-full h-auto overflow-visible" role="presentation">
+            <path
+              d="M 110 60 C 185 60, 235 34, 310 34 C 385 34, 435 58, 510 58 C 585 58, 635 34, 710 34"
+              fill="none"
+              stroke="rgba(242,232,213,0.18)"
+              stroke-width="1.5"
+            />
+            <path
+              d="M 110 60 C 185 60, 235 34, 310 34 C 385 34, 435 58, 510 58 C 585 58, 635 34, 710 34"
+              fill="none"
+              stroke="#F2AB27"
+              stroke-width="2"
+              stroke-dasharray="9 14"
+              class="dt-path-flow"
+            />
+
+            <g id="dt-active-beacon" transform={`translate(${phaseNodes[0].x}, ${phaseNodes[0].y})`} class="dt-beacon-move">
+              <circle r="20" fill="none" stroke="#F2AB27" stroke-width="1" opacity="0.45" class="dt-beacon-ring" />
+              <circle r="11" fill="#F2AB27" fill-opacity="0.18" stroke="#F2AB27" stroke-width="1.5" />
+            </g>
+
+            {phases.map((ph, idx) => {
+              const pt = phaseNodes[idx];
+              return (
+                <g
+                  class="dt-svg-node cursor-pointer"
+                  data-dt-node={idx}
+                  transform={`translate(${pt.x}, ${pt.y})`}
+                >
+                  <circle r="24" fill="transparent" />
+                  <circle
+                    r="5.5"
+                    class="dt-node-core transition-all duration-300"
+                    fill={idx === 0 ? '#F2AB27' : '#2A1D15'}
+                    stroke={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.45)'}
+                    stroke-width="1.5"
+                  />
+                  <text
+                    y={idx % 2 === 0 ? '30' : '-20'}
+                    text-anchor="middle"
+                    class="dt-node-label font-gotham text-[12px] tracking-[0.05em] transition-colors duration-300"
+                    fill={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.78)'}
+                  >
+                    {`${ph.num} · ${ph.short}`}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div class="flex flex-wrap gap-2 md:justify-center" role="tablist">
+          {phases.map((ph, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-dt-tab={idx}
+              class:list={[
+                'dt-tab inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-gotham font-medium transition-all duration-300 border cursor-pointer',
+                idx === 0
+                  ? 'bg-brand-gold text-[#1A110B] border-brand-gold shadow-md'
+                  : 'bg-white/[0.03] text-brand-cream/80 border-brand-cream/15 hover:border-brand-gold/50 hover:text-white',
+              ]}
+            >
+              <span class="tabular-nums opacity-75">{ph.num}</span>
+              <span>{ph.short}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Active Phase Stage -->
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center" data-reveal="fade" data-delay="2">
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden bg-[#120B07] border border-brand-cream/12 aspect-[4/3]">
+            <img
+              id="dt-stage-img"
+              src={phases[0].img}
+              width={phases[0].w}
+              height={phases[0].h}
+              alt={phases[0].alt}
+              class="w-full h-full object-cover transition-opacity duration-300"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <span
+              id="dt-stage-badge"
+              class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-sm border border-brand-gold/40 text-brand-gold font-gotham text-xs font-semibold uppercase tracking-wider"
+            >
+              {phases[0].tag}
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[#22160F] border border-brand-cream/10 rounded-2xl p-7 sm:p-9 space-y-5">
+          <div class="flex items-center justify-between gap-4">
+            <span id="dt-stage-num" class="font-editorial text-lg text-brand-gold tabular-nums">
+              {phases[0].num} / 0{phases.length}
+            </span>
+            <a
+              id="dt-stage-link"
+              href={phases[0].linkHref}
+              class="text-xs sm:text-sm font-gotham font-semibold text-brand-gold hover:text-white transition-colors"
+            >
+              {phases[0].linkLabel}
+            </a>
+          </div>
+
+          <h3 id="dt-stage-title" class="font-editorial text-2xl sm:text-3xl text-white leading-snug">
+            {phases[0].title}
+          </h3>
+
+          <p id="dt-stage-body" class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed">
+            {phases[0].body}
+          </p>
+
+          <ul id="dt-stage-bullets" class="divide-y divide-brand-cream/10 border-t border-b border-brand-cream/10">
+            {phases[0].bullets.map((b) => (
+              <li class="py-3 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0" aria-hidden="true"></span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex items-center justify-between pt-2">
+            <button
+              type="button"
+              id="dt-prev-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham text-brand-cream/75 hover:text-brand-gold transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12.5 15L7.5 10l5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{es ? 'Anterior' : 'Previous'}</span>
+            </button>
+            <button
+              type="button"
+              id="dt-next-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham font-medium text-brand-gold hover:text-white transition-colors cursor-pointer"
+            >
+              <span>{es ? 'Siguiente fase' : 'Next phase'}</span>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M7.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: INTERACTIVE KITCHEN CHECKER — ALLOWED VS AVOID (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="kitchen-guide" class="scroll-mt-20 py-20 md:py-28 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+            {es ? 'Guía práctica para tus 14 días' : 'Practical 14-day food guide'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+            {es ? 'Qué puedes comer y qué evitar' : 'What you can eat & what to avoid'}
+          </h2>
+        </div>
+
+        <!-- Instant Food Search + Filter -->
+        <div class="w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <label class="relative flex-1 sm:w-64">
+            <span class="sr-only">{es ? 'Buscar alimento' : 'Search food item'}</span>
+            <svg
+              class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-dark/50"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="9" cy="9" r="6" />
+              <path d="M13.5 13.5L17 17" stroke-linecap="round" />
+            </svg>
+            <input
+              id="diet-search"
+              type="search"
+              placeholder={es ? 'Buscar (ej. café, pescado, quinoa)...' : 'Search (e.g. coffee, fish, quinoa)...'}
+              class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#FAF6EE] border border-brand-dark/20 text-sm font-gotham text-brand-dark placeholder:text-brand-dark/45 focus:outline-none focus:border-brand-brown"
+            />
+          </label>
+          <div class="flex items-center gap-1.5" role="group" aria-label={es ? 'Filtrar lista' : 'Filter food list'}>
+            <button
+              type="button"
+              data-diet-filter="all"
+              class="diet-filter-btn px-3.5 py-2 rounded-full text-xs font-gotham font-semibold border cursor-pointer transition-colors bg-[#1A110B] text-brand-gold border-[#1A110B]"
+            >
+              {es ? 'Todo' : 'All'}
+            </button>
+            <button
+              type="button"
+              data-diet-filter="allowed"
+              class="diet-filter-btn px-3.5 py-2 rounded-full text-xs font-gotham font-semibold border cursor-pointer transition-colors bg-[#FAF6EE] text-brand-dark border-brand-dark/20 hover:border-brand-dark/50"
+            >
+              {es ? `Permitidos (${allowedItems.length})` : `Allowed (${allowedItems.length})`}
+            </button>
+            <button
+              type="button"
+              data-diet-filter="avoid"
+              class="diet-filter-btn px-3.5 py-2 rounded-full text-xs font-gotham font-semibold border cursor-pointer transition-colors bg-[#FAF6EE] text-brand-dark border-brand-dark/20 hover:border-brand-dark/50"
+            >
+              {es ? `Evitar (${avoidItems.length})` : `Avoid (${avoidItems.length})`}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8" data-reveal="fade" data-delay="1">
+        <!-- Allowed Card -->
+        <div data-diet-col="allowed" class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 overflow-hidden shadow-sm flex flex-col">
+          <div class="px-6 py-5 sm:px-7 bg-[#1E2E22] text-white flex items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-[#9CE2AE] font-gotham font-semibold">
+                {es ? 'Sí en tu plato' : 'Yes on your plate'}
+              </p>
+              <h3 class="font-editorial text-2xl mt-0.5">{page.sections[1]?.heading ?? (es ? 'Puedes comer' : 'You can eat')}</h3>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-white/10 text-[#9CE2AE] flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+            </span>
+          </div>
+          <ul class="divide-y divide-brand-dark/10 px-6 sm:px-7 py-2 flex-1">
+            {allowedItems.map((item) => (
+              <li
+                data-diet-item="allowed"
+                data-diet-text={item.toLowerCase()}
+                class="py-3.5 flex items-start gap-3 text-sm sm:text-[15px] font-gotham text-brand-dark/90"
+              >
+                <span class="mt-1 w-5 h-5 rounded-full bg-[#1E2E22]/10 text-[#1E2E22] flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="px-6 py-4 sm:px-7 bg-[#1E2E22]/[0.06] border-t border-brand-dark/10 text-xs font-gotham text-brand-dark/75 leading-relaxed">
+            {es
+              ? 'Consejo de cocina: prefiere preparaciones al vapor, hervidas o a la plancha, con muy poca sal y sin salsas procesadas.'
+              : 'Kitchen tip: keep meals steamed, boiled, or lightly grilled with minimal salt and no packaged sauces.'}
+          </div>
+        </div>
+
+        <!-- Avoid Card -->
+        <div data-diet-col="avoid" class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 overflow-hidden shadow-sm flex flex-col">
+          <div class="px-6 py-5 sm:px-7 bg-[#3A1E15] text-white flex items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-[#F5B096] font-gotham font-semibold">
+                {es ? 'Pausa al menos 14 días' : 'Pause at least 14 days'}
+              </p>
+              <h3 class="font-editorial text-2xl mt-0.5">{page.sections[2]?.heading ?? (es ? 'Evita' : 'Avoid')}</h3>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-white/10 text-[#F5B096] flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" />
+              </svg>
+            </span>
+          </div>
+          <ul class="divide-y divide-brand-dark/10 px-6 sm:px-7 py-2 flex-1">
+            {avoidItems.map((item) => (
+              <li
+                data-diet-item="avoid"
+                data-diet-text={item.toLowerCase()}
+                class="py-3.5 flex items-start gap-3 text-sm sm:text-[15px] font-gotham text-brand-dark/90"
+              >
+                <span class="mt-1 w-5 h-5 rounded-full bg-[#7A2E1B]/12 text-[#7A2E1B] flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M6 6l8 8M14 6l-8 8" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="px-6 py-4 sm:px-7 bg-[#7A2E1B]/[0.06] border-t border-brand-dark/10 text-xs font-gotham text-brand-dark/75 leading-relaxed">
+            {es
+              ? 'Incluye embutidos, quesos maduros, salsa de soya, kimchi, kombucha y bebidas energéticas o con cafeína.'
+              : 'Includes cured meats, aged cheeses, soy sauce, kimchi, kombucha, and energy or caffeinated drinks.'}
+          </div>
+        </div>
+      </div>
+
+      <p id="diet-no-results" class="hidden mt-6 text-center text-sm font-gotham text-brand-dark/70">
+        {es
+          ? 'No encontramos ese ingrediente en la lista básica. Si tienes duda sobre un alimento específico, escríbenos al enviar tu solicitud.'
+          : 'No exact match in the core list. If you are unsure about a specific ingredient, ask us when you submit your application.'}
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: MEDICATIONS WARNING + ABSTINENCE & ON-SITE MEALS (WARM LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="medicacion" class="scroll-mt-20 py-20 md:py-28 bg-[#FAF6EE] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <!-- Critical Medication Callout -->
+      <aside
+        role="note"
+        data-reveal="fade"
+        class="mb-14 rounded-2xl bg-[#1A110B] text-brand-cream border border-brand-gold/40 p-7 sm:p-9 grid lg:grid-cols-12 gap-6 items-center shadow-lg"
+      >
+        <div class="lg:col-span-8 space-y-3">
+          <p class="text-xs uppercase tracking-[0.2em] text-brand-gold font-gotham font-semibold">
+            {es ? 'Seguridad médica prioritaria' : 'Critical medical safety'}
+          </p>
+          <h2 class="font-editorial text-2xl sm:text-3xl text-white leading-snug">
+            {es ? 'Nunca suspendas medicamentos por tu cuenta' : 'Never stop prescription medications on your own'}
+          </h2>
+          <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed">
+            {es
+              ? 'La dieta alimentaria es solo una parte. Si tomas antidepresivos (ISRS, IMAO, tricíclicos), ansiolíticos, estabilizadores del ánimo o antipsicóticos, la decisión siempre es entre tú y el médico que los recetó (plazo habitual de pausa aprobada: 4 a 6 semanas). Declara también hierba de San Juan, 5-HTP y tramadol.'
+              : 'Food preparation is only one piece. If you take antidepressants (SSRIs, MAOIs, tricyclics), anxiolytics, mood stabilizers, or antipsychotics, any pause must be guided by your prescribing doctor (usual approved window: 4 to 6 weeks). Also disclose St. John’s wort, 5-HTP, and tramadol.'}
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+          <a
+            href={safetyHref}
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm transition-all duration-300 hover:bg-[#f7be4f]"
+          >
+            {es ? 'Leer protocolo de seguridad' : 'Read full safety protocol'}
+          </a>
+          <a
+            href={bookingHref}
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm hover:border-brand-gold hover:text-brand-gold transition-colors"
+          >
+            {es ? 'Enviar solicitud confidencial' : 'Send confidential health form'}
+          </a>
+        </div>
+      </aside>
+
+      <!-- Abstinence + On-site Meals Duo -->
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5" data-reveal="left">
+          <div class="rounded-2xl overflow-hidden border border-brand-dark/15 shadow-lg aspect-[4/3]">
+            <img
+              src="/img/yoga-session-3.webp"
+              width="1500"
+              height="1000"
+              alt={es ? 'Sesión de yoga y respiración tranquila en La Casa del Jaguar entre ceremonias' : 'Calm yoga and breathwork session at La Casa del Jaguar between ceremonies'}
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <p class="mt-3 text-xs font-gotham text-brand-dark/65">
+            {es
+              ? 'Entre ceremonias combinamos alimentación limpia, yoga, respiración y descanso silencioso.'
+              : 'Between ceremonies we pair clean dieta meals with yoga, breathwork, and quiet rest.'}
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6" data-reveal="right">
+          <div class="rounded-2xl bg-[#F2E8D5]/75 border border-brand-dark/12 p-6 sm:p-7 space-y-2.5">
+            <p class="text-xs uppercase tracking-[0.18em] text-brand-brown font-gotham font-semibold">
+              {es ? 'Cuidado energético y físico' : 'Physical & energetic rest'}
+            </p>
+            <h3 class="font-editorial text-2xl text-brand-dark">
+              {page.sections[3]?.heading ?? (es ? 'Relaciones sexuales' : 'Sexual abstinence')}
+            </h3>
+            {(page.sections[3]?.paragraphs ?? []).map((p) => (
+              <p class="text-sm sm:text-base text-brand-dark/85 font-gotham leading-relaxed">
+                {p}
+              </p>
+            ))}
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs uppercase tracking-[0.18em] text-brand-brown font-gotham font-semibold">
+              {es ? 'Comidas ceremoniales incluidas en Casa del Jaguar' : 'Ceremonial meals included at Casa del Jaguar'}
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4">
+              {programMeals.map((pm) => (
+                <div class="rounded-xl bg-white/80 border border-brand-dark/12 p-4 space-y-1">
+                  <p class="text-xs font-gotham font-semibold text-brand-brown">{pm.name}</p>
+                  <p class="font-editorial text-2xl text-brand-dark">{pm.meals}</p>
+                  <p class="text-xs font-gotham text-brand-dark/70">{pm.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 5: SAMPLE CLEAN DAY MENU + DIRECT ANSWERS (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="ejemplo-menu" class="scroll-mt-20 py-20 md:py-24 bg-[#F2E8D5] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+          {es ? 'Ejemplo práctico en casa' : 'Practical home example'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {es ? 'Un día sencillo de preparación antes de viajar' : 'One simple day of pre-retreat eating'}
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-20" data-reveal="fade" data-delay="1">
+        {sampleMeals.map((meal, i) => (
+          <div class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 p-6 sm:p-7 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-[0.16em] text-brand-brown font-gotham font-bold">
+                {meal.time}
+              </span>
+              <span class="font-editorial text-sm text-brand-dark/45 tabular-nums">0{i + 1}</span>
+            </div>
+            <h3 class="font-editorial text-xl sm:text-2xl text-brand-dark leading-snug">
+              {meal.title}
+            </h3>
+            <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+              {meal.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Direct Answers & FAQs -->
+      <div id="preguntas" class="max-w-4xl mx-auto scroll-mt-20">
+        <div class="mb-10" data-reveal="fade">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+            {es ? 'Respuestas directas' : 'Direct answers'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+            {es ? 'Preguntas frecuentes sobre la dieta' : 'Common questions about the dieta'}
+          </h2>
+        </div>
+
+        <div class="divide-y divide-brand-dark/12 rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 overflow-hidden shadow-sm" data-reveal="fade" data-delay="1">
+          {faqs.map((item, idx) => (
+            <details open={idx === 0} class="group">
+              <summary class="cursor-pointer list-none px-6 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 hover:bg-brand-dark/[0.025] transition-colors">
+                <h3 class="font-editorial text-lg sm:text-xl text-brand-dark leading-snug pr-2">
+                  {item.question}
+                </h3>
+                <span
+                  class="w-8 h-8 rounded-full border border-brand-dark/20 bg-white/70 text-brand-dark flex items-center justify-center shrink-0 transition-all duration-200 group-open:bg-[#1A110B] group-open:text-brand-gold group-open:border-[#1A110B]"
+                  aria-hidden="true"
+                >
+                  <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10 4v12M4 10h12" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </summary>
+              <div class="px-6 pb-6 sm:px-7 sm:pb-7 pt-1 text-sm sm:text-[15.5px] text-brand-dark/80 font-gotham leading-relaxed">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 6: FINAL CTA & NEXT STEPS (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+      <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+        {es ? 'Siguiente paso antes de viajar' : 'Next step before you travel'}
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5">
+        {es ? '¿Listo para comenzar tu preparación?' : 'Ready to start your preparation?'}
+      </h2>
+      <p class="text-base sm:text-lg text-brand-cream/80 font-gotham max-w-2xl mx-auto leading-relaxed mb-9">
+        {es
+          ? 'Envía primero tu solicitud confidencial de salud. Una vez revisada por el Dr. Jairo Zorrilla, recibirás la guía digital completa y el acompañamiento de nuestro equipo.'
+          : 'Send your confidential health application first. Once reviewed by Dr. Jairo Zorrilla, you receive our full preparation guide and direct support from our team.'}
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+        <a
+          href={bookingHref}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          {es ? 'Enviar solicitud de salud' : 'Send health application'}
+        </a>
+        <a
+          href={safetyHref}
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Ver página de seguridad' : 'Read the safety page'}
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5 text-xs sm:text-sm font-gotham text-brand-cream/70 pt-6 border-t border-brand-cream/10">
+        <a href={firstTimeHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Guía para la primera vez →' : "First-timer's guide →"}
+        </a>
+        <a href={ceremoniesHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Cómo son las ceremonias →' : 'How ceremonies work →'}
+        </a>
+        <a href={pricingHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Programas y precios →' : 'Programs & pricing →'}
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
+
+<script
+  is:inline
+  define:vars={{
+    phasesData: phases,
+    nodesData: phaseNodes,
+  }}
+>
+  (() => {
+    // 1. Interactive 4-phase SVG countdown explorer
+    const tabs = Array.from(document.querySelectorAll('[data-dt-tab]'));
+    const svgNodes = Array.from(document.querySelectorAll('[data-dt-node]'));
+    const beacon = document.getElementById('dt-active-beacon');
+    const stageImg = document.getElementById('dt-stage-img');
+    const stageBadge = document.getElementById('dt-stage-badge');
+    const stageNum = document.getElementById('dt-stage-num');
+    const stageLink = document.getElementById('dt-stage-link');
+    const stageTitle = document.getElementById('dt-stage-title');
+    const stageBody = document.getElementById('dt-stage-body');
+    const stageBullets = document.getElementById('dt-stage-bullets');
+    const prevBtn = document.getElementById('dt-prev-btn');
+    const nextBtn = document.getElementById('dt-next-btn');
+
+    let currentIdx = 0;
+
+    function selectPhase(index) {
+      if (!stageImg || !stageTitle) return;
+      const total = phasesData.length;
+      currentIdx = ((index % total) + total) % total;
+      const item = phasesData[currentIdx];
+
+      tabs.forEach((tab, idx) => {
+        const active = idx === currentIdx;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.classList.toggle('bg-brand-gold', active);
+        tab.classList.toggle('text-[#1A110B]', active);
+        tab.classList.toggle('border-brand-gold', active);
+        tab.classList.toggle('shadow-md', active);
+        tab.classList.toggle('bg-white/[0.03]', !active);
+        tab.classList.toggle('text-brand-cream/80', !active);
+        tab.classList.toggle('border-brand-cream/15', !active);
+      });
+
+      svgNodes.forEach((node, idx) => {
+        const active = idx === currentIdx;
+        const core = node.querySelector('.dt-node-core');
+        const label = node.querySelector('.dt-node-label');
+        if (core) {
+          core.setAttribute('fill', active ? '#F2AB27' : '#2A1D15');
+          core.setAttribute('stroke', active ? '#F2AB27' : 'rgba(242,232,213,0.45)');
+        }
+        if (label) {
+          label.setAttribute('fill', active ? '#F2AB27' : 'rgba(242,232,213,0.78)');
+        }
+      });
+
+      if (beacon && nodesData[currentIdx]) {
+        const pt = nodesData[currentIdx];
+        beacon.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+      }
+
+      stageImg.style.opacity = '0.35';
+      window.setTimeout(() => {
+        stageImg.src = item.img;
+        stageImg.alt = item.alt;
+        stageImg.width = item.w;
+        stageImg.height = item.h;
+        stageImg.style.opacity = '1';
+      }, 110);
+
+      if (stageBadge) stageBadge.textContent = item.tag;
+      if (stageNum) stageNum.textContent = `${item.num} / 0${total}`;
+      if (stageLink) {
+        stageLink.setAttribute('href', item.linkHref);
+        stageLink.textContent = item.linkLabel;
+      }
+      stageTitle.textContent = item.title;
+      if (stageBody) stageBody.textContent = item.body;
+
+      if (stageBullets) {
+        stageBullets.replaceChildren();
+        item.bullets.forEach((text) => {
+          const li = document.createElement('li');
+          li.className = 'py-3 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed';
+          const dot = document.createElement('span');
+          dot.className = 'mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0';
+          dot.setAttribute('aria-hidden', 'true');
+          const span = document.createElement('span');
+          span.textContent = text;
+          li.append(dot, span);
+          stageBullets.appendChild(li);
+        });
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.getAttribute('data-dt-tab'));
+        if (!Number.isNaN(idx)) selectPhase(idx);
+      });
+    });
+
+    svgNodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        const idx = Number(node.getAttribute('data-dt-node'));
+        if (!Number.isNaN(idx)) selectPhase(idx);
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => selectPhase(currentIdx - 1));
+    nextBtn?.addEventListener('click', () => selectPhase(currentIdx + 1));
+
+    // 2. Interactive Allowed vs Avoid kitchen filter & search
+    const searchInput = document.getElementById('diet-search');
+    const filterBtns = Array.from(document.querySelectorAll('[data-diet-filter]'));
+    const cols = Array.from(document.querySelectorAll('[data-diet-col]'));
+    const items = Array.from(document.querySelectorAll('[data-diet-item]'));
+    const noResults = document.getElementById('diet-no-results');
+
+    let activeFilter = 'all';
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function applyFoodFilter() {
+      const q = normalizeText(searchInput ? searchInput.value.trim() : '');
+      let visibleCount = 0;
+
+      cols.forEach((col) => {
+        const kind = col.getAttribute('data-diet-col');
+        const colAllowed = activeFilter === 'all' || activeFilter === kind;
+        col.classList.toggle('hidden', !colAllowed);
+        if (colAllowed && activeFilter !== 'all') {
+          col.classList.add('md:col-span-2');
+        } else {
+          col.classList.remove('md:col-span-2');
+        }
+      });
+
+      items.forEach((li) => {
+        const kind = li.getAttribute('data-diet-item');
+        const text = normalizeText(li.getAttribute('data-diet-text'));
+        const matchesCat = activeFilter === 'all' || activeFilter === kind;
+        const matchesQuery = !q || text.includes(q);
+        const show = matchesCat && matchesQuery;
+        li.classList.toggle('hidden', !show);
+        if (show) visibleCount += 1;
+      });
+
+      if (noResults) {
+        noResults.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-diet-filter') || 'all';
+        filterBtns.forEach((b) => {
+          const isCurrent = b === btn;
+          b.classList.toggle('bg-[#1A110B]', isCurrent);
+          b.classList.toggle('text-brand-gold', isCurrent);
+          b.classList.toggle('border-[#1A110B]', isCurrent);
+          b.classList.toggle('bg-[#FAF6EE]', !isCurrent);
+          b.classList.toggle('text-brand-dark', !isCurrent);
+          b.classList.toggle('border-brand-dark/20', !isCurrent);
+        });
+        applyFoodFilter();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFoodFilter);
+  })();
+</script>
+
+<style>
+  @keyframes dt-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes dt-draw-line {
+    from {
+      stroke-dashoffset: 440;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes dt-flow {
+    from {
+      stroke-dashoffset: 46;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes dt-pulse-dot {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+  }
+
+  @keyframes dt-beacon-ring-anim {
+    0% {
+      opacity: 0.55;
+      transform: scale(0.85);
+    }
+    70% {
+      opacity: 0;
+      transform: scale(1.45);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.45);
+    }
+  }
+
+  .dt-orbit-slow {
+    transform-origin: 170px 170px;
+    animation: dt-orbit 62s linear infinite;
+  }
+
+  .dt-draw {
+    stroke-dasharray: 440;
+    animation: dt-draw-line 2.2s ease-out forwards;
+  }
+
+  .dt-path-flow {
+    animation: dt-flow 2.8s linear infinite;
+  }
+
+  .dt-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dt-pulse-dot 3.2s ease-in-out infinite;
+  }
+
+  .dt-beacon-move {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dt-beacon-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dt-beacon-ring-anim 2.4s ease-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dt-orbit-slow,
+    .dt-draw,
+    .dt-path-flow,
+    .dt-pulse,
+    .dt-beacon-ring {
+      animation: none;
+    }
+    .dt-draw {
+      stroke-dashoffset: 0;
+    }
+    .dt-beacon-move {
+      transition: none;
+    }
+  }
+</style>
