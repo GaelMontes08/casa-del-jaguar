@@ -1,0 +1,872 @@
+---
+import { translatePath } from '@/i18n/utils';
+import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  author: string;
+  image: string;
+  readTime: string;
+  category: string;
+  slug: string;
+}
+
+export interface Props {
+  posts: BlogPost[];
+  lang: 'es' | 'en';
+}
+
+const { posts, lang } = Astro.props;
+const es = lang !== 'en';
+
+const canonical = canonicalUrl(Astro.url.pathname);
+const heroSrc = '/img/centro-pasadiso.webp';
+const heroUrl = new URL(heroSrc, SITE_ORIGIN).href;
+
+const postHref = (slug: string) => (es ? `/${slug}/` : `/en/${slug}/`);
+
+const bookingHref = translatePath('/booking', lang);
+const calendarHref = translatePath('/calendar', lang);
+const firstTimeHref = translatePath('/guia-primera-vez', lang);
+const womenHref = translatePath('/seguridad-mujeres', lang);
+const compareHref = translatePath('/iquitos-vs-valle-sagrado', lang);
+
+const featuredPost = posts[0];
+const categories = Array.from(new Set(posts.map((p) => p.category)));
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString(es ? 'es-ES' : 'en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Blog',
+      '@id': `${canonical}#blog`,
+      name: es ? 'Blog de Sabiduría — Casa del Jaguar' : 'Blog of Wisdom — Casa del Jaguar',
+      description: es
+        ? 'Artículos sobre preparación ceremonial, historia del linaje en Iquitos e integración después de la ayahuasca.'
+        : 'Articles on ceremonial preparation, lineage history in Iquitos, and integration after ayahuasca.',
+      url: canonical,
+      inLanguage: lang,
+      image: heroUrl,
+      publisher: { '@id': `${SITE_ORIGIN}/#casa-del-jaguar` },
+      blogPost: posts.map((post) => ({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.excerpt,
+        datePublished: post.date,
+        url: `${SITE_ORIGIN}${postHref(post.slug)}`,
+        image: new URL(post.image, SITE_ORIGIN).href,
+        author: { '@type': 'Person', name: post.author },
+        publisher: { '@type': 'Organization', name: RETREAT_NAME, url: `${SITE_ORIGIN}/` },
+      })),
+    },
+  ],
+}).replace(/</g, '\\u003c');
+
+const facts = es
+  ? [
+      { label: 'Artículos publicados', value: `${posts.length} ensayos originales` },
+      { label: 'Autor principal', value: 'Maestro Denis Montes' },
+      { label: 'Temáticas', value: 'Preparación · Linaje · Integración' },
+      { label: 'Guías prácticas', value: '3 guías para decidir tu viaje' },
+    ]
+  : [
+      { label: 'Published articles', value: `${posts.length} original essays` },
+      { label: 'Primary author', value: 'Maestro Denis Montes' },
+      { label: 'Core themes', value: 'Preparation · Lineage · Integration' },
+      { label: 'Practical guides', value: '3 decision guides for travelers' },
+    ];
+
+const readingPath = es
+  ? [
+      {
+        num: '01',
+        stage: 'Antes de viajar',
+        title: 'Prepara cuerpo y mente',
+        desc: 'Empieza con la guía completa de preparación para entender la dieta de 14 días, la intención y qué esperar.',
+        href: postHref('how-to-prepare-for-ayahuasca-ceremony-complete-guide'),
+        cta: 'Leer guía de preparación →',
+      },
+      {
+        num: '02',
+        stage: 'Historia viva',
+        title: 'Conoce nuestro linaje',
+        desc: 'Descubre cómo Denis conoció a Dan Reynolds en 2011 y continuó la tradición ceremonial en Iquitos desde 2014.',
+        href: postHref('a-transformative-encounter-when-I-met-the-shaman-dan-reynolds'),
+        cta: 'Leer historia del linaje →',
+      },
+      {
+        num: '03',
+        stage: 'Al volver a casa',
+        title: 'Integra el aprendizaje',
+        desc: 'Aprende cómo aterrizar las enseñanzas de la maloca en hábitos claros y serenos en tu vida diaria.',
+        href: postHref('the-importance-of-integration-after-the-ceremony'),
+        cta: 'Leer sobre integración →',
+      },
+    ]
+  : [
+      {
+        num: '01',
+        stage: 'Before you fly',
+        title: 'Prepare body & mind',
+        desc: 'Start with our complete preparation guide to understand the 14-day dieta, intention-setting, and what to expect.',
+        href: postHref('how-to-prepare-for-ayahuasca-ceremony-complete-guide'),
+        cta: 'Read preparation guide →',
+      },
+      {
+        num: '02',
+        stage: 'Living history',
+        title: 'Meet our Iquitos lineage',
+        desc: 'Read how Maestro Denis met founder Dan Reynolds in 2011 and carried ceremonies forward in Iquitos since 2014.',
+        href: postHref('a-transformative-encounter-when-I-met-the-shaman-dan-reynolds'),
+        cta: 'Read lineage story →',
+      },
+      {
+        num: '03',
+        stage: 'Returning home',
+        title: 'Integrate the work',
+        desc: 'Learn how to turn insights from ceremony nights into grounded, lasting habits back in everyday life.',
+        href: postHref('the-importance-of-integration-after-the-ceremony'),
+        cta: 'Read on integration →',
+      },
+    ];
+
+const buyerGuidesCards = es
+  ? [
+      {
+        tag: 'Primera vez',
+        title: 'Guía completa para tu primera ceremonia',
+        desc: 'Programas de 2, 5 y 7 días, dieta, ISRS, qué pasa en la maloca e integración posterior.',
+        href: firstTimeHref,
+        img: '/img/centro-maloca.webp',
+        w: 1448,
+        h: 1086,
+      },
+      {
+        tag: 'Viajeras y solos',
+        title: 'Seguridad para mujeres y viajeros solos',
+        desc: 'Habitación privada por defecto, personal sobrio 2:1 y llegada urbana directa en Iquitos.',
+        href: womenHref,
+        img: '/img/habitacion-casa-del-jaguar.webp',
+        w: 1448,
+        h: 1086,
+      },
+      {
+        tag: 'Comparación',
+        title: 'Iquitos urbano, selva profunda o Valle Sagrado',
+        desc: 'Compara traslados, cercanía de hospitales, altura, comodidad y precios verificables en Perú.',
+        href: compareHref,
+        img: '/img/centro-pileta.webp',
+        w: 1600,
+        h: 900,
+      },
+    ]
+  : [
+      {
+        tag: 'First visit',
+        title: "First-timer's guide to an ayahuasca retreat",
+        desc: '2-, 5-, and 7-day stays, 14-day dieta, SSRIs, ceremony nights, and integration afterward.',
+        href: firstTimeHref,
+        img: '/img/centro-maloca.webp',
+        w: 1448,
+        h: 1086,
+      },
+      {
+        tag: 'Solo & women',
+        title: 'Safety for women & solo travelers',
+        desc: 'Private A/C room by default, 2:1 sober night staff, and direct urban arrival in Iquitos.',
+        href: womenHref,
+        img: '/img/habitacion-casa-del-jaguar.webp',
+        w: 1448,
+        h: 1086,
+      },
+      {
+        tag: 'Comparison',
+        title: 'Urban Iquitos, deep jungle, or Sacred Valley',
+        desc: 'Compare airport transfers, hospital proximity, altitude, comfort, and published pricing in Peru.',
+        href: compareHref,
+        img: '/img/centro-pileta.webp',
+        w: 1600,
+        h: 900,
+      },
+    ];
+---
+
+<script is:inline type="application/ld+json" set:html={jsonLd} />
+
+<article class="blog-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: HERO — REAL SANCTUARY CORRIDOR + BOTANICAL JOURNAL SVG
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="relative min-h-[78vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src={heroSrc}
+        width="1448"
+        height="1086"
+        alt={es ? 'Galería interior real de La Casa del Jaguar en Iquitos' : 'Real sanctuary corridor at La Casa del Jaguar in Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/74 via-[#1A110B]/50 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated Journal Compass & Constellation Lines SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-2.5rem] top-20 w-[320px] h-[320px] md:w-[430px] md:h-[430px] text-brand-gold/30 z-[1] hidden sm:block"
+      viewBox="0 0 340 340"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="170" cy="170" r="142" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 8" class="bl-orbit-slow" />
+      <circle cx="170" cy="170" r="98" stroke="currentColor" stroke-width="0.9" opacity="0.65" />
+      <!-- Open manuscript / botanical feather arc -->
+      <path
+        d="M96 208 C124 186, 150 186, 170 202 C190 186, 216 186, 244 208"
+        stroke="currentColor"
+        stroke-width="1.4"
+        class="bl-draw"
+      />
+      <path
+        d="M170 112 V202 M116 144 C142 134, 158 142, 170 156 C182 142, 198 134, 224 144"
+        stroke="currentColor"
+        stroke-width="1.1"
+        opacity="0.75"
+        class="bl-draw-delay"
+      />
+      <circle cx="170" cy="112" r="4.5" fill="#F2AB27" class="bl-pulse" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-14">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {es ? 'Diario de Iquitos · Casa del Jaguar' : 'Iquitos Journal · Casa del Jaguar'}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.15rem] font-semibold text-white leading-[1.08] tracking-tight mb-6">
+          {es ? (
+            <>
+              Blog de sabiduría,<br />
+              <span class="text-brand-gold italic font-normal">preparación y linaje</span>
+            </>
+          ) : (
+            <>
+              Blog of wisdom,<br />
+              <span class="text-brand-gold italic font-normal">preparation &amp; lineage</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg md:text-xl text-brand-cream/90 font-gotham leading-relaxed max-w-2xl mb-9">
+          {es
+            ? 'Relatos en primera persona del Maestro Denis Montes, guías de preparación ceremonial e integración práctica para tu proceso en la Amazonía.'
+            : 'First-hand stories from Maestro Denis Montes, ceremonial preparation guides, and practical integration reflections from our sanctuary in Iquitos.'}
+        </p>
+        <div class="hero-stagger-4 flex flex-wrap items-center gap-4">
+          <a
+            href="#articulos"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+          >
+            <span>{es ? 'Explorar los artículos' : 'Browse all articles'}</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 4v12m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            href="#guias-esenciales"
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-brand-cream/35 bg-white/5 backdrop-blur-sm text-brand-cream font-gotham font-medium text-sm sm:text-base transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            {es ? 'Ver guías prácticas' : 'Read practical guides'}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key telemetry strip -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 border-t border-brand-cream/15 pt-6">
+        {facts.map((fact) => (
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-brand-gold font-gotham font-semibold">
+              {fact.label}
+            </p>
+            <p class="text-xs sm:text-sm text-brand-cream/90 font-gotham mt-1 leading-snug">
+              {fact.value}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: FEATURED LEAD ARTICLE (OBSIDIAN MAGAZINE SPLIT)
+       ═══════════════════════════════════════════════════════════════ -->
+  {featuredPost && (
+    <section class="py-16 md:py-24 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <div class="mb-8 flex items-center justify-between gap-4" data-reveal="fade">
+          <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold">
+            {es ? 'Lectura recomendada para comenzar' : 'Recommended starting read'}
+          </p>
+          <span class="hidden sm:inline-block text-xs font-gotham text-brand-cream/55">
+            {formatDate(featuredPost.date)} · {featuredPost.readTime}
+          </span>
+        </div>
+
+        <a
+          href={postHref(featuredPost.slug)}
+          data-reveal="fade"
+          data-delay="1"
+          class="group grid lg:grid-cols-12 gap-8 lg:gap-10 items-center rounded-3xl bg-[#22160F] border border-brand-cream/12 overflow-hidden p-5 sm:p-7 lg:p-8 hover:border-brand-gold/45 transition-all duration-300"
+        >
+          <div class="lg:col-span-7">
+            <div class="relative rounded-2xl overflow-hidden aspect-[16/9] bg-[#120B07]">
+              <img
+                src={featuredPost.image}
+                width="1200"
+                height="675"
+                alt={featuredPost.title}
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-[#1A110B]/80 backdrop-blur-sm border border-brand-gold/40 text-brand-gold font-gotham text-xs font-semibold uppercase tracking-wider">
+                {featuredPost.category}
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex items-center gap-3 text-xs font-gotham text-brand-cream/65">
+              <span>{formatDate(featuredPost.date)}</span>
+              <span aria-hidden="true">·</span>
+              <span>{featuredPost.readTime}</span>
+            </div>
+            <h2 class="font-editorial text-2xl sm:text-3xl md:text-[2rem] text-white leading-snug group-hover:text-brand-gold transition-colors">
+              {featuredPost.title}
+            </h2>
+            <p class="text-sm sm:text-base text-brand-cream/80 font-gotham leading-relaxed">
+              {featuredPost.excerpt}
+            </p>
+            <div class="pt-3 flex items-center justify-between border-t border-brand-cream/12">
+              <span class="text-xs sm:text-sm font-gotham text-brand-cream/70">
+                {es ? `Por ${featuredPost.author}` : `By ${featuredPost.author}`}
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-gotham font-semibold text-brand-gold group-hover:translate-x-1 transition-transform">
+                <span>{es ? 'Leer artículo completo' : 'Read full article'}</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+  )}
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: FILTERABLE & SEARCHABLE ARTICLE ARCHIVE (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="articulos" class="scroll-mt-20 py-20 md:py-28 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10" data-reveal="fade">
+        <div class="max-w-xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+            {es ? 'Archivo editorial' : 'Editorial archive'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+            {es ? 'Todos los artículos de Casa del Jaguar' : 'All articles from Casa del Jaguar'}
+          </h2>
+        </div>
+
+        <label class="relative w-full lg:w-80">
+          <span class="sr-only">{es ? 'Buscar artículos' : 'Search articles'}</span>
+          <svg
+            class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-dark/50"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="9" r="6" />
+            <path d="M13.5 13.5L17 17" stroke-linecap="round" />
+          </svg>
+          <input
+            id="blog-search"
+            type="search"
+            placeholder={es ? 'Buscar por tema (ej. dieta, Dan, integración)...' : 'Search by topic (e.g. diet, Dan, integration)...'}
+            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#FAF6EE] border border-brand-dark/20 text-sm font-gotham text-brand-dark placeholder:text-brand-dark/45 focus:outline-none focus:border-brand-brown"
+          />
+        </label>
+      </div>
+
+      <!-- Category filter pills -->
+      <div class="flex flex-wrap gap-2 mb-10" role="group" aria-label={es ? 'Filtrar por categoría' : 'Filter by category'} data-reveal="fade" data-delay="1">
+        <button
+          type="button"
+          data-blog-cat="all"
+          class="blog-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-gotham font-semibold border transition-colors cursor-pointer bg-[#1A110B] text-brand-gold border-[#1A110B]"
+        >
+          {es ? `Todos (${posts.length})` : `All (${posts.length})`}
+        </button>
+        {categories.map((cat) => (
+          <button
+            type="button"
+            data-blog-cat={cat}
+            class="blog-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-gotham font-medium border transition-colors cursor-pointer bg-[#FAF6EE] text-brand-dark border-brand-dark/20 hover:border-brand-brown"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <!-- 3-Column Magazine Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7" data-reveal="fade" data-delay="2">
+        {posts.map((post) => (
+          <article
+            data-blog-card
+            data-blog-category={post.category}
+            data-blog-text={`${post.title} ${post.excerpt} ${post.category} ${post.author}`.toLowerCase()}
+            class="group rounded-2xl bg-[#FAF6EE] border border-brand-dark/12 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+          >
+            <a href={postHref(post.slug)} class="relative block aspect-[16/9] overflow-hidden bg-[#1A110B]">
+              <img
+                src={post.image}
+                width="1200"
+                height="675"
+                alt={post.title}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#1A110B]/80 backdrop-blur-sm text-brand-gold font-gotham text-[11px] font-semibold uppercase tracking-wider">
+                {post.category}
+              </span>
+            </a>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-2.5 text-xs font-gotham text-brand-dark/60">
+                  <span>{formatDate(post.date)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{post.readTime}</span>
+                </div>
+                <h3 class="font-editorial text-xl text-brand-dark leading-snug group-hover:text-brand-brown transition-colors">
+                  <a href={postHref(post.slug)} class="hover:underline decoration-brand-gold/70 underline-offset-4">
+                    {post.title}
+                  </a>
+                </h3>
+                <p class="text-sm font-gotham text-brand-dark/75 leading-relaxed line-clamp-3">
+                  {post.excerpt}
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-brand-dark/10 flex items-center justify-between text-xs sm:text-sm font-gotham">
+                <span class="text-brand-dark/60">
+                  {es ? `Por ${post.author}` : `By ${post.author}`}
+                </span>
+                <a
+                  href={postHref(post.slug)}
+                  class="font-semibold text-brand-brown hover:text-brand-dark transition-colors inline-flex items-center gap-1"
+                >
+                  <span>{es ? 'Leer más' : 'Read more'}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p id="blog-no-results" class="hidden mt-8 text-center text-sm font-gotham text-brand-dark/75">
+        {es
+          ? 'No encontramos artículos con esa búsqueda. Prueba otra palabra o selecciona «Todos».'
+          : 'No articles match that search. Try another keyword or select “All”.'}
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: READING PATH SVG + ESSENTIAL BUYER GUIDES (WARM LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="guias-esenciales" class="scroll-mt-20 py-20 md:py-28 bg-[#FAF6EE] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <!-- Suggested Reading Path -->
+      <div class="max-w-2xl mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+          {es ? 'Ruta sugerida de lectura' : 'Suggested reading order'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {es ? 'Por dónde empezar si estás evaluando tu retiro' : 'Where to start if you are considering a retreat'}
+        </h2>
+      </div>
+
+      <!-- Subtle Animated 3-Step Connector SVG (desktop) -->
+      <div class="hidden md:block mb-4 px-12" aria-hidden="true" data-reveal="fade">
+        <svg viewBox="0 0 760 28" class="w-full h-7 overflow-visible" fill="none">
+          <line x1="24" y1="14" x2="736" y2="14" stroke="rgba(42,29,21,0.16)" stroke-width="1.5" />
+          <line x1="24" y1="14" x2="736" y2="14" stroke="#B87A14" stroke-width="2" stroke-dasharray="8 12" class="bl-path-flow" />
+          <circle cx="24" cy="14" r="6" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+          <circle cx="380" cy="14" r="6" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+          <circle cx="736" cy="14" r="6" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-20" data-reveal="fade" data-delay="1">
+        {readingPath.map((step) => (
+          <a
+            href={step.href}
+            class="group rounded-2xl bg-[#F2E8D5]/75 border border-brand-dark/12 p-6 sm:p-7 flex flex-col justify-between space-y-5 hover:border-brand-brown/50 hover:shadow-md transition-all"
+          >
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-gotham">
+                <span class="uppercase tracking-[0.16em] text-brand-brown font-bold">{step.stage}</span>
+                <span class="font-editorial text-base text-brand-dark/45 tabular-nums">{step.num}</span>
+              </div>
+              <h3 class="font-editorial text-2xl text-brand-dark group-hover:text-brand-brown transition-colors">
+                {step.title}
+              </h3>
+              <p class="text-sm font-gotham text-brand-dark/80 leading-relaxed">
+                {step.desc}
+              </p>
+            </div>
+            <span class="text-xs sm:text-sm font-gotham font-semibold text-brand-brown group-hover:translate-x-1 transition-transform inline-block">
+              {step.cta}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <!-- 3 Practical Buyer Guides -->
+      <div class="max-w-2xl mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+          {es ? 'Guías prácticas de decisión' : 'Practical decision guides'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {es ? 'Lecturas esenciales antes de reservar' : 'Essential reading before you apply'}
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7" data-reveal="fade" data-delay="1">
+        {buyerGuidesCards.map((g) => (
+          <a
+            href={g.href}
+            class="group rounded-2xl overflow-hidden bg-white border border-brand-dark/12 shadow-sm hover:shadow-lg transition-all flex flex-col"
+          >
+            <div class="relative aspect-[4/3] overflow-hidden bg-[#1A110B]">
+              <img
+                src={g.img}
+                width={g.w}
+                height={g.h}
+                alt={g.title}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#1A110B]/80 backdrop-blur-sm text-brand-gold font-gotham text-[11px] font-semibold uppercase tracking-wider">
+                {g.tag}
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <h3 class="font-editorial text-xl text-brand-dark leading-snug group-hover:text-brand-brown transition-colors">
+                  {g.title}
+                </h3>
+                <p class="text-sm font-gotham text-brand-dark/75 leading-relaxed">
+                  {g.desc}
+                </p>
+              </div>
+              <span class="text-xs sm:text-sm font-gotham font-semibold text-brand-brown">
+                {es ? 'Abrir guía →' : 'Open guide →'}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 5: NEWSLETTER SUBSCRIPTION (WARM CREAM — /api/newsletter)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="boletin" class="scroll-mt-20 py-20 md:py-24 bg-[#F2E8D5] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10">
+      <div class="rounded-3xl bg-[#1A110B] text-brand-cream border border-brand-gold/35 p-8 sm:p-12 text-center shadow-xl" data-reveal="fade">
+        <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+          {es ? 'Boletín de Casa del Jaguar' : 'Casa del Jaguar Journal'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-white leading-tight mb-4">
+          {es ? 'Recibe nuevos artículos y fechas desde Iquitos' : 'Receive new reflections & Iquitos retreat dates'}
+        </h2>
+        <p class="text-sm sm:text-base text-brand-cream/80 font-gotham max-w-xl mx-auto leading-relaxed mb-8">
+          {es
+            ? 'Compartimos guías de preparación, enseñanzas del linaje e información de próximas plazas abiertas. Sin spam.'
+            : 'We share preparation guides, lineage reflections, and upcoming open retreat dates. No spam.'}
+        </p>
+
+        <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" id="blog-newsletter-form">
+          <!-- Honeypot field: must remain empty -->
+          <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
+            <input type="text" name="honeypot" id="hp-blog" tabindex="-1" autocomplete="off" />
+          </div>
+          <label for="blog-newsletter-email" class="sr-only">
+            {es ? 'Tu correo electrónico' : 'Your email address'}
+          </label>
+          <input
+            id="blog-newsletter-email"
+            type="email"
+            name="email"
+            placeholder={es ? 'Tu correo electrónico' : 'Your email address'}
+            class="flex-1 px-5 py-3.5 rounded-full bg-white/10 border border-brand-cream/25 text-white placeholder:text-brand-cream/55 font-gotham text-sm focus:outline-none focus:border-brand-gold"
+            required
+          />
+          <button
+            type="submit"
+            class="px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm transition-all duration-300 hover:bg-[#f7be4f] disabled:opacity-60 cursor-pointer"
+          >
+            {es ? 'Suscribirse' : 'Subscribe'}
+          </button>
+        </form>
+        <p id="blog-newsletter-status" class="mt-4 text-sm font-gotham text-brand-gold min-h-[1.25rem]" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 6: FINAL CTA (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+      <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+        {es ? 'De la lectura a tu proceso' : 'From reading to your journey'}
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5">
+        {es ? '¿Listo para vivir una ceremonia en Iquitos?' : 'Ready to plan your stay in Iquitos?'}
+      </h2>
+      <p class="text-base sm:text-lg text-brand-cream/80 font-gotham max-w-2xl mx-auto leading-relaxed mb-9">
+        {es
+          ? 'Elige entre 2, 5 o 7 días en grupos íntimos de máximo 8 personas, con habitación privada y revisión médica previa.'
+          : 'Choose between 2, 5, or 7 days in intimate groups of up to 8 guests, with a private room and pre-retreat medical review.'}
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href={bookingHref}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          {es ? 'Enviar solicitud de salud' : 'Send health application'}
+        </a>
+        <a
+          href={calendarHref}
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Ver calendario de fechas' : 'View retreat calendar'}
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
+
+<script
+  is:inline
+  define:vars={{
+    locale: lang,
+    msgSubscribing: es ? 'Suscribiendo...' : 'Subscribing...',
+    msgConfirmed: es ? 'Suscripción confirmada.' : 'Subscribed.',
+    msgError: es
+      ? 'No pudimos guardar tu suscripción. Inténtalo de nuevo.'
+      : 'Could not subscribe. Please try again.',
+    msgNetError: es
+      ? 'Error de conexión. Inténtalo de nuevo.'
+      : 'Connection error. Please try again.',
+  }}
+>
+  (() => {
+    // 1. Category filter & live keyword search
+    const searchInput = document.getElementById('blog-search');
+    const catBtns = Array.from(document.querySelectorAll('[data-blog-cat]'));
+    const cards = Array.from(document.querySelectorAll('[data-blog-card]'));
+    const noResults = document.getElementById('blog-no-results');
+
+    let activeCat = 'all';
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function filterCards() {
+      const q = normalizeText(searchInput ? searchInput.value.trim() : '');
+      let shown = 0;
+
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-blog-category') || '';
+        const text = normalizeText(card.getAttribute('data-blog-text'));
+        const catOk = activeCat === 'all' || cat === activeCat;
+        const queryOk = !q || text.includes(q);
+        const visible = catOk && queryOk;
+        card.classList.toggle('hidden', !visible);
+        if (visible) shown += 1;
+      });
+
+      if (noResults) {
+        noResults.classList.toggle('hidden', shown > 0);
+      }
+    }
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-blog-cat') || 'all';
+        catBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-[#1A110B]', active);
+          b.classList.toggle('text-brand-gold', active);
+          b.classList.toggle('border-[#1A110B]', active);
+          b.classList.toggle('font-semibold', active);
+          b.classList.toggle('bg-[#FAF6EE]', !active);
+          b.classList.toggle('text-brand-dark', !active);
+          b.classList.toggle('border-brand-dark/20', !active);
+        });
+        filterCards();
+      });
+    });
+
+    searchInput?.addEventListener('input', filterCards);
+
+    // 2. Newsletter form submission (/api/newsletter)
+    const form = document.getElementById('blog-newsletter-form');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const honeypotEl = document.getElementById('hp-blog');
+      const honeypot = honeypotEl && 'value' in honeypotEl ? honeypotEl.value : '';
+      if (honeypot) return;
+
+      const emailInput = document.getElementById('blog-newsletter-email');
+      const statusEl = document.getElementById('blog-newsletter-status');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      if (statusEl) statusEl.textContent = msgSubscribing;
+
+      try {
+        const emailVal = emailInput && 'value' in emailInput ? String(emailInput.value).trim() : '';
+        const response = await fetch('/api/newsletter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            email: emailVal,
+            honeypot,
+            locale,
+          }),
+        });
+        const result = await response.json();
+        if (response.ok && result.success) {
+          form.reset();
+          if (statusEl) statusEl.textContent = result.message || msgConfirmed;
+        } else if (statusEl) {
+          statusEl.textContent = result.error || msgError;
+        }
+      } catch {
+        if (statusEl) statusEl.textContent = msgNetError;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  })();
+</script>
+
+<style>
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @keyframes bl-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes bl-draw-line {
+    from {
+      stroke-dashoffset: 320;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes bl-flow {
+    from {
+      stroke-dashoffset: 40;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes bl-pulse-dot {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+  }
+
+  .bl-orbit-slow {
+    transform-origin: 170px 170px;
+    animation: bl-orbit 64s linear infinite;
+  }
+
+  .bl-draw {
+    stroke-dasharray: 320;
+    animation: bl-draw-line 2.1s ease-out forwards;
+  }
+
+  .bl-draw-delay {
+    stroke-dasharray: 320;
+    animation: bl-draw-line 2.1s ease-out 0.35s both;
+  }
+
+  .bl-path-flow {
+    animation: bl-flow 2.8s linear infinite;
+  }
+
+  .bl-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bl-pulse-dot 3.2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bl-orbit-slow,
+    .bl-draw,
+    .bl-draw-delay,
+    .bl-path-flow,
+    .bl-pulse {
+      animation: none;
+    }
+    .bl-draw,
+    .bl-draw-delay {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

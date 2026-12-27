@@ -1,19 +1,15 @@
 ---
 import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
-import { useTranslations } from '@/i18n/utils';
+import BlogVisual, { type BlogPost } from '@/components/BlogVisual.astro';
 
 export function getStaticPaths() {
-  return [
-    { params: { lang: 'en' } },
-  ];
+  return [{ params: { lang: 'en' } }];
 }
 
 export const prerender = true;
 
-const t = useTranslations('en');
-
-const blogPosts = [
+const blogPosts: BlogPost[] = [
   {
     id: 'how-to-prepare-for-ayahuasca-ceremony-complete-guide',
     title: 'How to Prepare for an Ayahuasca Ceremony: Complete Guide',
@@ -23,18 +19,18 @@ const blogPosts = [
     image: '/img/how-to-prepare-for-ayahuasca-ceremony-complete-guide.webp',
     readTime: '8 min',
     category: 'Preparation',
-    slug: 'how-to-prepare-for-ayahuasca-ceremony-complete-guide'
+    slug: 'how-to-prepare-for-ayahuasca-ceremony-complete-guide',
   },
   {
     id: 'awakening-to-the-divine-inaugural-encounter-with-mother-ayahuasca',
     title: 'My Awakening to the Divine: The Inaugural Encounter with Mother Ayahuasca',
-    excerpt: 'The extraordinary story of Maestro Denis\' first encounter with Mother Ayahuasca at the age of 16, when he was working as a tour guide in Iquitos.',
+    excerpt: "The extraordinary story of Maestro Denis' first encounter with Mother Ayahuasca at the age of 16, when he was working as a tour guide in Iquitos.",
     date: '2025-09-30',
     author: 'Maestro Denis',
     image: '/img/aweking-to-the-divine-inaugural-encounter-with-mother-ayahuasca.webp',
     readTime: '12 min',
     category: 'Experiences',
-    slug: 'awakening-to-the-divine-inaugural-encounter-with-mother-ayahuasca'
+    slug: 'awakening-to-the-divine-inaugural-encounter-with-mother-ayahuasca',
   },
   {
     id: 'a-transformative-encounter-when-I-met-the-shaman-dan-reynolds',
@@ -45,7 +41,7 @@ const blogPosts = [
     image: '/img/master-denis-montes-and-master-dan-reynolds.webp',
     readTime: '10 min',
     category: 'History',
-    slug: 'a-transformative-encounter-when-I-met-the-shaman-dan-reynolds'
+    slug: 'a-transformative-encounter-when-I-met-the-shaman-dan-reynolds',
   },
   {
     id: 'my-first-ayahuasca-ceremony-with-master-dan',
@@ -56,7 +52,7 @@ const blogPosts = [
     image: '/img/first-ayahuasca-ceremony-between-denis-and-dan.webp',
     readTime: '10 min',
     category: 'History',
-    slug: 'my-first-ayahuasca-ceremony-with-master-dan'
+    slug: 'my-first-ayahuasca-ceremony-with-master-dan',
   },
   {
     id: 'benefits-of-ceremonies-at-casa-del-jaguar',
@@ -67,7 +63,7 @@ const blogPosts = [
     image: '/img/benefits-of-ceremonies-at-casa-del-jaguar.webp',
     readTime: '8 min',
     category: 'Science',
-    slug: 'benefits-of-ceremonies-at-casa-del-jaguar'
+    slug: 'benefits-of-ceremonies-at-casa-del-jaguar',
   },
   {
     id: 'the-importance-of-integration-after-the-ceremony',
@@ -78,172 +74,18 @@ const blogPosts = [
     image: '/img/integration-after-ceremonies.webp',
     readTime: '10 min',
     category: 'Integration',
-    slug: 'the-importance-of-integration-after-the-ceremony'
-  }
+    slug: 'the-importance-of-integration-after-the-ceremony',
+  },
 ];
 ---
 
-<Layout 
+<Layout
   title={pageMeta.en.blog.title}
   description={pageMeta.en.blog.description}
   keywords="ayahuasca blog, ancestral medicine, ceremony preparation, integration, master plants, amazonian wisdom"
+  ogImage="/img/centro-pasadiso.webp"
 >
   <main>
-    <section class="hero relative min-h-[28rem] -mt-16 pt-24 pb-12 flex items-center justify-center">
-      <div class="absolute inset-0 z-0">
-        <img 
-          src="/img/centro-pasadiso.webp" width="1448" height="1086" 
-          alt="Casa del Jaguar Blog - Ancestral Wisdom"
-          class="w-full h-full object-cover"
-        />
-        <div class="photo-scrim" aria-hidden="true"></div>
-      </div>
-
-      <div class="relative z-10 max-w-6xl mx-auto px-4 md:px-8 text-center">
-        <h1 class="scroll-animate text-5xl md:text-7xl font-bold text-white font-georgia mb-8 leading-tight">
-          Blog of Wisdom
-        </h1>
-        
-        <p class="scroll-animate text-xl md:text-[19px] text-white mb-12 max-w-4xl mx-auto font-gotham leading-relaxed">
-          Articles about ancestral medicine, ceremonial preparation, and the healing path with Amazonian master plants.
-        </p>
-      </div>
-    </section>
-
-    <section class="py-20 bg-white scroll-animate">
-      <div class="max-w-7xl mx-auto px-4 md:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {blogPosts.map((post) => (
-            <article class="bg-white rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-shadow duration-300">
-              <div class="relative overflow-hidden">
-                <img 
-                  src={post.image}
-                  width="1200"
-                  height="675"
-                  alt={post.title}
-                  class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div class="absolute top-4 left-4">
-                  <span class="bg-brand-cream text-brand-dark px-3 py-1 rounded-full text-sm font-medium">
-                    {post.category}
-                  </span>
-                </div>
-              </div>
-              
-              <div class="p-6">
-                <div class="flex items-center text-sm text-gray-600 mb-3 space-x-4">
-                  <span>{new Date(post.date).toLocaleDateString('en-US', { 
-                    year: 'numeric', 
-                    month: 'long', 
-                    day: 'numeric' 
-                  })}</span>
-                  <span>•</span>
-                  <span>{post.readTime}</span>
-                </div>
-                
-                <h2 class="text-xl font-bold text-brand-dark font-georgia mb-3 group-hover:text-brand-primary transition-colors">
-                  {post.title}
-                </h2>
-                
-                <p class="text-gray-600 font-gotham text-sm mb-4 line-clamp-3">
-                  {post.excerpt}
-                </p>
-                
-                <div class="flex items-center justify-between">
-                  <span class="text-sm text-gray-500">By {post.author}</span>
-                  <a 
-                    href={`/en/${post.slug}/`}
-                    class="text-brand-primary hover:text-brand-accent transition-colors font-medium text-sm"
-                  >
-                    Read more →
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="py-16 bg-brand-light scroll-animate">
-      <div class="max-w-4xl mx-auto px-4 md:px-8 text-center">
-        <h2 class="text-3xl md:text-4xl font-bold text-brand-dark font-georgia mb-6">
-          Receive Ancestral Wisdom
-        </h2>
-        <p class="text-brand-secondary font-gotham mb-8 max-w-2xl mx-auto">
-          Subscribe to our newsletter to receive articles about ancestral medicine, preparation tips, and the latest news from Casa del Jaguar.
-        </p>
-        
-        <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" id="blog-newsletter-form">
-          <!-- Honeypot field: must remain empty -->
-          <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
-            <input type="text" name="honeypot" id="hp-blog" tabindex="-1" autocomplete="off" />
-          </div>
-          <label for="blog-newsletter-email" class="sr-only">Your email address</label>
-          <input 
-            id="blog-newsletter-email"
-            type="email" 
-            name="email"
-            placeholder="Your email address"
-            class="flex-1 px-4 py-3 border border-brand-accent rounded-lg focus:ring-2 focus:ring-brand-primary focus:border-transparent"
-            required
-          />
-          <button 
-            type="submit"
-            class="bg-brand-primary text-brand-dark px-6 py-3 rounded-lg hover:bg-brand-accent transition-colors font-medium disabled:opacity-60"
-          >
-            Subscribe
-          </button>
-        </form>
-        <p id="blog-newsletter-status" class="mt-3 text-sm font-gotham text-brand-dark min-h-[1.25rem]" role="status" aria-live="polite"></p>
-      </div>
-    </section>
+    <BlogVisual posts={blogPosts} lang="en" />
   </main>
 </Layout>
-
-<script>
-document.getElementById('blog-newsletter-form')?.addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const form = e.currentTarget as HTMLFormElement;
-  const honeypot = (document.getElementById('hp-blog') as HTMLInputElement)?.value;
-  if (honeypot) return;
-
-  const emailInput = document.getElementById('blog-newsletter-email') as HTMLInputElement | null;
-  const statusEl = document.getElementById('blog-newsletter-status');
-  const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-  if (submitBtn) submitBtn.disabled = true;
-  if (statusEl) statusEl.textContent = 'Subscribing...';
-
-  try {
-    const response = await fetch('/api/newsletter', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        email: emailInput?.value.trim() || '',
-        honeypot,
-        locale: 'en',
-      }),
-    });
-    const result = (await response.json()) as { success?: boolean; message?: string; error?: string };
-    if (response.ok && result.success) {
-      form.reset();
-      if (statusEl) statusEl.textContent = result.message || 'Subscribed.';
-    } else if (statusEl) {
-      statusEl.textContent = result.error || 'Could not subscribe. Please try again.';
-    }
-  } catch {
-    if (statusEl) statusEl.textContent = 'Connection error. Please try again.';
-  } finally {
-    if (submitBtn) submitBtn.disabled = false;
-  }
-});
-</script>
-
-<style>
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-</style>
