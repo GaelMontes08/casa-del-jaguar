@@ -28,6 +28,8 @@ test('llms.txt and llms-full.txt include core safety differentiators and buyer g
     'women-safety',
     'iquitos-vs-valle-sagrado',
     'iquitos-vs-sacred-valley',
+    'elegir-retiro-2-5-7-dias',
+    '2-5-7-day-ayahuasca-retreat-guide',
   ];
 
   for (const filename of ['public/llms.txt', 'public/llms-full.txt']) {

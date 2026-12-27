@@ -1,0 +1,19 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import DurationGuideVisual from '@/components/DurationGuideVisual.astro';
+import { getStaticPaths } from '@/i18n/utils';
+
+export { getStaticPaths };
+export const prerender = true;
+---
+
+<Layout
+  title="2, 5, or 7-Day Ayahuasca Retreat Iquitos | Casa del Jaguar"
+  description="Compare our 2-day ($550), 5-day ($1,450) & 7-day ($2,000) ayahuasca retreats in Iquitos: ceremonies, rest days, private rooms & interactive matcher."
+  keywords="2 day ayahuasca retreat Iquitos, 5 day ayahuasca retreat Peru, 7 day ayahuasca retreat Iquitos, how many ayahuasca ceremonies should I do, short ayahuasca retreat Iquitos, Casa del Jaguar"
+  ogImage="/img/maloca-ceremonial.webp"
+>
+  <main>
+    <DurationGuideVisual lang="en" />
+  </main>
+</Layout>

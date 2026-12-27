@@ -1,0 +1,1248 @@
+---
+import { RETREAT_PROGRAMS, DEPOSIT_USD, formatUsd, type ProgramId } from '@/data/programs';
+import { translatePath } from '@/i18n/utils';
+import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+
+export interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const es = lang === 'es';
+const canonical = canonicalUrl(Astro.url.pathname);
+
+const bookingHref = translatePath('/booking', lang);
+const pricingHref = translatePath('/pricing', lang);
+const firstTimeHref = translatePath('/guia-primera-vez', lang);
+const womenHref = translatePath('/seguridad-mujeres', lang);
+const compareHref = translatePath('/iquitos-vs-valle-sagrado', lang);
+const dietHref = translatePath('/diet', lang);
+
+const [p2, p5, p7] = RETREAT_PROGRAMS;
+
+interface ArcOption {
+  id: ProgramId;
+  code: string;
+  tabLabel: string;
+  name: string;
+  price: string;
+  balance: string;
+  ceremoniesLabel: string;
+  img: string;
+  imgAlt: string;
+  summary: string;
+  rhythm: { day: string; title: string; kind: 'ceremony' | 'rest' | 'travel' }[];
+  bestFor: string[];
+  notIdealIf: string[];
+  excludedNote: string;
+}
+
+const arcs: ArcOption[] = es
+  ? [
+      {
+        id: '2d1n',
+        code: '01',
+        tabLabel: '2 días · $550',
+        name: '2 días y 1 noche — Primer Encuentro',
+        price: formatUsd(p2.priceUsd),
+        balance: formatUsd(p2.balanceUsd),
+        ceremoniesLabel: '1 ceremonia nocturna',
+        img: '/img/maloca-ceremonial.webp',
+        imgAlt: 'Interior de la maloca ceremonial de Casa del Jaguar en Iquitos',
+        summary:
+          'Una estadía breve y seria con la misma revisión médica, la misma maloca shipibo y habitación privada con A/C. Ideal para conocer la medicina sin comprometer una semana completa.',
+        rhythm: [
+          { day: 'Día 1 · Mañana/Tarde', title: 'Recojo en aeropuerto IQT, descanso en habitación privada y orientación con Denis', kind: 'travel' },
+          { day: 'Día 1 · Noche', title: '1.ª ceremonia de ayahuasca con Sara, Richard, Denis y apoyo sobrio 2:1', kind: 'ceremony' },
+          { day: 'Día 2 · Mañana', title: 'Desayuno de dieta, conversación de integración 1 a 1 y traslado al aeropuerto', kind: 'rest' },
+        ],
+        bestFor: [
+          'Tienes solo un fin de semana o 2–3 días libres dentro de un viaje por Perú.',
+          'Quieres vivir tu primera ceremonia en un entorno serio antes de comprometerte con 5 o 7 días.',
+          'Ya tienes experiencia previa y buscas una sola noche puntual con guía shipibo.',
+        ],
+        notIdealIf: [
+          'Buscas trabajar duelo profundo, trauma o patrones de años (suele requerir más de una noche).',
+          'Deseas baño floral, masaje terapéutico, sesiones de yoga o excursiones al Amazonas (no están incluidos en 2 días).',
+        ],
+        excludedNote: 'No incluye baño floral, masaje, sesiones de yoga ni excursiones al Amazonas.',
+      },
+      {
+        id: '5d4n',
+        code: '02',
+        tabLabel: '5 días · $1,450',
+        name: '5 días y 4 noches — Reinicio Profundo',
+        price: formatUsd(p5.priceUsd),
+        balance: formatUsd(p5.balanceUsd),
+        ceremoniesLabel: '3 ceremonias nocturnas',
+        img: '/img/bano-floral.webp',
+        imgAlt: 'Baño floral amazónico preparado en Casa del Jaguar, Iquitos',
+        summary:
+          'El punto medio diseñado para quienes disponen de una semana laboral fuera de casa: tres ceremonias consecutivas con espacio de descanso, yoga, Hemi-Sync, baño floral, masaje y una salida al río Amazonas.',
+        rhythm: [
+          { day: 'Día 1', title: 'Llegada a Iquitos (IQT), orientación y 1.ª ceremonia (apertura y limpieza)', kind: 'ceremony' },
+          { day: 'Día 2', title: 'Integración matutina, baño floral, yoga y 2.ª ceremonia (profundización)', kind: 'ceremony' },
+          { day: 'Día 3', title: 'Día de descanso activo: masaje terapéutico, Hemi-Sync y 1 excursión amazónica', kind: 'rest' },
+          { day: 'Día 4', title: 'Yoga restaurativo, conversación de enfoque y 3.ª ceremonia (claridad y cierre)', kind: 'ceremony' },
+          { day: 'Día 5', title: 'Integración final, desayuno orgánico y traslado al aeropuerto IQT', kind: 'travel' },
+        ],
+        bestFor: [
+          'Tienes exactamente una semana laboral (5–6 días) incluyendo vuelos desde EE. UU., Europa o Latinoamérica.',
+          'Quieres superar el nerviosismo de la primera noche y vivir el arco completo de 3 ceremonias.',
+          'Deseas incluir masaje, baño floral, yoga y una excursión guiada al río.',
+        ],
+        notIdealIf: [
+          'Prefieres un ritmo más pausado con más días libres entre ceremonias y una 4.ª ceremonia de consolidación.',
+          'Quieres incluir las dos excursiones amazónicas y seguimiento estructurado posterior al retiro.',
+        ],
+        excludedNote: 'Incluye 1 excursión amazónica y 2 sesiones de yoga (frente a 2 excursiones y 3 sesiones en 7 días).',
+      },
+      {
+        id: '7d6n',
+        code: '03',
+        tabLabel: '7 días · $2,000',
+        name: '7 días y 6 noches — Inmersión Completa',
+        price: formatUsd(p7.priceUsd),
+        balance: formatUsd(p7.balanceUsd),
+        ceremoniesLabel: '4 ceremonias nocturnas',
+        img: '/img/excursiones.webp',
+        imgAlt: 'Excursión amazónica en días de integración desde Casa del Jaguar',
+        summary:
+          'Nuestro programa principal desde 2008. Cuatro ceremonias espaciadas con días reales de descanso para que el cuerpo se recupere, la mente asimile lo vivido y los cambios no queden solo en una noche intensa.',
+        rhythm: [
+          { day: 'Día 1', title: 'Recojo en aeropuerto IQT, bienvenida, descanso y 1.ª ceremonia (adaptación)', kind: 'ceremony' },
+          { day: 'Día 2', title: 'Integración grupal, Hemi-Sync, baño floral y 2.ª ceremonia (trabajo emocional)', kind: 'ceremony' },
+          { day: 'Día 3', title: 'Descanso completo, yoga y 1.ª excursión amazónica guiada', kind: 'rest' },
+          { day: 'Día 4', title: 'Masaje terapéutico, Hemi-Sync y 3.ª ceremonia (profundización)', kind: 'ceremony' },
+          { day: 'Día 5', title: 'Yoga, integración y 2.ª excursión amazónica (río y reservas)', kind: 'rest' },
+          { day: 'Día 6', title: 'Preparación de cierre y 4.ª ceremonia (consolidación e intención)', kind: 'ceremony' },
+          { day: 'Día 7', title: 'Círculo final de integración, seguimiento posterior y traslado al aeropuerto', kind: 'travel' },
+        ],
+        bestFor: [
+          'Cargas duelo, agotamiento profundo, bloqueos emocionales o patrones repetitivos que necesitan tiempo real.',
+          'Es tu primera vez y quieres margen para adaptarte sin sentir prisa por volar al día siguiente.',
+          'Buscas el proceso más completo: 4 ceremonias, 2 excursiones, 3 sesiones de yoga y seguimiento posterior.',
+        ],
+        notIdealIf: [
+          'Solo cuentas con menos de 6 días en Perú contando vuelos domésticos Lima–Iquitos.',
+        ],
+        excludedNote: 'Programa más completo: incluye las 4 ceremonias, masaje, baño floral, 3 clases de yoga y 2 excursiones.',
+      },
+    ]
+  : [
+      {
+        id: '2d1n',
+        code: '01',
+        tabLabel: '2 Days · $550',
+        name: '2 Days & 1 Night — First Encounter',
+        price: formatUsd(p2.priceUsd),
+        balance: formatUsd(p2.balanceUsd),
+        ceremoniesLabel: '1 night ceremony',
+        img: '/img/maloca-ceremonial.webp',
+        imgAlt: 'Inside the ceremonial maloca at Casa del Jaguar in Iquitos',
+        summary:
+          'A focused, serious one-night stay with the exact same medical screening, Shipibo ceremony room, and private A/C room. Built for travelers who want a genuine introduction without committing a full week.',
+        rhythm: [
+          { day: 'Day 1 · Morning/Afternoon', title: 'IQT airport pickup, settle into private room & orientation with Denis', kind: 'travel' },
+          { day: 'Day 1 · Night', title: '1st ayahuasca ceremony with Sara, Richard, Denis & 2:1 sober support', kind: 'ceremony' },
+          { day: 'Day 2 · Morning', title: 'Dieta breakfast, 1-on-1 integration talk & IQT airport transfer', kind: 'rest' },
+        ],
+        bestFor: [
+          'You only have a weekend or 2–3 days available inside a broader Peru itinerary.',
+          'You want an honest, well-held first ceremony before deciding on a longer retreat.',
+          'You already have prior experience and want one grounded ceremony with Shipibo healers.',
+        ],
+        notIdealIf: [
+          'You are carrying long-standing grief, trauma, or repeating patterns—one night often opens the door rather than completing the arc.',
+          'You want a floral bath, massage, yoga sessions, or Amazon river excursions (excluded from 2 days).',
+        ],
+        excludedNote: 'Does not include floral bath, massage, yoga sessions, or Amazon excursions.',
+      },
+      {
+        id: '5d4n',
+        code: '02',
+        tabLabel: '5 Days · $1,450',
+        name: '5 Days & 4 Nights — Deep Reset',
+        price: formatUsd(p5.priceUsd),
+        balance: formatUsd(p5.balanceUsd),
+        ceremoniesLabel: '3 night ceremonies',
+        img: '/img/bano-floral.webp',
+        imgAlt: 'Traditional Amazonian floral bath prepared at Casa del Jaguar in Iquitos',
+        summary:
+          'Built for guests taking one standard work week off: three ceremonies with structured rest, Hemi-Sync, 2 yoga sessions, massage, floral bath, and a guided Amazon excursion.',
+        rhythm: [
+          { day: 'Day 1', title: 'IQT arrival, orientation & 1st ceremony (acclimation & clearing)', kind: 'ceremony' },
+          { day: 'Day 2', title: 'Morning integration, floral bath, yoga & 2nd ceremony (deepening)', kind: 'ceremony' },
+          { day: 'Day 3', title: 'Rest & recovery day: therapeutic massage, Hemi-Sync & 1 Amazon excursion', kind: 'rest' },
+          { day: 'Day 4', title: 'Restorative yoga, focused prep & 3rd ceremony (clarity & closing)', kind: 'ceremony' },
+          { day: 'Day 5', title: 'Closing integration circle, organic breakfast & IQT airport transfer', kind: 'travel' },
+        ],
+        bestFor: [
+          'You have one work week (5–6 days including Lima–Iquitos flights) and want real depth.',
+          'You want to move past first-night nerves into the deeper clarity of ceremonies 2 and 3.',
+          'You want massage, floral bath, yoga, and one guided Amazon excursion included.',
+        ],
+        notIdealIf: [
+          'You want extra unhurried rest days between nights plus a 4th consolidation ceremony.',
+          'You want both guided Amazon excursions and post-retreat integration follow-up.',
+        ],
+        excludedNote: 'Includes 1 Amazon excursion and 2 yoga sessions (compared to 2 excursions and 3 sessions in 7 days).',
+      },
+      {
+        id: '7d6n',
+        code: '03',
+        tabLabel: '7 Days · $2,000',
+        name: '7 Days & 6 Nights — Complete Immersion',
+        price: formatUsd(p7.priceUsd),
+        balance: formatUsd(p7.balanceUsd),
+        ceremoniesLabel: '4 night ceremonies',
+        img: '/img/excursiones.webp',
+        imgAlt: 'Guided Amazon river excursion during integration days from Casa del Jaguar',
+        summary:
+          'Our flagship retreat since 2008. Four spaced ceremonies with real breathing room so your nervous system recovers, insights settle between nights, and changes carry home calmly.',
+        rhythm: [
+          { day: 'Day 1', title: 'IQT pickup, settle in, orientation & 1st ceremony (gentle entry)', kind: 'ceremony' },
+          { day: 'Day 2', title: 'Integration circle, Hemi-Sync, floral bath & 2nd ceremony (emotional release)', kind: 'ceremony' },
+          { day: 'Day 3', title: 'Full rest day, yoga & 1st guided Amazon excursion', kind: 'rest' },
+          { day: 'Day 4', title: 'Therapeutic massage, Hemi-Sync & 3rd ceremony (deeper clarity)', kind: 'ceremony' },
+          { day: 'Day 5', title: 'Yoga, integration & 2nd guided Amazon excursion (river & reserve)', kind: 'rest' },
+          { day: 'Day 6', title: 'Closing preparation & 4th ceremony (consolidation & intention)', kind: 'ceremony' },
+          { day: 'Day 7', title: 'Final integration circle, post-retreat follow-up plan & IQT transfer', kind: 'travel' },
+        ],
+        bestFor: [
+          'You are working through grief, burnout, heavy emotional weight, or long-running life patterns.',
+          'It is your first retreat and you want unhurried space instead of rushing back to the airport.',
+          'You want the full arc: 4 ceremonies, 2 Amazon excursions, 3 yoga sessions & post-retreat support.',
+        ],
+        notIdealIf: [
+          'Your travel window in Peru is strictly under 6 days including domestic flights.',
+        ],
+        excludedNote: 'Most complete program: all 4 ceremonies, massage, floral bath, 3 yoga sessions & 2 Amazon excursions.',
+      },
+    ];
+
+const matrixRows = es
+  ? [
+      { label: 'Precio total', values: [formatUsd(p2.priceUsd), formatUsd(p5.priceUsd), formatUsd(p7.priceUsd)] },
+      { label: 'Depósito reembolsable (PayPal)', values: [formatUsd(DEPOSIT_USD), formatUsd(DEPOSIT_USD), formatUsd(DEPOSIT_USD)] },
+      { label: 'Saldo al llegar a Iquitos', values: [formatUsd(p2.balanceUsd), formatUsd(p5.balanceUsd), formatUsd(p7.balanceUsd)] },
+      { label: 'Ceremonias de ayahuasca', values: ['1 noche', '3 noches', '4 noches'] },
+      { label: 'Noches en habitación privada (A/C + WiFi)', values: ['1 noche', '4 noches', '6 noches'] },
+      { label: 'Comidas orgánicas de dieta', values: ['4 comidas', '13 comidas', '21 comidas'] },
+      { label: 'Revisión médica (Dr. Jairo Zorrilla)', values: ['Incluida', 'Incluida', 'Incluida'] },
+      { label: 'Apoyo sobrio 2:1 y máx. 8 personas', values: ['Incluido', 'Incluido', 'Incluido'] },
+      { label: 'Integración y Hemi-Sync', values: ['Orientación + 1 a 1', 'Diaria + Hemi-Sync', 'Completa + seguimiento'] },
+      { label: 'Baño floral amazónico', values: ['—', '1 incluido', '1 incluido'] },
+      { label: 'Masaje terapéutico', values: ['—', '1 incluido', '1 incluido'] },
+      { label: 'Sesiones de yoga', values: ['—', '2 sesiones', '3 sesiones'] },
+      { label: 'Excursiones guiadas al Amazonas', values: ['—', '1 excursión', '2 excursiones'] },
+      { label: 'Traslados Aeropuerto Iquitos (IQT)', values: ['Incluidos', 'Incluidos', 'Incluidos'] },
+    ]
+  : [
+      { label: 'Total price', values: [formatUsd(p2.priceUsd), formatUsd(p5.priceUsd), formatUsd(p7.priceUsd)] },
+      { label: 'Refundable PayPal deposit', values: [formatUsd(DEPOSIT_USD), formatUsd(DEPOSIT_USD), formatUsd(DEPOSIT_USD)] },
+      { label: 'Remaining balance on arrival', values: [formatUsd(p2.balanceUsd), formatUsd(p5.balanceUsd), formatUsd(p7.balanceUsd)] },
+      { label: 'Ayahuasca ceremonies', values: ['1 night', '3 nights', '4 nights'] },
+      { label: 'Private A/C room nights (Starlink WiFi)', values: ['1 night', '4 nights', '6 nights'] },
+      { label: 'Organic dieta meals', values: ['4 meals', '13 meals', '21 meals'] },
+      { label: 'Medical screening (Dr. Jairo Zorrilla)', values: ['Included', 'Included', 'Included'] },
+      { label: '2:1 sober staff & max 8 guests', values: ['Included', 'Included', 'Included'] },
+      { label: 'Integration & Hemi-Sync', values: ['Orientation + 1-on-1', 'Daily + Hemi-Sync', 'Full + post-retreat'] },
+      { label: 'Amazonian floral bath', values: ['—', '1 included', '1 included'] },
+      { label: 'Therapeutic massage', values: ['—', '1 included', '1 included'] },
+      { label: 'Yoga sessions', values: ['—', '2 sessions', '3 sessions'] },
+      { label: 'Guided Amazon excursions', values: ['—', '1 excursion', '2 excursions'] },
+      { label: 'Iquitos Airport (IQT) transfers', values: ['Included', 'Included', 'Included'] },
+    ];
+
+const faqs = es
+  ? [
+      {
+        q: '¿Una sola ceremonia en el retiro de 2 días es suficiente?',
+        a: 'Para conocer la ayahuasca con respeto y ver cómo responde tu cuerpo en un entorno seguro, sí puede ser un primer paso valioso. Sin embargo, la primera noche suele dedicarse a soltar el miedo y la limpieza física; la mayoría de las personas encuentran mayor claridad emocional entre la 2.ª, 3.ª y 4.ª ceremonia (retiros de 5 o 7 días).',
+      },
+      {
+        q: '¿Por qué el programa de 2 días no incluye baño floral ni excursiones?',
+        a: 'En una estadía de 2 días y 1 noche priorizamos lo esencial: llegada sin estrés, orientación previa, una ceremonia nocturna bien acompañada, descanso en habitación privada y conversación de integración 1 a 1 antes de tu vuelo. El baño floral, el masaje, el yoga y las excursiones al Amazonas requieren días de descanso intermedios y se incluyen en 5 y 7 días.',
+      },
+      {
+        q: '¿Debo seguir la dieta de 14 días aunque elija el retiro de 2 días?',
+        a: 'Sí. La seguridad farmacológica y la preparación física no cambian por la duración del retiro. La dieta ceremonial de al menos 14 días y la revisión de medicamentos por el Dr. Jairo Zorrilla son idénticas para 2, 5 y 7 días.',
+      },
+      {
+        q: '¿Cuál es la diferencia real entre 5 días ($1,450) y 7 días ($2,000)?',
+        a: 'Ambos incluyen habitación privada con A/C, masaje, baño floral, yoga, Hemi-Sync y excursiones. El retiro de 5 días comprime 3 ceremonias y 1 excursión dentro de una semana laboral; el de 7 días suma una 4.ª ceremonia de consolidación, 2 noches más de descanso, 2 excursiones amazónicas, 3 sesiones de yoga y seguimiento de integración posterior.',
+      },
+      {
+        q: '¿El depósito de $100 USD es igual para los tres programas?',
+        a: 'Sí. Los retiros de 2, 5 y 7 días se reservan con el mismo depósito reembolsable de $100 USD vía PayPal. El saldo restante ($450, $1,350 o $1,900 USD) se paga recién al llegar a Iquitos.',
+      },
+      {
+        q: '¿Puedo extender mi estadía de 2 o 5 días si deseo quedarme más tiempo?',
+        a: 'Depende de la disponibilidad dentro del cupo máximo de 8 personas y del calendario de ceremonias de esa semana. Si dudas entre dos duraciones, dínoslo al enviar tu ficha de salud para orientarte antes de comprar tus vuelos.',
+      },
+    ]
+  : [
+      {
+        q: 'Is 1 ayahuasca ceremony in the 2-day retreat enough?',
+        a: 'As an honest, well-held first introduction—or a focused tune-up if you have sat before—one night can be meaningful. That said, the first ceremony often centers on easing nerves and physical clearing; most guests experience deeper emotional clarity across ceremonies 2, 3, and 4 (the 5-day or 7-day stays).',
+      },
+      {
+        q: 'Why does the 2-day program exclude the floral bath, massage, yoga, and excursions?',
+        a: 'With 2 days and 1 night, every hour goes toward arrival calm, pre-ceremony orientation, one unhurried ceremony night, proper sleep in a private room, and next-morning 1-on-1 integration before departure. Floral baths, massage, yoga, and Amazon excursions belong to integration days and are built into the 5- and 7-day stays.',
+      },
+      {
+        q: 'Do I still need the 14-day diet and medical screening for a 2-day retreat?',
+        a: 'Yes. Physical safety does not change with retreat length. Every guest—whether staying 2, 5, or 7 days—follows the same 14-day ceremonial diet and completes the confidential health intake reviewed by Dr. Jairo Zorrilla.',
+      },
+      {
+        q: 'What is the real difference between 5 days ($1,450) and 7 days ($2,000)?',
+        a: 'Both include private A/C rooms, therapeutic massage, floral bath, yoga, Hemi-Sync, and guided Amazon time. The 5-day retreat fits 3 ceremonies and 1 excursion into a single work week; the flagship 7-day retreat adds a 4th consolidation ceremony, 2 extra recovery nights, a 2nd Amazon excursion, a 3rd yoga session, and post-retreat integration follow-up.',
+      },
+      {
+        q: 'Is the $100 USD deposit the same for 2, 5, and 7 days?',
+        a: 'Yes. All three programs require the same $100 USD refundable PayPal deposit, refunded in full if your health intake is declined for safety or if you withdraw before confirmation. You pay the remaining balance ($450, $1,350, or $1,900 USD) upon arrival in Iquitos.',
+      },
+      {
+        q: 'Can I upgrade from 2 or 5 days after I arrive in Iquitos?',
+        a: 'Upgrades are only possible if a room and ceremony seat remain open inside our strict 8-guest cap. If you are torn between two durations, mention it in your health application so our team can advise you before you book flights.',
+      },
+    ];
+
+const matcherData = {
+  bookingHref,
+  programs: {
+    '2d1n': {
+      id: '2d1n',
+      badge: es ? 'Recomendado para tu perfil · 2D / 1N' : 'Best match for your profile · 2D / 1N',
+      title: es ? 'Primer Encuentro — 2 días y 1 noche' : 'First Encounter — 2 Days & 1 Night',
+      price: formatUsd(p2.priceUsd),
+      balance: formatUsd(p2.balanceUsd),
+      stats: es
+        ? ['1 ceremonia', '1 noche privada', '4 comidas orgánicas', 'Integración 1 a 1']
+        : ['1 ceremony', '1 private night', '4 organic meals', '1-on-1 integration'],
+      reason: es
+        ? 'Tu tiempo en Iquitos es corto o buscas una primera aproximación seria sin comprometer una semana. Tendrás la misma maloca, revisión médica y habitación privada con A/C.'
+        : 'Your window in Iquitos is short or you want a serious first introduction without committing a full week. You still receive the same maloca, medical review, and private A/C room.',
+      note: es
+        ? 'Nota transparente: el programa de 2 días no incluye baño floral, masaje, yoga ni excursiones.'
+        : 'Transparent note: the 2-day program does not include floral bath, massage, yoga, or excursions.',
+      cta: es ? 'Aplicar al retiro de 2 días ($550)' : 'Apply for 2-day retreat ($550)',
+    },
+    '5d4n': {
+      id: '5d4n',
+      badge: es ? 'Recomendado para tu perfil · 5D / 4N' : 'Best match for your profile · 5D / 4N',
+      title: es ? 'Reinicio Profundo — 5 días y 4 noches' : 'Deep Reset — 5 Days & 4 Nights',
+      price: formatUsd(p5.priceUsd),
+      balance: formatUsd(p5.balanceUsd),
+      stats: es
+        ? ['3 ceremonias', '4 noches privadas', 'Masaje + baño floral', '1 excursión Amazonas']
+        : ['3 ceremonies', '4 private nights', 'Massage + floral bath', '1 Amazon excursion'],
+      reason: es
+        ? 'Equilibra profundidad real y agenda laboral: tres ceremonias para superar la primera noche, un día de descanso con masaje y río Amazonas, y vuelta a casa con claridad.'
+        : 'Balances real depth with a one-week travel schedule: three ceremonies to move past first-night nerves, a full recovery day with massage and river time, and grounded integration.',
+      note: es
+        ? 'Depósito de $100 USD reembolsable por PayPal · Saldo de $1,350 USD al llegar a Iquitos.'
+        : '$100 USD refundable PayPal deposit · Remaining $1,350 USD paid upon arrival in Iquitos.',
+      cta: es ? 'Aplicar al retiro de 5 días ($1,450)' : 'Apply for 5-day retreat ($1,450)',
+    },
+    '7d6n': {
+      id: '7d6n',
+      badge: es ? 'Recomendado para tu perfil · 7D / 6N (Más elegido)' : 'Best match for your profile · 7D / 6N (Most chosen)',
+      title: es ? 'Inmersión Completa — 7 días y 6 noches' : 'Complete Immersion — 7 Days & 6 Nights',
+      price: formatUsd(p7.priceUsd),
+      balance: formatUsd(p7.balanceUsd),
+      stats: es
+        ? ['4 ceremonias', '6 noches privadas', 'Masaje + baño floral + 3 yoga', '2 excursiones Amazonas']
+        : ['4 ceremonies', '6 private nights', 'Massage + floral bath + 3 yoga', '2 Amazon excursions'],
+      reason: es
+        ? 'Nuestro programa insignia desde 2008. Te da cuatro noches espaciadas, descanso real entre ceremonias, Hemi-Sync, dos excursiones y seguimiento posterior para sostener el cambio.'
+        : 'Our flagship stay since 2008. Gives you four spaced ceremonies, real recovery days, full Hemi-Sync, two guided Amazon excursions, and post-retreat support so insights actually stick.',
+      note: es
+        ? 'Depósito de $100 USD reembolsable por PayPal · Saldo de $1,900 USD al llegar a Iquitos.'
+        : '$100 USD refundable PayPal deposit · Remaining $1,900 USD paid upon arrival in Iquitos.',
+      cta: es ? 'Aplicar al retiro de 7 días ($2,000)' : 'Apply for 7-day retreat ($2,000)',
+    },
+  },
+};
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline: es
+        ? 'Retiro de ayahuasca de 2, 5 o 7 días en Iquitos: cómo elegir'
+        : '2-Day vs. 5-Day vs. 7-Day Ayahuasca Retreat in Iquitos: How to Choose',
+      description: es
+        ? 'Guía comparativa de los retiros de ayahuasca de 2 ($550), 5 ($1,450) y 7 días ($2,000 USD) en Casa del Jaguar, Iquitos.'
+        : 'Practical comparison of Casa del Jaguar’s 2-day ($550), 5-day ($1,450), and 7-day ($2,000 USD) ayahuasca retreats in Iquitos, Peru.',
+      url: canonical,
+      inLanguage: lang,
+      image: new URL('/img/maloca-ceremonial.webp', SITE_ORIGIN).href,
+      author: { '@type': 'Person', name: 'Denis Montes' },
+      publisher: { '@type': 'Organization', name: RETREAT_NAME, url: `${SITE_ORIGIN}/` },
+      mainEntityOfPage: canonical,
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ],
+}).replace(/</g, '\\u003c');
+---
+
+<article class="bg-[#1A110B] text-brand-cream">
+  <script type="application/ld+json" set:html={jsonLd} />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: EDITORIAL SPLIT HERO (OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="relative overflow-hidden bg-[#1A110B] pt-14 pb-20 md:pt-20 md:pb-24 border-b border-brand-cream/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7" data-reveal="fade">
+          <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+            {es ? 'Guía de decisión · 2, 5 y 7 días en Iquitos' : 'Decision Guide · 2, 5 & 7 Days in Iquitos'}
+          </p>
+          <h1 class="font-editorial text-3xl sm:text-5xl lg:text-[3.25rem] text-white leading-[1.08] tracking-tight mb-6">
+            {es
+              ? '¿Retiro de ayahuasca de 2, 5 o 7 días? Cómo elegir en Iquitos'
+              : '2-Day, 5-Day, or 7-Day Ayahuasca Retreat? How to Choose in Iquitos'}
+          </h1>
+          <p class="text-base sm:text-lg text-brand-cream/85 font-gotham leading-relaxed max-w-2xl mb-8">
+            {es
+              ? 'Los tres programas comparten la misma maloca en Calle Jaén 454, revisión médica previa, habitación privada con A/C, máximo 8 personas y apoyo sobrio 2:1. Lo que cambia es el tiempo entre ceremonias y la profundidad del trabajo.'
+              : 'All three stays share the same maloca at Calle Jaén 454, medical intake review, private A/C room, max 8 guests, and 2:1 sober night support. What changes is the pacing between ceremonies—and how deeply you can work.'}
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-8 max-w-xl">
+            <div class="rounded-xl border border-brand-cream/15 bg-white/[0.03] px-3.5 py-3">
+              <p class="text-[11px] uppercase tracking-wider text-brand-cream/65 font-gotham">{es ? '2 días · 1 noche' : '2 days · 1 night'}</p>
+              <p class="font-editorial text-xl sm:text-2xl text-white tabular-nums mt-0.5">$550</p>
+              <p class="text-xs text-brand-gold font-gotham">{es ? '1 ceremonia' : '1 ceremony'}</p>
+            </div>
+            <div class="rounded-xl border border-brand-cream/15 bg-white/[0.03] px-3.5 py-3">
+              <p class="text-[11px] uppercase tracking-wider text-brand-cream/65 font-gotham">{es ? '5 días · 4 noches' : '5 days · 4 nights'}</p>
+              <p class="font-editorial text-xl sm:text-2xl text-white tabular-nums mt-0.5">$1,450</p>
+              <p class="text-xs text-brand-gold font-gotham">{es ? '3 ceremonias' : '3 ceremonies'}</p>
+            </div>
+            <div class="rounded-xl border border-brand-gold/55 bg-brand-gold/10 px-3.5 py-3">
+              <p class="text-[11px] uppercase tracking-wider text-brand-gold font-gotham font-semibold">{es ? '7 días · Insignia' : '7 days · Flagship'}</p>
+              <p class="font-editorial text-xl sm:text-2xl text-white tabular-nums mt-0.5">$2,000</p>
+              <p class="text-xs text-brand-cream/90 font-gotham">{es ? '4 ceremonias' : '4 ceremonies'}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a
+              href="#duration-matcher"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm hover:bg-[#f7be4f] transition-colors"
+            >
+              {es ? 'Usar selector de 30 segundos' : 'Try the 30-second matcher'}
+            </a>
+            <a
+              href="#duration-matrix"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-brand-cream/25 text-brand-cream font-gotham font-medium text-sm hover:border-brand-gold hover:text-brand-gold transition-colors"
+            >
+              {es ? 'Ver tabla comparativa' : 'Jump to comparison table'}
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5" data-reveal="fade" data-delay="1">
+          <figure class="relative overflow-hidden rounded-2xl border border-brand-cream/15 bg-[#251810] shadow-2xl">
+            <img
+              src="/img/maloca-ceremonial.webp"
+              alt={es
+                ? 'Maloca ceremonial de Casa del Jaguar en Iquitos, Perú'
+                : 'Ceremonial maloca at Casa del Jaguar in Iquitos, Peru'}
+              width="1200"
+              height="900"
+              loading="eager"
+              fetchpriority="high"
+              class="w-full aspect-[4/3] object-cover"
+            />
+            <figcaption class="px-5 py-3.5 text-xs text-brand-cream/75 font-gotham border-t border-brand-cream/10 flex items-center justify-between gap-3">
+              <span>{es ? 'Misma maloca shipibo en los 3 programas' : 'Same Shipibo maloca across all 3 programs'}</span>
+              <span class="text-brand-gold font-semibold tabular-nums shrink-0">{es ? 'Depósito $100 USD' : '$100 USD deposit'}</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: INTERACTIVE 30-SECOND RETREAT DURATION MATCHER (LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="duration-matcher" class="py-20 md:py-24 bg-[#FAF6EE] text-[#1A110B] scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-[#9A6B12] font-gotham font-semibold mb-3">
+          {es ? 'Selector interactivo' : 'Interactive Matcher'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-[#1A110B] leading-tight mb-3">
+          {es
+            ? 'Encuentra qué duración encaja con tu momento actual'
+            : 'Find which length fits your schedule and intention'}
+        </h2>
+        <p class="text-sm sm:text-base text-brand-dark/80 font-gotham leading-relaxed">
+          {es
+            ? 'Elige tres opciones honestas y revisa al instante qué programa recomendamos y por qué.'
+            : 'Pick three quick answers to see which stay matches your real calendar and goals—including transparent trade-offs.'}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Controls -->
+        <div class="lg:col-span-7 space-y-6 bg-white rounded-2xl border border-brand-dark/10 p-6 sm:p-8 shadow-sm">
+          <!-- Q1: Time -->
+          <div>
+            <p class="text-xs uppercase tracking-[0.16em] text-[#9A6B12] font-gotham font-semibold mb-3">
+              {es ? '1. ¿Cuántos días reales tienes en Iquitos?' : '1. How many days can you spend in Iquitos?'}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="group" aria-label={es ? 'Tiempo disponible' : 'Available time'}>
+              <button
+                type="button"
+                data-matcher-group="time"
+                data-matcher-value="short"
+                class="matcher-btn px-4 py-3 rounded-xl border text-left text-xs sm:text-sm font-gotham font-medium transition-all cursor-pointer border-brand-dark/15 bg-[#FAF6EE] text-brand-dark hover:border-[#9A6B12]"
+              >
+                <span class="block font-semibold">{es ? '2–3 días' : '2–3 days'}</span>
+                <span class="block text-[11px] opacity-75 mt-0.5">{es ? 'Escapada o fin de semana' : 'Weekend / short stop'}</span>
+              </button>
+              <button
+                type="button"
+                data-matcher-group="time"
+                data-matcher-value="week"
+                class="matcher-btn px-4 py-3 rounded-xl border text-left text-xs sm:text-sm font-gotham font-medium transition-all cursor-pointer border-brand-dark/15 bg-[#FAF6EE] text-brand-dark hover:border-[#9A6B12]"
+              >
+                <span class="block font-semibold">{es ? '5–6 días' : '5–6 days'}</span>
+                <span class="block text-[11px] opacity-75 mt-0.5">{es ? 'Una semana laboral' : 'One standard work week'}</span>
+              </button>
+              <button
+                type="button"
+                data-matcher-group="time"
+                data-matcher-value="full"
+                aria-pressed="true"
+                class="matcher-btn px-4 py-3 rounded-xl border text-left text-xs sm:text-sm font-gotham font-medium transition-all cursor-pointer border-[#1A110B] bg-[#1A110B] text-white shadow-sm"
+              >
+                <span class="block font-semibold">{es ? '7+ días' : '7+ days'}</span>
+                <span class="block text-[11px] text-brand-cream/80 mt-0.5">{es ? 'Sin prisa al volver' : 'Unhurried full week'}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Q2: Goal -->
+          <div>
+            <p class="text-xs uppercase tracking-[0.16em] text-[#9A6B12] font-gotham font-semibold mb-3">
+              {es ? '2. ¿Qué buscas trabajar principalmente?' : '2. What is your main goal right now?'}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="group" aria-label={es ? 'Intención principal' : 'Main goal'}>
+              <button
+                type="button"
+                data-matcher-group="goal"
+                data-matcher-value="intro"
+                class="matcher-btn px-4 py-3 rounded-xl border text-left text-xs sm:text-sm font-gotham font-medium transition-all cursor-pointer border-brand-dark/15 bg-[#FAF6EE] text-brand-dark hover:border-[#9A6B12]"
+              >
+                <span class="block font-semibold">{es ? 'Primer contacto' : 'First encounter'}</span>
+                <span class="block text-[11px] opacity-75 mt-0.5">{es ? 'Conocer la medicina' : 'See how you respond'}</span>
+              </button>
+              <button
+                type="button"
+                data-matcher-group="goal"
+                data-matcher-value="reset"
+                class="matcher-btn px-4 py-3 rounded-xl border text-left text-xs sm:text-sm font-gotham font-medium transition-all cursor-pointer border-brand-dark/15 bg-[#FAF6EE] text-brand-dark hover:border-[#9A6B12]"
+              >
+                <span class="block font-semibold">{es ? 'Reinicio profundo' : 'Focused reset'}</span>
+                <span class="block text-[11px] opacity-75 mt-0.5">{es ? '3 noches + río Amazonas' : '3 nights + river time'}</span>
+              </button>
+              <button
+                type="button"
+                data-matcher-group="goal"
+                data-matcher-value="deep"
+                aria-pressed="true"
+                class="matcher-btn px-4 py-3 rounded-xl border text-left text-xs sm:text-sm font-gotham font-medium transition-all cursor-pointer border-[#1A110B] bg-[#1A110B] text-white shadow-sm"
+              >
+                <span class="block font-semibold">{es ? 'Cambio de raíz' : 'Deep transformation'}</span>
+                <span class="block text-[11px] text-brand-cream/80 mt-0.5">{es ? 'Duelo, carga o patrones' : 'Grief, weight or patterns'}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Q3: Extras -->
+          <div>
+            <p class="text-xs uppercase tracking-[0.16em] text-[#9A6B12] font-gotham font-semibold mb-3">
+              {es ? '3. ¿Te importan el descanso, yoga y excursiones al Amazonas?' : '3. How important are rest days, wellness & Amazon excursions?'}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="group" aria-label={es ? 'Ritmo y actividades' : 'Pacing and wellness'}>
+              <button
+                type="button"
+                data-matcher-group="pace"
+                data-matcher-value="minimal"
+                class="matcher-btn px-4 py-3 rounded-xl border text-left text-xs sm:text-sm font-gotham font-medium transition-all cursor-pointer border-brand-dark/15 bg-[#FAF6EE] text-brand-dark hover:border-[#9A6B12]"
+              >
+                <span class="block font-semibold">{es ? 'Solo lo esencial' : 'Essentials only'}</span>
+                <span class="block text-[11px] opacity-75 mt-0.5">{es ? 'Ceremonia + descanso' : 'Ceremony + rest'}</span>
+              </button>
+              <button
+                type="button"
+                data-matcher-group="pace"
+                data-matcher-value="balanced"
+                class="matcher-btn px-4 py-3 rounded-xl border text-left text-xs sm:text-sm font-gotham font-medium transition-all cursor-pointer border-brand-dark/15 bg-[#FAF6EE] text-brand-dark hover:border-[#9A6B12]"
+              >
+                <span class="block font-semibold">{es ? 'Equilibrado' : 'Balanced'}</span>
+                <span class="block text-[11px] opacity-75 mt-0.5">{es ? 'Masaje, baño + 1 salida' : 'Massage, bath + 1 tour'}</span>
+              </button>
+              <button
+                type="button"
+                data-matcher-group="pace"
+                data-matcher-value="unhurried"
+                aria-pressed="true"
+                class="matcher-btn px-4 py-3 rounded-xl border text-left text-xs sm:text-sm font-gotham font-medium transition-all cursor-pointer border-[#1A110B] bg-[#1A110B] text-white shadow-sm"
+              >
+                <span class="block font-semibold">{es ? 'Sin apuro' : 'Unhurried space'}</span>
+                <span class="block text-[11px] text-brand-cream/80 mt-0.5">{es ? '2 salidas + 3 yoga' : '2 tours + 3 yoga'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Result Card -->
+        <div
+          id="matcher-result"
+          class="lg:col-span-5 rounded-2xl bg-[#1A110B] text-brand-cream p-6 sm:p-8 border border-brand-gold/30 shadow-xl"
+          aria-live="polite"
+        >
+          <span
+            id="matcher-badge"
+            class="inline-block text-[11px] uppercase tracking-[0.18em] text-[#1A110B] bg-brand-gold px-3 py-1 rounded-full font-gotham font-semibold mb-4"
+          >
+            {matcherData.programs['7d6n'].badge}
+          </span>
+          <h3 id="matcher-title" class="font-editorial text-2xl sm:text-3xl text-white leading-snug mb-2">
+            {matcherData.programs['7d6n'].title}
+          </h3>
+          <p class="font-editorial text-3xl text-brand-gold tabular-nums mb-4">
+            <span id="matcher-price">{matcherData.programs['7d6n'].price}</span>
+          </p>
+
+          <ul id="matcher-stats" class="grid grid-cols-2 gap-2 mb-5">
+            {matcherData.programs['7d6n'].stats.map((item) => (
+              <li class="rounded-lg bg-white/[0.05] border border-brand-cream/10 px-3 py-2 text-xs text-brand-cream/90 font-gotham">
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <p id="matcher-reason" class="text-sm text-brand-cream/85 font-gotham leading-relaxed mb-4">
+            {matcherData.programs['7d6n'].reason}
+          </p>
+          <p id="matcher-note" class="text-xs text-brand-gold/90 font-gotham leading-relaxed mb-6 border-l-2 border-brand-gold/60 pl-3">
+            {matcherData.programs['7d6n'].note}
+          </p>
+
+          <a
+            id="matcher-cta"
+            href={`${bookingHref}?program=7d6n`}
+            class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm hover:bg-[#f7be4f] transition-colors"
+          >
+            {matcherData.programs['7d6n'].cta}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: INTERACTIVE CEREMONY ARC & SVG TIMELINE (OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-28 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+          {es ? 'Ritmo día por día' : 'Day-by-Day Rhythm'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-white leading-tight mb-3">
+          {es
+            ? 'Cómo se siente cada duración dentro del retiro'
+            : 'How each retreat length actually unfolds'}
+        </h2>
+        <p class="text-sm sm:text-base text-brand-cream/75 font-gotham leading-relaxed">
+          {es
+            ? 'Explora las tres curvas ceremoniales: noches en la maloca, descanso entre sesiones y cuándo entran el baño floral y las excursiones.'
+            : 'Switch between the three arcs to see ceremony spacing, recovery days, and where wellness and Amazon excursions fit.'}
+        </p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label={es ? 'Duraciones del retiro' : 'Retreat durations'}>
+        {arcs.map((arc, idx) => (
+          <button
+            type="button"
+            role="tab"
+            data-arc-tab={idx}
+            aria-selected={idx === 2 ? 'true' : 'false'}
+            class:list={[
+              'duration-arc-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-gotham font-semibold transition-all duration-300 border cursor-pointer',
+              idx === 2
+                ? 'bg-brand-gold text-[#1A110B] border-brand-gold shadow-md'
+                : 'bg-white/[0.03] text-brand-cream/80 border-brand-cream/15 hover:border-brand-gold/50 hover:text-white',
+            ]}
+          >
+            <span class="opacity-70 tabular-nums">{arc.code}</span>
+            <span>{arc.tabLabel}</span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Animated SVG Ceremony Arc Legend -->
+      <div class="rounded-2xl border border-brand-cream/10 bg-[#22160F] p-5 sm:p-6 mb-8 overflow-x-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 text-xs font-gotham">
+          <span id="arc-svg-title" class="text-brand-gold font-semibold uppercase tracking-[0.16em]">
+            {arcs[2].name}
+          </span>
+          <div class="flex flex-wrap items-center gap-4 text-brand-cream/75">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-gold inline-block"></span>
+              {es ? 'Noche de ceremonia' : 'Ceremony night'}
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80 inline-block"></span>
+              {es ? 'Descanso / Excursión' : 'Rest / Excursion'}
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-cream/40 inline-block"></span>
+              {es ? 'Llegada / Salida' : 'Arrival / Departure'}
+            </span>
+          </div>
+        </div>
+
+        <svg id="arc-timeline-svg" viewBox="0 0 840 120" class="w-full min-w-[540px] h-auto" aria-hidden="true">
+          <line x1="50" y1="54" x2="790" y2="54" stroke="rgba(242,232,213,0.16)" stroke-width="2" />
+          <line x1="50" y1="54" x2="790" y2="54" stroke="#F2AB27" stroke-width="2" stroke-dasharray="8 10" class="dg-flow-line" />
+          <g id="arc-timeline-nodes"></g>
+        </svg>
+      </div>
+
+      <!-- Active Arc Detail Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <figure class="overflow-hidden rounded-2xl border border-brand-cream/15 bg-[#251810]">
+            <img
+              id="arc-img"
+              src={arcs[2].img}
+              alt={arcs[2].imgAlt}
+              width="1200"
+              height="800"
+              loading="lazy"
+              class="w-full aspect-[4/3] object-cover transition-opacity duration-200"
+            />
+          </figure>
+          <div class="rounded-2xl border border-brand-cream/12 bg-white/[0.03] p-5">
+            <div class="flex items-baseline justify-between gap-4 mb-2">
+              <span id="arc-ceremonies" class="text-xs uppercase tracking-wider text-brand-gold font-gotham font-semibold">
+                {arcs[2].ceremoniesLabel}
+              </span>
+              <span id="arc-price" class="font-editorial text-2xl text-white tabular-nums">{arcs[2].price}</span>
+            </div>
+            <p id="arc-summary" class="text-sm text-brand-cream/80 font-gotham leading-relaxed mb-3">
+              {arcs[2].summary}
+            </p>
+            <p id="arc-excluded" class="text-xs text-brand-gold/90 font-gotham border-t border-brand-cream/10 pt-3">
+              {arcs[2].excludedNote}
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="rounded-2xl border border-brand-cream/12 bg-[#22160F] p-6">
+            <h3 class="font-editorial text-xl text-white mb-4">
+              {es ? 'Estructura del programa' : 'Program rhythm'}
+            </h3>
+            <ol id="arc-rhythm-list" class="space-y-3">
+              {arcs[2].rhythm.map((step) => (
+                <li class="flex items-start gap-3 text-sm font-gotham">
+                  <span
+                    class:list={[
+                      'mt-1.5 w-2.5 h-2.5 rounded-full shrink-0',
+                      step.kind === 'ceremony'
+                        ? 'bg-brand-gold'
+                        : step.kind === 'rest'
+                          ? 'bg-emerald-400/80'
+                          : 'bg-brand-cream/45',
+                    ]}
+                  />
+                  <div>
+                    <span class="font-semibold text-white">{step.day}: </span>
+                    <span class="text-brand-cream/80">{step.title}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-emerald-400/20 bg-emerald-950/20 p-5">
+              <h3 class="text-xs uppercase tracking-[0.18em] text-emerald-300 font-gotham font-semibold mb-3">
+                {es ? 'Ideal para ti si…' : 'Best fit if…'}
+              </h3>
+              <ul id="arc-best-for" class="space-y-2.5 text-xs sm:text-sm text-brand-cream/85 font-gotham leading-relaxed">
+                {arcs[2].bestFor.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-emerald-300 font-bold">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-brand-gold/25 bg-brand-gold/[0.06] p-5">
+              <h3 class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-3">
+                {es ? 'Piénsalo dos veces si…' : 'Not ideal if…'}
+              </h3>
+              <ul id="arc-not-ideal" class="space-y-2.5 text-xs sm:text-sm text-brand-cream/85 font-gotham leading-relaxed">
+                {arcs[2].notIdealIf.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-brand-gold font-bold">!</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: SIDE-BY-SIDE COMPARISON MATRIX (WARM LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="duration-matrix" class="py-20 md:py-24 bg-[#FAF6EE] text-[#1A110B] scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-[#9A6B12] font-gotham font-semibold mb-3">
+          {es ? 'Comparativa exacta' : 'Exact Comparison'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-[#1A110B] leading-tight mb-3">
+          {es
+            ? '2 días vs. 5 días vs. 7 días, fila por fila'
+            : '2 days vs. 5 days vs. 7 days, side by side'}
+        </h2>
+        <p class="text-sm sm:text-base text-brand-dark/80 font-gotham">
+          {es
+            ? 'Todos los precios están en dólares estadounidenses (USD) e incluyen habitación privada por defecto.'
+            : 'All prices are in US Dollars (USD) with a private air-conditioned room included by default.'}
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-brand-dark/12 bg-white shadow-sm">
+        <table class="w-full text-left border-collapse min-w-[640px]">
+          <thead>
+            <tr class="border-b border-brand-dark/12 bg-[#F2E8D5]/60">
+              <th class="py-4 px-5 text-xs uppercase tracking-wider font-gotham font-semibold text-brand-dark/80">
+                {es ? 'Qué incluye' : 'What is included'}
+              </th>
+              <th class="py-4 px-4 text-center font-editorial text-base text-[#1A110B]">
+                {es ? '2 Días' : '2 Days'}
+                <span class="block text-xs font-gotham font-normal text-brand-dark/70">$550 USD</span>
+              </th>
+              <th class="py-4 px-4 text-center font-editorial text-base text-[#1A110B]">
+                {es ? '5 Días' : '5 Days'}
+                <span class="block text-xs font-gotham font-normal text-brand-dark/70">$1,450 USD</span>
+              </th>
+              <th class="py-4 px-4 text-center font-editorial text-base text-[#1A110B] bg-brand-gold/15">
+                {es ? '7 Días' : '7 Days'}
+                <span class="block text-xs font-gotham font-semibold text-[#8A5A00]">{es ? '$2,000 · Insignia' : '$2,000 · Flagship'}</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-brand-dark/10 text-sm font-gotham">
+            {matrixRows.map((row) => (
+              <tr class="hover:bg-brand-dark/[0.02] transition-colors">
+                <td class="py-3.5 px-5 font-medium text-brand-dark">{row.label}</td>
+                {row.values.map((val, cIdx) => (
+                  <td
+                    class:list={[
+                      'py-3.5 px-4 text-center tabular-nums',
+                      cIdx === 2 ? 'bg-brand-gold/[0.08] font-semibold text-[#1A110B]' : 'text-brand-dark/80',
+                      val === '—' && 'text-brand-dark/35',
+                    ]}
+                  >
+                    {val}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand-dark/12 bg-white px-6 py-5">
+        <p class="text-sm text-brand-dark/85 font-gotham">
+          {es
+            ? '¿Aún dudas entre 2, 5 o 7 días? Escríbenos por WhatsApp y te orientamos según tus fechas y objetivo.'
+            : 'Still weighing 2, 5, or 7 days? Message us on WhatsApp and we will give you an honest recommendation for your dates.'}
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={pricingHref}
+            class="inline-flex items-center px-5 py-2.5 rounded-full border border-brand-dark/25 text-brand-dark font-gotham font-semibold text-xs sm:text-sm hover:border-[#1A110B] transition-colors"
+          >
+            {es ? 'Ver detalles de precios' : 'See full pricing page'}
+          </a>
+          <a
+            href={bookingHref}
+            class="inline-flex items-center px-5 py-2.5 rounded-full bg-[#1A110B] text-white font-gotham font-semibold text-xs sm:text-sm hover:bg-[#332217] transition-colors"
+          >
+            {es ? 'Enviar ficha de salud' : 'Start health application'}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 5: HONEST FAQ ACCORDION (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10">
+      <div class="mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+          {es ? 'Preguntas frecuentes sobre la duración' : 'Duration Questions Answered'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-white leading-tight">
+          {es ? 'Dudas habituales antes de elegir' : 'Common questions before choosing'}
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        {faqs.map((item, idx) => (
+          <details
+            class="group rounded-2xl border border-brand-cream/12 bg-white/[0.03] px-6 py-4 open:border-brand-gold/45 open:bg-white/[0.05] transition-colors"
+            open={idx === 0}
+          >
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-editorial text-lg text-white">
+              <span>{item.q}</span>
+              <span class="text-brand-gold text-xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-brand-cream/80 font-gotham leading-relaxed pr-6">
+              {item.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 6: RELATED GUIDES & FINAL CTA (OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-16 md:py-20 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-5">
+        {es ? 'Continúa investigando antes de viajar' : 'Keep reading before you travel'}
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href={firstTimeHref} class="rounded-xl border border-brand-cream/12 bg-white/[0.03] p-5 hover:border-brand-gold/50 transition-colors">
+          <p class="text-xs text-brand-gold font-gotham font-semibold mb-1.5">{es ? 'Guía' : 'Guide'}</p>
+          <p class="font-editorial text-lg text-white mb-1">{es ? 'Primera vez con ayahuasca' : "First-timer's guide"}</p>
+          <p class="text-xs text-brand-cream/70 font-gotham">{es ? 'Qué esperar paso a paso en Iquitos.' : 'Step-by-step walkthrough in Iquitos.'}</p>
+        </a>
+        <a href={womenHref} class="rounded-xl border border-brand-cream/12 bg-white/[0.03] p-5 hover:border-brand-gold/50 transition-colors">
+          <p class="text-xs text-brand-gold font-gotham font-semibold mb-1.5">{es ? 'Seguridad' : 'Safety'}</p>
+          <p class="font-editorial text-lg text-white mb-1">{es ? 'Mujeres y viajeros solos' : 'Women & solo travelers'}</p>
+          <p class="text-xs text-brand-cream/70 font-gotham">{es ? 'Cuartos privados, Sara y apoyo 2:1.' : 'Private rooms, Sara & 2:1 sober staff.'}</p>
+        </a>
+        <a href={compareHref} class="rounded-xl border border-brand-cream/12 bg-white/[0.03] p-5 hover:border-brand-gold/50 transition-colors">
+          <p class="text-xs text-brand-gold font-gotham font-semibold mb-1.5">{es ? 'Ubicación' : 'Location'}</p>
+          <p class="font-editorial text-lg text-white mb-1">{es ? 'Iquitos vs. Valle Sagrado' : 'Iquitos vs. Sacred Valley'}</p>
+          <p class="text-xs text-brand-cream/70 font-gotham">{es ? 'Acceso médico, altitud y clima.' : 'Medical access, altitude & comfort.'}</p>
+        </a>
+        <a href={dietHref} class="rounded-xl border border-brand-cream/12 bg-white/[0.03] p-5 hover:border-brand-gold/50 transition-colors">
+          <p class="text-xs text-brand-gold font-gotham font-semibold mb-1.5">{es ? 'Preparación' : 'Preparation'}</p>
+          <p class="font-editorial text-lg text-white mb-1">{es ? 'Dieta de 14 días' : '14-day ceremonial diet'}</p>
+          <p class="text-xs text-brand-cream/70 font-gotham">{es ? 'Alimentos permitidos y a evitar.' : 'Searchable allowed & avoid list.'}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
+
+<script is:inline define:vars={{ arcsData: arcs, matcherConfig: matcherData }}>
+  (() => {
+    // 1. Interactive 30-second Duration Matcher
+    const state = { time: 'full', goal: 'deep', pace: 'unhurried' };
+    const matcherBtns = Array.from(document.querySelectorAll('.matcher-btn'));
+    const badgeEl = document.getElementById('matcher-badge');
+    const titleEl = document.getElementById('matcher-title');
+    const priceEl = document.getElementById('matcher-price');
+    const statsEl = document.getElementById('matcher-stats');
+    const reasonEl = document.getElementById('matcher-reason');
+    const noteEl = document.getElementById('matcher-note');
+    const ctaEl = document.getElementById('matcher-cta');
+
+    function computeProgram() {
+      if (state.time === 'short') return '2d1n';
+      if (state.time === 'week') {
+        if (state.goal === 'intro' && state.pace === 'minimal') return '2d1n';
+        return '5d4n';
+      }
+      if (state.goal === 'intro' && state.pace === 'minimal') return '2d1n';
+      if (state.goal === 'reset' && state.pace !== 'unhurried') return '5d4n';
+      return '7d6n';
+    }
+
+    function renderMatcher() {
+      const id = computeProgram();
+      const prog = matcherConfig.programs[id];
+      if (!prog) return;
+      if (badgeEl) badgeEl.textContent = prog.badge;
+      if (titleEl) titleEl.textContent = prog.title;
+      if (priceEl) priceEl.textContent = prog.price;
+      if (reasonEl) reasonEl.textContent = prog.reason;
+      if (noteEl) noteEl.textContent = prog.note;
+      if (ctaEl) {
+        ctaEl.textContent = prog.cta;
+        ctaEl.setAttribute('href', `${matcherConfig.bookingHref}?program=${prog.id}`);
+      }
+      if (statsEl) {
+        statsEl.innerHTML = '';
+        prog.stats.forEach((s) => {
+          const li = document.createElement('li');
+          li.className = 'rounded-lg bg-white/[0.05] border border-brand-cream/10 px-3 py-2 text-xs text-brand-cream/90 font-gotham';
+          li.textContent = s;
+          statsEl.appendChild(li);
+        });
+      }
+    }
+
+    matcherBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.getAttribute('data-matcher-group');
+        const value = btn.getAttribute('data-matcher-value');
+        if (!group || !value) return;
+        state[group] = value;
+
+        matcherBtns
+          .filter((b) => b.getAttribute('data-matcher-group') === group)
+          .forEach((b) => {
+            const selected = b === btn;
+            b.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            b.classList.toggle('border-[#1A110B]', selected);
+            b.classList.toggle('bg-[#1A110B]', selected);
+            b.classList.toggle('text-white', selected);
+            b.classList.toggle('shadow-sm', selected);
+            b.classList.toggle('border-brand-dark/15', !selected);
+            b.classList.toggle('bg-[#FAF6EE]', !selected);
+            b.classList.toggle('text-brand-dark', !selected);
+            const sub = b.querySelector('span:last-child');
+            if (sub) {
+              sub.classList.toggle('text-brand-cream/80', selected);
+              sub.classList.toggle('opacity-75', !selected);
+            }
+          });
+
+        renderMatcher();
+      });
+    });
+
+    // 2. Interactive 3-Program Ceremony Arc & SVG Timeline Explorer
+    const tabs = Array.from(document.querySelectorAll('[data-arc-tab]'));
+    const svgTitle = document.getElementById('arc-svg-title');
+    const svgNodes = document.getElementById('arc-timeline-nodes');
+    const arcImg = document.getElementById('arc-img');
+    const arcCeremonies = document.getElementById('arc-ceremonies');
+    const arcPrice = document.getElementById('arc-price');
+    const arcSummary = document.getElementById('arc-summary');
+    const arcExcluded = document.getElementById('arc-excluded');
+    const arcRhythm = document.getElementById('arc-rhythm-list');
+    const arcBestFor = document.getElementById('arc-best-for');
+    const arcNotIdeal = document.getElementById('arc-not-ideal');
+
+    function renderSvgTimeline(arc) {
+      if (!svgNodes) return;
+      svgNodes.innerHTML = '';
+      const ns = 'http://www.w3.org/2000/svg';
+      const n = arc.rhythm.length;
+      const startX = 65;
+      const endX = 775;
+      const stepX = n > 1 ? (endX - startX) / (n - 1) : 0;
+
+      arc.rhythm.forEach((step, idx) => {
+        const cx = Math.round(startX + idx * stepX);
+        const g = document.createElementNS(ns, 'g');
+        const fill =
+          step.kind === 'ceremony' ? '#F2AB27' : step.kind === 'rest' ? '#34D399' : '#B9A795';
+
+        if (step.kind === 'ceremony') {
+          const halo = document.createElementNS(ns, 'circle');
+          halo.setAttribute('cx', String(cx));
+          halo.setAttribute('cy', '54');
+          halo.setAttribute('r', '17');
+          halo.setAttribute('fill', 'rgba(242,171,39,0.16)');
+          g.appendChild(halo);
+        }
+
+        const circle = document.createElementNS(ns, 'circle');
+        circle.setAttribute('cx', String(cx));
+        circle.setAttribute('cy', '54');
+        circle.setAttribute('r', step.kind === 'ceremony' ? '10' : '7');
+        circle.setAttribute('fill', fill);
+        circle.setAttribute('stroke', '#1A110B');
+        circle.setAttribute('stroke-width', '2.5');
+        g.appendChild(circle);
+
+        const dayText = document.createElementNS(ns, 'text');
+        dayText.setAttribute('x', String(cx));
+        dayText.setAttribute('y', '24');
+        dayText.setAttribute('text-anchor', 'middle');
+        dayText.setAttribute('fill', step.kind === 'ceremony' ? '#F2AB27' : 'rgba(242,232,213,0.75)');
+        dayText.setAttribute('font-size', '11');
+        dayText.setAttribute('font-weight', '600');
+        dayText.textContent = step.day.split('·')[0].trim();
+        g.appendChild(dayText);
+
+        const roleText = document.createElementNS(ns, 'text');
+        roleText.setAttribute('x', String(cx));
+        roleText.setAttribute('y', '95');
+        roleText.setAttribute('text-anchor', 'middle');
+        roleText.setAttribute('fill', 'rgba(242,232,213,0.78)');
+        roleText.setAttribute('font-size', '10.5');
+        roleText.textContent =
+          step.kind === 'ceremony'
+            ? (document.documentElement.lang === 'en' ? 'Ceremony' : 'Ceremonia')
+            : step.kind === 'rest'
+              ? (document.documentElement.lang === 'en' ? 'Integration' : 'Integración')
+              : (document.documentElement.lang === 'en' ? 'Transfer' : 'Traslado');
+        g.appendChild(roleText);
+
+        svgNodes.appendChild(g);
+      });
+    }
+
+    function selectArc(idx) {
+      const arc = arcsData[idx];
+      if (!arc) return;
+
+      tabs.forEach((tab, i) => {
+        const active = i === idx;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.classList.toggle('bg-brand-gold', active);
+        tab.classList.toggle('text-[#1A110B]', active);
+        tab.classList.toggle('border-brand-gold', active);
+        tab.classList.toggle('shadow-md', active);
+        tab.classList.toggle('bg-white/[0.03]', !active);
+        tab.classList.toggle('text-brand-cream/80', !active);
+        tab.classList.toggle('border-brand-cream/15', !active);
+        tab.classList.toggle('hover:text-white', !active);
+        tab.classList.toggle('hover:border-brand-gold/50', !active);
+      });
+
+      if (svgTitle) svgTitle.textContent = arc.name;
+      if (arcImg) {
+        arcImg.src = arc.img;
+        arcImg.alt = arc.imgAlt;
+      }
+      if (arcCeremonies) arcCeremonies.textContent = arc.ceremoniesLabel;
+      if (arcPrice) arcPrice.textContent = arc.price;
+      if (arcSummary) arcSummary.textContent = arc.summary;
+      if (arcExcluded) arcExcluded.textContent = arc.excludedNote;
+
+      if (arcRhythm) {
+        arcRhythm.innerHTML = '';
+        arc.rhythm.forEach((step) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-3 text-sm font-gotham';
+          const dot = document.createElement('span');
+          dot.className =
+            'mt-1.5 w-2.5 h-2.5 rounded-full shrink-0 ' +
+            (step.kind === 'ceremony'
+              ? 'bg-brand-gold'
+              : step.kind === 'rest'
+                ? 'bg-emerald-400/80'
+                : 'bg-brand-cream/45');
+          const wrap = document.createElement('div');
+          const strong = document.createElement('span');
+          strong.className = 'font-semibold text-white';
+          strong.textContent = `${step.day}: `;
+          const body = document.createElement('span');
+          body.className = 'text-brand-cream/80';
+          body.textContent = step.title;
+          wrap.appendChild(strong);
+          wrap.appendChild(body);
+          li.appendChild(dot);
+          li.appendChild(wrap);
+          arcRhythm.appendChild(li);
+        });
+      }
+
+      if (arcBestFor) {
+        arcBestFor.innerHTML = '';
+        arc.bestFor.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2';
+          li.innerHTML = '<span class="text-emerald-300 font-bold">✓</span>';
+          const span = document.createElement('span');
+          span.textContent = item;
+          li.appendChild(span);
+          arcBestFor.appendChild(li);
+        });
+      }
+
+      if (arcNotIdeal) {
+        arcNotIdeal.innerHTML = '';
+        arc.notIdealIf.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2';
+          li.innerHTML = '<span class="text-brand-gold font-bold">!</span>';
+          const span = document.createElement('span');
+          span.textContent = item;
+          li.appendChild(span);
+          arcNotIdeal.appendChild(li);
+        });
+      }
+
+      renderSvgTimeline(arc);
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        selectArc(Number(tab.getAttribute('data-arc-tab') || 0));
+      });
+    });
+
+    // Render initial SVG timeline for default 7-day tab (index 2)
+    renderSvgTimeline(arcsData[2]);
+  })();
+</script>
+
+<style>
+  @keyframes dg-flow {
+    from {
+      stroke-dashoffset: 36;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .dg-flow-line {
+    animation: dg-flow 3.2s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dg-flow-line {
+      animation: none;
+    }
+  }
+</style>

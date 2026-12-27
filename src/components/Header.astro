@@ -91,6 +91,9 @@ const currentPath = Astro.url.pathname;
                 <a href={translatePath('/guia-primera-vez', lang)} class="block px-4 py-2 text-sm font-bold text-brand-dark hover:bg-brand-light font-gotham">
                   {lang === 'es' ? 'Guía para la primera vez' : "First-timer's guide"}
                 </a>
+                <a href={translatePath('/elegir-retiro-2-5-7-dias', lang)} class="block px-4 py-2 text-sm font-bold text-brand-dark hover:bg-brand-light font-gotham">
+                  {lang === 'es' ? '2, 5 o 7 días: cómo elegir' : '2, 5, or 7 days: how to choose'}
+                </a>
                 <a href={translatePath('/seguridad-mujeres', lang)} class="block px-4 py-2 text-sm font-bold text-brand-dark hover:bg-brand-light font-gotham">
                   {lang === 'es' ? 'Mujeres y viajeros solos' : 'Women and solo travelers'}
                 </a>
@@ -180,6 +183,7 @@ const currentPath = Astro.url.pathname;
         <a href={translatePath('/about', lang)} class="mobile-link">{lang === 'es' ? 'Sobre nosotros' : 'About us'}</a>
         <a href={translatePath('/faqs', lang)} class="mobile-link">{lang === 'es' ? 'Preguntas frecuentes' : 'FAQ'}</a>
         <a href={translatePath('/guia-primera-vez', lang)} class="mobile-link">{lang === 'es' ? 'Guía para la primera vez' : "First-timer's guide"}</a>
+        <a href={translatePath('/elegir-retiro-2-5-7-dias', lang)} class="mobile-link">{lang === 'es' ? '2, 5 o 7 días: cómo elegir' : '2, 5, or 7 days: how to choose'}</a>
         <a href={translatePath('/seguridad-mujeres', lang)} class="mobile-link">{lang === 'es' ? 'Mujeres y viajeros solos' : 'Women and solo travelers'}</a>
         <a href={translatePath('/iquitos-vs-valle-sagrado', lang)} class="mobile-link">{lang === 'es' ? 'Iquitos o Valle Sagrado' : 'Iquitos or Sacred Valley'}</a>
         <a href={translatePath('/diet', lang)} class="mobile-link">{lang === 'es' ? 'Dieta' : 'Diet'}</a>

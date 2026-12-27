@@ -13,6 +13,8 @@ test('localized slugs pair Spanish and English paths', () => {
   assert.equal(localizedBare('/en/women-safety/', 'es'), '/seguridad-mujeres/');
   assert.equal(localizedBare('/iquitos-vs-valle-sagrado/', 'en'), '/iquitos-vs-sacred-valley/');
   assert.equal(localizedBare('/en/iquitos-vs-sacred-valley/', 'es'), '/iquitos-vs-valle-sagrado/');
+  assert.equal(localizedBare('/elegir-retiro-2-5-7-dias/', 'en'), '/2-5-7-day-ayahuasca-retreat-guide/');
+  assert.equal(localizedBare('/en/2-5-7-day-ayahuasca-retreat-guide/', 'es'), '/elegir-retiro-2-5-7-dias/');
 });
 
 test('shared slugs stay shared', () => {
@@ -25,6 +27,8 @@ test('shared slugs stay shared', () => {
 test('wrong-locale slugs redirect and hreflang uses the real pair', () => {
   assert.equal(localeSlugRedirect('/first-time-guide/'), '/guia-primera-vez/');
   assert.equal(localeSlugRedirect('/en/guia-primera-vez/'), '/en/first-time-guide/');
+  assert.equal(localeSlugRedirect('/2-5-7-day-ayahuasca-retreat-guide/'), '/elegir-retiro-2-5-7-dias/');
+  assert.equal(localeSlugRedirect('/en/elegir-retiro-2-5-7-dias/'), '/en/2-5-7-day-ayahuasca-retreat-guide/');
   assert.equal(localeSlugRedirect('/guia-primera-vez/'), null);
   assert.equal(localeSlugRedirect('/en/first-time-guide/'), null);
   assert.deepEqual(hreflangPair('/en/women-safety/', 'https://casadeljaguariquitos.com'), [

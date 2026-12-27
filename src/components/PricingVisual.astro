@@ -438,6 +438,19 @@ const notIncluded = es
             </tbody>
           </table>
         </div>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-brand-dark/12 bg-white px-5 py-4">
+          <p class="text-sm text-brand-dark/85 font-gotham">
+            {es
+              ? '¿No sabes si elegir 2, 5 o 7 días? Usa nuestro selector de 30 segundos y compara el ritmo día por día.'
+              : 'Not sure whether 2, 5, or 7 days fits your trip? Try our 30-second matcher and day-by-day arc guide.'}
+          </p>
+          <a
+            href={translatePath('/elegir-retiro-2-5-7-dias', lang)}
+            class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-gotham font-semibold text-[#8A5A00] hover:text-[#1A110B] underline underline-offset-4 transition-colors"
+          >
+            {es ? 'Cómo elegir entre 2, 5 o 7 días →' : 'Read the 2, 5, or 7-day guide →'}
+          </a>
+        </div>
       </div>
     </div>
   </section>

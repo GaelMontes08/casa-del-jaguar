@@ -5,6 +5,7 @@ export const localizedRoutes: { es: string; en: string }[] = [
   { es: '/guia-primera-vez/', en: '/first-time-guide/' },
   { es: '/seguridad-mujeres/', en: '/women-safety/' },
   { es: '/iquitos-vs-valle-sagrado/', en: '/iquitos-vs-sacred-valley/' },
+  { es: '/elegir-retiro-2-5-7-dias/', en: '/2-5-7-day-ayahuasca-retreat-guide/' },
 ];
 
 function splitHash(path: string): { path: string; hash: string } {
