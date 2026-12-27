@@ -1,0 +1,1017 @@
+---
+import { translatePath } from '@/i18n/utils';
+
+export interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const es = lang !== 'en';
+
+const bookingHref = translatePath('/booking', lang);
+const contactHref = translatePath('/contact', lang);
+const ceremoniesHref = translatePath('/ayahuasca-ceremonies', lang);
+const resortHref = translatePath('/resort', lang);
+const safetyHref = translatePath('/safety', lang);
+const excursionsHref = translatePath('/excursions', lang);
+
+interface Milestone {
+  year: string;
+  tag: string;
+  title: string;
+  body: string;
+  detail: string;
+  img: string;
+  w: number;
+  h: number;
+  alt: string;
+}
+
+const milestones: Milestone[] = es
+  ? [
+      {
+        year: '2004',
+        tag: 'El inicio del linaje',
+        title: 'Un alumno y el Maestro Pedro en Iquitos',
+        body: 'Dan Reynolds comenzó a estudiar la ayahuasca en Iquitos junto al Maestro Pedro, un anciano ayahuasquero de profunda experiencia. Dan vio el potencial transformador de la planta y decidió dedicarle el resto de su vida.',
+        detail: 'De su trabajo previo calibrando equipos de sonido descubrió Hemi-Sync, método que integró a las ceremonias y que mantenemos vivo hoy.',
+        img: '/img/dan-reynolds-singing-in-ceremony.webp',
+        w: 1033,
+        h: 1522,
+        alt: 'Dan Reynolds, fundador de Casa del Jaguar, cantando en una ceremonia',
+      },
+      {
+        year: '2008',
+        tag: 'Fundación de la casa',
+        title: 'Nace Casa del Jaguar en Iquitos',
+        body: 'Convencido de que Iquitos es el corazón vivo para practicar esta tradición, Dan fundó Casa del Jaguar en 2008 con un principio innegociable: ceremonias reales para ayudar a las personas, jamás como recreación.',
+        detail: 'Desde el primer día unió la seriedad ceremonial amazónica con habitaciones cómodas y seguras dentro de la ciudad.',
+        img: '/img/dan-reynolds-and-denis-montes-indoors.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Dan Reynolds y Denis Montes juntos en Casa del Jaguar',
+      },
+      {
+        year: '2011',
+        tag: 'Maestro y discípulo',
+        title: 'Denis Montes comienza su formación junto a Dan',
+        body: 'Nacido en Iquitos en 1983, Denis conoció a Dan Reynolds en 2011 y se convirtió en su alumno directo. Desde 2014 comenzó a guiar ceremonias a su lado, combinando la práctica tradicional con su formación como ingeniero químico.',
+        detail: 'Su primer encuentro con la ayahuasca había sido a los 16 años, mientras trabajaba como guía oficial de turismo en la Amazonía.',
+        img: '/img/dan-reynolds-and-denis-montes-by-the-river.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Dan Reynolds y Denis Montes conversando junto a un río en la Amazonía',
+      },
+      {
+        year: '2021',
+        tag: 'Continuidad del legado',
+        title: 'Denis asume la dirección de Casa del Jaguar',
+        body: 'Tras el fallecimiento de Dan en febrero de 2021, Denis Montes asumió la dirección del centro tal como Dan le encomendó. Preservó la esencia del trabajo original —incluido Hemi-Sync— y fortaleció los protocolos formales de salud.',
+        detail: 'Hoy revisamos confidencialmente las condiciones médicas de cada huésped antes de confirmar cualquier ceremonia.',
+        img: '/img/denis-montes-holding-ayahuasca-cup-ceremony-room.webp',
+        w: 1254,
+        h: 1254,
+        alt: 'Denis Montes sosteniendo una taza de ayahuasca en la sala ceremonial',
+      },
+      {
+        year: 'Hoy',
+        tag: 'Tradición y cuidado cercano',
+        title: 'Máximo 8 huéspedes, linaje shipibo y respaldo urbano',
+        body: 'En Calle Jaén 454 recibimos grupos íntimos de hasta 8 personas con habitación privada por defecto. Denis dirige y traduce cada retiro junto a Sara y Richard —cantores de linaje shipibo— y un equipo dedicado.',
+        detail: 'A 8 minutos del Hospital Regional de Loreto, con excursiones guiadas a la selva y comunidades en los días de integración.',
+        img: '/img/dan-reynolds-with-yagua-community-member.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Dan Reynolds compartiendo con un integrante de una comunidad amazónica yagua',
+      },
+    ]
+  : [
+      {
+        year: '2004',
+        tag: 'Roots of the lineage',
+        title: 'A student meets Master Pedro in Iquitos',
+        body: 'Dan Reynolds began studying ayahuasca in Iquitos under Master Pedro, an elder ayahuasquero with decades of traditional knowledge. Dan recognized the depth of the plant and dedicated the rest of his life to it.',
+        detail: 'From his earlier work tuning audio systems, Dan discovered Hemi-Sync and wove it into ceremonies—a practice we continue today.',
+        img: '/img/dan-reynolds-singing-in-ceremony.webp',
+        w: 1033,
+        h: 1522,
+        alt: 'Dan Reynolds, founder of Casa del Jaguar, singing in ceremony',
+      },
+      {
+        year: '2008',
+        tag: 'Founding the house',
+        title: 'Casa del Jaguar opens in Iquitos',
+        body: 'Knowing Iquitos was the true home for this work, Dan founded Casa del Jaguar in 2008 around one clear purpose: authentic ceremonies meant to genuinely help people—never for recreation.',
+        detail: 'From day one, he paired serious Amazonian ceremony with private, comfortable rooms inside the city.',
+        img: '/img/dan-reynolds-and-denis-montes-indoors.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Dan Reynolds and Denis Montes together inside Casa del Jaguar',
+      },
+      {
+        year: '2011',
+        tag: 'Teacher & student',
+        title: 'Denis Montes trains alongside Dan',
+        body: 'Born in Iquitos in 1983, Denis met Dan Reynolds in 2011 and became his student. By 2014 he was co-leading ceremonies alongside Dan, bridging traditional Amazonian work with his training as a chemical engineer.',
+        detail: 'Denis had first encountered ayahuasca at age 16 while working as an official tour guide in Loreto.',
+        img: '/img/dan-reynolds-and-denis-montes-by-the-river.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Dan Reynolds and Denis Montes speaking beside an Amazonian river',
+      },
+      {
+        year: '2021',
+        tag: 'Carrying the torch',
+        title: 'Denis steps in to lead Casa del Jaguar',
+        body: 'When Dan passed away in February 2021, he entrusted Casa del Jaguar to Denis Montes. Denis preserved Dan’s ceremonial style and Hemi-Sync work while introducing formal, medical-minded pre-retreat screening.',
+        detail: 'Every guest’s health history is reviewed carefully before confirming a place so ceremonies remain as safe as possible.',
+        img: '/img/denis-montes-holding-ayahuasca-cup-ceremony-room.webp',
+        w: 1254,
+        h: 1254,
+        alt: 'Denis Montes holding a ceremonial cup in the ceremony room',
+      },
+      {
+        year: 'Today',
+        tag: 'Lineage & personal care',
+        title: 'Max 8 guests, Shipibo icaros & urban safety',
+        body: 'At Calle Jaén 454 we host small groups of up to 8 guests with private A/C rooms by default. Denis leads and translates every ceremony alongside Shipibo lineage singers Sara and Richard and our house team.',
+        detail: 'Located 8 minutes from Hospital Regional de Loreto, with guided jungle and community outings on rest days.',
+        img: '/img/dan-reynolds-with-yagua-community-member.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Dan Reynolds with a member of a Yagua Amazonian community',
+      },
+    ];
+
+const timelineNodes = [
+  { x: 100, y: 58 },
+  { x: 260, y: 36 },
+  { x: 420, y: 60 },
+  { x: 580, y: 36 },
+  { x: 740, y: 58 },
+];
+
+const education = es
+  ? [
+      'Universidad Nacional de la Amazonía Peruana (UNAP)',
+      'Colegio de Ingenieros del Perú (CIP N° 271557)',
+      'ESAN University · CEVATUR PERU · IDAT · SEGEL',
+    ]
+  : [
+      'National University of the Peruvian Amazon (UNAP)',
+      'College of Engineers of Peru (CIP No. 271557)',
+      'ESAN University · CEVATUR PERU · IDAT · SEGEL',
+    ];
+
+const houseTeam = es
+  ? [
+      {
+        name: 'Sara y Richard',
+        role: 'Linaje Shipibo · Cantos Ícaros',
+        langTag: 'Tradición Shipibo',
+        desc: 'Sus familias han trabajado con la ayahuasca por generaciones. Acompañan las ceremonias sosteniendo el espacio sagrado a través de sus ícaros.',
+      },
+      {
+        name: 'Rosa',
+        role: 'Cocina orgánica amazónica',
+        langTag: 'Español',
+        desc: 'Prepara diariamente comidas frescas y ligeras adaptadas a la dieta ceremonial para nutrir a cada huésped durante su estadía.',
+      },
+      {
+        name: 'Jack',
+        role: 'Acompañamiento y cuidado',
+        langTag: 'Inglés · Español',
+        desc: 'Brinda apoyo sobrio, presencia calmada y atención cercana tanto en las noches de ceremonia como en los días de integración.',
+      },
+      {
+        name: 'Gael',
+        role: 'Acompañamiento y cuidado',
+        langTag: 'Inglés · Español',
+        desc: 'Acompaña de cerca a cada visitante a lo largo de la semana para que nunca te sientas solo durante tu proceso.',
+      },
+    ]
+  : [
+      {
+        name: 'Sara & Richard',
+        role: 'Shipibo Lineage · Sacred Icaros',
+        langTag: 'Shipibo Tradition',
+        desc: 'Their families have worked with ayahuasca for generations. They sit in ceremony singing traditional icaros that hold the space sacred.',
+      },
+      {
+        name: 'Rosa',
+        role: 'Organic Amazonian Kitchen',
+        langTag: 'Spanish',
+        desc: 'Prepares fresh, gentle dieta-aligned meals every day to nourish guests throughout their stay.',
+      },
+      {
+        name: 'Jack',
+        role: 'Guest Support & Guidance',
+        langTag: 'English · Spanish',
+        desc: 'Provides steady, sober assistance and personal care both during night ceremonies and integration days.',
+      },
+      {
+        name: 'Gael',
+        role: 'Guest Support & Guidance',
+        langTag: 'English · Spanish',
+        desc: 'Looks after guests throughout the retreat week so every visitor feels supported, grounded, and cared for.',
+      },
+    ];
+
+const commitments = es
+  ? [
+      {
+        num: '01',
+        title: 'Ceremonia, nunca recreación',
+        desc: 'Dan fundó Casa del Jaguar para un trabajo ceremonial profundo y personal —no como entretenimiento y nunca como sustituto de tratamiento médico.',
+      },
+      {
+        num: '02',
+        title: 'Ceremonias reales sin sacrificar comodidad',
+        desc: 'Puedes vivir la autenticidad de la tradición amazónica y descansar luego en tu habitación privada con A/C, baño privado y silencio.',
+      },
+      {
+        num: '03',
+        title: 'Seguridad evaluada antes de viajar',
+        desc: 'Revisamos cada solicitud de salud antes de confirmar. Si alguien atraviesa una noche difícil, nuestro equipo permanece a su lado; el Hospital Regional de Loreto está a 8 minutos.',
+      },
+      {
+        num: '04',
+        title: 'Respeto por el linaje shipibo y las comunidades',
+        desc: 'Honramos el canto shipibo de Sara y Richard y apoyamos a comunidades shipibo, bora y yagua mediante visitas respetuosas y comercio justo.',
+      },
+    ]
+  : [
+      {
+        num: '01',
+        title: 'Ceremony, never recreation',
+        desc: 'Dan founded Casa del Jaguar for focused personal ceremonial work—never recreational tourism, and never a replacement for medical treatment.',
+      },
+      {
+        num: '02',
+        title: 'Real ceremonies, comfort preserved',
+        desc: 'Experience genuine Amazonian tradition while resting afterward in a cool private A/C room with an ensuite bath and real quiet.',
+      },
+      {
+        num: '03',
+        title: 'Safety screened before you fly',
+        desc: 'Every guest completes an intake review before confirmation. If a night feels difficult, sober staff stay right beside you—and Hospital Regional de Loreto is 8 minutes away.',
+      },
+      {
+        num: '04',
+        title: 'Shipibo lineage & community respect',
+        desc: 'Sara and Richard’s icaros keep Shipibo tradition intact, while our guided outings support Shipibo, Bora, and Yagua communities directly.',
+      },
+    ];
+
+const statsLedger = es
+  ? [
+      { value: '2008', label: 'Año en que Dan Reynolds fundó Casa del Jaguar en Iquitos' },
+      { value: '50', label: 'Huéspedes recibidos en grupos íntimos durante 2026' },
+      { value: '200+', label: 'Ceremonias guiadas con cuidado durante 2026' },
+      { value: 'Máx. 8', label: 'Huéspedes por retiro · habitación privada por defecto' },
+      { value: '8 min', label: 'Distancia al Hospital Regional de Loreto por vía pavimentada' },
+      { value: '15 min', label: 'Distancia al centro histórico de Iquitos' },
+      { value: 'EE. UU. + Global', label: 'La mayoría de nuestros visitantes llegan desde Estados Unidos y el extranjero' },
+    ]
+  : [
+      { value: '2008', label: 'Year Dan Reynolds founded Casa del Jaguar in Iquitos' },
+      { value: '50', label: 'Guests hosted in small intimate groups in 2026' },
+      { value: '200+', label: 'Ceremonies held with steady personal care in 2026' },
+      { value: 'Max 8', label: 'Guests per retreat · private room by default' },
+      { value: '8 min', label: 'Drive to Hospital Regional de Loreto on paved roads' },
+      { value: '15 min', label: 'From historic downtown Iquitos' },
+      { value: 'USA & Global', label: 'Most guests travel from the United States and worldwide' },
+    ];
+---
+
+<div class="about-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: LINEAGE HERO + CONFLUENCE SVG MOTIF
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="relative min-h-[80vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/img/dan-reynolds-and-denis-montes-by-the-river.webp"
+        width="1448"
+        height="1086"
+        alt={es ? 'Dan Reynolds y Denis Montes conversando junto a un río en Iquitos' : 'Dan Reynolds and Denis Montes speaking beside an Amazon river near Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/70 via-[#1A110B]/42 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated Heritage Confluence SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-3rem] top-20 w-[320px] h-[320px] md:w-[440px] md:h-[440px] text-brand-gold/30 z-[1] hidden sm:block"
+      viewBox="0 0 340 340"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="170" cy="170" r="144" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 7" class="ab-orbit-slow" />
+      <path
+        d="M50 110 C 110 110, 125 170, 170 170 C 215 170, 230 110, 290 110"
+        stroke="currentColor"
+        stroke-width="1.2"
+        class="ab-draw"
+      />
+      <path
+        d="M50 230 C 110 230, 125 170, 170 170 C 215 170, 230 230, 290 230"
+        stroke="currentColor"
+        stroke-width="1.2"
+        opacity="0.7"
+        class="ab-draw-delay"
+      />
+      <rect x="148" y="148" width="44" height="44" transform="rotate(45 170 170)" stroke="currentColor" stroke-width="1.1" />
+      <circle cx="170" cy="170" r="5" fill="currentColor" class="ab-pulse" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-14">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {es ? 'Quiénes somos · Iquitos, Perú' : 'About us · Iquitos, Peru'}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold text-white leading-[1.08] tracking-tight mb-6">
+          {es ? (
+            <>
+              Un linaje vivo en Iquitos<br />
+              <span class="text-brand-gold italic font-normal">desde 2008</span>
+            </>
+          ) : (
+            <>
+              A living lineage in Iquitos<br />
+              <span class="text-brand-gold italic font-normal">since 2008</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg md:text-xl text-brand-cream/90 font-gotham leading-relaxed max-w-2xl mb-9">
+          {es
+            ? 'Fundada por Dan Reynolds en 2008 y dirigida desde febrero de 2021 por su alumno Denis Montes —nacido en Iquitos e ingeniero químico—. Recibimos hasta 8 huéspedes en Calle Jaén 454 uniendo ceremonias auténticas con cuidado humano cercano.'
+            : 'Founded by Dan Reynolds in 2008 and led since February 2021 by his student Denis Montes—an Iquitos native and chemical engineer. We welcome up to 8 guests at Calle Jaén 454, pairing authentic ceremony with genuine personal care.'}
+        </p>
+        <div class="hero-stagger-4 flex flex-wrap items-center gap-4">
+          <a
+            href="#lineage-timeline"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+          >
+            <span>{es ? 'Conocer nuestra historia' : 'Explore our story'}</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 4v12m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            href={bookingHref}
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-brand-cream/35 bg-white/5 backdrop-blur-sm text-brand-cream font-gotham font-medium text-sm sm:text-base transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            {es ? 'Postular al retiro' : 'Apply for a retreat'}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Telemetry strip -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-brand-cream/15 pt-6">
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-brand-gold tabular-nums">2008</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Fundada por Dan Reynolds' : 'Founded by Dan Reynolds'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white tabular-nums">200+</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Ceremonias guiadas en 2026' : 'Ceremonies held in 2026'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white tabular-nums">
+            {es ? 'Máx. 8' : 'Max 8'}
+          </p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Huéspedes por retiro' : 'Guests per retreat'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white tabular-nums">8 min</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Al Hospital Regional de Loreto' : 'To Hospital Regional de Loreto'}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: INTERACTIVE SVG LINEAGE TIMELINE (2004 → TODAY)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="lineage-timeline" class="scroll-mt-20 py-20 md:py-28 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+            {es ? 'Nuestra historia' : 'Our story'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight">
+            {es ? 'De maestro a alumno: 20 años de camino' : 'From teacher to student: two decades of lineage'}
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-brand-cream/75 font-gotham max-w-md leading-relaxed">
+          {es
+            ? 'Recorre los momentos clave que dieron forma a Casa del Jaguar, desde el aprendizaje de Dan con el Maestro Pedro hasta el equipo de hoy.'
+            : 'Move through the chapters that shaped Casa del Jaguar—from Dan’s early years with Master Pedro to Denis and our team today.'}
+        </p>
+      </div>
+
+      <!-- Animated SVG Timeline Curve -->
+      <div class="mb-10" data-reveal="fade" data-delay="1">
+        <div class="hidden md:block mb-5">
+          <svg viewBox="0 0 840 108" class="w-full h-auto overflow-visible" role="presentation">
+            <path
+              d="M 100 58 C 165 58, 195 36, 260 36 C 325 36, 355 60, 420 60 C 485 60, 515 36, 580 36 C 645 36, 675 58, 740 58"
+              fill="none"
+              stroke="rgba(242,232,213,0.18)"
+              stroke-width="1.5"
+            />
+            <path
+              d="M 100 58 C 165 58, 195 36, 260 36 C 325 36, 355 60, 420 60 C 485 60, 515 36, 580 36 C 645 36, 675 58, 740 58"
+              fill="none"
+              stroke="#F2AB27"
+              stroke-width="2"
+              stroke-dasharray="9 14"
+              class="ab-path-flow"
+            />
+
+            <g id="about-timeline-beacon" transform={`translate(${timelineNodes[0].x}, ${timelineNodes[0].y})`} class="ab-beacon-move">
+              <circle r="20" fill="none" stroke="#F2AB27" stroke-width="1" opacity="0.45" class="ab-beacon-ring" />
+              <circle r="11" fill="#F2AB27" fill-opacity="0.18" stroke="#F2AB27" stroke-width="1.5" />
+            </g>
+
+            {milestones.map((m, idx) => {
+              const pt = timelineNodes[idx];
+              return (
+                <g
+                  class="about-svg-node cursor-pointer"
+                  data-milestone-index={idx}
+                  transform={`translate(${pt.x}, ${pt.y})`}
+                >
+                  <circle r="22" fill="transparent" />
+                  <circle
+                    r="5.5"
+                    class="about-node-core transition-all duration-300"
+                    fill={idx === 0 ? '#F2AB27' : '#2A1D15'}
+                    stroke={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.45)'}
+                    stroke-width="1.5"
+                  />
+                  <text
+                    y={idx % 2 === 0 ? '30' : '-20'}
+                    text-anchor="middle"
+                    class="about-node-label font-editorial text-[14px] font-semibold transition-colors duration-300"
+                    fill={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.75)'}
+                  >
+                    {m.year}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <!-- Year Selector Tabs -->
+        <div
+          class="flex flex-wrap gap-2 md:justify-center"
+          role="tablist"
+          aria-label={es ? 'Capítulos de nuestra historia' : 'Chapters of our history'}
+        >
+          {milestones.map((m, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-milestone-tab={idx}
+              class:list={[
+                'about-tab inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-gotham font-medium transition-all duration-300 border cursor-pointer tabular-nums',
+                idx === 0
+                  ? 'bg-brand-gold text-[#1A110B] border-brand-gold shadow-md'
+                  : 'bg-white/[0.03] text-brand-cream/80 border-brand-cream/15 hover:border-brand-gold/50 hover:text-white',
+              ]}
+            >
+              <span>{m.year}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Active Milestone Stage -->
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center" data-reveal="fade" data-delay="2">
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden bg-[#120B07] border border-brand-cream/12 aspect-[4/3]">
+            <img
+              id="about-stage-img"
+              src={milestones[0].img}
+              width={milestones[0].w}
+              height={milestones[0].h}
+              alt={milestones[0].alt}
+              class="w-full h-full object-cover object-top transition-opacity duration-300"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 to-transparent"></div>
+            <span
+              id="about-stage-year-badge"
+              class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-sm border border-brand-gold/40 text-brand-gold font-editorial text-sm tabular-nums"
+            >
+              {milestones[0].year}
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[#22160F] border border-brand-cream/10 rounded-2xl p-7 sm:p-9 space-y-5">
+          <div class="flex items-center justify-between gap-4">
+            <span id="about-stage-tag" class="text-xs tracking-[0.18em] uppercase text-brand-gold font-gotham font-semibold">
+              {milestones[0].tag}
+            </span>
+            <span id="about-stage-counter" class="text-xs font-gotham text-brand-cream/55 tabular-nums">
+              01 / 0{milestones.length}
+            </span>
+          </div>
+
+          <h3 id="about-stage-title" class="font-editorial text-2xl sm:text-3xl text-white leading-snug">
+            {milestones[0].title}
+          </h3>
+
+          <p id="about-stage-body" class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed">
+            {milestones[0].body}
+          </p>
+
+          <p id="about-stage-detail" class="text-sm text-brand-cream/70 font-gotham leading-relaxed border-l-2 border-brand-gold/60 pl-4">
+            {milestones[0].detail}
+          </p>
+
+          <div class="flex items-center justify-between pt-4 border-t border-brand-cream/10">
+            <button
+              type="button"
+              id="about-prev-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham text-brand-cream/75 hover:text-brand-gold transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12.5 15L7.5 10l5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{es ? 'Anterior' : 'Previous'}</span>
+            </button>
+            <button
+              type="button"
+              id="about-next-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham font-medium text-brand-gold hover:text-white transition-colors cursor-pointer"
+            >
+              <span>{es ? 'Siguiente capítulo' : 'Next chapter'}</span>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M7.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: WHO LEADS TODAY — DENIS MONTES + SHIPBO & HOUSE TEAM
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-28 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <!-- Denis Montes editorial feature -->
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="lg:col-span-5 space-y-4" data-reveal="left">
+          <div class="rounded-2xl overflow-hidden border border-brand-dark/15 shadow-lg aspect-square">
+            <img
+              src="/img/denis-montes-holding-ayahuasca-cup-ceremony-room.webp"
+              width="1254"
+              height="1254"
+              alt={es ? 'Denis Montes sosteniendo una taza de ayahuasca en la sala de ceremonias' : 'Denis Montes holding a cup of ayahuasca in the ceremony room'}
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="grid grid-cols-12 gap-4 items-center rounded-2xl bg-[#FAF6EE] border border-brand-dark/12 p-4">
+            <img
+              src="/img/denis-montes-meditating-on-grass.webp"
+              width="1026"
+              height="1026"
+              alt={es ? 'Denis Montes meditando sobre el pasto' : 'Denis Montes meditating on the grass'}
+              loading="lazy"
+              class="col-span-4 rounded-xl aspect-square object-cover"
+            />
+            <div class="col-span-8">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-brand-brown font-gotham font-semibold">
+                {es ? 'Formación profesional' : 'Credentials'}
+              </p>
+              <p class="font-editorial text-base text-brand-dark mt-0.5">
+                {es ? 'Ingeniero Químico · CIP N° 271557' : 'Chemical Engineer · CIP No. 271557'}
+              </p>
+              <p class="text-xs text-brand-dark/70 font-gotham mt-1">
+                {es ? 'Nacido en Iquitos (1983) · Traductor bilingüe ES/EN' : 'Born in Iquitos (1983) · Bilingual ES/EN guide'}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6" data-reveal="right">
+          <div>
+            <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-3">
+              {es ? 'Quién guía las ceremonias hoy' : 'Who leads the ceremonies today'}
+            </p>
+            <h2 class="font-editorial text-3xl sm:text-4xl md:text-[2.65rem] text-brand-dark leading-tight">
+              Denis Montes
+            </h2>
+          </div>
+
+          <p class="text-base sm:text-lg text-brand-dark/85 font-gotham leading-relaxed">
+            {es
+              ? 'Nacido en Iquitos en 1983, Denis conoció la ayahuasca a los 16 años mientras trabajaba como guía oficial de turismo. En 2011 se convirtió en alumno de Dan Reynolds, comenzó a guiar ceremonias junto a él en 2014 y dirige Casa del Jaguar desde febrero de 2021.'
+              : 'Born in Iquitos in 1983, Denis first encountered ayahuasca at age 16 while working as an official tour guide. He became Dan Reynolds’s student in 2011, began leading ceremonies alongside him in 2014, and has directed Casa del Jaguar since February 2021.'}
+          </p>
+
+          <p class="text-base text-brand-dark/80 font-gotham leading-relaxed">
+            {es
+              ? 'Como ingeniero químico colegiado, mantuvo intacta la sensibilidad y el enfoque Hemi-Sync de Dan, sumando rigor y evaluación médica previa para que cada ceremonia sea lo más segura posible. Las ceremonias se conducen en inglés y español, y Denis traduce cada detalle.'
+              : 'As a licensed chemical engineer, Denis kept Dan’s ceremonial style and Hemi-Sync work intact while adding formal, medical-minded pre-retreat screening. Ceremonies are held in English and Spanish, with Denis translating every detail personally.'}
+          </p>
+
+          <div class="pt-4 border-t border-brand-dark/15">
+            <h3 class="text-xs uppercase tracking-[0.18em] text-brand-brown font-gotham font-semibold mb-3">
+              {es ? 'Formación académica' : 'Education & affiliations'}
+            </h3>
+            <ul class="space-y-2 text-sm text-brand-dark/85 font-gotham">
+              {education.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0" aria-hidden="true"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- House Team & Shipibo Singers -->
+      <div class="mt-20 pt-16 border-t border-brand-dark/15" data-reveal="fade">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2">
+              {es ? 'Las personas detrás de cada retiro' : 'The people holding the space'}
+            </p>
+            <h3 class="font-editorial text-2xl sm:text-3xl md:text-4xl text-brand-dark">
+              {es ? 'Linaje shipibo y equipo de la casa' : 'Shipibo singers & our house team'}
+            </h3>
+          </div>
+          <p class="text-sm text-brand-dark/75 font-gotham max-w-md">
+            {es
+              ? 'Un equipo pequeño y constante que te conoce por tu nombre desde que aterrizas en Iquitos.'
+              : 'A small, steady team who know you by name from the moment you land in Iquitos.'}
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {houseTeam.map((member) => (
+            <article class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/12 p-6 flex flex-col justify-between gap-4">
+              <div>
+                <span class="inline-block text-[11px] uppercase tracking-[0.14em] font-gotham font-semibold text-brand-brown mb-2">
+                  {member.langTag}
+                </span>
+                <h4 class="font-editorial text-2xl text-brand-dark">{member.name}</h4>
+                <p class="text-xs font-gotham font-semibold text-brand-dark/70 mt-0.5">{member.role}</p>
+                <p class="text-sm font-gotham text-brand-dark/80 leading-relaxed mt-3">
+                  {member.desc}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: FOUR COMMITMENTS + BY THE NUMBERS LEDGER (DEEP OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-28 bg-[#1A110B] text-brand-cream">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <!-- Left 7 cols: Four Founding Commitments -->
+        <div class="lg:col-span-7" data-reveal="left">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+            {es ? 'Nuestra misión' : 'Our mission'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-white leading-tight mb-8">
+            {es
+              ? 'Cuatro compromisos heredados desde 2008'
+              : 'Four commitments kept since 2008'}
+          </h2>
+
+          <ol class="divide-y divide-brand-cream/12 border-t border-b border-brand-cream/12">
+            {commitments.map((item) => (
+              <li class="py-6 grid sm:grid-cols-12 gap-3 items-start">
+                <span class="sm:col-span-2 font-editorial text-2xl text-brand-gold tabular-nums">
+                  {item.num}
+                </span>
+                <div class="sm:col-span-10">
+                  <h3 class="font-editorial text-xl text-white">{item.title}</h3>
+                  <p class="mt-1.5 text-sm sm:text-[15px] text-brand-cream/75 font-gotham leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <!-- Right 5 cols: By the Numbers Typographic Ledger -->
+        <div class="lg:col-span-5 rounded-2xl bg-[#22160F] border border-brand-cream/12 p-7 sm:p-8" data-reveal="right">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-2">
+            {es ? 'Transparencia verificable' : 'Verifiable facts'}
+          </p>
+          <h2 class="font-editorial text-2xl sm:text-3xl text-white mb-6">
+            {es ? 'Casa del Jaguar en números' : 'Casa del Jaguar by the numbers'}
+          </h2>
+
+          <dl class="divide-y divide-brand-cream/10 border-t border-brand-cream/10">
+            {statsLedger.map((stat) => (
+              <div class="py-3.5 grid grid-cols-12 gap-3 items-baseline">
+                <dt class="col-span-5 font-editorial text-xl text-brand-gold tabular-nums">
+                  {stat.value}
+                </dt>
+                <dd class="col-span-7 text-xs sm:text-sm font-gotham text-brand-cream/80 leading-snug">
+                  {stat.label}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 5: INDIGENOUS COMMUNITIES (WARM LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#FAF6EE] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6" data-reveal="left">
+          <div class="rounded-2xl overflow-hidden border border-brand-dark/15 shadow-lg">
+            <img
+              src="/img/dan-reynolds-with-yagua-community-member.webp"
+              width="1448"
+              height="1086"
+              alt={es ? 'Dan Reynolds con un integrante de una comunidad yagua en la Amazonía' : 'Dan Reynolds with a member of a Yagua community in the Peruvian Amazon'}
+              loading="lazy"
+              class="w-full h-auto object-cover"
+            />
+          </div>
+        </div>
+        <div class="lg:col-span-6 space-y-5" data-reveal="right">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold">
+            {es ? 'Comunidades amazónicas' : 'Indigenous communities'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+            {es
+              ? 'Vínculo directo con las culturas shipibo, bora y yagua'
+              : 'Supporting Shipibo, Bora, and Yagua communities'}
+          </h2>
+          <p class="text-base text-brand-dark/80 font-gotham leading-relaxed">
+            {es
+              ? 'Nuestras ceremonias se celebran dentro de la seguridad urbana de Iquitos —a minutos de atención hospitalaria— y la selva viva la compartimos en tus días de integración. En los retiros de 5 y 7 días puedes visitar de forma respetuosa a una comunidad nativa bora o yagua para conocer su artesanía, cantos y relación con las plantas maestras.'
+              : 'Our ceremonies stay inside the urban safety of Iquitos—minutes from hospital care—while the living rainforest unfolds on your rest days. On our 5- and 7-day retreats, guided outings include respectful visits with Bora or Yagua communities to share crafts, song, and conversation.'}
+          </p>
+          <div class="flex flex-wrap gap-6 pt-2 text-sm font-gotham font-semibold">
+            <a href={excursionsHref} class="text-brand-brown underline underline-offset-4 hover:text-brand-dark transition-colors">
+              {es ? 'Ver excursiones guiadas →' : 'Explore guided excursions →'}
+            </a>
+            <a href={resortHref} class="text-brand-dark/80 underline underline-offset-4 hover:text-brand-dark transition-colors">
+              {es ? 'Recorrer Calle Jaén 454 →' : 'Tour Calle Jaén 454 →'}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 6: PULL-QUOTE & FINAL CONVERSION BAND (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+      <blockquote class="max-w-3xl mx-auto mb-10">
+        <p class="font-editorial text-2xl sm:text-3xl md:text-[2rem] italic text-white leading-relaxed">
+          {es
+            ? '“Casa del Jaguar es el mejor lugar para tener ceremonias de ayahuasca y sentir la verdadera sanación de la medicina.”'
+            : '“Casa del Jaguar is the best place to have Ayahuasca ceremonies and feel the real healing of the medicine.”'}
+        </p>
+        <footer class="mt-4 text-xs sm:text-sm font-gotham text-brand-gold tracking-[0.14em] uppercase">
+          {es ? 'Gael · Equipo de Casa del Jaguar' : 'Gael · Casa del Jaguar team'}
+        </footer>
+        {es && (
+          <p class="mt-1 text-xs font-gotham text-brand-cream/55">
+            Traducción del original en inglés.
+          </p>
+        )}
+      </blockquote>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-8">
+        <a
+          href={bookingHref}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          {es ? 'Reserva tu lugar' : 'Apply for a retreat'}
+        </a>
+        <a
+          href={contactHref}
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Conversa con el equipo' : 'Contact our team'}
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5 text-xs sm:text-sm font-gotham text-brand-cream/70 pt-6 border-t border-brand-cream/10">
+        <a href={ceremoniesHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Cómo son las ceremonias →' : 'How ceremonies work →'}
+        </a>
+        <a href={safetyHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Protocolo de seguridad →' : 'Safety protocol →'}
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script
+  is:inline
+  define:vars={{
+    milestonesData: milestones,
+    nodesData: timelineNodes,
+  }}
+>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('[data-milestone-tab]'));
+    const svgNodes = Array.from(document.querySelectorAll('.about-svg-node'));
+    const beacon = document.getElementById('about-timeline-beacon');
+    const stageImg = document.getElementById('about-stage-img');
+    const stageYearBadge = document.getElementById('about-stage-year-badge');
+    const stageTag = document.getElementById('about-stage-tag');
+    const stageCounter = document.getElementById('about-stage-counter');
+    const stageTitle = document.getElementById('about-stage-title');
+    const stageBody = document.getElementById('about-stage-body');
+    const stageDetail = document.getElementById('about-stage-detail');
+    const prevBtn = document.getElementById('about-prev-btn');
+    const nextBtn = document.getElementById('about-next-btn');
+
+    if (!stageImg || !stageTitle) return;
+
+    let currentIdx = 0;
+
+    function selectMilestone(index) {
+      const total = milestonesData.length;
+      currentIdx = ((index % total) + total) % total;
+      const item = milestonesData[currentIdx];
+
+      tabs.forEach((tab, idx) => {
+        const active = idx === currentIdx;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.classList.toggle('bg-brand-gold', active);
+        tab.classList.toggle('text-[#1A110B]', active);
+        tab.classList.toggle('border-brand-gold', active);
+        tab.classList.toggle('shadow-md', active);
+        tab.classList.toggle('bg-white/[0.03]', !active);
+        tab.classList.toggle('text-brand-cream/80', !active);
+        tab.classList.toggle('border-brand-cream/15', !active);
+      });
+
+      svgNodes.forEach((node, idx) => {
+        const active = idx === currentIdx;
+        const core = node.querySelector('.about-node-core');
+        const label = node.querySelector('.about-node-label');
+        if (core) {
+          core.setAttribute('fill', active ? '#F2AB27' : '#2A1D15');
+          core.setAttribute('stroke', active ? '#F2AB27' : 'rgba(242,232,213,0.45)');
+        }
+        if (label) {
+          label.setAttribute('fill', active ? '#F2AB27' : 'rgba(242,232,213,0.75)');
+        }
+      });
+
+      if (beacon && nodesData[currentIdx]) {
+        const pt = nodesData[currentIdx];
+        beacon.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+      }
+
+      stageImg.style.opacity = '0.35';
+      window.setTimeout(() => {
+        stageImg.src = item.img;
+        stageImg.alt = item.alt;
+        stageImg.width = item.w;
+        stageImg.height = item.h;
+        stageImg.style.opacity = '1';
+      }, 120);
+
+      if (stageYearBadge) stageYearBadge.textContent = item.year;
+      if (stageTag) stageTag.textContent = item.tag;
+      if (stageCounter) stageCounter.textContent = `0${currentIdx + 1} / 0${total}`;
+      if (stageTitle) stageTitle.textContent = item.title;
+      if (stageBody) stageBody.textContent = item.body;
+      if (stageDetail) stageDetail.textContent = item.detail;
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        selectMilestone(Number(tab.getAttribute('data-milestone-tab') || 0));
+      });
+    });
+
+    svgNodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        selectMilestone(Number(node.getAttribute('data-milestone-index') || 0));
+      });
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => selectMilestone(currentIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => selectMilestone(currentIdx + 1));
+  })();
+</script>
+
+<style>
+  .ab-orbit-slow {
+    transform-origin: center;
+    animation: abOrbit 75s linear infinite;
+  }
+
+  .ab-draw {
+    stroke-dasharray: 460;
+    stroke-dashoffset: 460;
+    animation: abDraw 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .ab-draw-delay {
+    stroke-dasharray: 460;
+    stroke-dashoffset: 460;
+    animation: abDraw 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+  }
+
+  .ab-pulse {
+    animation: abPulse 3.6s ease-in-out infinite;
+  }
+
+  .ab-path-flow {
+    animation: abFlow 18s linear infinite;
+  }
+
+  .ab-beacon-move {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ab-beacon-ring {
+    transform-origin: 0 0;
+    animation: abBeacon 2.8s ease-out infinite;
+  }
+
+  @keyframes abOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes abDraw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes abPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes abFlow {
+    from { stroke-dashoffset: 240; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes abBeacon {
+    0% { transform: scale(0.85); opacity: 0.65; }
+    100% { transform: scale(1.65); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ab-orbit-slow,
+    .ab-draw,
+    .ab-draw-delay,
+    .ab-pulse,
+    .ab-path-flow,
+    .ab-beacon-ring {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+    .ab-beacon-move {
+      transition: none !important;
+    }
+  }
+</style>
