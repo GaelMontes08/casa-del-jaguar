@@ -1199,8 +1199,8 @@ const blueprintNodes = [
 
         <img
           id="resort-lb-img"
-          src=""
-          alt=""
+          src={spaces[0].photos[0].src}
+          alt={spaces[0].photos[0].alt}
           class="max-h-[70vh] w-auto max-w-full object-contain rounded-xl shadow-2xl"
         />
 
@@ -1338,6 +1338,8 @@ const blueprintNodes = [
         tab.classList.toggle('bg-white/[0.03]', !active);
         tab.classList.toggle('text-brand-cream/80', !active);
         tab.classList.toggle('border-brand-cream/15', !active);
+        tab.classList.toggle('hover:text-white', !active);
+        tab.classList.toggle('hover:border-brand-gold/50', !active);
       });
 
       svgNodes.forEach((node, idx) => {

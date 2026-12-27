@@ -6,6 +6,8 @@
   --color-brand-gold: #F2AB27;
   --color-brand-brown: #D99D55;
   --color-brand-dark: #402A1E;
+  --color-brand-primary: #F2AB27;
+  --color-brand-secondary: #402A1E;
   --color-background: #1A110B;
   --color-foreground: #F2E8D5;
   --color-popover: #22160F;
@@ -36,6 +38,11 @@
 }
 
 /* Crisp, legible typography with unmistakable lowercase i and accented Spanish glyphs */
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   font-family: var(--font-sans);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";

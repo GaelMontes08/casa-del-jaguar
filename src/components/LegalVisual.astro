@@ -213,6 +213,7 @@ const jsonLd = JSON.stringify({
     if (!root || !toc) return;
 
     const headings = Array.from(root.querySelectorAll('h2'));
+    const tocLinks = [];
     headings.forEach((h2, idx) => {
       if (!h2.id) {
         h2.id = `section-${idx + 1}`;
@@ -221,9 +222,37 @@ const jsonLd = JSON.stringify({
       const a = document.createElement('a');
       a.href = `#${h2.id}`;
       a.textContent = (h2.textContent || '').trim();
-      a.className = 'block text-brand-dark/80 hover:text-brand-brown transition-colors leading-snug';
+      a.className = 'block text-brand-dark/75 hover:text-[#1A110B] transition-colors leading-snug pl-2.5 border-l-2 border-transparent';
       toc.appendChild(a);
+      tocLinks.push(a);
     });
+
+    if (headings.length > 0) {
+      let raf = 0;
+      function syncActiveToc() {
+        raf = 0;
+        const offset = 150;
+        let activeIdx = 0;
+        for (let i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeIdx = i;
+          }
+        }
+        tocLinks.forEach((link, idx) => {
+          const active = idx === activeIdx;
+          link.classList.toggle('text-[#1A110B]', active);
+          link.classList.toggle('font-semibold', active);
+          link.classList.toggle('border-brand-gold', active);
+          link.classList.toggle('text-brand-dark/75', !active);
+          link.classList.toggle('border-transparent', !active);
+        });
+      }
+      function onScroll() {
+        if (!raf) raf = window.requestAnimationFrame(syncActiveToc);
+      }
+      syncActiveToc();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
   })();
 </script>
 

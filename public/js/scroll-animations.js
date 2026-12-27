@@ -58,8 +58,8 @@
 
     targets.forEach(function (el) {
       var rect = el.getBoundingClientRect();
-      // Reveal elements already above the fold; observe everything below
-      if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
+      // Reveal elements already above or inside the initial viewport (supports direct #hash jumps)
+      if (rect.top < window.innerHeight * 0.92) {
         window.requestAnimationFrame(function () {
           el.classList.add('is-revealed', 'animate-in');
         });
