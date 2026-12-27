@@ -1,0 +1,637 @@
+---
+import { faqJsonLd, faqs, type FaqSection } from '@/data/faqs';
+import { translatePath } from '@/i18n/utils';
+
+export interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const es = lang !== 'en';
+
+const sections: FaqSection[] = faqs[lang] ?? faqs.es;
+const jsonLd = faqJsonLd(lang);
+const totalQuestions = sections.reduce((sum, s) => sum + s.items.length, 0);
+
+const bookingHref = translatePath('/booking', lang);
+const contactHref = translatePath('/contact', lang);
+const safetyHref = translatePath('/safety', lang);
+const dietHref = translatePath('/diet', lang);
+const pricingHref = translatePath('/pricing', lang);
+
+const whatsappHref = es
+  ? 'https://wa.me/51917811803?text=Hola%20Casa%20del%20Jaguar%2C%20tengo%20una%20consulta%20sobre%20los%20retiros%20de%20ayahuasca.'
+  : 'https://wa.me/51917811803?text=Hello%20Casa%20del%20Jaguar%2C%20I%20have%20a%20question%20about%20your%20ayahuasca%20retreats.';
+
+const guides = es
+  ? [
+      {
+        num: '01',
+        href: translatePath('/guia-primera-vez', lang),
+        tag: 'Guía esencial',
+        title: 'Guía para tu primera vez',
+        desc: 'Qué esperar en tu primer retiro en Iquitos: preparación, dieta de 14 días, ceremonias y cómo elegir entre 2, 5 o 7 días.',
+      },
+      {
+        num: '02',
+        href: translatePath('/seguridad-mujeres', lang),
+        tag: 'Viaje seguro',
+        title: 'Seguridad para mujeres y viajeros solos',
+        desc: 'Habitaciones privadas por defecto, proporción 2:1 de personal sobrio, traslados desde el aeropuerto IQT y ubicación urbana.',
+      },
+      {
+        num: '03',
+        href: translatePath('/iquitos-vs-valle-sagrado', lang),
+        tag: 'Comparativa honesta',
+        title: 'Iquitos, selva profunda o Valle Sagrado',
+        desc: 'Diferencias reales en tradición, clima, acceso hospitalario y logística antes de comprar tus vuelos a Perú.',
+      },
+    ]
+  : [
+      {
+        num: '01',
+        href: translatePath('/guia-primera-vez', lang),
+        tag: 'Essential guide',
+        title: "First-timer's guide",
+        desc: 'What to expect on your first retreat in Iquitos: 14-day dieta, ceremony cadence, and choosing between 2, 5, or 7 days.',
+      },
+      {
+        num: '02',
+        href: translatePath('/seguridad-mujeres', lang),
+        tag: 'Safe travel',
+        title: 'Women & solo travelers',
+        desc: 'Private rooms by default, 2:1 sober night support staff, coordinated IQT airport pickups, and an urban sanctuary.',
+      },
+      {
+        num: '03',
+        href: translatePath('/iquitos-vs-valle-sagrado', lang),
+        tag: 'Honest comparison',
+        title: 'Iquitos, deep jungle, or Sacred Valley',
+        desc: 'Real differences in lineage, climate, hospital proximity, and travel logistics before booking your flights to Peru.',
+      },
+    ];
+---
+
+<script type="application/ld+json" set:html={jsonLd} />
+
+<div class="faqs-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: CLARITY HERO + LIVE SEARCH + ANIMATED COMPASS SVG
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="relative min-h-[76vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/img/pasadiso-casa-del-jaguar.webp"
+        width="1600"
+        height="1200"
+        alt={es ? 'Sala de integración y descanso en Casa del Jaguar, Iquitos' : 'Integration lounge and quiet seating area at Casa del Jaguar, Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/74 via-[#1A110B]/52 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated Sacred Clarity Compass SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-3rem] top-20 w-[320px] h-[320px] md:w-[430px] md:h-[430px] text-brand-gold/28 z-[1] hidden sm:block"
+      viewBox="0 0 340 340"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="170" cy="170" r="144" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 7" class="fq-orbit-slow" />
+      <circle cx="170" cy="170" r="96" stroke="currentColor" stroke-width="1" class="fq-ring-draw" />
+      <path
+        d="M170 42 L186 154 L298 170 L186 186 L170 298 L154 186 L42 170 L154 154 Z"
+        stroke="currentColor"
+        stroke-width="1.1"
+        class="fq-star-draw"
+      />
+      <circle cx="170" cy="170" r="6" fill="currentColor" class="fq-pulse" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-14">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {es ? 'Preguntas frecuentes · Casa del Jaguar' : 'Frequently asked questions · Casa del Jaguar'}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold text-white leading-[1.08] tracking-tight mb-5">
+          {es ? (
+            <>
+              Respuestas claras<br />
+              <span class="text-brand-gold italic font-normal">antes de viajar a Iquitos</span>
+            </>
+          ) : (
+            <>
+              Clear answers<br />
+              <span class="text-brand-gold italic font-normal">before flying to Iquitos</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg text-brand-cream/85 font-gotham leading-relaxed max-w-2xl mb-8">
+          {es
+            ? 'Seguridad, medicación, dieta, habitaciones privadas, precios y cancelaciones explicados sin rodeos.'
+            : 'Safety, medications, dieta, private rooms, pricing, and cancellations answered plainly and honestly.'}
+        </p>
+
+        <!-- Instant FAQ Search Input -->
+        <div class="hero-stagger-4 max-w-xl">
+          <label for="faq-search-input" class="sr-only">
+            {es ? 'Buscar en preguntas frecuentes' : 'Search frequently asked questions'}
+          </label>
+          <div class="relative flex items-center">
+            <svg
+              class="pointer-events-none absolute left-4 w-5 h-5 text-brand-gold/80"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input
+              id="faq-search-input"
+              type="search"
+              placeholder={es ? 'Buscar por tema: ISRS, dieta, $550, habitaciones, aeropuerto...' : 'Search by topic: SSRIs, dieta, $550, rooms, airport...'}
+              class="w-full pl-12 pr-12 py-4 rounded-full bg-white/10 backdrop-blur-md border border-brand-cream/25 text-white placeholder:text-brand-cream/55 font-gotham text-sm sm:text-base focus:outline-none focus:border-brand-gold focus:bg-white/14 transition-colors"
+            />
+            <button
+              type="button"
+              id="faq-search-clear"
+              class="hidden absolute right-3.5 px-2.5 py-1 rounded-full text-xs font-gotham text-brand-cream/80 hover:text-brand-gold cursor-pointer"
+              aria-label={es ? 'Limpiar búsqueda' : 'Clear search'}
+            >
+              {es ? 'Limpiar' : 'Clear'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Telemetry strip -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-brand-cream/15 pt-6">
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-brand-gold tabular-nums">{totalQuestions}</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Respuestas directas' : 'Direct answers'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white tabular-nums">
+            {es ? '2 · 5 · 7 días' : '2 · 5 · 7 days'}
+          </p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Programas cubiertos' : 'Programs covered'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white tabular-nums">$100 USD</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Depósito reembolsable' : 'Refundable deposit'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white tabular-nums">8 min</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Al Hospital Regional de Loreto' : 'To Hospital Regional de Loreto'}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: INTERACTIVE CATEGORY FILTER + EDITORIAL ACCORDIONS (CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="faq-explorer" class="py-20 md:py-24 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-5xl mx-auto px-6 md:px-10">
+      <!-- Category Pills + Expand/Collapse Control -->
+      <div class="flex flex-col gap-4 pb-8 border-b border-brand-dark/15 mb-10" data-reveal="fade">
+        <div
+          class="flex flex-wrap gap-2"
+          role="tablist"
+          aria-label={es ? 'Categorías de preguntas' : 'Question categories'}
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-faq-cat="all"
+            class="faq-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-gotham font-semibold transition-all cursor-pointer border bg-[#1A110B] text-brand-cream border-[#1A110B]"
+          >
+            {es ? `Todas (${totalQuestions})` : `All (${totalQuestions})`}
+          </button>
+          {sections.map((section, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-faq-cat={String(idx)}
+              class="faq-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-gotham font-medium transition-all cursor-pointer border bg-[#FAF6EE] text-brand-dark border-brand-dark/15 hover:border-brand-gold"
+            >
+              {section.title}
+            </button>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-gotham text-brand-dark/70">
+          <p id="faq-result-count" class="tabular-nums">
+            {es
+              ? `Mostrando ${totalQuestions} preguntas`
+              : `Showing ${totalQuestions} questions`}
+          </p>
+          <button
+            type="button"
+            id="faq-toggle-all"
+            data-state="collapsed"
+            data-label-expand={es ? 'Expandir todas las respuestas' : 'Expand all answers'}
+            data-label-collapse={es ? 'Contraer respuestas' : 'Collapse all answers'}
+            class="font-semibold text-brand-brown underline underline-offset-4 hover:text-brand-dark transition-colors cursor-pointer"
+          >
+            {es ? 'Expandir todas las respuestas' : 'Expand all answers'}
+          </button>
+        </div>
+      </div>
+
+      <!-- Categorized Accordion List -->
+      <div id="faq-sections-wrap" class="space-y-12">
+        {sections.map((section, sIdx) => (
+          <div class="faq-section-group" data-section-idx={String(sIdx)}>
+            <div class="flex items-baseline justify-between gap-4 mb-5">
+              <h2 class="font-editorial text-2xl sm:text-3xl text-brand-dark">
+                {section.title}
+              </h2>
+              <span class="text-xs font-gotham text-brand-brown font-semibold tabular-nums">
+                0{sIdx + 1}
+              </span>
+            </div>
+
+            <div class="divide-y divide-brand-dark/12 rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 overflow-hidden shadow-sm">
+              {section.items.map((item, iIdx) => (
+                <details
+                  open={sIdx === 0 && iIdx === 0}
+                  class="faq-entry group"
+                  data-search-text={`${section.title} ${item.question} ${item.answer}`.toLowerCase()}
+                >
+                  <summary class="cursor-pointer list-none px-6 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 hover:bg-brand-dark/[0.025] transition-colors">
+                    <h3 class="font-editorial text-lg sm:text-xl text-brand-dark leading-snug pr-2">
+                      {item.question}
+                    </h3>
+                    <span
+                      class="faq-plus w-8 h-8 rounded-full border border-brand-dark/20 bg-white/70 text-brand-dark flex items-center justify-center shrink-0 transition-all duration-200 group-open:bg-[#1A110B] group-open:text-brand-gold group-open:border-[#1A110B]"
+                      aria-hidden="true"
+                    >
+                      <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10 4v12M4 10h12" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class="px-6 pb-6 sm:px-7 sm:pb-7 pt-1 text-sm sm:text-[15.5px] text-brand-dark/80 font-gotham leading-relaxed max-w-3xl">
+                    {item.html ? (
+                      <p set:html={item.html} />
+                    ) : (
+                      <p>{item.answer}</p>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Empty Search State -->
+      <div
+        id="faq-empty-state"
+        class="hidden rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 p-10 text-center space-y-4"
+      >
+        <p class="font-editorial text-2xl text-brand-dark">
+          {es ? 'No encontramos una pregunta con esa palabra' : 'No matching questions found'}
+        </p>
+        <p class="text-sm sm:text-base text-brand-dark/75 font-gotham max-w-md mx-auto">
+          {es
+            ? 'Prueba con otra palabra clave o escríbenos directamente por WhatsApp — te respondemos en persona.'
+            : 'Try another keyword or message us directly on WhatsApp—a real team member will reply.'}
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button
+            type="button"
+            id="faq-reset-btn"
+            class="px-5 py-2.5 rounded-full border border-brand-dark/30 text-brand-dark text-sm font-gotham font-semibold hover:bg-brand-dark hover:text-brand-cream transition-colors cursor-pointer"
+          >
+            {es ? 'Ver todas las preguntas' : 'Show all questions'}
+          </button>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full bg-[#1A110B] text-brand-gold text-sm font-gotham font-semibold hover:bg-brand-dark transition-colors"
+          >
+            {es ? 'Preguntar por WhatsApp' : 'Ask on WhatsApp'}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: DEEP-DIVE BUYER GUIDES SHOWCASE (DEEP OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-10" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+          {es ? 'Lecturas recomendadas' : 'Recommended reading'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-white leading-tight">
+          {es ? 'Guías en profundidad antes de reservar' : 'In-depth guides before you book'}
+        </h2>
+      </div>
+
+      <!-- Subtle Animated SVG Connecting Thread -->
+      <div class="hidden md:block mb-7" data-reveal="fade" data-delay="1">
+        <svg viewBox="0 0 900 44" class="w-full h-auto" aria-hidden="true">
+          <path
+            d="M 80 22 Q 265 4, 450 22 T 820 22"
+            fill="none"
+            stroke="rgba(242,232,213,0.16)"
+            stroke-width="1.2"
+          />
+          <path
+            d="M 80 22 Q 265 4, 450 22 T 820 22"
+            fill="none"
+            stroke="#F2AB27"
+            stroke-width="1.8"
+            stroke-dasharray="8 14"
+            class="fq-path-flow"
+          />
+          <circle cx="80" cy="22" r="4.5" fill="#F2AB27" />
+          <circle cx="450" cy="22" r="4.5" fill="#F2AB27" />
+          <circle cx="820" cy="22" r="4.5" fill="#F2AB27" />
+        </svg>
+      </div>
+
+      <nav
+        aria-label={es ? 'Guías antes de reservar' : 'Guides before you book'}
+        class="grid md:grid-cols-3 gap-6"
+        data-reveal="fade"
+        data-delay="2"
+      >
+        {guides.map((guide) => (
+          <a
+            href={guide.href}
+            class="group rounded-2xl bg-[#22160F] border border-brand-cream/12 p-7 flex flex-col justify-between gap-5 transition-all duration-300 hover:border-brand-gold/55 hover:-translate-y-1"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] uppercase tracking-[0.16em] font-gotham font-semibold text-brand-gold">
+                  {guide.tag}
+                </span>
+                <span class="font-editorial text-sm text-brand-cream/45 tabular-nums">
+                  {guide.num}
+                </span>
+              </div>
+              <h3 class="font-editorial text-xl sm:text-2xl text-white group-hover:text-brand-gold transition-colors leading-snug">
+                {guide.title}
+              </h3>
+              <p class="mt-3 text-sm text-brand-cream/75 font-gotham leading-relaxed">
+                {guide.desc}
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-gotham font-semibold text-brand-gold">
+              <span>{es ? 'Leer guía completa' : 'Read full guide'}</span>
+              <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: DIRECT TEAM SUPPORT & CONVERSION (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+      <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+        {es ? 'Acompañamiento real desde el primer mensaje' : 'Real human guidance from your first message'}
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5">
+        {es ? '¿Tienes una duda específica sobre tu caso?' : 'Have a question specific to your situation?'}
+      </h2>
+      <p class="text-base sm:text-lg text-brand-cream/80 font-gotham max-w-2xl mx-auto leading-relaxed mb-9">
+        {es
+          ? 'Especialmente si tomas algún medicamento o dudas sobre fechas y duración, escríbenos o envía tu solicitud confidencial sin costo.'
+          : 'Especially if you take any medication or want advice on retreat length and dates, message us or submit a confidential no-cost health application.'}
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+        <a
+          href={bookingHref}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          {es ? 'Enviar solicitud de salud' : 'Submit health application'}
+        </a>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Escribir por WhatsApp' : 'Ask on WhatsApp'}
+        </a>
+        <a
+          href={contactHref}
+          class="inline-flex items-center gap-2 px-6 py-4 rounded-full border border-brand-cream/20 text-brand-cream/85 font-gotham font-medium text-sm hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Formulario de contacto' : 'Contact form'}
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5 text-xs sm:text-sm font-gotham text-brand-cream/70 pt-6 border-t border-brand-cream/10">
+        <a href={safetyHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Protocolo de seguridad →' : 'Safety protocol →'}
+        </a>
+        <a href={dietHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Dieta y preparación →' : 'Dieta & preparation →'}
+        </a>
+        <a href={pricingHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Ver precios (2, 5 y 7 días) →' : 'View pricing (2, 5 & 7 days) →'}
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script is:inline define:vars={{ langCode: lang }}>
+  (() => {
+    const searchInput = document.getElementById('faq-search-input');
+    const clearBtn = document.getElementById('faq-search-clear');
+    const resetBtn = document.getElementById('faq-reset-btn');
+    const catButtons = Array.from(document.querySelectorAll('.faq-cat-btn'));
+    const sectionGroups = Array.from(document.querySelectorAll('.faq-section-group'));
+    const resultCount = document.getElementById('faq-result-count');
+    const emptyState = document.getElementById('faq-empty-state');
+    const toggleAllBtn = document.getElementById('faq-toggle-all');
+
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const query = (searchInput && 'value' in searchInput ? searchInput.value : '').trim().toLowerCase();
+      if (clearBtn) clearBtn.classList.toggle('hidden', query.length === 0);
+
+      let visibleCount = 0;
+
+      sectionGroups.forEach((group) => {
+        const sIdx = group.getAttribute('data-section-idx');
+        const catMatches = activeCat === 'all' || activeCat === sIdx;
+        const entries = Array.from(group.querySelectorAll('.faq-entry'));
+        let groupVisible = 0;
+
+        entries.forEach((entry) => {
+          const text = entry.getAttribute('data-search-text') || '';
+          const matches = catMatches && (!query || text.includes(query));
+          entry.classList.toggle('hidden', !matches);
+          if (matches) {
+            groupVisible++;
+            visibleCount++;
+            if (query) entry.setAttribute('open', '');
+          }
+        });
+
+        group.classList.toggle('hidden', groupVisible === 0);
+      });
+
+      if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+      if (resultCount) {
+        resultCount.textContent =
+          langCode === 'en'
+            ? `Showing ${visibleCount} ${visibleCount === 1 ? 'question' : 'questions'}`
+            : `Mostrando ${visibleCount} ${visibleCount === 1 ? 'pregunta' : 'preguntas'}`;
+      }
+    }
+
+    function setCategory(cat) {
+      activeCat = cat;
+      catButtons.forEach((btn) => {
+        const active = btn.getAttribute('data-faq-cat') === cat;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.toggle('bg-[#1A110B]', active);
+        btn.classList.toggle('text-brand-cream', active);
+        btn.classList.toggle('border-[#1A110B]', active);
+        btn.classList.toggle('font-semibold', active);
+
+        btn.classList.toggle('bg-[#FAF6EE]', !active);
+        btn.classList.toggle('text-brand-dark', !active);
+        btn.classList.toggle('border-brand-dark/15', !active);
+        btn.classList.toggle('font-medium', !active);
+      });
+      applyFilter();
+    }
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setCategory(btn.getAttribute('data-faq-cat') || 'all'));
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilter);
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        if (searchInput && 'value' in searchInput) searchInput.value = '';
+        applyFilter();
+        searchInput?.focus();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (searchInput && 'value' in searchInput) searchInput.value = '';
+        setCategory('all');
+      });
+    }
+
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', () => {
+        const isCollapsed = toggleAllBtn.getAttribute('data-state') === 'collapsed';
+        const visibleDetails = document.querySelectorAll('.faq-entry:not(.hidden)');
+        visibleDetails.forEach((d) => {
+          if (isCollapsed) d.setAttribute('open', '');
+          else d.removeAttribute('open');
+        });
+        toggleAllBtn.setAttribute('data-state', isCollapsed ? 'expanded' : 'collapsed');
+        toggleAllBtn.textContent = isCollapsed
+          ? toggleAllBtn.getAttribute('data-label-collapse') || ''
+          : toggleAllBtn.getAttribute('data-label-expand') || '';
+      });
+    }
+  })();
+</script>
+
+<style>
+  .faqs-visual summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .fq-orbit-slow {
+    transform-origin: center;
+    animation: fqOrbit 74s linear infinite;
+  }
+
+  .fq-ring-draw {
+    stroke-dasharray: 610;
+    stroke-dashoffset: 610;
+    animation: fqDraw 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .fq-star-draw {
+    stroke-dasharray: 820;
+    stroke-dashoffset: 820;
+    animation: fqDraw 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+  }
+
+  .fq-pulse {
+    animation: fqPulse 3.6s ease-in-out infinite;
+  }
+
+  .fq-path-flow {
+    animation: fqFlow 18s linear infinite;
+  }
+
+  @keyframes fqOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes fqDraw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes fqPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes fqFlow {
+    from { stroke-dashoffset: 240; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fq-orbit-slow,
+    .fq-ring-draw,
+    .fq-star-draw,
+    .fq-pulse,
+    .fq-path-flow {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+  }
+</style>

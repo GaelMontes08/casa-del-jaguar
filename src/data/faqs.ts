@@ -15,13 +15,13 @@ const excursionsEs =
   'No. Casa del Jaguar está en una zona urbana de la ciudad de Iquitos, a pocos minutos del aeropuerto, y las ceremonias se realizan en nuestra maloca dentro del centro. No es un lodge remoto en la selva. Lo hacemos así porque clínicas y hospitales quedan cerca, hay electricidad y agua estables, y hay menos exposición a mosquitos y a condiciones extremas. La selva la vives con nosotros en excursiones guiadas durante tus días de integración.';
 
 const activitiesEs =
-  'Sí. Hay yoga matutino, meditación grupal, talleres de integración y círculos para compartir. El retiro incluye 2 excursiones amazónicas guiadas (río Amazonas y delfines, mercado de Belén, comunidades nativas, plantas medicinales), siempre en días sin ceremonia. Hay excursiones extra, con costo aparte.';
+  'Sí. En los retiros de 5 y 7 días hay yoga restaurativo, masaje terapéutico, baño floral amazónico, Hemi-Sync, talleres de integración y excursiones guiadas al Amazonas (1 excursión en 5 días y 2 en 7 días), siempre en días sin ceremonia. El programa de 2 días y 1 noche se enfoca en 1 ceremonia, habitación privada, 4 comidas e integración 1 a 1 (no incluye baño floral, masaje, yoga ni excursiones).';
 
 const excursionsEn =
   'No. Casa del Jaguar is in an urban area of the city of Iquitos, minutes from the airport, and ceremonies take place in our maloca at the center. It is not a remote jungle lodge. We work this way because clinics and hospitals are close, electricity and water are stable, and there is less exposure to mosquitoes and extreme conditions. You see the jungle with us on guided excursions during integration days.';
 
 const activitiesEn =
-  'Yes. There is morning yoga, group meditation, integration workshops, and sharing circles. The retreat includes 2 guided Amazon excursions (Amazon River and dolphins, Belén market, native communities, medicinal plants), always on days without a ceremony. Extra excursions are available at a separate cost.';
+  'Yes. Our 5- and 7-day retreats include restorative yoga, therapeutic massage, a traditional floral bath, Hemi-Sync, integration workshops, and guided Amazon excursions (1 excursion on 5 days, 2 on 7 days), always on non-ceremony days. The 2-day, 1-night program focuses on 1 ceremony, private A/C room, 4 meals, and 1-on-1 integration (does not include floral bath, massage, yoga, or excursions).';
 
 const safetyEs =
   'No es segura para todo el mundo. Si tomas antidepresivos o ISRS ahora, no podemos aceptarte. No los suspendas por tu cuenta. El Dr. Jairo Zorrilla, médico general en Iquitos, revisa cada solicitud de salud. En cada ceremonia hay personal de apoyo sobrio, con 2 huéspedes por cada miembro del equipo. Las ceremonias las guían chamanes indígenas junto con el Maestro Denis Montes. Denis guía las ceremonias desde 2014. Las ceremonias son en inglés y Denis traduce. Tampoco aceptamos embarazo, lactancia, IMAO en uso, antipsicóticos, problemas cardíacos graves, presión alta no controlada, psicosis, esquizofrenia, bipolar, epilepsia ni enfermedad hepática grave. Clínicas y hospitales de Iquitos quedan a minutos del centro. No es un tratamiento médico y no damos seguro médico.';
@@ -83,7 +83,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: '¿Cuántas ceremonias incluye el retiro?',
           answer:
-            'El retiro de 7 días y 6 noches incluye 4 ceremonias de ayahuasca. También hay ceremonia de rapé, baño de florecimiento, sesiones de integración y una conversación individual. Las ceremonias son en inglés y Denis traduce. El grupo es de máximo 8 personas.',
+            'Ofrecemos tres duraciones: el retiro de 2 días y 1 noche incluye 1 ceremonia; el de 5 días y 4 noches incluye 3 ceremonias; y nuestro programa principal de 7 días y 6 noches incluye 4 ceremonias de ayahuasca. Los retiros de 5 y 7 días incluyen además baño floral, masaje, yoga e integración diaria. El grupo es de máximo 8 personas y Denis traduce en inglés y español.',
         },
         {
           question: '¿Qué puedo esperar durante una ceremonia?',
@@ -98,7 +98,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: '¿Dónde se realizan las ceremonias? ¿Es en la selva?',
           answer: excursionsEs,
-          html: `No. Casa del Jaguar está en una zona urbana de la ciudad de Iquitos, a pocos minutos del aeropuerto, y las ceremonias se realizan en nuestra maloca dentro del centro. No es un lodge remoto en la selva. Lo hacemos así porque clínicas y hospitales quedan cerca, hay electricidad y agua estables, y hay menos exposición a mosquitos y a condiciones extremas. La selva la vives con nosotros en <a href="/excursions/" class="text-[#B8854A] underline">excursiones guiadas</a> durante tus días de integración.`,
+          html: `No. Casa del Jaguar está en una zona urbana de la ciudad de Iquitos, a pocos minutos del aeropuerto, y las ceremonias se realizan en nuestra maloca dentro del centro. No es un lodge remoto en la selva. Lo hacemos así porque clínicas y hospitales quedan cerca, hay electricidad y agua estables, y hay menos exposición a mosquitos y a condiciones extremas. La selva la vives con nosotros en <a href="/excursions/" class="text-[#8C5A2B] font-semibold underline underline-offset-4">excursiones guiadas</a> durante tus días de integración.`,
         },
         {
           question: '¿Qué incluye el alojamiento?',
@@ -108,7 +108,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: '¿Hay actividades adicionales durante el retiro?',
           answer: activitiesEs,
-          html: `Sí. Hay yoga matutino, meditación grupal, talleres de integración y círculos para compartir. El retiro incluye <a href="/excursions/" class="text-[#B8854A] underline">2 excursiones amazónicas guiadas</a> (río Amazonas y delfines, mercado de Belén, comunidades nativas, plantas medicinales), siempre en días sin ceremonia. Hay excursiones extra, con costo aparte.`,
+          html: `Sí. En los retiros de 5 y 7 días hay yoga restaurativo, masaje terapéutico, baño floral amazónico, Hemi-Sync, talleres de integración y <a href="/excursions/" class="text-[#8C5A2B] font-semibold underline underline-offset-4">excursiones guiadas al Amazonas</a> (1 excursión en 5 días y 2 en 7 días), siempre en días sin ceremonia. El programa de 2 días y 1 noche se enfoca en 1 ceremonia, habitación privada, 4 comidas e integración 1 a 1 (no incluye baño floral, masaje, yoga ni excursiones).`,
         },
       ],
     },
@@ -118,13 +118,14 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: '¿Cuál es el costo del retiro y qué incluye?',
           answer:
-            'El retiro de 7 días y 6 noches cuesta $2,000 USD. Incluye la habitación, las comidas, 4 ceremonias de ayahuasca, el traslado de aeropuerto y las dos excursiones del programa. El depósito reembolsable de $100 USD reserva la plaza cuando aceptamos la solicitud. El saldo se paga al llegar al centro. Si rechazamos la solicitud por seguridad, devolvemos los $100. Vuelos, visa y seguro de viaje no están incluidos.',
+            'Tenemos tres programas: 2 días y 1 noche ($550 USD, 1 ceremonia y 4 comidas), 5 días y 4 noches ($1,450 USD, 3 ceremonias, 13 comidas, masaje, baño floral, 2 yoga y 1 excursión) y 7 días y 6 noches ($2,000 USD, 4 ceremonias, 21 comidas, masaje, baño floral, 3 yoga y 2 excursiones). Todos incluyen habitación privada con A/C por defecto y traslados del Aeropuerto IQT, y se reservan con el mismo depósito reembolsable de $100 USD por PayPal. El saldo se paga al llegar al centro. Vuelos, visa y seguro de viaje no están incluidos.',
+          html: `Tenemos tres programas: <strong>2 días y 1 noche ($550 USD)</strong>, <strong>5 días y 4 noches ($1,450 USD)</strong> y <strong>7 días y 6 noches ($2,000 USD)</strong>. Todos incluyen habitación privada con A/C por defecto, comidas orgánicas de dieta y traslados del Aeropuerto IQT, y se reservan con el mismo depósito reembolsable de $100 USD por PayPal. El saldo se paga al llegar al centro. Vuelos y seguro de viaje no están incluidos. Revisa el detalle en la <a href="/pricing/" class="text-[#8C5A2B] font-semibold underline underline-offset-4">página de precios</a>.`,
         },
         {
           question: '¿Cuál es la política de cancelación?',
           answer:
             'Si rechazamos la solicitud por seguridad, o si la retiras antes de que confirmemos la plaza, devolvemos el depósito de $100 USD. Después de confirmar: más de 60 días, reembolso del 90%; entre 30 y 60 días, reembolso del 50%; menos de 30 días, sin reembolso, y puedes pasar la reserva a otra fecha sin costo. Una emergencia médica documentada se revisa caso por caso.',
-          html: `Si rechazamos la solicitud por seguridad, o si la retiras antes de que confirmemos la plaza, devolvemos el depósito de $100 USD. Después de confirmar: más de 60 días, reembolso del 90%; entre 30 y 60 días, reembolso del 50%; menos de 30 días, sin reembolso, y puedes pasar la reserva a otra fecha sin costo. Una emergencia médica documentada se revisa caso por caso. Está escrito en la <a href="/cancellation/" class="text-[#B8854A] underline">página de cancelación</a>.`,
+          html: `Si rechazamos la solicitud por seguridad, o si la retiras antes de que confirmemos la plaza, devolvemos el depósito de $100 USD. Después de confirmar: más de 60 días, reembolso del 90%; entre 30 y 60 días, reembolso del 50%; menos de 30 días, sin reembolso, y puedes pasar la reserva a otra fecha sin costo. Una emergencia médica documentada se revisa caso por caso. Está escrito en la <a href="/cancellation/" class="text-[#8C5A2B] font-semibold underline underline-offset-4">página de cancelación</a>.`,
         },
       ],
     },
@@ -134,8 +135,8 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: '¿Qué debo saber si es mi primera vez?',
           answer:
-            'El retiro es de 7 días y 6 noches en la ciudad de Iquitos: 4 ceremonias, dieta de al menos 14 días, revisión del Dr. Jairo Zorrilla, habitación privada por defecto y un depósito reembolsable de $100 USD. El saldo se paga al llegar. No es un tratamiento médico.',
-          html: `El retiro es de 7 días y 6 noches en la ciudad de Iquitos: 4 ceremonias, dieta de al menos 14 días, revisión del Dr. Jairo Zorrilla, habitación privada por defecto y un depósito reembolsable de $100 USD. El saldo se paga al llegar. No es un tratamiento médico. El detalle está en la <a href="/guia-primera-vez/" class="text-[#B8854A] underline">guía para la primera vez</a>.`,
+            'Puedes elegir entre 2 días (1 ceremonia), 5 días (3 ceremonias) o 7 días (4 ceremonias) en la ciudad de Iquitos, con dieta previa de al menos 14 días, revisión confidencial de salud, habitación privada por defecto y un depósito reembolsable de $100 USD. El saldo se paga al llegar. No es un tratamiento médico.',
+          html: `Puedes elegir entre 2 días (1 ceremonia), 5 días (3 ceremonias) o 7 días (4 ceremonias) en la ciudad de Iquitos, con dieta previa de al menos 14 días, revisión confidencial de salud, habitación privada por defecto y un depósito reembolsable de $100 USD. El saldo se paga al llegar. No es un tratamiento médico. El detalle está en la <a href="/guia-primera-vez/" class="text-[#8C5A2B] font-semibold underline underline-offset-4">guía para la primera vez</a>.`,
         },
         {
           question: '¿Es seguro para mujeres y para quien viaja solo?',
@@ -205,7 +206,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: 'How many ceremonies does the retreat include?',
           answer:
-            'The 7-day, 6-night retreat includes 4 ayahuasca ceremonies. There is also a rapé ceremony, a flower bath, integration sessions, and an individual conversation. Ceremonies are in English, and Denis translates. Groups are a maximum of 8 people.',
+            'We offer three lengths: 2 days / 1 night includes 1 ceremony; 5 days / 4 nights includes 3 ceremonies; and our flagship 7 days / 6 nights includes 4 ayahuasca ceremonies. Our 5- and 7-day retreats also include a floral bath, therapeutic massage, yoga, and daily integration. Groups are capped at 8 guests and Denis translates in English and Spanish.',
         },
         {
           question: 'What can I expect during a ceremony?',
@@ -220,7 +221,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: 'Where do the ceremonies take place? Is it in the jungle?',
           answer: excursionsEn,
-          html: `No. Casa del Jaguar is in an urban area of the city of Iquitos, minutes from the airport, and ceremonies take place in our maloca at the center. It is not a remote jungle lodge. We work this way because clinics and hospitals are close, electricity and water are stable, and there is less exposure to mosquitoes and extreme conditions. You see the jungle with us on <a href="/en/excursions/" class="text-[#B8854A] underline">guided excursions</a> during integration days.`,
+          html: `No. Casa del Jaguar is in an urban area of the city of Iquitos, minutes from the airport, and ceremonies take place in our maloca at the center. It is not a remote jungle lodge. We work this way because clinics and hospitals are close, electricity and water are stable, and there is less exposure to mosquitoes and extreme conditions. You see the jungle with us on <a href="/en/excursions/" class="text-[#8C5A2B] font-semibold underline underline-offset-4">guided excursions</a> during integration days.`,
         },
         {
           question: 'What does the accommodation include?',
@@ -230,7 +231,7 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: 'Are there additional activities during the retreat?',
           answer: activitiesEn,
-          html: `Yes. There is morning yoga, group meditation, integration workshops, and sharing circles. The retreat includes <a href="/en/excursions/" class="text-[#B8854A] underline">2 guided Amazon excursions</a> (Amazon River and dolphins, Belén market, native communities, medicinal plants), always on days without a ceremony. Extra excursions are available at a separate cost.`,
+          html: `Yes. Our 5- and 7-day retreats include restorative yoga, therapeutic massage, a traditional floral bath, Hemi-Sync, integration workshops, and <a href="/en/excursions/" class="text-[#8C5A2B] font-semibold underline underline-offset-4">guided Amazon excursions</a> (1 excursion on 5 days, 2 on 7 days), always on non-ceremony days. The 2-day, 1-night program focuses on 1 ceremony, private A/C room, 4 meals, and 1-on-1 integration (does not include floral bath, massage, yoga, or excursions).`,
         },
       ],
     },
@@ -240,13 +241,14 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: 'What is the cost of the retreat and what does it include?',
           answer:
-            'The 7-day, 6-night retreat costs $2,000 USD. It includes the room, meals, 4 ayahuasca ceremonies, the airport transfer, and the two excursions in the programme. The refundable $100 USD deposit reserves the place when we accept the application. The remaining balance is paid when you arrive at the center. If we decline the application for safety, we refund the $100. Flights, visas, and travel insurance are not included.',
+            'We offer three programs: 2 days / 1 night ($550 USD, 1 ceremony & 4 meals), 5 days / 4 nights ($1,450 USD, 3 ceremonies, 13 meals, massage, floral bath, 2 yoga & 1 excursion), and 7 days / 6 nights ($2,000 USD, 4 ceremonies, 21 meals, massage, floral bath, 3 yoga & 2 excursions). All three include a private A/C room by default and IQT Airport transfers, and reserve with the same refundable $100 USD PayPal deposit. The balance is paid upon arrival in Iquitos. Flights, visas, and travel insurance are not included.',
+          html: `We offer three programs: <strong>2 days / 1 night ($550 USD)</strong>, <strong>5 days / 4 nights ($1,450 USD)</strong>, and <strong>7 days / 6 nights ($2,000 USD)</strong>. All three include a private A/C room by default, organic dieta meals, and IQT Airport transfers, and reserve with the same refundable $100 USD PayPal deposit. The balance is paid upon arrival in Iquitos. Flights and travel insurance are not included. See the full breakdown on the <a href="/en/pricing/" class="text-[#8C5A2B] font-semibold underline underline-offset-4">pricing page</a>.`,
         },
         {
           question: 'What is the cancellation policy?',
           answer:
             'If we decline the application for safety, or if you withdraw it before we confirm the place, we refund the $100 USD deposit. After confirmation: more than 60 days, 90% refund; between 30 and 60 days, 50% refund; less than 30 days, no refund, and you can move the booking to another date at no cost. A documented medical emergency is reviewed case by case.',
-          html: `If we decline the application for safety, or if you withdraw it before we confirm the place, we refund the $100 USD deposit. After confirmation: more than 60 days, 90% refund; between 30 and 60 days, 50% refund; less than 30 days, no refund, and you can move the booking to another date at no cost. A documented medical emergency is reviewed case by case. It is written on the <a href="/en/cancellation/" class="text-[#B8854A] underline">cancellation page</a>.`,
+          html: `If we decline the application for safety, or if you withdraw it before we confirm the place, we refund the $100 USD deposit. After confirmation: more than 60 days, 90% refund; between 30 and 60 days, 50% refund; less than 30 days, no refund, and you can move the booking to another date at no cost. A documented medical emergency is reviewed case by case. It is written on the <a href="/en/cancellation/" class="text-[#8C5A2B] font-semibold underline underline-offset-4">cancellation page</a>.`,
         },
       ],
     },
@@ -256,8 +258,8 @@ export const faqs: Record<'es' | 'en', FaqSection[]> = {
         {
           question: 'What should I know if this is my first time?',
           answer:
-            'The retreat is 7 days and 6 nights in the city of Iquitos: 4 ceremonies, a diet of at least 14 days, a review by Dr. Jairo Zorrilla, a private room by default, and a refundable $100 USD deposit. The remaining balance is paid on arrival. It is not medical treatment.',
-          html: `The retreat is 7 days and 6 nights in the city of Iquitos: 4 ceremonies, a diet of at least 14 days, a review by Dr. Jairo Zorrilla, a private room by default, and a refundable $100 USD deposit. The remaining balance is paid on arrival. It is not medical treatment. The detail is in the <a href="/en/first-time-guide/" class="text-[#B8854A] underline">first-timer's guide</a>.`,
+            'You can choose 2 days (1 ceremony), 5 days (3 ceremonies), or 7 days (4 ceremonies) in the city of Iquitos, with a dieta of at least 14 days, confidential health review, a private room by default, and a refundable $100 USD deposit. The balance is paid on arrival. It is not medical treatment.',
+          html: `You can choose 2 days (1 ceremony), 5 days (3 ceremonies), or 7 days (4 ceremonies) in the city of Iquitos, with a dieta of at least 14 days, confidential health review, a private room by default, and a refundable $100 USD deposit. The balance is paid on arrival. It is not medical treatment. Read more in our <a href="/en/first-time-guide/" class="text-[#8C5A2B] font-semibold underline underline-offset-4">first-timer’s guide</a>.`,
         },
         {
           question: 'Is it set up for women and for solo travelers?',
