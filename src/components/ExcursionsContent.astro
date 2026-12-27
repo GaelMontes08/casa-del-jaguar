@@ -1,260 +1,739 @@
 ---
 import { translatePath } from '@/i18n/utils';
-import LocationClarity from '@/components/LocationClarity.astro';
 
 export interface Props {
   lang: 'es' | 'en';
 }
 
 const { lang } = Astro.props;
+const es = lang !== 'en';
 
-const content = {
-  es: {
-    heroTitle: 'Excursiones <br/><span class="text-brand-primary">Amazónicas</span>',
-    heroSubtitle:
-      'Nuestras ceremonias se realizan en la ciudad de Iquitos. La selva la vives con nosotros: salidas guiadas, seguras y de regreso el mismo día, programadas en tus días de integración.',
-    heroCta: 'Reservar con excursiones',
-    introTitle: 'La selva como complemento, no como riesgo',
-    introP1:
-      'Separar la ceremonia de la excursión es una decisión consciente. Las noches de ceremonia necesitan descanso, contención y acceso rápido a atención médica, por eso ocurren en nuestra maloca urbana. Los días de integración, en cambio, son perfectos para abrir los sentidos al Amazonas.',
-    introP2:
-      'Cada excursión parte y regresa a Casa del Jaguar con guía local, transporte incluido y grupos pequeños. Tú eliges cuánto de selva quieres en tu viaje.',
-    includedBadge: '2 excursiones de medio día incluidas en el retiro de 7 días y 6 noches',
-    listTitle: 'Elige tu experiencia',
-    excursions: [
+const bookingHref = translatePath('/booking', lang);
+const pricingHref = translatePath('/pricing', lang);
+const ceremoniesHref = translatePath('/ayahuasca-ceremonies', lang);
+const resortHref = translatePath('/resort', lang);
+
+const whatsappHref = es
+  ? 'https://wa.me/51917811803?text=Hola%20Casa%20del%20Jaguar%2C%20quisiera%20informaci%C3%B3n%20sobre%20las%20excursiones%20amaz%C3%B3nicas.'
+  : 'https://wa.me/51917811803?text=Hello%20Casa%20del%20Jaguar%2C%20I%20would%20like%20information%20about%20your%20Amazon%20excursions.';
+
+const excursions = es
+  ? [
       {
+        short: 'Río y Delfines',
         title: 'Río Amazonas y delfines rosados',
         duration: 'Medio día',
+        inclusion: 'Incluida en retiros de 5 y 7 días',
         tag: 'Más popular',
-        desc: 'Navegación por la confluencia de los ríos Nanay y Amazonas con avistamiento de delfines rosados y grises. Opción de atardecer sobre el río.',
+        img: '/img/excursiones.webp',
+        alt: 'Navegación por el río Amazonas cerca de Iquitos',
+        desc: 'Navegación tranquila por la confluencia de los ríos Nanay y Amazonas para observar delfines rosados y grises en libertad, con opción de atardecer sobre el agua.',
+        cues: ['Bote privado desde Iquitos', 'Ritmo suave ideal tras ceremonia', 'Opción de atardecer amazónico'],
       },
       {
-        title: 'Mercado de Belén y la Venecia amazónica',
+        short: 'Mercado Belén',
+        title: 'Mercado de Belén y Pasaje Paquito',
         duration: 'Medio día',
+        inclusion: 'Incluida en retiros de 5 y 7 días',
         tag: 'Cultura',
-        desc: 'Recorrido por el pasaje Paquito, el corazón de las plantas medicinales de la región, y el barrio flotante de Belén con guía local.',
+        img: '/img/dan-reynolds-and-denis-montes-by-the-river.webp',
+        alt: 'Recorrido junto al río en Iquitos con guía local',
+        desc: 'Recorrido guiado por el Pasaje Paquito—el corazón de las plantas medicinales amazónicas—y las casas flotantes de Belén junto a nuestro guía local.',
+        cues: ['Acompañamiento local de confianza', 'Conoce plantas y frutos amazónicos', 'Regreso temprano para descansar'],
       },
       {
+        short: 'Comunidad Nativa',
         title: 'Comunidad nativa Bora o Yagua',
         duration: 'Medio día',
+        inclusion: 'Incluida en retiros de 5 y 7 días',
         tag: 'Encuentro',
-        desc: 'Visita respetuosa a una comunidad amazónica: danzas tradicionales, artesanía y conversación sobre su relación con las plantas maestras.',
+        img: '/img/dan-reynolds-with-yagua-community-member.webp',
+        alt: 'Encuentro respetuoso con comunidad amazónica Yagua',
+        desc: 'Visita respetuosa a una comunidad originaria amazónica para compartir sus cantos, artesanía hecha a mano y su vínculo vivo con el bosque y las plantas maestras.',
+        cues: ['Intercambio cultural respetuoso', 'Artesanía directa de la comunidad', 'Traducción incluida con guía'],
       },
       {
+        short: 'Fauna y Mariposas',
         title: 'Santuario de fauna y mariposario',
         duration: 'Medio día',
+        inclusion: 'Incluida en retiros de 5 y 7 días',
         tag: 'Naturaleza',
-        desc: 'Centro de rescate de animales en Padre Cocha: monos, perezosos, manatíes y el mariposario más conocido de la región.',
+        img: '/img/maestro-chaman-denis-montes-selva.webp',
+        alt: 'Naturaleza amazónica en los alrededores de Padre Cocha',
+        desc: 'Visita a un centro de rescate en Padre Cocha para conocer monos, perezosos, manatíes amazónicos y el mariposario más reconocido de Loreto.',
+        cues: ['Enfoque de rescate y conservación', 'Caminata ligera y sombreada', 'A pocos minutos en bote desde Nanay'],
       },
       {
+        short: 'Plantas Maestras',
         title: 'Sendero de plantas medicinales',
         duration: 'Día completo',
+        inclusion: 'Disponible con coordinación adicional',
         tag: 'Medicina',
-        desc: 'Caminata guiada para reconocer ayahuasca, chacruna, uña de gato y otras plantas maestras en su entorno natural.',
+        img: '/img/ayahuasca.webp',
+        alt: 'Plantas medicinales amazónicas en su entorno natural',
+        desc: 'Caminata botánica guiada para reconocer la liana de ayahuasca, chacruna, uña de gato y otras plantas medicinales creciendo en su hábitat natural.',
+        cues: ['Aprendizaje botánico directo en selva', 'Compatible con tu dieta ceremonial', 'Hidratación y guía experto incluidos'],
       },
       {
+        short: 'Allpahuayo-Mishana',
         title: 'Reserva Nacional Allpahuayo-Mishana',
         duration: 'Día completo',
-        tag: 'Aventura',
-        desc: 'Bosques de arena blanca únicos en el mundo, aves endémicas y una inmersión profunda en la biodiversidad amazónica.',
+        inclusion: 'Disponible con coordinación adicional',
+        tag: 'Reserva',
+        img: '/img/integration-after-ceremonies.webp',
+        alt: 'Bosque amazónico y senderos en la Reserva Allpahuayo-Mishana',
+        desc: 'Explora bosques de arena blanca únicos en el planeta, aves endémicas y senderos silenciosos a menos de una hora por carretera desde Iquitos.',
+        cues: ['Acceso por carretera sin botes largos', 'Bosques de varillal únicos en el mundo', 'Ideal para el día libre de integración'],
       },
-    ],
-    howTitle: 'Cómo funciona',
-    steps: [
-      { n: '1', title: 'Elige tus excursiones', desc: 'Al reservar o ya durante tu estadía, cuéntanos qué te llama más.' },
-      { n: '2', title: 'Las programamos contigo', desc: 'Siempre en días sin ceremonia, respetando tu descanso y tu dieta.' },
-      { n: '3', title: 'Te recogemos y te traemos', desc: 'Salida y regreso desde Casa del Jaguar con guía y transporte incluidos.' },
-    ],
-    safetyTitle: 'Pensado para tu proceso',
-    safety: [
-      'Nunca programamos excursiones el mismo día de una ceremonia.',
-      'Actividades de intensidad ligera a moderada, compatibles con la dieta ceremonial.',
-      'Hidratación, repelente y guía local incluidos en cada salida.',
-      'Excursiones adicionales y de día completo disponibles con costo extra.',
-    ],
-    standaloneTitle: '¿Visitas Iquitos sin hacer el retiro?',
-    standaloneDesc:
-      'También puedes reservar nuestras excursiones de forma independiente. Escríbenos y armamos tu itinerario.',
-    ctaPrimary: 'Reserva tu retiro',
-    ctaSecondary: 'Consultar por WhatsApp',
-    whatsappText: 'Hola, quisiera información sobre las excursiones amazónicas de Casa del Jaguar.',
-  },
-  en: {
-    heroTitle: 'Amazon <br/><span class="text-brand-primary">Excursions</span>',
-    heroSubtitle:
-      'Our ceremonies take place in the city of Iquitos. You experience the jungle with us: guided, safe, same-day outings scheduled on your integration days.',
-    heroCta: 'Book with excursions',
-    introTitle: 'The jungle as a complement, not a risk',
-    introP1:
-      'Separating the ceremony from the excursion is a conscious decision. Ceremony nights need rest, support and fast access to medical care, which is why they happen in our urban maloca. Integration days, on the other hand, are perfect for opening your senses to the Amazon.',
-    introP2:
-      'Every excursion departs from and returns to Casa del Jaguar with a local guide, transport included and small groups. You decide how much jungle you want in your journey.',
-    includedBadge: '2 half-day excursions included in the 7-day, 6-night retreat',
-    listTitle: 'Choose your experience',
-    excursions: [
+    ]
+  : [
       {
-        title: 'Amazon River and pink dolphins',
+        short: 'River & Dolphins',
+        title: 'Amazon River & pink dolphins',
         duration: 'Half day',
+        inclusion: 'Included in 5- and 7-day retreats',
         tag: 'Most popular',
-        desc: 'Boat ride to the confluence of the Nanay and Amazon rivers to spot pink and grey river dolphins. Sunset option available.',
+        img: '/img/excursiones.webp',
+        alt: 'Boat excursion along the Amazon River near Iquitos',
+        desc: 'Unrushed boat ride to the confluence of the Nanay and Amazon rivers to spot pink and grey river dolphins in the wild, with an optional sunset return.',
+        cues: ['Private boat departure from Iquitos', 'Gentle pace suited to rest days', 'Optional Amazon sunset view'],
       },
       {
-        title: 'Belén Market and the Amazon Venice',
+        short: 'Belén Market',
+        title: 'Belén Market & Pasaje Paquito',
         duration: 'Half day',
+        inclusion: 'Included in 5- and 7-day retreats',
         tag: 'Culture',
-        desc: 'Walk through Pasaje Paquito, the heart of the region’s medicinal plant trade, and the floating neighborhood of Belén with a local guide.',
+        img: '/img/dan-reynolds-and-denis-montes-by-the-river.webp',
+        alt: 'Guided riverside walk in Iquitos with local team',
+        desc: 'Guided walk through Pasaje Paquito—the heart of the region’s medicinal plant trade—and the floating neighborhood of Belén with a trusted local guide.',
+        cues: ['Safe local navigation throughout', 'Discover regional plants & fruits', 'Back by early afternoon to rest'],
       },
       {
+        short: 'Native Community',
         title: 'Bora or Yagua native community',
         duration: 'Half day',
+        inclusion: 'Included in 5- and 7-day retreats',
         tag: 'Encounter',
-        desc: 'Respectful visit to an Amazonian community: traditional dances, crafts and conversation about their relationship with master plants.',
+        img: '/img/dan-reynolds-with-yagua-community-member.webp',
+        alt: 'Respectful visit with a Yagua Amazonian community',
+        desc: 'Respectful visit with an Amazonian community to learn about traditional crafts, songs, and their living relationship with the forest and master plants.',
+        cues: ['Respectful cultural exchange', 'Direct support for local artisans', 'Full English translation included'],
       },
       {
-        title: 'Wildlife sanctuary and butterfly farm',
+        short: 'Wildlife Rescue',
+        title: 'Wildlife sanctuary & butterfly farm',
         duration: 'Half day',
+        inclusion: 'Included in 5- and 7-day retreats',
         tag: 'Nature',
-        desc: 'Animal rescue center in Padre Cocha: monkeys, sloths, manatees and the region’s best-known butterfly farm.',
+        img: '/img/maestro-chaman-denis-montes-selva.webp',
+        alt: 'Amazonian forest and sanctuary surroundings near Padre Cocha',
+        desc: 'Visit a rescue and rehabilitation center in Padre Cocha home to monkeys, sloths, Amazonian manatees, and the region’s best-known butterfly house.',
+        cues: ['Conservation & rescue focus', 'Shaded, easy walking trails', 'Short river crossing from Nanay'],
       },
       {
-        title: 'Medicinal plants trail',
+        short: 'Master Plants',
+        title: 'Medicinal plants forest trail',
         duration: 'Full day',
-        tag: 'Medicine',
-        desc: 'Guided walk to recognize ayahuasca, chacruna, cat’s claw and other master plants in their natural habitat.',
+        inclusion: 'Available as a full-day add-on',
+        tag: 'Botanical',
+        img: '/img/ayahuasca.webp',
+        alt: 'Amazonian master plants growing in natural forest habitat',
+        desc: 'Guided botanical walk to identify ayahuasca vine, chacruna, cat’s claw, and traditional rainforest remedies growing naturally in the forest.',
+        cues: ['Hands-on botanical knowledge', 'Compatible with ceremonial diet', 'Hydration & local specialist included'],
       },
       {
+        short: 'Allpahuayo-Mishana',
         title: 'Allpahuayo-Mishana National Reserve',
         duration: 'Full day',
-        tag: 'Adventure',
-        desc: 'White-sand forests unique in the world, endemic birds and a deep immersion into Amazonian biodiversity.',
+        inclusion: 'Available as a full-day add-on',
+        tag: 'Reserve',
+        img: '/img/integration-after-ceremonies.webp',
+        alt: 'Quiet forest trails inside Allpahuayo-Mishana National Reserve',
+        desc: 'Explore rare white-sand forests found almost nowhere else on Earth, endemic birdlife, and quiet jungle trails less than an hour by road from Iquitos.',
+        cues: ['Easy road access, no long boats', 'World-rare white-sand ecosystem', 'Calm nature immersion on rest days'],
       },
-    ],
-    howTitle: 'How it works',
-    steps: [
-      { n: '1', title: 'Choose your excursions', desc: 'When booking or during your stay, tell us what calls to you most.' },
-      { n: '2', title: 'We schedule them with you', desc: 'Always on non-ceremony days, respecting your rest and your diet.' },
-      { n: '3', title: 'We pick you up and bring you back', desc: 'Departure and return from Casa del Jaguar with guide and transport included.' },
-    ],
-    safetyTitle: 'Designed around your process',
-    safety: [
-      'We never schedule excursions on the same day as a ceremony.',
-      'Light to moderate intensity activities, compatible with the ceremonial diet.',
-      'Hydration, repellent and local guide included on every outing.',
-      'Additional and full-day excursions available at an extra cost.',
-    ],
-    standaloneTitle: 'Visiting Iquitos without the retreat?',
-    standaloneDesc:
-      'You can also book our excursions on their own. Message us and we will build your itinerary.',
-    ctaPrimary: 'Book your retreat',
-    ctaSecondary: 'Ask on WhatsApp',
-    whatsappText: 'Hello, I would like information about Casa del Jaguar’s Amazon excursions.',
-  },
-};
+    ];
 
-const c = content[lang];
-const whatsappHref = `https://wa.me/51917811803?text=${encodeURIComponent(c.whatsappText)}`;
+const guardrails = es
+  ? [
+      {
+        title: 'Nunca el mismo día de ceremonia',
+        body: 'Las salidas se programan exclusivamente en tus días de descanso e integración para proteger tu energía.',
+      },
+      {
+        title: 'Intensidad ligera y compatible con la dieta',
+        body: 'Caminatas y paseos en bote sin desgaste extremo, con hidratación, repelente y snacks alineados a tu dieta.',
+      },
+      {
+        title: 'Puerta a puerta desde Casa del Jaguar',
+        body: 'Salimos y regresamos directo a tu habitación privada con aire acondicionado y ducha caliente en Iquitos.',
+      },
+      {
+        title: 'Grupos pequeños y guía bilingüe',
+        body: 'Máximo 8 participantes con acompañamiento local cercano que conoce cada ruta, río y comunidad.',
+      },
+    ]
+  : [
+      {
+        title: 'Never on a ceremony day',
+        body: 'Every outing is scheduled strictly on rest and integration days so your energy stays protected for ceremony nights.',
+      },
+      {
+        title: 'Light pace & dieta-compatible',
+        body: 'Gentle river rides and shaded trails—hydration, repellent, and dieta-safe refreshments handled for you.',
+      },
+      {
+        title: 'Door-to-door from Casa del Jaguar',
+        body: 'Depart and return straight to your private air-conditioned room and hot shower in Iquitos the very same day.',
+      },
+      {
+        title: 'Small groups & bilingual local guide',
+        body: 'Maximum 8 guests accompanied by trusted local guides who know every river bend, trail, and community.',
+      },
+    ];
 ---
 
-<section class="hero relative min-h-[32rem] -mt-16 pt-24 pb-12 flex items-center justify-center">
-  <div class="absolute inset-0 z-0">
-    <img
-      src="/img/excursiones.webp" width="980" height="880"
-      alt={lang === 'en' ? 'Amazon excursion near Iquitos' : 'Excursión amazónica cerca de Iquitos'}
-      class="w-full h-full object-cover"
-    />
-    <div class="photo-scrim" aria-hidden="true"></div>
+<!-- =========================================================
+     SECTION 1: DARK AMAZON HERO WITH ANIMATED RIVER & COMPASS SVG
+     ========================================================= -->
+<section class="relative -mt-16 min-h-[82svh] flex flex-col justify-between bg-[#1A110B] text-[#F2E8D5] overflow-hidden">
+  <img
+    src="/img/excursiones.webp"
+    width="980"
+    height="880"
+    alt={es ? 'Excursión guiada por el río Amazonas desde Iquitos' : 'Guided Amazon river excursion from Iquitos'}
+    class="absolute inset-0 w-full h-full object-cover object-center hero-ken-burns"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <!-- Animated Geometric Amazon Compass & River Meander SVG (Top-Right Accent) -->
+  <svg
+    class="pointer-events-none absolute -right-8 top-1/2 -translate-y-1/2 w-[320px] md:w-[430px] h-auto opacity-30 hidden sm:block z-10"
+    viewBox="0 0 360 360"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <g stroke="#F2AB27" stroke-width="1.2">
+      <circle class="exc-draw-1" cx="180" cy="180" r="142" stroke-dasharray="6 8" />
+      <circle class="exc-draw-2" cx="180" cy="180" r="102" />
+      <!-- Cardinal compass needles -->
+      <path class="exc-draw-2" d="M180 28 L190 170 L180 180 L170 170 Z" fill="rgba(242,171,39,0.22)" />
+      <path class="exc-draw-2" d="M180 332 L190 190 L180 180 L170 190 Z" />
+      <path class="exc-draw-3" d="M28 180 H130 M230 180 H332" />
+      <!-- Flowing Amazon river wave through center -->
+      <path class="exc-river-flow" d="M68 206 C110 158, 152 222, 188 178 C222 138, 258 198, 294 156" stroke="#F2CF8D" stroke-width="2" stroke-linecap="round" />
+      <circle class="exc-pulse" cx="180" cy="180" r="7" fill="#F2AB27" />
+    </g>
+  </svg>
+
+  <div class="relative z-20 max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 pt-36 pb-12 md:pt-44 md:pb-16 my-auto">
+    <div class="max-w-2xl">
+      <h1 class="hero-stagger-1 font-editorial text-[clamp(2.3rem,4.6vw,3.9rem)] leading-[1.08] font-normal text-[#F2E8D5]">
+        {es ? 'La selva amazónica en tus días de descanso.' : 'The Amazon rainforest on your rest days.'}
+      </h1>
+      <p class="hero-stagger-2 mt-6 text-base sm:text-lg font-gotham leading-relaxed text-[#E5D5BE] max-w-xl">
+        {es
+          ? 'Ceremonias seguras en nuestra maloca de Iquitos por la noche; ríos, delfines rosados, comunidades y selva viva de regreso el mismo día.'
+          : 'Safe ceremonies inside our Iquitos maloca by night—and guided Amazon river, wildlife, and community outings returning to your private room the same day.'}
+      </p>
+      <div class="hero-stagger-3 mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a
+          href="#river-routes"
+          class="inline-flex min-h-12 items-center justify-center rounded-md bg-brand-gold px-6 py-3 text-sm sm:text-base font-semibold font-gotham text-[#1A110B] hover:bg-[#f7bb47] transition-colors"
+        >
+          {es ? 'Explorar las 6 excursiones' : 'Explore the 6 excursions'}
+        </a>
+        <a
+          href={bookingHref}
+          class="inline-flex min-h-11 items-center text-sm sm:text-base font-gotham text-[#F2E8D5] border-b border-[#F2E8D5]/55 pb-0.5 hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Postular al retiro' : 'Apply for your retreat'}
+        </a>
+      </div>
+    </div>
   </div>
 
-  <div class="relative z-10 max-w-6xl mx-auto px-4 md:px-8 text-center">
-    <h1 class="scroll-animate text-5xl md:text-7xl font-bold text-white font-georgia mb-8 leading-tight" set:html={c.heroTitle}></h1>
-    <p class="scroll-animate text-xl md:text-[19px] text-white mb-10 max-w-4xl mx-auto font-gotham leading-relaxed">{c.heroSubtitle}</p>
-    <a href={translatePath('/booking', lang)} class="scroll-animate inline-block bg-brand-gold text-brand-dark px-8 py-4 rounded-lg font-bold text-lg font-gotham uppercase shadow-lg hover:scale-105 transition-all duration-300">
-      {c.heroCta}
-    </a>
+  <!-- Clean 4-Stat Architectural Telemetry Bar -->
+  <div class="hero-stagger-4 relative z-20 w-full border-t border-[#F2E8D5]/20 bg-[#1A110B]/65">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs sm:text-sm font-gotham">
+      <div>
+        <span class="block text-brand-gold font-bold text-base sm:text-lg tabular-nums">{es ? '2 salidas' : '2 outings'}</span>
+        <span class="text-[#D5C5AE]">{es ? 'Incluidas en el retiro de 7 días' : 'Included in 7-day retreat'}</span>
+      </div>
+      <div>
+        <span class="block text-brand-gold font-bold text-base sm:text-lg tabular-nums">{es ? '1 salida' : '1 outing'}</span>
+        <span class="text-[#D5C5AE]">{es ? 'Incluida en el retiro de 5 días' : 'Included in 5-day retreat'}</span>
+      </div>
+      <div>
+        <span class="block text-brand-gold font-bold text-base sm:text-lg tabular-nums">{es ? 'Mismo día' : 'Same day'}</span>
+        <span class="text-[#D5C5AE]">{es ? 'Regreso a habitación con A/C' : 'Back to your private A/C room'}</span>
+      </div>
+      <div>
+        <span class="block text-brand-gold font-bold text-base sm:text-lg tabular-nums">{es ? '100% guiado' : 'Fully guided'}</span>
+        <span class="text-[#D5C5AE]">{es ? 'Transporte, bote y guía local' : 'Transport, boat & local guide'}</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<main>
-  <section class="py-20 bg-[#fffcf6]">
-    <div class="max-w-6xl mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-12 items-center">
-      <div class="space-y-6 scroll-animate">
-        <h2 class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia leading-tight">{c.introTitle}</h2>
-        <p class="text-lg text-brand-dark font-gotham leading-relaxed">{c.introP1}</p>
-        <p class="text-lg text-brand-dark font-gotham leading-relaxed">{c.introP2}</p>
-        <div class="inline-flex items-center gap-3 bg-brand-dark text-[#F2CF8D] px-5 py-3 rounded-full font-gotham font-bold text-sm">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
-          </svg>
-          {c.includedBadge}
+<!-- =========================================================
+     SECTION 2: INTERACTIVE ANIMATED SVG AMAZON RIVER EXPLORER
+     Replaces the uniform 6-card grid with a living river map!
+     ========================================================= -->
+<section
+  id="river-routes"
+  class="bg-[#1A110B] text-[#F2E8D5] py-20 md:py-28 border-t border-[#F2E8D5]/10"
+  data-river-explorer
+  data-routes={JSON.stringify(excursions)}
+>
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div data-reveal class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <div class="max-w-2xl">
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.12] text-[#F2E8D5]">
+          {es ? 'Seis rutas amazónicas desde Iquitos.' : 'Six Amazon routes from Iquitos.'}
+        </h2>
+        <p class="mt-4 text-base font-gotham text-[#D5C5AE]">
+          {es
+            ? 'Toca cualquier parada a lo largo del río para ver la fotografía, duración y lo que vivirás en cada salida.'
+            : 'Tap any waypoint along the river to preview the setting, duration, and what each outing includes.'}
+        </p>
+      </div>
+      <span class="text-xs sm:text-sm font-gotham text-brand-gold shrink-0">
+        {es ? '4 de medio día (incluidas) · 2 de día completo (opcionales)' : '4 half-day (included options) · 2 full-day (add-ons)'}
+      </span>
+    </div>
+
+    <!-- Animated Winding Amazon River SVG Path -->
+    <div data-reveal data-delay="1" class="mt-10">
+      <div class="relative max-w-5xl mx-auto">
+        <svg viewBox="0 0 900 100" class="w-full h-auto overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Dormant dashed river course -->
+          <path
+            d="M 55 58 C 145 12, 215 92, 310 50 C 405 10, 490 92, 590 48 C 685 8, 765 86, 845 44"
+            stroke="rgba(242,232,213,0.18)"
+            stroke-width="2.5"
+            stroke-dasharray="5 7"
+            stroke-linecap="round"
+          />
+          <!-- Animated golden river progress stroke -->
+          <path
+            data-river-progress
+            d="M 55 58 C 145 12, 215 92, 310 50 C 405 10, 490 92, 590 48 C 685 8, 765 86, 845 44"
+            stroke="#F2AB27"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            pathLength="100"
+            stroke-dasharray="100"
+            stroke-dashoffset="100"
+            class="transition-[stroke-dashoffset] duration-500 ease-out"
+          />
+          <!-- Moving glowing river waypoint orb -->
+          <circle data-river-orb cx="55" cy="58" r="10" fill="#F2AB27" opacity="0.22" class="transition-all duration-500" />
+          <circle data-river-orb-core cx="55" cy="58" r="4.8" fill="#F2AB27" class="transition-all duration-500" />
+        </svg>
+
+        <!-- 6 Interactive Waypoint Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mt-2" role="tablist" aria-label={es ? 'Rutas de excursiones' : 'Excursion routes'}>
+          {excursions.map((exc, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-route-tab={String(idx)}
+              class={`flex flex-col items-start rounded-xl px-3.5 py-3 text-left transition-all duration-200 cursor-pointer border ${
+                idx === 0
+                  ? 'bg-[#2B1B12] border-brand-gold text-[#F2E8D5]'
+                  : 'bg-[#21150E]/80 border-[#F2E8D5]/12 text-[#D5C5AE] hover:border-[#F2E8D5]/35'
+              }`}
+            >
+              <span data-route-meta class={`text-[11px] font-gotham font-semibold ${idx === 0 ? 'text-brand-gold' : 'text-[#D5C5AE]/75'}`}>
+                {exc.duration}
+              </span>
+              <span class="mt-0.5 font-editorial text-sm leading-snug">
+                {exc.short}
+              </span>
+            </button>
+          ))}
         </div>
       </div>
-      <div class="scroll-animate">
-        <img src="/img/centro-pasadiso.webp" width="1448" height="1086" alt="Casa del Jaguar - Iquitos" class="w-full h-[420px] object-cover rounded-2xl shadow-2xl" loading="lazy" />
+
+      <!-- Active Excursion Visual Stage -->
+      <div class="mt-8 rounded-2xl border border-[#F2E8D5]/15 bg-[#231710] p-5 sm:p-8 lg:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6">
+            <div class="editorial-photo-wrap overflow-hidden rounded-xl bg-[#1A110B] aspect-[16/10]">
+              <img
+                data-route-img
+                src={excursions[0].img}
+                alt={excursions[0].alt}
+                width="960"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="editorial-photo-hover w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span data-route-tag class="px-3 py-1 rounded-full text-xs font-gotham font-semibold bg-brand-gold/15 text-brand-gold">
+                {excursions[0].tag} · {excursions[0].duration}
+              </span>
+              <span data-route-inclusion class="px-3 py-1 rounded-full text-xs font-gotham text-[#D5C5AE] border border-[#F2E8D5]/20">
+                {excursions[0].inclusion}
+              </span>
+            </div>
+
+            <h3 data-route-title class="mt-4 font-editorial text-2xl sm:text-3xl lg:text-4xl text-[#F2E8D5] leading-tight">
+              {excursions[0].title}
+            </h3>
+            <p data-route-desc class="mt-4 text-sm sm:text-base font-gotham leading-relaxed text-[#D5C5AE]">
+              {excursions[0].desc}
+            </p>
+
+            <ul data-route-cues class="mt-6 pt-5 border-t border-[#F2E8D5]/15 space-y-2.5 text-sm font-gotham text-[#F2E8D5]">
+              {excursions[0].cues.map((cue) => (
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 mt-1 shrink-0 text-brand-gold" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                  <span>{cue}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="py-20 bg-white">
-    <div class="max-w-6xl mx-auto px-4 md:px-8">
-      <h2 class="scroll-animate text-4xl md:text-5xl font-bold text-brand-dark font-georgia text-center mb-14">{c.listTitle}</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {c.excursions.map((e) => (
-          <article class="scroll-animate bg-[#fffcf6] border border-[#F2E8D5] rounded-2xl p-6 flex flex-col h-full">
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs uppercase tracking-widest font-bold text-brand-gold font-gotham">{e.tag}</span>
-              <span class="text-xs font-semibold text-brand-dark/60 font-gotham">{e.duration}</span>
-            </div>
-            <h3 class="text-xl font-bold text-brand-dark font-georgia mb-3">{e.title}</h3>
-            <p class="text-brand-dark/80 font-gotham text-[15px] leading-relaxed">{e.desc}</p>
+<!-- =========================================================
+     SECTION 3: ANIMATED DAY-NIGHT BALANCE SVG + GUARDRAILS (Cream)
+     ========================================================= -->
+<section class="bg-brand-cream text-brand-dark py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Left: Editorial Statement + Animated Sun/Moon Balance SVG -->
+      <div data-reveal="left" class="lg:col-span-5">
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.12] text-brand-dark">
+          {es ? 'La selva como complemento, nunca como riesgo.' : 'The rainforest as a complement, never a risk.'}
+        </h2>
+        <p class="mt-5 text-base font-gotham leading-relaxed text-[#5C4435]">
+          {es
+            ? 'Separar las ceremonias de las excursiones es una decisión deliberada: de noche necesitas silencio, cama privada y cercanía médica; en los días libres abres los sentidos al Amazonas.'
+            : 'Separating ceremonies from jungle excursions is intentional: ceremony nights need quiet care and fast medical access; rest days are made for opening your senses to the Amazon.'}
+        </p>
+
+        <!-- Animated SVG Balance Diagram (Integration Day <-> Ceremony Night) -->
+        <div class="mt-8 rounded-2xl bg-[#FAF6EE] border border-[#402A1E]/12 p-6">
+          <svg viewBox="0 0 360 150" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={es ? 'Ritmo entre días de excursión y noches de ceremonia' : 'Rhythm between excursion days and ceremony nights'}>
+            <!-- Connecting infinity/wave arc -->
+            <path class="exc-orbit-dash" d="M 88 75 C 145 20, 215 130, 272 75" stroke="#D99D55" stroke-width="2" stroke-dasharray="5 5" />
+            <path d="M 88 75 C 145 130, 215 20, 272 75" stroke="#402A1E" stroke-opacity="0.18" stroke-width="1.5" />
+
+            <!-- Day Node (Amazon Outing) -->
+            <circle cx="84" cy="75" r="36" fill="#F2E8D5" stroke="#F2AB27" stroke-width="2" />
+            <circle class="exc-pulse" cx="84" cy="64" r="9" fill="#F2AB27" />
+            <g stroke="#F2AB27" stroke-width="1.6" stroke-linecap="round">
+              <line x1="84" y1="48" x2="84" y2="51" />
+              <line x1="84" y1="77" x2="84" y2="80" />
+              <line x1="68" y1="64" x2="71" y2="64" />
+              <line x1="97" y1="64" x2="100" y2="64" />
+            </g>
+            <text x="84" y="132" text-anchor="middle" fill="#402A1E" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">
+              {es ? 'Día libre · Amazonas' : 'Rest day · Amazon'}
+            </text>
+
+            <!-- Night Node (Urban Sanctuary) -->
+            <circle cx="276" cy="75" r="36" fill="#251810" stroke="#D99D55" stroke-width="2" />
+            <path d="M279 56 A11 11 0 1 0 288 74 A8.5 8.5 0 1 1 279 56 Z" fill="#F2AB27" />
+            <text x="276" y="132" text-anchor="middle" fill="#402A1E" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">
+              {es ? 'Noche · Maloca y A/C' : 'Night · Maloca & A/C'}
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right: 4 Borderless Hairline Editorial Guardrails -->
+      <div data-reveal="right" data-delay="1" class="lg:col-span-7 border-t border-[#402A1E]/20">
+        {guardrails.map((item) => (
+          <article class="py-7 border-b border-[#402A1E]/20">
+            <h3 class="font-editorial text-xl sm:text-2xl text-brand-dark">{item.title}</h3>
+            <p class="mt-2 text-sm sm:text-base font-gotham leading-relaxed text-[#5C4435] max-w-xl">
+              {item.body}
+            </p>
           </article>
         ))}
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="py-20 bg-gradient-to-b from-[#fdf6e7] to-white">
-    <div class="max-w-6xl mx-auto px-4 md:px-8">
-      <h2 class="scroll-animate text-4xl md:text-5xl font-bold text-brand-dark font-georgia text-center mb-14">{c.howTitle}</h2>
-      <div class="grid md:grid-cols-3 gap-8">
-        {c.steps.map((s) => (
-          <div class="scroll-animate text-center">
-            <div class="w-14 h-14 rounded-full bg-brand-gold text-brand-dark font-bold text-2xl font-georgia flex items-center justify-center mx-auto mb-4">{s.n}</div>
-            <h3 class="text-xl font-bold text-brand-dark font-georgia mb-2">{s.title}</h3>
-            <p class="text-brand-dark/80 font-gotham text-[15px] leading-relaxed">{s.desc}</p>
-          </div>
-        ))}
+<!-- =========================================================
+     SECTION 4: SEQUENTIAL 1-2-3 PROCESS & PROGRAM INCLUSIONS (Linen)
+     ========================================================= -->
+<section class="bg-[#FAF6EE] text-brand-dark py-20 md:py-24">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div data-reveal class="max-w-2xl">
+      <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark">
+        {es ? 'Cómo coordinamos tus salidas' : 'How your outings are arranged'}
+      </h2>
+      <p class="mt-3 text-base font-gotham text-[#5C4435]">
+        {es
+          ? 'Sin logística complicada ni intermediarios: todo se coordina directo con nuestro equipo.'
+          : 'No complicated logistics or third-party brokers—everything is coordinated directly with our team.'}
+      </p>
+    </div>
+
+    <ol class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-[#402A1E]/15 pt-10">
+      <li data-reveal data-delay="1">
+        <span class="font-editorial text-3xl text-[#B57A12] tabular-nums">1</span>
+        <h3 class="mt-3 font-editorial text-xl text-brand-dark">
+          {es ? 'Elige lo que te llama' : 'Pick what calls to you'}
+        </h3>
+        <p class="mt-2 text-sm sm:text-base font-gotham leading-relaxed text-[#5C4435]">
+          {es
+            ? 'Al postular o ya en Iquitos, dinos qué excursiones te inspiran más: delfines, Belén, comunidad o selva.'
+            : 'When applying or after arriving in Iquitos, let us know which outings speak to you most.'}
+        </p>
+      </li>
+      <li data-reveal data-delay="2">
+        <span class="font-editorial text-3xl text-[#B57A12] tabular-nums">2</span>
+        <h3 class="mt-3 font-editorial text-xl text-brand-dark">
+          {es ? 'Las ubicamos en días libres' : 'Scheduled on rest days'}
+        </h3>
+        <p class="mt-2 text-sm sm:text-base font-gotham leading-relaxed text-[#5C4435]">
+          {es
+            ? 'Siempre entre ceremonias, respetando tu descanso matutino, tu dieta y el clima del Amazonas.'
+            : 'Always placed between ceremony nights—honoring your sleep, your ceremonial diet, and Amazon weather.'}
+        </p>
+      </li>
+      <li data-reveal data-delay="3">
+        <span class="font-editorial text-3xl text-[#B57A12] tabular-nums">3</span>
+        <h3 class="mt-3 font-editorial text-xl text-brand-dark">
+          {es ? 'Salida y regreso a casa' : 'Door-to-door return'}
+        </h3>
+        <p class="mt-2 text-sm sm:text-base font-gotham leading-relaxed text-[#5C4435]">
+          {es
+            ? 'Te recogemos en la puerta de Casa del Jaguar con guía y transporte, y regresas a tiempo para descansar.'
+            : 'We depart right from Casa del Jaguar with guide and boat/transport included, bringing you back in time to unwind.'}
+        </p>
+      </li>
+    </ol>
+
+    <!-- Program Inclusion Strip -->
+    <div data-reveal class="mt-14 pt-8 border-t border-[#402A1E]/15 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm font-gotham">
+      <div class="rounded-xl bg-white/80 border border-[#402A1E]/10 p-5">
+        <p class="font-editorial text-lg text-brand-dark">{es ? 'Retiro de 7 días ($2,000)' : '7-Day Retreat ($2,000)'}</p>
+        <p class="mt-1 text-[#5C4435]">{es ? 'Incluye 2 excursiones guiadas de medio día.' : 'Includes 2 guided half-day excursions.'}</p>
       </div>
-
-      <div class="scroll-animate mt-16 bg-white rounded-2xl shadow-xl border border-[#F2E8D5] p-8 max-w-3xl mx-auto">
-        <h3 class="text-2xl font-bold text-brand-dark font-georgia mb-4">{c.safetyTitle}</h3>
-        <ul class="space-y-3">
-          {c.safety.map((item) => (
-            <li class="flex items-start gap-3 text-brand-dark font-gotham text-[15px] leading-relaxed">
-              <svg class="w-5 h-5 mt-0.5 shrink-0 text-brand-gold" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-              </svg>
-              {item}
-            </li>
-          ))}
-        </ul>
+      <div class="rounded-xl bg-white/80 border border-[#402A1E]/10 p-5">
+        <p class="font-editorial text-lg text-brand-dark">{es ? 'Retiro de 5 días ($1,450)' : '5-Day Retreat ($1,450)'}</p>
+        <p class="mt-1 text-[#5C4435]">{es ? 'Incluye 1 excursión guiada de medio día.' : 'Includes 1 guided half-day excursion.'}</p>
+      </div>
+      <div class="rounded-xl bg-white/80 border border-[#402A1E]/10 p-5">
+        <p class="font-editorial text-lg text-brand-dark">{es ? 'Retiro de 2 días o visita libre' : '2-Day Retreat or Standalone'}</p>
+        <p class="mt-1 text-[#5C4435]">{es ? 'Puedes añadir salidas de medio día o día completo bajo pedido.' : 'Half-day or full-day outings can be booked separately on request.'}</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <LocationClarity className="bg-white" />
-
-  <section class="py-20 bg-brand-dark">
-    <div class="max-w-4xl mx-auto px-4 md:px-8 text-center scroll-animate">
-      <h2 class="text-3xl md:text-4xl font-bold text-white font-georgia mb-4">{c.standaloneTitle}</h2>
-      <p class="text-white/80 font-gotham text-lg leading-relaxed mb-10">{c.standaloneDesc}</p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href={translatePath('/booking', lang)} class="inline-block bg-brand-gold text-brand-dark px-8 py-4 rounded-full font-bold font-gotham uppercase tracking-wide hover:scale-105 transition-all duration-300">
-          {c.ctaPrimary}
-        </a>
-        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="inline-block bg-[#25D366] text-white px-8 py-4 rounded-full font-bold font-gotham uppercase tracking-wide hover:opacity-90 transition-all duration-300">
-          {c.ctaSecondary}
-        </a>
-      </div>
+<!-- =========================================================
+     SECTION 5: STANDALONE VISITORS & FINAL CONVERSION BAND
+     ========================================================= -->
+<section class="bg-[#251810] text-[#F2E8D5] py-20">
+  <div data-reveal class="max-w-3xl mx-auto px-6 sm:px-8 text-center">
+    <h2 class="font-editorial text-3xl sm:text-4xl text-[#F2E8D5] leading-tight">
+      {es ? '¿Planeas tu retiro o visitas Iquitos por tu cuenta?' : 'Planning your retreat—or visiting Iquitos on your own?'}
+    </h2>
+    <p class="mt-4 text-base font-gotham text-[#D5C5AE]">
+      {es
+        ? 'Incluye el Amazonas dentro de tu retiro de 5 o 7 días, o escríbenos por WhatsApp si deseas coordinar salidas privadas independientes.'
+        : 'Experience the Amazon inside a 5- or 7-day retreat, or message us on WhatsApp if you would like to arrange private standalone outings.'}
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a
+        href={bookingHref}
+        class="inline-flex min-h-12 items-center justify-center rounded-md bg-brand-gold px-7 py-3.5 text-sm sm:text-base font-semibold font-gotham text-[#1A110B] hover:bg-[#f7bb47] transition-colors"
+      >
+        {es ? 'Postular al retiro' : 'Apply for your retreat'}
+      </a>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-12 items-center justify-center rounded-md border border-[#F2E8D5]/35 px-6 py-3.5 text-sm sm:text-base font-medium font-gotham text-[#F2E8D5] hover:border-brand-gold hover:text-brand-gold transition-colors"
+      >
+        {es ? 'Consultar por WhatsApp' : 'Ask on WhatsApp'}
+      </a>
     </div>
-  </section>
-</main>
+    <div class="mt-8 flex flex-wrap justify-center gap-6 text-xs sm:text-sm font-gotham text-[#D5C5AE]">
+      <a href={ceremoniesHref} class="hover:text-brand-gold underline-offset-4 hover:underline">
+        {es ? 'Cómo son las ceremonias' : 'How ceremonies unfold'}
+      </a>
+      <a href={pricingHref} class="hover:text-brand-gold underline-offset-4 hover:underline">
+        {es ? 'Programas y precios' : 'Programs & pricing'}
+      </a>
+      <a href={resortHref} class="hover:text-brand-gold underline-offset-4 hover:underline">
+        {es ? 'Ver el santuario y habitaciones' : 'Tour the sanctuary & rooms'}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .exc-draw-1 {
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: excDraw 2.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  }
+  .exc-draw-2 {
+    stroke-dasharray: 680;
+    stroke-dashoffset: 680;
+    animation: excDraw 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+  }
+  .exc-draw-3 {
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+    animation: excDraw 2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+  }
+  .exc-river-flow {
+    stroke-dasharray: 340;
+    stroke-dashoffset: 340;
+    animation: excDraw 2.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+  }
+
+  @keyframes excDraw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .exc-pulse {
+    transform-origin: center;
+    animation: excBreath 4.5s ease-in-out infinite;
+  }
+
+  @keyframes excBreath {
+    0%, 100% { opacity: 0.75; }
+    50% { opacity: 1; }
+  }
+
+  .exc-orbit-dash {
+    animation: excDashFlow 18s linear infinite;
+  }
+
+  @keyframes excDashFlow {
+    from { stroke-dashoffset: 160; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .exc-draw-1, .exc-draw-2, .exc-draw-3, .exc-river-flow {
+      stroke-dashoffset: 0 !important;
+      animation: none !important;
+    }
+    .exc-pulse, .exc-orbit-dash {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var riverPoints = [
+      { offset: 100, cx: 55, cy: 58 },
+      { offset: 80, cx: 215, cy: 54 },
+      { offset: 60, cx: 365, cy: 36 },
+      { offset: 40, cx: 530, cy: 62 },
+      { offset: 20, cx: 695, cy: 35 },
+      { offset: 0, cx: 845, cy: 44 },
+    ];
+
+    document.querySelectorAll('[data-river-explorer]').forEach(function (section) {
+      if (section.getAttribute('data-bound') === 'true') return;
+      section.setAttribute('data-bound', 'true');
+
+      var routes = JSON.parse(section.getAttribute('data-routes') || '[]');
+      var progressPath = section.querySelector('[data-river-progress]');
+      var orb = section.querySelector('[data-river-orb]');
+      var orbCore = section.querySelector('[data-river-orb-core]');
+      var img = section.querySelector('[data-route-img]');
+      var tagEl = section.querySelector('[data-route-tag]');
+      var incEl = section.querySelector('[data-route-inclusion]');
+      var titleEl = section.querySelector('[data-route-title]');
+      var descEl = section.querySelector('[data-route-desc]');
+      var cuesEl = section.querySelector('[data-route-cues]');
+      var tabs = section.querySelectorAll('[data-route-tab]');
+
+      function activateRoute(idx) {
+        var r = routes[idx];
+        var pt = riverPoints[idx];
+        if (!r || !pt) return;
+
+        if (progressPath) progressPath.setAttribute('stroke-dashoffset', String(pt.offset));
+        if (orb) { orb.setAttribute('cx', String(pt.cx)); orb.setAttribute('cy', String(pt.cy)); }
+        if (orbCore) { orbCore.setAttribute('cx', String(pt.cx)); orbCore.setAttribute('cy', String(pt.cy)); }
+
+        tabs.forEach(function (btn, bIdx) {
+          var active = bIdx === idx;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = active
+            ? 'flex flex-col items-start rounded-xl px-3.5 py-3 text-left transition-all duration-200 cursor-pointer border bg-[#2B1B12] border-brand-gold text-[#F2E8D5]'
+            : 'flex flex-col items-start rounded-xl px-3.5 py-3 text-left transition-all duration-200 cursor-pointer border bg-[#21150E]/80 border-[#F2E8D5]/12 text-[#D5C5AE] hover:border-[#F2E8D5]/35';
+          var meta = btn.querySelector('[data-route-meta]');
+          if (meta) {
+            meta.className = active
+              ? 'text-[11px] font-gotham font-semibold text-brand-gold'
+              : 'text-[11px] font-gotham font-semibold text-[#D5C5AE]/75';
+          }
+        });
+
+        if (img) {
+          img.style.opacity = '0.35';
+          window.setTimeout(function () {
+            img.setAttribute('src', r.img);
+            img.setAttribute('alt', r.alt);
+            img.style.opacity = '1';
+          }, 120);
+        }
+        if (tagEl) tagEl.textContent = r.tag + ' · ' + r.duration;
+        if (incEl) incEl.textContent = r.inclusion;
+        if (titleEl) {
+          titleEl.textContent = r.title;
+          titleEl.classList.remove('counter-pop');
+          void titleEl.offsetWidth;
+          titleEl.classList.add('counter-pop');
+        }
+        if (descEl) descEl.textContent = r.desc;
+        if (cuesEl && Array.isArray(r.cues)) {
+          cuesEl.innerHTML = r.cues
+            .map(function (cue) {
+              return (
+                '<li class="flex items-start gap-2.5">' +
+                '<svg class="w-4 h-4 mt-1 shrink-0 text-brand-gold" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">' +
+                '<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />' +
+                '</svg><span>' +
+                cue +
+                '</span></li>'
+              );
+            })
+            .join('');
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activateRoute(Number(tab.getAttribute('data-route-tab')));
+        });
+      });
+
+      activateRoute(0);
+    });
+  })();
+</script>
