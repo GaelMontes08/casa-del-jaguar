@@ -1,0 +1,1590 @@
+---
+import { translatePath } from '@/i18n/utils';
+
+export interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const es = lang !== 'en';
+
+const bookingHref = translatePath('/booking', lang);
+const pricingHref = translatePath('/pricing', lang);
+const ceremoniesHref = translatePath('/ayahuasca-ceremonies', lang);
+const excursionsHref = translatePath('/excursions', lang);
+const safetyHref = translatePath('/safety', lang);
+
+const mapsHref = 'https://maps.app.goo.gl/25mFXhWBx2a1Pznd8';
+const whatsappHref = es
+  ? 'https://wa.me/51917811803?text=Hola%20Casa%20del%20Jaguar%2C%20quisiera%20conocer%20m%C3%A1s%20sobre%20las%20instalaciones%20y%20habitaciones%20del%20centro.'
+  : 'https://wa.me/51917811803?text=Hello%20Casa%20del%20Jaguar%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20sanctuary%20and%20private%20rooms.';
+
+interface SpacePhoto {
+  src: string;
+  w: number;
+  h: number;
+  alt: string;
+  caption: string;
+}
+
+interface SanctuarySpace {
+  id: string;
+  short: string;
+  tag: string;
+  title: string;
+  desc: string;
+  cues: string[];
+  photos: SpacePhoto[];
+}
+
+const spaces: SanctuarySpace[] = es
+  ? [
+      {
+        id: 'maloca',
+        short: 'Maloca',
+        tag: 'Corazón ceremonial',
+        title: 'La Maloca Ceremonial',
+        desc: 'Un templo interior silencioso y ventilado donde se celebran las ceremonias nocturnas de ayahuasca, los cantos ícaros y las sesiones matutinas de respiración y yoga.',
+        cues: [
+          'A pocos pasos de tu habitación privada para descansar al terminar',
+          'Colchonetas individuales, baños cercanos y ventilación constante',
+          'Acústica cálida pensada para la escucha profunda de los ícaros',
+        ],
+        photos: [
+          {
+            src: '/img/maloca-ceremonial.webp',
+            w: 942,
+            h: 628,
+            alt: 'Interior de la Maloca ceremonial de Casa del Jaguar',
+            caption: 'Espacio ceremonial preparado para la noche',
+          },
+          {
+            src: '/img/centro-maloca.webp',
+            w: 1448,
+            h: 1086,
+            alt: 'Vista general de la Maloca ceremonial en Iquitos',
+            caption: 'Amplitud y privacidad para grupos pequeños',
+          },
+          {
+            src: '/img/hero-maloca-group.webp',
+            w: 768,
+            h: 1024,
+            alt: 'Círculo grupal durante el retiro en la Maloca',
+            caption: 'Círculo de preparación e integración en grupo',
+          },
+          {
+            src: '/img/ayahuasca.webp',
+            w: 960,
+            h: 640,
+            alt: 'Preparación tradicional de ayahuasca en la Maloca',
+            caption: 'Tradición amazónica guiada con respeto',
+          },
+        ],
+      },
+      {
+        id: 'rooms',
+        short: 'Habitaciones',
+        tag: 'Descanso privado',
+        title: 'Habitaciones Privadas con A/C',
+        desc: 'Cada participante recibe su propia habitación privada por defecto —sin dormitorios compartidos— con aire acondicionado, baño privado con agua caliente y silencio real para integrar.',
+        cues: [
+          'Habitación privada incluida por defecto (descuento solo si compartes con pareja o amigo)',
+          'Aire acondicionado, ventilador de techo, TV y WiFi Starlink estable',
+          'Baño privado con ducha caliente y ambiente 100% libre de humo',
+        ],
+        photos: [
+          {
+            src: '/img/habitacion-casa-del-jaguar.webp',
+            w: 1448,
+            h: 1086,
+            alt: 'Habitación privada principal en Casa del Jaguar',
+            caption: 'Habitación privada con dos camas y aire acondicionado',
+          },
+          {
+            src: '/img/habitacion-casa-del-jaguar1.webp',
+            w: 1254,
+            h: 1254,
+            alt: 'Dormitorio amplio con iluminación cálida en Casa del Jaguar',
+            caption: 'Luz cálida y espacio tranquilo para descansar entre ceremonias',
+          },
+          {
+            src: '/img/habitacion-casa-del-jaguar2.webp',
+            w: 1254,
+            h: 1254,
+            alt: 'Habitación privada de descanso para participantes del retiro',
+            caption: 'Ropa de cama fresca y privacidad absoluta',
+          },
+          {
+            src: '/img/habitacion-casa-del-jaguar3.webp',
+            w: 1448,
+            h: 1086,
+            alt: 'Área interior de descanso en habitación de Casa del Jaguar',
+            caption: 'Espacio cómodo para escribir tu diario de integración',
+          },
+          {
+            src: '/img/bano-habitaciones.webp',
+            w: 1086,
+            h: 1448,
+            alt: 'Baño privado con ducha caliente en Casa del Jaguar',
+            caption: 'Baño privado impecable dentro de cada habitación',
+          },
+        ],
+      },
+      {
+        id: 'courtyard',
+        short: 'Patio y Sala',
+        tag: 'Vida cotidiana',
+        title: 'Patio Tropical y Sala de Integración',
+        desc: 'Pasillos ventilados con jardineras tropicales, arte visionario amazónico, fuente interior y una sala cómoda donde compartir conversaciones tranquilas o leer sin prisas.',
+        cues: [
+          'Arquitectura fresca con techos de madera y vegetación interior',
+          'Sala tranquila para círculos de integración y descanso por la tarde',
+          'Acceso privado y controlado sobre Calle Jaén 454, Iquitos',
+        ],
+        photos: [
+          {
+            src: '/img/centro-sala.webp',
+            w: 1448,
+            h: 1086,
+            alt: 'Patio interior con plantas tropicales y galería de arte en Casa del Jaguar',
+            caption: 'Patio interior con vegetación y arte amazónico',
+          },
+          {
+            src: '/img/centro-pasadiso.webp',
+            w: 1448,
+            h: 1086,
+            alt: 'Pasillo interior con fuente y barandas Chakana en Casa del Jaguar',
+            caption: 'Pasillo hacia la Maloca y patio de la fuente',
+          },
+          {
+            src: '/img/pasadiso-casa-del-jaguar.webp',
+            w: 1600,
+            h: 1200,
+            alt: 'Sala común de integración con sillones en Casa del Jaguar',
+            caption: 'Sala común para lectura e integración tranquila',
+          },
+          {
+            src: '/img/centro-pileta.webp',
+            w: 1600,
+            h: 900,
+            alt: 'Fachada nocturna iluminada de Casa del Jaguar en Calle Jaén 454',
+            caption: 'Entrada privada en Calle Jaén 454 al caer la tarde',
+          },
+        ],
+      },
+      {
+        id: 'kitchen',
+        short: 'Cocina',
+        tag: 'Nutrición amazónica',
+        title: 'Cocina Orgánica y Dieta Ceremonial',
+        desc: 'Nuestros cocineros preparan cada día platos frescos, ligeros y adaptados a la dieta de ayahuasca —sin excesos de sal, azúcares refinados ni irritantes— con frutos y productos locales.',
+        cues: [
+          'Todas las comidas incluidas según la duración de tu retiro (4, 13 o 21 comidas)',
+          'Opciones vegetarianas, veganas o sin gluten coordinadas previamente',
+          'Frutas amazónicas frescas, pescado local ligero e infusiones suaves',
+        ],
+        photos: [
+          {
+            src: '/img/food/chefs.webp',
+            w: 1280,
+            h: 864,
+            alt: 'Equipo de cocina preparando comida orgánica amazónica en Casa del Jaguar',
+            caption: 'Cocina diaria preparada especialmente para la dieta',
+          },
+          {
+            src: '/img/food/comida-pescado.webp',
+            w: 1280,
+            h: 853,
+            alt: 'Plato amazónico saludable con pescado fresco y vegetales',
+            caption: 'Ingredientes frescos locales en porciones equilibradas',
+          },
+          {
+            src: '/img/food/lasana.webp',
+            w: 1279,
+            h: 756,
+            alt: 'Plato caliente nutritivo preparado en la cocina del centro',
+            caption: 'Comidas reconfortantes para los días de integración',
+          },
+          {
+            src: '/img/food/sandwich.webp',
+            w: 1280,
+            h: 853,
+            alt: 'Desayuno ligero y saludable servido en Casa del Jaguar',
+            caption: 'Desayunos suaves después de cada ceremonia nocturna',
+          },
+        ],
+      },
+      {
+        id: 'wellness',
+        short: 'Bienestar',
+        tag: 'Cuerpo y calma',
+        title: 'Yoga, Masajes y Baños Florales',
+        desc: 'Entre ceremonias, el cuerpo también necesita soltar tensión. Los programas de 5 y 7 días incluyen sesiones guiadas de yoga suave, masaje terapéutico y baño tradicional de plantas aromáticas.',
+        cues: [
+          'Yoga restaurativo adaptado a principiantes y días de descanso',
+          'Masaje terapéutico para liberar tensión acumulada en el cuerpo',
+          'Baño floral amazónico incluido en retiros de 5 y 7 días',
+        ],
+        photos: [
+          {
+            src: '/img/yoga-session-1.webp',
+            w: 1200,
+            h: 675,
+            alt: 'Sesión guiada de yoga restaurativo en Casa del Jaguar',
+            caption: 'Movimiento consciente y respiración suave por la mañana',
+          },
+          {
+            src: '/img/masaje-terapeutico.webp',
+            w: 1951,
+            h: 1300,
+            alt: 'Sesión de masaje terapéutico relajante durante el retiro',
+            caption: 'Masaje corporal para acompañar el descanso físico',
+          },
+          {
+            src: '/img/bano-floral.webp',
+            w: 1069,
+            h: 713,
+            alt: 'Baño floral tradicional con plantas aromáticas amazónicas',
+            caption: 'Baño tradicional de flores y plantas aromáticas',
+          },
+          {
+            src: '/img/yoga-session-2.webp',
+            w: 1280,
+            h: 961,
+            alt: 'Práctica grupal tranquila de estiramiento y calma',
+            caption: 'Pausas activas para aterrizar la experiencia en el cuerpo',
+          },
+        ],
+      },
+    ]
+  : [
+      {
+        id: 'maloca',
+        short: 'Maloca',
+        tag: 'Ceremonial heart',
+        title: 'The Ceremonial Maloca',
+        desc: 'A quiet, ventilated indoor temple where evening ayahuasca ceremonies, traditional icaros, and morning breathwork or gentle yoga take place in an intimate setting.',
+        cues: [
+          'Just steps from your private room so you can rest right after ceremony',
+          'Individual mats, nearby restrooms, and steady airflow throughout the night',
+          'Warm acoustics designed for deep listening to the shamans’ icaros',
+        ],
+        photos: [
+          {
+            src: '/img/maloca-ceremonial.webp',
+            w: 942,
+            h: 628,
+            alt: 'Interior of the ceremonial Maloca at Casa del Jaguar',
+            caption: 'Ceremonial space prepared for the evening',
+          },
+          {
+            src: '/img/centro-maloca.webp',
+            w: 1448,
+            h: 1086,
+            alt: 'Wide view of the ceremonial Maloca in Iquitos',
+            caption: 'Spacious, intimate layout for small groups',
+          },
+          {
+            src: '/img/hero-maloca-group.webp',
+            w: 768,
+            h: 1024,
+            alt: 'Small retreat group gathered in the Maloca',
+            caption: 'Group preparation and integration circle',
+          },
+          {
+            src: '/img/ayahuasca.webp',
+            w: 960,
+            h: 640,
+            alt: 'Traditional Amazonian ayahuasca preparation in the Maloca',
+            caption: 'Amazonian lineage held with quiet care',
+          },
+        ],
+      },
+      {
+        id: 'rooms',
+        short: 'Rooms',
+        tag: 'Private rest',
+        title: 'Private A/C Guest Rooms',
+        desc: 'Every guest receives a private room by default—no shared dormitories—with air conditioning, a private hot-water bath, and genuine quiet to integrate between ceremonies.',
+        cues: [
+          'Private room included by default (shared-room discount only for couples or friends)',
+          'Air conditioning, ceiling fan, TV, and reliable Starlink WiFi',
+          'Private bathroom with hot shower in a 100% smoke-free sanctuary',
+        ],
+        photos: [
+          {
+            src: '/img/habitacion-casa-del-jaguar.webp',
+            w: 1448,
+            h: 1086,
+            alt: 'Main private guest bedroom at Casa del Jaguar',
+            caption: 'Private room with two beds and air conditioning',
+          },
+          {
+            src: '/img/habitacion-casa-del-jaguar1.webp',
+            w: 1254,
+            h: 1254,
+            alt: 'Warmly lit private bedroom at Casa del Jaguar',
+            caption: 'Calm lighting and quiet space to rest between ceremonies',
+          },
+          {
+            src: '/img/habitacion-casa-del-jaguar2.webp',
+            w: 1254,
+            h: 1254,
+            alt: 'Private guest room prepared for retreat participants',
+            caption: 'Fresh linens and complete privacy throughout your stay',
+          },
+          {
+            src: '/img/habitacion-casa-del-jaguar3.webp',
+            w: 1448,
+            h: 1086,
+            alt: 'Interior seating and rest area in a Casa del Jaguar room',
+            caption: 'Comfortable space for journaling and quiet reflection',
+          },
+          {
+            src: '/img/bano-habitaciones.webp',
+            w: 1086,
+            h: 1448,
+            alt: 'Private en-suite bathroom with hot shower at Casa del Jaguar',
+            caption: 'Spotless private bathroom inside every guest room',
+          },
+        ],
+      },
+      {
+        id: 'courtyard',
+        short: 'Courtyard',
+        tag: 'Daily sanctuary',
+        title: 'Tropical Courtyard & Integration Lounge',
+        desc: 'Breezy indoor walkways lined with tropical greenery, visionary Amazonian artwork, an interior fountain, and a comfortable lounge for unhurried conversation or quiet reading.',
+        cues: [
+          'Cool timber ceilings and indoor tropical garden courtyard',
+          'Quiet lounge for integration talks, journaling, and afternoon rest',
+          'Private, controlled entrance on Calle Jaén 454 in Iquitos',
+        ],
+        photos: [
+          {
+            src: '/img/centro-sala.webp',
+            w: 1448,
+            h: 1086,
+            alt: 'Interior courtyard with tropical plants and Amazonian art gallery at Casa del Jaguar',
+            caption: 'Indoor tropical garden and visionary art walkway',
+          },
+          {
+            src: '/img/centro-pasadiso.webp',
+            w: 1448,
+            h: 1086,
+            alt: 'Interior corridor with fountain and Chakana iron railings at Casa del Jaguar',
+            caption: 'Fountain walkway connecting rooms and ceremonial area',
+          },
+          {
+            src: '/img/pasadiso-casa-del-jaguar.webp',
+            w: 1600,
+            h: 1200,
+            alt: 'Integration lounge with wooden-trimmed seating at Casa del Jaguar',
+            caption: 'Common lounge for quiet reading and integration',
+          },
+          {
+            src: '/img/centro-pileta.webp',
+            w: 1600,
+            h: 900,
+            alt: 'Illuminated evening facade of Casa del Jaguar on Calle Jaén 454',
+            caption: 'Private entrance on Calle Jaén 454 at dusk',
+          },
+        ],
+      },
+      {
+        id: 'kitchen',
+        short: 'Kitchen',
+        tag: 'Amazonian nutrition',
+        title: 'Organic Kitchen & Retreat Diet',
+        desc: 'Our cooks prepare fresh, gentle daily meals aligned with the ayahuasca dieta—free from heavy oils, excess salt, and refined sugar—using local Amazonian produce.',
+        cues: [
+          'All retreat meals included based on program length (4, 13, or 21 meals)',
+          'Vegetarian, vegan, and gluten-free preferences accommodated in advance',
+          'Fresh regional fruits, light local fish, and gentle herbal infusions',
+        ],
+        photos: [
+          {
+            src: '/img/food/chefs.webp',
+            w: 1280,
+            h: 864,
+            alt: 'Kitchen team preparing organic Amazonian retreat meals at Casa del Jaguar',
+            caption: 'Fresh daily cooking tailored to the ceremonial diet',
+          },
+          {
+            src: '/img/food/comida-pescado.webp',
+            w: 1280,
+            h: 853,
+            alt: 'Balanced Amazonian fish and vegetable meal',
+            caption: 'Fresh local ingredients in light, balanced portions',
+          },
+          {
+            src: '/img/food/lasana.webp',
+            w: 1279,
+            h: 756,
+            alt: 'Warm nourishing meal prepared in the retreat kitchen',
+            caption: 'Comforting meals served on integration days',
+          },
+          {
+            src: '/img/food/sandwich.webp',
+            w: 1280,
+            h: 853,
+            alt: 'Light, wholesome morning meal served at Casa del Jaguar',
+            caption: 'Gentle breakfasts after each ceremony night',
+          },
+        ],
+      },
+      {
+        id: 'wellness',
+        short: 'Wellness',
+        tag: 'Body & stillness',
+        title: 'Yoga, Massage & Floral Baths',
+        desc: 'Between ceremonies, the body needs space to soften too. Our 5- and 7-day retreats include gentle guided yoga, therapeutic massage, and traditional Amazonian floral baths.',
+        cues: [
+          'Restorative yoga tailored for beginners and post-ceremony mornings',
+          'Therapeutic massage to release physical tension stored in the body',
+          'Traditional Amazonian floral bath included in 5- and 7-day programs',
+        ],
+        photos: [
+          {
+            src: '/img/yoga-session-1.webp',
+            w: 1200,
+            h: 675,
+            alt: 'Guided restorative yoga session at Casa del Jaguar',
+            caption: 'Gentle morning movement and breathwork',
+          },
+          {
+            src: '/img/masaje-terapeutico.webp',
+            w: 1951,
+            h: 1300,
+            alt: 'Relaxing therapeutic massage session during the retreat',
+            caption: 'Therapeutic bodywork to support physical rest',
+          },
+          {
+            src: '/img/bano-floral.webp',
+            w: 1069,
+            h: 713,
+            alt: 'Traditional floral bath with aromatic Amazonian plants',
+            caption: 'Traditional cleansing bath with aromatic jungle flora',
+          },
+          {
+            src: '/img/yoga-session-2.webp',
+            w: 1280,
+            h: 961,
+            alt: 'Quiet group stretching and grounding practice',
+            caption: 'Grounded practices to settle insights into the body',
+          },
+        ],
+      },
+    ];
+
+const roomStandards = es
+  ? [
+      { label: 'Privacidad', value: 'Habitación individual por defecto (sin dormitorios compartidos)' },
+      { label: 'Clima', value: 'Aire acondicionado regulable y ventilador de techo' },
+      { label: 'Baño', value: 'Baño privado en la habitación con ducha de agua caliente' },
+      { label: 'Descanso', value: 'Dos camas cómodas y ropa de cama fresca' },
+      { label: 'Conexión', value: 'WiFi Starlink estable y televisor cuando desees desconectar' },
+      { label: 'Entorno', value: 'Propiedad compartida con Hotel Casa del Jaguar, 100% libre de humo' },
+    ]
+  : [
+      { label: 'Privacy', value: 'Private room by default (no shared dormitories)' },
+      { label: 'Climate', value: 'Adjustable air conditioning plus ceiling fan' },
+      { label: 'Bath', value: 'En-suite private bathroom with hot-water shower' },
+      { label: 'Sleep', value: 'Two comfortable beds with fresh linens' },
+      { label: 'Connectivity', value: 'Reliable Starlink WiFi and TV whenever you wish' },
+      { label: 'Setting', value: 'Same quiet Iquitos property as Hotel Casa del Jaguar, 100% smoke-free' },
+    ];
+
+const proximityRings = es
+  ? [
+      { time: '0 min', place: 'Dentro de Casa del Jaguar', detail: 'Maloca, habitación privada con A/C y cocina orgánica bajo el mismo techo.' },
+      { time: '8 min', place: 'Hospital Regional de Loreto', detail: 'Atención hospitalaria de emergencia a minutos por vía pavimentada.' },
+      { time: '15 min', place: 'Aeropuerto IQT y Plaza de Armas', detail: 'Traslados coordinados sin botes nocturnos ni horas de trocha.' },
+      { time: 'Día libre', place: 'Río Amazonas y reservas', detail: 'Exploras la selva con guías en tus días de integración, y regresas a dormir fresco.' },
+    ]
+  : [
+      { time: '0 min', place: 'Inside Casa del Jaguar', detail: 'Maloca, private A/C room, and organic kitchen under one roof.' },
+      { time: '8 min', place: 'Hospital Regional de Loreto', detail: 'Real hospital emergency access minutes away on paved roads.' },
+      { time: '15 min', place: 'IQT Airport & Plaza de Armas', detail: 'Coordinated arrival transfers—no long mud tracks or night boats.' },
+      { time: 'Rest days', place: 'Amazon River & reserves', detail: 'Explore the rainforest with local guides by day, then sleep in cool comfort.' },
+    ];
+
+const dailyRhythm = es
+  ? [
+      { time: '08:00', title: 'Desayuno suave', desc: 'Frutas amazónicas, infusiones y platos ligeros pensados para tu estómago.' },
+      { time: '10:30', title: 'Cuerpo e integración', desc: 'Círculo de integración, yoga suave, masaje terapéutico o lectura en el patio.' },
+      { time: '14:00', title: 'Almuerzo o salida guiada', desc: 'Comida orgánica en casa o excursión al río Amazonas en días sin ceremonia.' },
+      { time: '19:00', title: 'Noche en la Maloca', desc: 'Silencio, preparación tranquila y ceremonia guiada a pasos de tu cama.' },
+    ]
+  : [
+      { time: '08:00', title: 'Gentle breakfast', desc: 'Amazonian fruits, herbal teas, and light dishes kind to your stomach.' },
+      { time: '10:30', title: 'Body & integration', desc: 'Integration circle, restorative yoga, massage, or quiet courtyard rest.' },
+      { time: '14:00', title: 'Lunch or guided outing', desc: 'Organic lunch in-house or an Amazon River excursion on non-ceremony days.' },
+      { time: '19:00', title: 'Evening in the Maloca', desc: 'Quiet preparation and guided ceremony just steps from your own bed.' },
+    ];
+
+const blueprintNodes = [
+  { x: 110, y: 66 },
+  { x: 265, y: 42 },
+  { x: 420, y: 68 },
+  { x: 575, y: 42 },
+  { x: 730, y: 66 },
+];
+---
+
+<div class="resort-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: HERO — EVENING SANCTUARY FACADE + ARCHITECTURAL CHAKANA SVG
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="relative min-h-[82vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/img/centro-pileta.webp"
+        width="1600"
+        height="900"
+        alt={es ? 'Fachada nocturna de Casa del Jaguar en Calle Jaén 454, Iquitos' : 'Illuminated evening facade of Casa del Jaguar on Calle Jaén 454, Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/70 via-[#1A110B]/40 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Subtle animated Chakana / architectural linework motif -->
+    <svg
+      class="pointer-events-none absolute right-[-4rem] top-20 w-[340px] h-[340px] md:w-[460px] md:h-[460px] text-brand-gold/25 z-[1] hidden sm:block"
+      viewBox="0 0 320 320"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="160" cy="160" r="142" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 6" class="resort-orbit-slow" />
+      <path
+        d="M132 56 H188 V92 H224 V132 H264 V188 H224 V224 H188 V264 H132 V224 H96 V188 H56 V132 H96 V92 H132 Z"
+        stroke="currentColor"
+        stroke-width="1.2"
+        class="resort-chakana-draw"
+      />
+      <path
+        d="M144 96 H176 V120 H200 V144 H224 V176 H200 V200 H176 V224 H144 V200 H120 V176 H96 V144 H120 V120 H144 Z"
+        stroke="currentColor"
+        stroke-width="0.9"
+        opacity="0.7"
+        class="resort-chakana-draw-delay"
+      />
+      <circle cx="160" cy="160" r="18" stroke="currentColor" stroke-width="1" />
+      <circle cx="160" cy="160" r="4" fill="currentColor" class="resort-pulse-dot" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-16">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {es ? 'Calle Jaén 454 · Iquitos, Perú' : 'Calle Jaén 454 · Iquitos, Peru'}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold text-white leading-[1.08] tracking-tight mb-6">
+          {es ? (
+            <>
+              Un santuario tranquilo<br />
+              <span class="text-brand-gold italic font-normal">en el corazón de Iquitos</span>
+            </>
+          ) : (
+            <>
+              A quiet sanctuary<br />
+              <span class="text-brand-gold italic font-normal">in the heart of Iquitos</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg md:text-xl text-brand-cream/90 font-gotham leading-relaxed max-w-2xl mb-9">
+          {es
+            ? 'Ceremonias ancestrales dentro de un centro privado con habitaciones con aire acondicionado, cocina orgánica y respaldo hospitalario a 8 minutos. La selva la exploras de día; por la noche descansas en paz.'
+            : 'Ancestral ceremonies inside a private sanctuary with air-conditioned rooms, organic kitchen, and hospital access 8 minutes away. Explore the rainforest by day, and sleep in cool stillness at night.'}
+        </p>
+        <div class="hero-stagger-4 flex flex-wrap items-center gap-4">
+          <a
+            href="#sanctuary-tour"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+          >
+            <span>{es ? 'Recorrer los espacios' : 'Tour the sanctuary'}</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 4v12m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            href={bookingHref}
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-brand-cream/35 bg-white/5 backdrop-blur-sm text-brand-cream font-gotham font-medium text-sm sm:text-base transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            {es ? 'Postular al retiro' : 'Apply for a retreat'}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom editorial telemetry strip -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-brand-cream/15 pt-6">
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white tabular-nums">Calle Jaén 454</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Zona urbana tranquila, Iquitos' : 'Quiet urban setting, Iquitos'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-brand-gold tabular-nums">8 min</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Al Hospital Regional de Loreto' : 'To Hospital Regional de Loreto'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white tabular-nums">100%</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'Habitaciones privadas con A/C' : 'Private A/C rooms by default'}
+          </p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl md:text-2xl text-white">Starlink</p>
+          <p class="text-xs sm:text-sm text-brand-cream/70 font-gotham mt-0.5">
+            {es ? 'WiFi estable y agua caliente' : 'Reliable WiFi & hot showers'}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: INTERACTIVE ANIMATED SVG SANCTUARY BLUEPRINT & EXPLORER
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="sanctuary-tour" class="py-20 md:py-28 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+            {es ? 'Recorrido interactivo' : 'Interactive walk-through'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight">
+            {es ? 'Cinco espacios pensados para tu calma' : 'Five spaces designed for quiet rest'}
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-brand-cream/75 font-gotham max-w-md leading-relaxed">
+          {es
+            ? 'Explora cada ambiente del centro y haz clic en cualquier fotografía para verla en detalle.'
+            : 'Move through each area of the sanctuary and tap any photograph to inspect it full-size.'}
+        </p>
+      </div>
+
+      <!-- Animated SVG Architectural Path & Space Selector -->
+      <div class="mb-10" data-reveal="fade" data-delay="1">
+        <div class="hidden md:block mb-5">
+          <svg
+            id="resort-blueprint-svg"
+            viewBox="0 0 840 112"
+            class="w-full h-auto overflow-visible"
+            role="presentation"
+          >
+            <!-- Subtle architectural baseline grid -->
+            <line x1="40" y1="56" x2="800" y2="56" stroke="rgba(242,232,213,0.1)" stroke-width="1" stroke-dasharray="2 6" />
+            <!-- Connecting sanctuary path -->
+            <path
+              d="M 110 66 C 165 66, 200 42, 265 42 C 330 42, 360 68, 420 68 C 480 68, 515 42, 575 42 C 635 42, 675 66, 730 66"
+              fill="none"
+              stroke="rgba(242,232,213,0.18)"
+              stroke-width="1.5"
+            />
+            <path
+              d="M 110 66 C 165 66, 200 42, 265 42 C 330 42, 360 68, 420 68 C 480 68, 515 42, 575 42 C 635 42, 675 66, 730 66"
+              fill="none"
+              stroke="#F2AB27"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-dasharray="10 14"
+              class="resort-path-flow"
+            />
+
+            <!-- Animated active beacon group -->
+            <g id="resort-active-beacon" transform={`translate(${blueprintNodes[0].x}, ${blueprintNodes[0].y})`} class="resort-beacon-move">
+              <circle r="20" fill="none" stroke="#F2AB27" stroke-width="1" opacity="0.45" class="resort-beacon-ring" />
+              <circle r="11" fill="#F2AB27" fill-opacity="0.18" stroke="#F2AB27" stroke-width="1.5" />
+            </g>
+
+            <!-- Clickable SVG waypoint nodes -->
+            {spaces.map((space, idx) => {
+              const pt = blueprintNodes[idx];
+              return (
+                <g
+                  class="resort-svg-node cursor-pointer"
+                  data-space-index={idx}
+                  transform={`translate(${pt.x}, ${pt.y})`}
+                >
+                  <circle r="22" fill="transparent" />
+                  <circle
+                    r="5.5"
+                    class="resort-node-core transition-all duration-300"
+                    fill={idx === 0 ? '#F2AB27' : '#2A1D15'}
+                    stroke={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.45)'}
+                    stroke-width="1.5"
+                  />
+                  <text
+                    y={idx % 2 === 0 ? '30' : '-20'}
+                    text-anchor="middle"
+                    class="resort-node-label font-gotham text-[12px] tracking-[0.06em] transition-colors duration-300"
+                    fill={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.72)'}
+                  >
+                    {`0${idx + 1} · ${space.short}`}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <!-- Accessible Segmented Selector (works on mobile & desktop, synced with SVG) -->
+        <div
+          class="flex flex-wrap gap-2 md:justify-center"
+          role="tablist"
+          aria-label={es ? 'Espacios de Casa del Jaguar' : 'Casa del Jaguar spaces'}
+        >
+          {spaces.map((space, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-space-tab={idx}
+              class:list={[
+                'resort-space-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-gotham font-medium transition-all duration-300 border cursor-pointer',
+                idx === 0
+                  ? 'bg-brand-gold text-[#1A110B] border-brand-gold shadow-md shadow-brand-gold/15'
+                  : 'bg-white/[0.03] text-brand-cream/80 border-brand-cream/15 hover:border-brand-gold/50 hover:text-white',
+              ]}
+            >
+              <span class="tabular-nums opacity-75">0{idx + 1}</span>
+              <span>{space.short}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Active Space Interactive Stage -->
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start" data-reveal="fade" data-delay="2">
+        <!-- Left 7 cols: Main Photo + Filmstrip -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="relative rounded-2xl overflow-hidden bg-[#120B07] border border-brand-cream/10 aspect-[4/3] group">
+            <img
+              id="resort-stage-img"
+              src={spaces[0].photos[0].src}
+              width={spaces[0].photos[0].w}
+              height={spaces[0].photos[0].h}
+              alt={spaces[0].photos[0].alt}
+              class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.03] cursor-zoom-in"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/35 to-transparent"></div>
+
+            <!-- Caption & Expand Trigger -->
+            <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-4">
+              <p id="resort-stage-caption" class="text-xs sm:text-sm text-brand-cream/95 font-gotham leading-snug">
+                {spaces[0].photos[0].caption}
+              </p>
+              <button
+                type="button"
+                id="resort-expand-btn"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black/60 hover:bg-brand-gold hover:text-[#1A110B] text-brand-cream text-xs font-gotham font-medium border border-white/20 backdrop-blur-sm transition-colors cursor-pointer"
+                aria-label={es ? 'Ampliar fotografía en pantalla completa' : 'Expand photograph full screen'}
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{es ? 'Ampliar' : 'Expand'}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filmstrip thumbnails for active space -->
+          <div
+            id="resort-filmstrip"
+            class="grid grid-cols-4 sm:grid-cols-5 gap-2.5 sm:gap-3"
+            aria-label={es ? 'Miniaturas del espacio actual' : 'Thumbnails for current space'}
+          >
+            {spaces[0].photos.map((photo, pIdx) => (
+              <button
+                type="button"
+                data-photo-idx={pIdx}
+                class:list={[
+                  'resort-thumb relative aspect-[4/3] rounded-lg overflow-hidden border-2 transition-all duration-200 cursor-pointer',
+                  pIdx === 0
+                    ? 'border-brand-gold ring-2 ring-brand-gold/30 opacity-100'
+                    : 'border-transparent opacity-60 hover:opacity-95 hover:border-brand-cream/35',
+                ]}
+                aria-label={photo.caption}
+              >
+                <img
+                  src={photo.src}
+                  width={photo.w}
+                  height={photo.h}
+                  alt={photo.alt}
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right 5 cols: Editorial Details for Active Space -->
+        <div class="lg:col-span-5 flex flex-col justify-between bg-[#22160F] border border-brand-cream/10 rounded-2xl p-7 sm:p-8">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <span
+                id="resort-space-tag"
+                class="text-xs tracking-[0.18em] uppercase text-brand-gold font-gotham font-semibold"
+              >
+                {spaces[0].tag}
+              </span>
+              <span id="resort-space-counter" class="text-xs font-gotham text-brand-cream/55 tabular-nums">
+                01 / 0{spaces.length}
+              </span>
+            </div>
+
+            <h3 id="resort-space-title" class="font-editorial text-2xl sm:text-3xl text-white leading-snug mb-4">
+              {spaces[0].title}
+            </h3>
+
+            <p id="resort-space-desc" class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed mb-7">
+              {spaces[0].desc}
+            </p>
+
+            <ul id="resort-space-cues" class="divide-y divide-brand-cream/10 border-t border-b border-brand-cream/10">
+              {spaces[0].cues.map((cue) => (
+                <li class="py-3.5 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0" aria-hidden="true"></span>
+                  <span>{cue}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Space navigation footer -->
+          <div class="flex items-center justify-between pt-6 mt-2">
+            <button
+              type="button"
+              id="resort-prev-space"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham text-brand-cream/75 hover:text-brand-gold transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12.5 15L7.5 10l5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{es ? 'Anterior' : 'Previous'}</span>
+            </button>
+            <button
+              type="button"
+              id="resort-next-space"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham font-medium text-brand-gold hover:text-white transition-colors cursor-pointer"
+            >
+              <span>{es ? 'Siguiente espacio' : 'Next space'}</span>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M7.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: ROOM STANDARDS + ANIMATED URBAN PROXIMITY RADAR (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-28 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <!-- Left 6 cols: Room Standards & Clear Hospitality Policy -->
+        <div class="lg:col-span-6" data-reveal="left">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-3">
+            {es ? 'Comodidad real sin artificios' : 'Real comfort, zero roughing it'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight mb-5">
+            {es
+              ? 'Tu propia habitación privada, desde la primera noche'
+              : 'Your own private room, from night one'}
+          </h2>
+          <p class="text-base text-brand-dark/80 font-gotham leading-relaxed mb-8">
+            {es
+              ? 'Operamos en la misma propiedad tranquila de Iquitos que Hotel Casa del Jaguar. No hay camarotes ni baños compartidos: después de una ceremonia intensa, vuelves a tu habitación fresca, privada y silenciosa.'
+              : 'We operate on the same peaceful Iquitos property as Hotel Casa del Jaguar. There are no bunk rooms or shared bathrooms: after a deep ceremony, you return to a cool, private, quiet room of your own.'}
+          </p>
+
+          <dl class="divide-y divide-brand-dark/15 border-t border-b border-brand-dark/15">
+            {roomStandards.map((item) => (
+              <div class="py-4 grid grid-cols-12 gap-3 items-baseline">
+                <dt class="col-span-4 sm:col-span-3 text-xs uppercase tracking-[0.14em] font-gotham font-semibold text-brand-brown">
+                  {item.label}
+                </dt>
+                <dd class="col-span-8 sm:col-span-9 text-sm sm:text-[15px] font-gotham text-brand-dark/90 leading-relaxed">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <p class="mt-6 text-sm text-brand-dark/75 font-gotham leading-relaxed">
+            {es
+              ? '¿Viajas con tu pareja o un amigo? Pueden elegir compartir habitación para acceder a un descuento por habitación compartida al postular.'
+              : 'Traveling with a partner or close friend? You may opt to share a room for a shared-room discount when submitting your application.'}
+          </p>
+        </div>
+
+        <!-- Right 6 cols: Animated Proximity Radar SVG + Map Card -->
+        <div class="lg:col-span-6 space-y-6" data-reveal="right">
+          <div class="rounded-2xl bg-[#1A110B] text-brand-cream p-6 sm:p-8 border border-brand-dark/10">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-6 mb-6">
+              <!-- Animated Concentric Proximity SVG -->
+              <svg
+                viewBox="0 0 180 180"
+                class="w-36 h-36 sm:w-40 sm:h-40 shrink-0 mx-auto sm:mx-0"
+                aria-hidden="true"
+              >
+                <circle cx="90" cy="90" r="78" fill="none" stroke="rgba(242,232,213,0.14)" stroke-width="1" stroke-dasharray="3 5" class="resort-orbit-slow" />
+                <circle cx="90" cy="90" r="54" fill="none" stroke="rgba(242,171,39,0.28)" stroke-width="1" />
+                <circle cx="90" cy="90" r="30" fill="none" stroke="rgba(242,171,39,0.45)" stroke-width="1" />
+                <circle cx="90" cy="90" r="30" fill="none" stroke="#F2AB27" stroke-width="1.2" class="resort-radar-wave" />
+                <line x1="90" y1="12" x2="90" y2="168" stroke="rgba(242,232,213,0.08)" stroke-width="1" />
+                <line x1="12" y1="90" x2="168" y2="90" stroke="rgba(242,232,213,0.08)" stroke-width="1" />
+                <!-- Proximity markers -->
+                <circle cx="134" cy="60" r="3.5" fill="#F2AB27" />
+                <circle cx="52" cy="48" r="3" fill="#F2E8D5" opacity="0.8" />
+                <circle cx="144" cy="126" r="3" fill="#F2E8D5" opacity="0.65" />
+                <!-- Center sanctuary node -->
+                <circle cx="90" cy="90" r="8" fill="#F2AB27" />
+                <circle cx="90" cy="90" r="3" fill="#1A110B" />
+              </svg>
+
+              <div>
+                <p class="text-xs tracking-[0.18em] uppercase text-brand-gold font-gotham font-semibold mb-2">
+                  {es ? 'Por qué en Iquitos ciudad' : 'Why an urban sanctuary'}
+                </p>
+                <h3 class="font-editorial text-2xl text-white leading-snug mb-2">
+                  {es
+                    ? 'Seguridad urbana de noche, selva viva de día'
+                    : 'Urban safety by night, living rainforest by day'}
+                </h3>
+                <p class="text-sm text-brand-cream/75 font-gotham leading-relaxed">
+                  {es
+                    ? 'A diferencia de lodges aislados a horas en bote, aquí tienes hospital cercano, agua potable, electricidad estable y descanso sin humedad extrema.'
+                    : 'Unlike remote lodges hours upriver, you have real hospital access, clean water, steady power, and cool rest—while still exploring the Amazon on guided outings.'}
+                </p>
+              </div>
+            </div>
+
+            <ol class="divide-y divide-brand-cream/10 border-t border-brand-cream/10">
+              {proximityRings.map((ring) => (
+                <li class="py-3.5 grid grid-cols-12 gap-3 items-start">
+                  <span class="col-span-3 text-xs sm:text-sm font-gotham font-semibold text-brand-gold tabular-nums pt-0.5">
+                    {ring.time}
+                  </span>
+                  <div class="col-span-9">
+                    <p class="text-sm font-gotham font-semibold text-white">{ring.place}</p>
+                    <p class="text-xs sm:text-sm font-gotham text-brand-cream/75 leading-relaxed mt-0.5">{ring.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <!-- Compact Real Map Preview + Semantic Google Maps Link -->
+          <div class="rounded-2xl overflow-hidden border border-brand-dark/15 bg-[#FAF6EE] flex flex-col sm:flex-row items-stretch">
+            <div class="sm:w-44 h-44 sm:h-auto shrink-0 overflow-hidden bg-brand-dark/5">
+              <img
+                src="/img/assets/mapa.webp"
+                width="1080"
+                height="1080"
+                alt={es ? 'Mapa de ubicación de Casa del Jaguar en Iquitos, Perú' : 'Location map of Casa del Jaguar in Iquitos, Peru'}
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5 sm:p-6 flex flex-col justify-between gap-4 flex-1">
+              <div>
+                <p class="text-xs uppercase tracking-[0.16em] text-brand-brown font-gotham font-semibold">
+                  {es ? 'Dirección exacta' : 'Exact address'}
+                </p>
+                <p class="font-editorial text-xl text-brand-dark mt-1">
+                  Calle Jaén 454, Iquitos 16002, Perú
+                </p>
+                <p class="text-xs sm:text-sm text-brand-dark/75 font-gotham mt-1">
+                  {es
+                    ? 'Coordinamos tu llegada desde el Aeropuerto Internacional de Iquitos (IQT).'
+                    : 'We coordinate your arrival directly from Iquitos International Airport (IQT).'}
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  href={mapsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-dark text-brand-cream text-xs sm:text-sm font-gotham font-semibold hover:bg-brand-brown transition-colors"
+                >
+                  <svg class="w-4 h-4 text-brand-gold" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M10 17.5s6-5.1 6-10a6 6 0 10-12 0c0 4.9 6 10 6 10z" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="10" cy="7.5" r="2" />
+                  </svg>
+                  <span>{es ? 'Abrir en Google Maps' : 'Open in Google Maps'}</span>
+                </a>
+                <a
+                  href={safetyHref}
+                  class="text-xs sm:text-sm font-gotham font-medium text-brand-brown underline underline-offset-4 hover:text-brand-dark transition-colors"
+                >
+                  {es ? 'Ver protocolo de seguridad' : 'View safety protocol'}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: DAILY SANCTUARY RHYTHM WITH ANIMATED HORIZON SVG (WARM LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#FAF6EE] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-12" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-3">
+          {es ? 'Cómo se vive un día aquí' : 'How a day feels here'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight mb-3">
+          {es
+            ? 'Un ritmo sin prisa entre el descanso y la ceremonia'
+            : 'An unhurried rhythm between rest and ceremony'}
+        </h2>
+        <p class="text-sm sm:text-base text-brand-dark/75 font-gotham leading-relaxed">
+          {es
+            ? 'Tanto en el programa de 2 días como en los retiros de 5 y 7 días, las instalaciones sostienen un día tranquilo para que tu mente y cuerpo integren sin sobrecarga.'
+            : 'Across our 2-, 5-, and 7-day retreats, the sanctuary holds a calm daily pace so your mind and body integrate without rush.'}
+        </p>
+      </div>
+
+      <!-- Subtle Animated Horizon SVG Arc -->
+      <div class="hidden md:block mb-8" data-reveal="fade" data-delay="1">
+        <svg viewBox="0 0 960 64" class="w-full h-auto" aria-hidden="true">
+          <path
+            d="M 40 52 Q 260 12, 480 32 T 920 52"
+            fill="none"
+            stroke="rgba(107,68,35,0.22)"
+            stroke-width="1.5"
+          />
+          <path
+            d="M 40 52 Q 260 12, 480 32 T 920 52"
+            fill="none"
+            stroke="#C78A17"
+            stroke-width="2"
+            stroke-dasharray="8 14"
+            class="resort-path-flow"
+          />
+          <circle cx="120" cy="40" r="5" fill="#F2AB27" />
+          <circle cx="360" cy="24" r="5" fill="#C78A17" />
+          <circle cx="600" cy="36" r="5" fill="#8C5A2B" />
+          <circle cx="840" cy="46" r="5" fill="#1A110B" />
+        </svg>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-brand-dark/15 pt-8" data-reveal="fade" data-delay="2">
+        {dailyRhythm.map((slot) => (
+          <div class="space-y-2">
+            <p class="text-xs font-gotham font-semibold tracking-[0.16em] text-brand-brown tabular-nums">
+              {slot.time}
+            </p>
+            <h3 class="font-editorial text-xl text-brand-dark">{slot.title}</h3>
+            <p class="text-sm text-brand-dark/75 font-gotham leading-relaxed">{slot.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-brand-dark/10 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm font-gotham text-brand-dark/75" data-reveal="fade">
+        <p>
+          {es
+            ? 'Nota: El masaje terapéutico, yoga, baño floral y excursiones están incluidos en los retiros de 5 y 7 días. El retiro de 2 días se enfoca en 1 ceremonia, habitación privada, 4 comidas y evaluación de salud.'
+            : 'Note: Therapeutic massage, yoga, floral bath, and excursions are included in 5- and 7-day retreats. The 2-day program focuses on 1 ceremony, private A/C room, 4 meals, and health review.'}
+        </p>
+        <a
+          href={pricingHref}
+          class="shrink-0 font-semibold text-brand-brown underline underline-offset-4 hover:text-brand-dark transition-colors"
+        >
+          {es ? 'Comparar programas (2, 5 y 7 días)' : 'Compare 2-, 5- & 7-day retreats'}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 5: FINAL CONVERSION BAND (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="relative py-20 md:py-24 bg-[#251810] text-brand-cream overflow-hidden">
+    <svg
+      class="pointer-events-none absolute -left-16 -bottom-16 w-64 h-64 text-brand-gold/10"
+      viewBox="0 0 200 200"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M80 20 H120 V50 H150 V80 H180 V120 H150 V150 H120 V180 H80 V150 H50 V120 H20 V80 H50 V50 H80 Z"
+        stroke="currentColor"
+        stroke-width="1.5"
+      />
+    </svg>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+      <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+        {es ? 'Cuando estés listo' : 'Whenever you are ready'}
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5">
+        {es
+          ? 'Reserva tu habitación privada con $100 USD reembolsables'
+          : 'Reserve your private room with a $100 USD refundable deposit'}
+      </h2>
+      <p class="text-base sm:text-lg text-brand-cream/80 font-gotham max-w-2xl mx-auto leading-relaxed mb-9">
+        {es
+          ? 'Elige entre 2, 5 o 7 días según tu momento. Revisamos tu perfil de salud antes de confirmar y pagas el saldo al llegar a Iquitos.'
+          : 'Choose between 2, 5, or 7 days based on where you are in life. We review your health screening before confirming, and you pay the balance upon arrival in Iquitos.'}
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+        <a
+          href={bookingHref}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          {es ? 'Postular a tu retiro' : 'Apply for your retreat'}
+        </a>
+        <a
+          href={pricingHref}
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Ver precios y fechas' : 'View pricing & dates'}
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm font-gotham text-brand-cream/70 pt-6 border-t border-brand-cream/10">
+        <a href={ceremoniesHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Cómo son las ceremonias →' : 'How ceremonies work →'}
+        </a>
+        <a href={excursionsHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Excursiones amazónicas →' : 'Amazon excursions →'}
+        </a>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Preguntar por WhatsApp →' : 'Ask us on WhatsApp →'}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       ACCESSIBLE FULLSCREEN LIGHTBOX MODAL
+       ═══════════════════════════════════════════════════════════════ -->
+  <div
+    id="resort-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 backdrop-blur-sm p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-label={es ? 'Galería ampliada de Casa del Jaguar' : 'Expanded Casa del Jaguar photo gallery'}
+  >
+    <div class="relative w-full max-w-5xl flex flex-col items-center gap-4">
+      <div class="w-full flex items-center justify-between text-brand-cream/85 font-gotham text-xs sm:text-sm">
+        <span id="resort-lb-counter" class="tabular-nums">1 / 4</span>
+        <button
+          type="button"
+          id="resort-lb-close"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/20 hover:border-brand-gold hover:text-brand-gold transition-colors cursor-pointer"
+          aria-label={es ? 'Cerrar galería' : 'Close gallery'}
+        >
+          <span>{es ? 'Cerrar' : 'Close'}</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="relative w-full flex items-center justify-center">
+        <button
+          type="button"
+          id="resort-lb-prev"
+          class="absolute left-0 sm:left-2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-brand-gold hover:text-[#1A110B] text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+          aria-label={es ? 'Imagen anterior' : 'Previous photo'}
+        >
+          <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12.5 15L7.5 10l5-5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <img
+          id="resort-lb-img"
+          src=""
+          alt=""
+          class="max-h-[70vh] w-auto max-w-full object-contain rounded-xl shadow-2xl"
+        />
+
+        <button
+          type="button"
+          id="resort-lb-next"
+          class="absolute right-0 sm:right-2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-brand-gold hover:text-[#1A110B] text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+          aria-label={es ? 'Imagen siguiente' : 'Next photo'}
+        >
+          <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="resort-lb-caption" class="text-center text-sm text-brand-cream/90 font-gotham max-w-2xl"></p>
+      <div id="resort-lb-thumbs" class="flex items-center justify-center gap-2 overflow-x-auto max-w-full pb-1"></div>
+    </div>
+  </div>
+</div>
+
+<script
+  is:inline
+  define:vars={{
+    spacesData: spaces,
+    nodesData: blueprintNodes,
+  }}
+>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('[data-space-tab]'));
+    const svgNodes = Array.from(document.querySelectorAll('.resort-svg-node'));
+    const beacon = document.getElementById('resort-active-beacon');
+    const stageImg = document.getElementById('resort-stage-img');
+    const stageCaption = document.getElementById('resort-stage-caption');
+    const filmstrip = document.getElementById('resort-filmstrip');
+    const spaceTag = document.getElementById('resort-space-tag');
+    const spaceCounter = document.getElementById('resort-space-counter');
+    const spaceTitle = document.getElementById('resort-space-title');
+    const spaceDesc = document.getElementById('resort-space-desc');
+    const spaceCues = document.getElementById('resort-space-cues');
+    const prevSpaceBtn = document.getElementById('resort-prev-space');
+    const nextSpaceBtn = document.getElementById('resort-next-space');
+    const expandBtn = document.getElementById('resort-expand-btn');
+
+    const lightbox = document.getElementById('resort-lightbox');
+    const lbImg = document.getElementById('resort-lb-img');
+    const lbCaption = document.getElementById('resort-lb-caption');
+    const lbCounter = document.getElementById('resort-lb-counter');
+    const lbThumbs = document.getElementById('resort-lb-thumbs');
+    const lbClose = document.getElementById('resort-lb-close');
+    const lbPrev = document.getElementById('resort-lb-prev');
+    const lbNext = document.getElementById('resort-lb-next');
+
+    if (!stageImg || !filmstrip || !spaceTitle) return;
+
+    let currentSpaceIdx = 0;
+    let currentPhotoIdx = 0;
+
+    function updatePhotoDisplay(photoIdx, fade = true) {
+      const space = spacesData[currentSpaceIdx];
+      const photo = space.photos[photoIdx] || space.photos[0];
+      currentPhotoIdx = photoIdx;
+
+      if (fade) {
+        stageImg.style.opacity = '0.35';
+        window.setTimeout(() => {
+          stageImg.src = photo.src;
+          stageImg.alt = photo.alt;
+          stageImg.width = photo.w;
+          stageImg.height = photo.h;
+          if (stageCaption) stageCaption.textContent = photo.caption;
+          stageImg.style.opacity = '1';
+        }, 120);
+      } else {
+        stageImg.src = photo.src;
+        stageImg.alt = photo.alt;
+        stageImg.width = photo.w;
+        stageImg.height = photo.h;
+        if (stageCaption) stageCaption.textContent = photo.caption;
+      }
+
+      const thumbs = filmstrip.querySelectorAll('.resort-thumb');
+      thumbs.forEach((btn, idx) => {
+        const active = idx === photoIdx;
+        btn.classList.toggle('border-brand-gold', active);
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-brand-gold/30', active);
+        btn.classList.toggle('opacity-100', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('opacity-60', !active);
+      });
+    }
+
+    function renderFilmstrip(space) {
+      filmstrip.innerHTML = '';
+      space.photos.forEach((photo, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.photoIdx = String(idx);
+        btn.setAttribute('aria-label', photo.caption);
+        btn.className =
+          'resort-thumb relative aspect-[4/3] rounded-lg overflow-hidden border-2 transition-all duration-200 cursor-pointer ' +
+          (idx === 0
+            ? 'border-brand-gold ring-2 ring-brand-gold/30 opacity-100'
+            : 'border-transparent opacity-60 hover:opacity-95 hover:border-brand-cream/35');
+
+        const img = document.createElement('img');
+        img.src = photo.src;
+        img.alt = photo.alt;
+        img.width = photo.w;
+        img.height = photo.h;
+        img.loading = 'lazy';
+        img.className = 'w-full h-full object-cover';
+        btn.appendChild(img);
+
+        btn.addEventListener('click', () => updatePhotoDisplay(idx, true));
+        filmstrip.appendChild(btn);
+      });
+    }
+
+    function selectSpace(index) {
+      const total = spacesData.length;
+      currentSpaceIdx = ((index % total) + total) % total;
+      const space = spacesData[currentSpaceIdx];
+
+      tabs.forEach((tab, idx) => {
+        const active = idx === currentSpaceIdx;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.classList.toggle('bg-brand-gold', active);
+        tab.classList.toggle('text-[#1A110B]', active);
+        tab.classList.toggle('border-brand-gold', active);
+        tab.classList.toggle('shadow-md', active);
+        tab.classList.toggle('shadow-brand-gold/15', active);
+
+        tab.classList.toggle('bg-white/[0.03]', !active);
+        tab.classList.toggle('text-brand-cream/80', !active);
+        tab.classList.toggle('border-brand-cream/15', !active);
+      });
+
+      svgNodes.forEach((node, idx) => {
+        const active = idx === currentSpaceIdx;
+        const core = node.querySelector('.resort-node-core');
+        const label = node.querySelector('.resort-node-label');
+        if (core) {
+          core.setAttribute('fill', active ? '#F2AB27' : '#2A1D15');
+          core.setAttribute('stroke', active ? '#F2AB27' : 'rgba(242,232,213,0.45)');
+        }
+        if (label) {
+          label.setAttribute('fill', active ? '#F2AB27' : 'rgba(242,232,213,0.72)');
+        }
+      });
+
+      if (beacon && nodesData[currentSpaceIdx]) {
+        const pt = nodesData[currentSpaceIdx];
+        beacon.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+      }
+
+      if (spaceTag) spaceTag.textContent = space.tag;
+      if (spaceCounter) spaceCounter.textContent = `0${currentSpaceIdx + 1} / 0${total}`;
+      if (spaceTitle) spaceTitle.textContent = space.title;
+      if (spaceDesc) spaceDesc.textContent = space.desc;
+
+      if (spaceCues) {
+        spaceCues.innerHTML = '';
+        space.cues.forEach((cue) => {
+          const li = document.createElement('li');
+          li.className = 'py-3.5 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed';
+          const dot = document.createElement('span');
+          dot.className = 'mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0';
+          dot.setAttribute('aria-hidden', 'true');
+          const text = document.createElement('span');
+          text.textContent = cue;
+          li.appendChild(dot);
+          li.appendChild(text);
+          spaceCues.appendChild(li);
+        });
+      }
+
+      renderFilmstrip(space);
+      updatePhotoDisplay(0, true);
+    }
+
+    // Bind initial filmstrip buttons
+    filmstrip.querySelectorAll('.resort-thumb').forEach((btn, idx) => {
+      btn.addEventListener('click', () => updatePhotoDisplay(idx, true));
+    });
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.getAttribute('data-space-tab') || 0);
+        selectSpace(idx);
+      });
+    });
+
+    svgNodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        const idx = Number(node.getAttribute('data-space-index') || 0);
+        selectSpace(idx);
+      });
+    });
+
+    if (prevSpaceBtn) prevSpaceBtn.addEventListener('click', () => selectSpace(currentSpaceIdx - 1));
+    if (nextSpaceBtn) nextSpaceBtn.addEventListener('click', () => selectSpace(currentSpaceIdx + 1));
+
+    // ─── Lightbox ───
+    function renderLightbox() {
+      const photos = spacesData[currentSpaceIdx].photos;
+      const photo = photos[currentPhotoIdx] || photos[0];
+      if (lbImg) {
+        lbImg.src = photo.src;
+        lbImg.alt = photo.alt;
+      }
+      if (lbCaption) lbCaption.textContent = photo.caption;
+      if (lbCounter) lbCounter.textContent = `${currentPhotoIdx + 1} / ${photos.length}`;
+
+      if (lbThumbs) {
+        lbThumbs.innerHTML = '';
+        photos.forEach((p, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', p.caption);
+          btn.className =
+            'w-14 h-11 sm:w-16 sm:h-12 rounded-md overflow-hidden border-2 shrink-0 transition-all cursor-pointer ' +
+            (idx === currentPhotoIdx ? 'border-brand-gold opacity-100' : 'border-transparent opacity-55 hover:opacity-90');
+          const img = document.createElement('img');
+          img.src = p.src;
+          img.alt = p.alt;
+          img.className = 'w-full h-full object-cover';
+          btn.appendChild(img);
+          btn.addEventListener('click', () => {
+            currentPhotoIdx = idx;
+            updatePhotoDisplay(idx, false);
+            renderLightbox();
+          });
+          lbThumbs.appendChild(btn);
+        });
+      }
+    }
+
+    function openLightbox() {
+      if (!lightbox) return;
+      renderLightbox();
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      const photos = spacesData[currentSpaceIdx].photos;
+      currentPhotoIdx = ((currentPhotoIdx + delta) % photos.length + photos.length) % photos.length;
+      updatePhotoDisplay(currentPhotoIdx, false);
+      renderLightbox();
+    }
+
+    if (expandBtn) expandBtn.addEventListener('click', openLightbox);
+    stageImg.addEventListener('click', openLightbox);
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    if (lbPrev) lbPrev.addEventListener('click', () => stepLightbox(-1));
+    if (lbNext) lbNext.addEventListener('click', () => stepLightbox(1));
+
+    if (lightbox) {
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox || lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+  })();
+</script>
+
+<style>
+  .resort-orbit-slow {
+    transform-origin: center;
+    animation: resortOrbit 70s linear infinite;
+  }
+
+  .resort-chakana-draw {
+    stroke-dasharray: 980;
+    stroke-dashoffset: 980;
+    animation: resortDraw 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .resort-chakana-draw-delay {
+    stroke-dasharray: 620;
+    stroke-dashoffset: 620;
+    animation: resortDraw 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+  }
+
+  .resort-pulse-dot {
+    animation: resortPulse 3.4s ease-in-out infinite;
+  }
+
+  .resort-path-flow {
+    animation: resortFlow 18s linear infinite;
+  }
+
+  .resort-beacon-move {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .resort-beacon-ring {
+    transform-origin: 0 0;
+    animation: resortBeaconPulse 2.8s ease-out infinite;
+  }
+
+  .resort-radar-wave {
+    transform-origin: 90px 90px;
+    animation: resortRadar 4s ease-out infinite;
+  }
+
+  @keyframes resortOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes resortDraw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes resortPulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes resortFlow {
+    from { stroke-dashoffset: 240; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes resortBeaconPulse {
+    0% { transform: scale(0.85); opacity: 0.65; }
+    100% { transform: scale(1.65); opacity: 0; }
+  }
+
+  @keyframes resortRadar {
+    0% { transform: scale(0.6); opacity: 0.65; }
+    100% { transform: scale(2.55); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .resort-orbit-slow,
+    .resort-chakana-draw,
+    .resort-chakana-draw-delay,
+    .resort-pulse-dot,
+    .resort-path-flow,
+    .resort-beacon-ring,
+    .resort-radar-wave {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+    .resort-beacon-move {
+      transition: none !important;
+    }
+  }
+</style>
