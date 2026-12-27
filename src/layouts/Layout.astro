@@ -38,8 +38,8 @@ const pageTitle = resolveDocumentTitle(title);
 const canonical = canonicalUrl(Astro.url.pathname);
 const alternates = languageAlternates(Astro.url.pathname);
 const businessDescription = lang === 'en'
-  ? 'Founded in 2008 by Dan Reynolds and led since 2014 by Maestro Denis Montes with Shipibo shamans Sara and Richard, Casa del Jaguar is an intimate 7-day, 6-night ayahuasca retreat in Iquitos, Peru (max 8 guests, private rooms, $2,000 USD) offering a guided alternative path for emotional weight, grief, past trauma, and repeating life patterns, with pre-retreat health screening and 2:1 sober support staff.'
-  : 'Fundada en 2008 por Dan Reynolds y guiada desde 2014 por el Maestro Denis Montes junto con los chamanes shipibo Sara y Richard, Casa del Jaguar es un retiro íntimo de ayahuasca de 7 días y 6 noches en Iquitos, Perú (máximo 8 huéspedes, habitaciones privadas, $2,000 USD) que ofrece un camino alternativo guiado para trabajar carga emocional, duelo, trauma y patrones repetitivos, con revisión de salud previa y personal de apoyo sobrio 2:1.';
+  ? 'Founded in 2008 by Dan Reynolds and led since 2014 by Maestro Denis Montes with Shipibo shamans Sara and Richard, Casa del Jaguar offers intimate 2-, 5-, and 7-day ayahuasca retreats in Iquitos, Peru (max 8 guests, private rooms, $550–$2,000 USD) as a guided alternative path for emotional weight, grief, past trauma, and repeating life patterns, with pre-retreat health screening and 2:1 sober support staff.'
+  : 'Fundada en 2008 por Dan Reynolds y guiada desde 2014 por el Maestro Denis Montes junto con los chamanes shipibo Sara y Richard, Casa del Jaguar ofrece retiros íntimos de ayahuasca de 2, 5 y 7 días en Iquitos, Perú (máximo 8 huéspedes, habitaciones privadas, $550–$2,000 USD) como un camino alternativo guiado para trabajar carga emocional, duelo, trauma y patrones repetitivos, con revisión de salud previa y personal de apoyo sobrio 2:1.';
 const businessId = `${SITE_ORIGIN}/#casa-del-jaguar`;
 const hotelId = `${HOTEL_ORIGIN}/#hotel`;
 const doctorId = `${SITE_ORIGIN}/safety/#dr-jairo-zorrilla`;
@@ -210,8 +210,8 @@ if (pagePath === '/about' || pagePath === '/en/about') {
   const org = graph[0];
   org.image = [founderPhoto, denisPhoto];
   org.description = lang === 'en'
-    ? 'Casa del Jaguar is an ayahuasca retreat centre in Iquitos (8 minutes from Hospital Regional de Loreto), founded in 2008 by Dan Reynolds. Denis Montes has led ceremonies since 2014 with Shipibo healers Sara and Richard and has directed the centre since February 2021. 7 days, 6 nights, up to 8 guests, private rooms, 2:1 sober support staff, $2,000 USD.'
-    : 'Casa del Jaguar es un centro de retiros de ayahuasca en Iquitos (a 8 minutos del Hospital Regional de Loreto), fundado en 2008 por Dan Reynolds. Denis Montes guía ceremonias desde 2014 junto a los chamanes shipibo Sara y Richard y dirige el centro desde febrero de 2021. 7 días y 6 noches, máximo 8 huéspedes, habitaciones privadas, personal sobrio 2:1, $2,000 USD.';
+    ? 'Casa del Jaguar is an ayahuasca retreat centre in Iquitos (8 minutes from Hospital Regional de Loreto), founded in 2008 by Dan Reynolds. Denis Montes has led ceremonies since 2014 with Shipibo healers Sara and Richard and has directed the centre since February 2021. 2-, 5-, and 7-day stays, up to 8 guests, private rooms, 2:1 sober support staff, $550–$2,000 USD.'
+    : 'Casa del Jaguar es un centro de retiros de ayahuasca en Iquitos (a 8 minutos del Hospital Regional de Loreto), fundado en 2008 por Dan Reynolds. Denis Montes guía ceremonias desde 2014 junto a los chamanes shipibo Sara y Richard y dirige el centro desde febrero de 2021. Programas de 2, 5 y 7 días, máximo 8 huéspedes, habitaciones privadas, personal sobrio 2:1, $550–$2,000 USD.';
   org.founder = { '@id': danId };
   org.employee = [{ '@id': denisId }];
   graph.push(

@@ -35,17 +35,17 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     home: {
       title: 'Ayahuasca Retreat Iquitos | Casa del Jaguar (Since 2008)',
       description:
-        'A guided alternative path for emotional weight, grief, trauma & repeating patterns. 7-day Iquitos ayahuasca retreat, max 8 guests, private rooms, $2,000.',
+        'A guided alternative path for emotional weight, grief & repeating patterns. 2, 5 & 7-day Iquitos retreats, max 8 guests, private rooms, $550–$2,000.',
     },
     ceremonies: {
       title: 'Ayahuasca Ceremonies in Iquitos, Peru | Casa del Jaguar',
       description:
-        'Four guided ayahuasca ceremonies with Shipibo shamans & Denis Montes. Work through grief, past trauma & stuck patterns in a safe, intimate Iquitos maloca.',
+        'Guided ayahuasca ceremonies (1, 3, or 4 nights) with Shipibo shamans & Denis Montes. Work through grief & stuck patterns in a safe Iquitos maloca.',
     },
     pricing: {
       title: 'Ayahuasca Retreat Price in Iquitos | Casa del Jaguar',
       description:
-        '7-day, 6-night ayahuasca retreat in Iquitos for $2,000 USD. Private room, 4 ceremonies, 21 meals, integration & 2 Amazon excursions. $100 deposit.',
+        'Iquitos ayahuasca retreats from $550 to $2,000 USD (2, 5 & 7 days). Private room, 1–4 ceremonies, meals, integration & $100 USD refundable deposit.',
     },
     safety: {
       title: 'Ayahuasca Safety & Screening in Iquitos | Casa del Jaguar',
@@ -55,17 +55,17 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     booking: {
       title: 'Book Your Ayahuasca Retreat in Iquitos | Casa del Jaguar',
       description:
-        'Apply for our 7-day ayahuasca retreat in Iquitos ($2,000 USD). Complete your confidential health intake first—your $100 deposit is refundable if declined.',
+        'Apply for our 2, 5, or 7-day ayahuasca retreat in Iquitos ($550–$2,000 USD). Complete confidential health intake first—$100 deposit is refundable.',
     },
     faqs: {
       title: 'Ayahuasca Retreat FAQs in Iquitos | Casa del Jaguar Peru',
       description:
-        'Clear answers on our Iquitos ayahuasca retreat: emotional preparation, private rooms, small groups (max 8), safety screening & $2,000 all-in pricing.',
+        'Clear answers on our Iquitos ayahuasca retreats (2, 5 & 7 days): preparation, private rooms, small groups (max 8), safety & $550–$2,000 pricing.',
     },
     prepare: {
       title: 'Prepare for Ayahuasca in Iquitos | Casa del Jaguar Guide',
       description:
-        'Prepare body and mind for your Iquitos ayahuasca retreat: 14-day ceremonial diet, medication guidelines, setting intentions & what to pack for your 7 days.',
+        'Prepare body and mind for your Iquitos ayahuasca retreat (2, 5, or 7 days): 14-day ceremonial diet, medication rules, intentions & packing checklist.',
     },
     about: {
       title: 'About Casa del Jaguar | Ayahuasca Retreat Iquitos (2008)',
@@ -75,12 +75,12 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     calendar: {
       title: 'Ayahuasca Retreat Dates in Iquitos | Casa del Jaguar',
       description:
-        'Choose your preferred dates for our 7-day, 6-night ayahuasca retreat in Iquitos. Small groups of max 8 guests, private rooms, $2,000 USD & $100 deposit.',
+        'Choose dates for our 2, 5, or 7-day ayahuasca retreat in Iquitos. Small groups of max 8 guests, private A/C rooms, $550–$2,000 USD & $100 deposit.',
     },
     privacy: {
       title: 'Privacy Policy | Casa del Jaguar Ayahuasca Iquitos Peru',
       description:
-        'How Casa del Jaguar protects your personal information and confidential health intake details when you apply for our 7-day ayahuasca retreat in Iquitos.',
+        'How Casa del Jaguar protects your personal data and confidential health intake when you apply for our 2, 5, or 7-day ayahuasca retreat in Iquitos.',
     },
     resort: {
       title: 'Ayahuasca Sanctuary & Rooms Iquitos | Casa del Jaguar',
@@ -90,7 +90,7 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     contact: {
       title: 'Contact Casa del Jaguar | Ayahuasca Retreat Iquitos Peru',
       description:
-        'Questions about our 7-day ayahuasca retreat in Iquitos? Message Casa del Jaguar via WhatsApp, email, or phone for honest guidance before you apply.',
+        'Questions about our 2, 5, or 7-day ayahuasca retreats in Iquitos? Message Casa del Jaguar via WhatsApp, email, or phone for guidance before applying.',
     },
     blog: {
       title: 'Ayahuasca Insights & Stories Iquitos | Casa del Jaguar',
@@ -105,7 +105,7 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     cancellation: {
       title: 'Ayahuasca Deposit & Refunds Iquitos | Casa del Jaguar',
       description:
-        'Transparent booking terms for our $2,000 Iquitos ayahuasca retreat: $100 refundable deposit, flexible rescheduling & clear refund windows if plans change.',
+        'Transparent booking rules for our 2, 5 & 7-day Iquitos retreats ($550–$2,000 USD): $100 refundable deposit, flexible rescheduling & clear refunds.',
     },
     testimonials: {
       title: 'Ayahuasca Retreat Reviews Iquitos | Casa del Jaguar Peru',
@@ -115,34 +115,34 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     excursions: {
       title: 'Iquitos Ayahuasca Amazon Excursions | Casa del Jaguar',
       description:
-        'Two guided Amazon excursions included on integration days—explore the river, native communities & medicinal plants while resting in Iquitos comfort.',
+        'Guided Amazon excursions included on 5- and 7-day integration days—explore the river, pink dolphins & reserves while sleeping comfortably in Iquitos.',
     },
     way: {
       title: 'The Casa del Jaguar Way | Ayahuasca Retreat Iquitos Peru',
       description:
-        'Discover how our 7-day method pairs 4 ayahuasca ceremonies with Hemi-Sync, yoga & integration to help release grief, emotional weight & repeating patterns.',
+        'See how our 2, 5 & 7-day method pairs ayahuasca ceremonies with Hemi-Sync, yoga & integration to help release grief, emotional weight & stuck patterns.',
     },
     terms: {
       title: 'Terms of Service | Casa del Jaguar Ayahuasca Iquitos Peru',
       description:
-        'Clear retreat terms for Casa del Jaguar in Iquitos: eligibility, health screening requirements, $2,000 USD tuition, $100 deposit & guest responsibilities.',
+        'Clear retreat terms for Casa del Jaguar in Iquitos: eligibility, health screening, 2, 5 & 7-day pricing ($550–$2,000 USD), $100 deposit & guest rules.',
     },
   },
   es: {
     home: {
       title: 'Retiro de Ayahuasca en Iquitos | Casa del Jaguar (2008)',
       description:
-        'Un camino alternativo para soltar carga emocional, duelo, trauma y patrones repetitivos. Retiro de 7 días en Iquitos, máximo 8 personas, $2,000 USD.',
+        'Un camino alternativo para soltar carga emocional, duelo y patrones repetitivos. Retiros de 2, 5 y 7 días en Iquitos, máx. 8 personas, $550–$2,000.',
     },
     ceremonies: {
       title: 'Ceremonias de Ayahuasca en Iquitos | Casa del Jaguar',
       description:
-        'Cuatro ceremonias de ayahuasca con chamanes shipibo y Denis Montes. Trabaja duelo, trauma y bloqueos emocionales en una maloca íntima y segura en Iquitos.',
+        'Ceremonias de ayahuasca (1, 3 o 4 noches) con chamanes shipibo y Denis Montes. Trabaja duelo, trauma y bloqueos en una maloca segura en Iquitos.',
     },
     pricing: {
       title: 'Precio del Retiro de Ayahuasca Iquitos | Casa del Jaguar',
       description:
-        'Retiro de ayahuasca de 7 días y 6 noches en Iquitos por $2,000 USD. Habitación privada, 4 ceremonias, 21 comidas, integración y 2 excursiones.',
+        'Retiros de ayahuasca en Iquitos desde $550 hasta $2,000 USD (2, 5 y 7 días). Cuarto privado, 1 a 4 ceremonias, comidas y depósito reembolsable $100.',
     },
     safety: {
       title: 'Seguridad en Ayahuasca en Iquitos | Casa del Jaguar Perú',
@@ -152,12 +152,12 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     booking: {
       title: 'Reserva tu Retiro de Ayahuasca Iquitos | Casa del Jaguar',
       description:
-        'Postula a nuestro retiro de ayahuasca de 7 días en Iquitos ($2,000 USD). Completa tu ficha confidencial de salud; el depósito de $100 es reembolsable.',
+        'Postula a nuestros retiros de 2, 5 o 7 días en Iquitos ($550–$2,000 USD). Completa tu ficha confidencial de salud; depósito de $100 reembolsable.',
     },
     faqs: {
       title: 'Preguntas de Ayahuasca en Iquitos | Casa del Jaguar Perú',
       description:
-        'Respuestas claras sobre el retiro de ayahuasca en Iquitos: preparación emocional, habitaciones privadas, grupos de máximo 8, seguridad y precio $2,000.',
+        'Respuestas claras sobre nuestros retiros en Iquitos (2, 5 y 7 días): preparación, cuartos privados, grupos de máx. 8, seguridad y precios $550–$2,000.',
     },
     prepare: {
       title: 'Preparación para Ayahuasca en Iquitos | Casa del Jaguar',
@@ -172,12 +172,12 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     calendar: {
       title: 'Fechas de Retiro de Ayahuasca Iquitos | Casa del Jaguar',
       description:
-        'Elige tus fechas preferidas para el retiro de ayahuasca de 7 días y 6 noches en Iquitos. Grupos de máximo 8, habitación privada y $2,000 USD.',
+        'Elige tus fechas preferidas para nuestros retiros de 2, 5 o 7 días en Iquitos. Grupos de máx. 8, habitación privada con A/C y precios $550–$2,000.',
     },
     privacy: {
       title: 'Política de Privacidad | Casa del Jaguar Ayahuasca Iquitos',
       description:
-        'Cómo Casa del Jaguar protege tus datos personales y tu ficha confidencial de salud al postular a nuestro retiro de ayahuasca de 7 días en Iquitos, Perú.',
+        'Cómo Casa del Jaguar protege tus datos personales y tu ficha confidencial de salud al postular a nuestros retiros de 2, 5 o 7 días en Iquitos, Perú.',
     },
     resort: {
       title: 'Santuario y Habitaciones Ayahuasca Iquitos | Casa del Jaguar',
@@ -187,7 +187,7 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     contact: {
       title: 'Contacto | Casa del Jaguar Retiro de Ayahuasca en Iquitos',
       description:
-        '¿Dudas sobre nuestro retiro de ayahuasca de 7 días en Iquitos? Escríbenos por WhatsApp, correo o teléfono para conversar sin compromiso antes de aplicar.',
+        '¿Dudas sobre nuestros retiros de 2, 5 o 7 días en Iquitos? Escríbenos por WhatsApp, correo o teléfono para conversar sin compromiso antes de aplicar.',
     },
     blog: {
       title: 'Blog de Ayahuasca en Iquitos | Casa del Jaguar Perú',
@@ -202,7 +202,7 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     cancellation: {
       title: 'Depósito y Cancelación Ayahuasca Iquitos | Casa del Jaguar',
       description:
-        'Reglas transparentes para el retiro de ayahuasca de $2,000 USD en Iquitos: depósito reembolsable de $100, cambio de fecha flexible y reembolsos claros.',
+        'Reglas transparentes para retiros de 2, 5 y 7 días en Iquitos ($550–$2,000 USD): depósito reembolsable de $100, cambio de fecha y reembolsos claros.',
     },
     testimonials: {
       title: 'Reseñas de Ayahuasca en Iquitos | Casa del Jaguar Perú',
@@ -212,17 +212,17 @@ export const pageMeta: Record<'es' | 'en', Record<PageKey, PageMeta>> = {
     excursions: {
       title: 'Excursiones y Ayahuasca en Iquitos | Casa del Jaguar',
       description:
-        'Dos excursiones guiadas al Amazonas incluidas en tus días de integración: río, comunidades nativas y plantas medicinales descansando en Iquitos.',
+        'Excursiones guiadas al Amazonas incluidas en retiros de 5 y 7 días: delfines rosados, río y reservas naturales descansando cómodamente en Iquitos.',
     },
     way: {
       title: 'El Método Casa del Jaguar | Retiro de Ayahuasca Iquitos',
       description:
-        'Nuestro retiro de 7 días une 4 ceremonias de ayahuasca, Hemi-Sync, yoga e integración para liberar duelo, peso emocional y patrones repetitivos.',
+        'Nuestro método de 2, 5 y 7 días une ceremonias de ayahuasca, Hemi-Sync, yoga e integración para liberar duelo, peso emocional y patrones repetitivos.',
     },
     terms: {
       title: 'Términos de Servicio | Casa del Jaguar Ayahuasca Iquitos',
       description:
-        'Términos del retiro de ayahuasca en Casa del Jaguar, Iquitos: requisitos de edad y salud, inversión de $2,000 USD, depósito de $100 y estadía de 7 días.',
+        'Términos en Casa del Jaguar, Iquitos: requisitos de edad y salud, programas de 2, 5 y 7 días ($550–$2,000 USD), depósito de $100 y responsabilidades.',
     },
   },
 };
