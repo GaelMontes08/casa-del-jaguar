@@ -1,0 +1,391 @@
+---
+import BookingForm from '@/components/BookingForm.astro';
+import { translatePath } from '@/i18n/utils';
+import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+
+export interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const es = lang !== 'en';
+
+const canonical = canonicalUrl(Astro.url.pathname);
+const heroSrc = '/img/centro-pileta.webp';
+const heroUrl = new URL(heroSrc, SITE_ORIGIN).href;
+
+const safetyHref = translatePath('/safety', lang);
+const dietHref = translatePath('/diet', lang);
+const cancellationHref = translatePath('/cancellation', lang);
+const calendarHref = translatePath('/calendar', lang);
+
+const whatsappMsg = es
+  ? 'Hola, tengo una pregunta antes de enviar mi solicitud de salud en Casa del Jaguar.'
+  : 'Hello, I have a question before submitting my health application at Casa del Jaguar.';
+const whatsappHref = `https://wa.me/51917811803?text=${encodeURIComponent(whatsappMsg)}`;
+
+const formLabels = es
+  ? {
+      firstName: 'Nombre *',
+      lastName: 'Apellido *',
+      email: 'Correo electrónico *',
+      phone: 'Número de teléfono *',
+      submit: 'Enviar solicitud',
+      privacy: 'Al enviar este formulario, aceptas que nos pongamos en contacto contigo para revisar tu solicitud. La plaza no queda confirmada hasta nuestra respuesta.',
+      firstNamePlaceholder: 'Tu nombre',
+      lastNamePlaceholder: 'Tu apellido',
+      emailPlaceholder: 'tu@email.com',
+      phonePlaceholder: '123456789',
+    }
+  : {
+      firstName: 'First Name *',
+      lastName: 'Last Name *',
+      email: 'Email Address *',
+      phone: 'Phone Number *',
+      submit: 'Send application',
+      privacy: 'By sending this form, you agree that we may contact you about your application. A place is not confirmed until we write back.',
+      firstNamePlaceholder: 'Your first name',
+      lastNamePlaceholder: 'Your last name',
+      emailPlaceholder: 'your@email.com',
+      phonePlaceholder: '123456789',
+    };
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonical}#booking`,
+  url: canonical,
+  name: es ? 'Solicitud de Salud y Reserva — Casa del Jaguar' : 'Health Application & Booking — Casa del Jaguar',
+  inLanguage: lang,
+  image: heroUrl,
+  isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+  about: { '@id': `${SITE_ORIGIN}/#casa-del-jaguar`, name: RETREAT_NAME },
+}).replace(/</g, '\\u003c');
+
+const facts = es
+  ? [
+      { label: 'Programas', value: '2 días ($550) · 5 días ($1,450) · 7 días ($2,000)' },
+      { label: 'Depósito único', value: '$100 USD reembolsable vía PayPal' },
+      { label: 'Saldo restante', value: 'Se paga al llegar a Iquitos' },
+      { label: 'Revisión previa', value: 'Confidencial por el Dr. Jairo Zorrilla' },
+    ]
+  : [
+      { label: 'Programs', value: '2 days ($550) · 5 days ($1,450) · 7 days ($2,000)' },
+      { label: 'Unified deposit', value: '$100 USD refundable via PayPal' },
+      { label: 'Remaining balance', value: 'Paid upon arrival in Iquitos' },
+      { label: 'Health review', value: 'Confidentially by Dr. Jairo Zorrilla' },
+    ];
+
+const flowSteps = es
+  ? [
+      { num: '01', title: 'Envías tu ficha confidencial', desc: 'Eliges programa (2, 5 o 7 días), fechas preferidas y declaras tu salud y medicación.' },
+      { num: '02', title: 'Revisión del Dr. Jairo Zorrilla', desc: 'Evaluamos tu seguridad individualmente. Si no es seguro asistir, devolvemos el 100% del depósito.' },
+      { num: '03', title: 'Confirmas y pagas saldo al llegar', desc: 'Tu depósito de $100 USD asegura tu habitación privada; el saldo lo pagas en Iquitos.' },
+    ]
+  : [
+      { num: '01', title: 'Send confidential form', desc: 'Choose your program (2, 5, or 7 days), preferred dates, and share your health & medications.' },
+      { num: '02', title: 'Dr. Jairo Zorrilla reviews', desc: 'We evaluate safety individually. If ceremony is not safe for you, we refund 100% of the deposit.' },
+      { num: '03', title: 'Confirm & pay balance on arrival', desc: 'Your $100 USD deposit holds your private room; the remaining balance is paid in Iquitos.' },
+    ];
+
+const quickPrograms = es
+  ? [
+      { name: '2 días / 1 noche', price: '$550 USD', detail: '1 ceremonia · 4 comidas · habitación privada (sin baño floral ni excursiones)' },
+      { name: '5 días / 4 noches', price: '$1,450 USD', detail: '3 ceremonias · 13 comidas · masaje · baño floral · 2 yoga · 1 excursión' },
+      { name: '7 días / 6 noches', price: '$2,000 USD', detail: '4 ceremonias · 21 comidas · masaje · baño floral · 3 yoga · 2 excursiones' },
+    ]
+  : [
+      { name: '2 days / 1 night', price: '$550 USD', detail: '1 ceremony · 4 meals · private room (no floral bath or excursions)' },
+      { name: '5 days / 4 nights', price: '$1,450 USD', detail: '3 ceremonies · 13 meals · massage · floral bath · 2 yoga · 1 excursion' },
+      { name: '7 days / 6 nights', price: '$2,000 USD', detail: '4 ceremonies · 21 meals · massage · floral bath · 3 yoga · 2 excursions' },
+    ];
+---
+
+<script is:inline type="application/ld+json" set:html={jsonLd} />
+
+<article class="booking-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: HERO — REAL SANCTUARY FACADE + SHIELD CHECK SVG
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="relative min-h-[68vh] -mt-16 pt-28 pb-14 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src={heroSrc}
+        width="1600"
+        height="900"
+        alt={es ? 'Fachada real iluminada de La Casa del Jaguar en Calle Jaén 454, Iquitos' : 'Real illuminated evening facade of La Casa del Jaguar on Calle Jaén 454 in Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/76 via-[#1A110B]/54 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated Protective Seal SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-2.5rem] top-20 w-[300px] h-[300px] md:w-[400px] md:h-[400px] text-brand-gold/30 z-[1] hidden sm:block"
+      viewBox="0 0 340 340"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="170" cy="170" r="140" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 8" class="bk-orbit-slow" />
+      <circle cx="170" cy="170" r="98" stroke="currentColor" stroke-width="1" opacity="0.65" />
+      <path
+        d="M170 92 L226 118 V176 C226 214 202 242 170 256 C138 242 114 214 114 176 V118 Z"
+        stroke="currentColor"
+        stroke-width="1.3"
+        class="bk-draw"
+      />
+      <path d="M148 176 L164 192 L196 158" stroke="#F2AB27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bk-draw-check" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-8 md:pt-12">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-3.5">
+          {es ? 'Paso 1 · Revisión confidencial · Iquitos' : 'Step 1 · Confidential review · Iquitos'}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl font-semibold text-white leading-[1.08] tracking-tight mb-5">
+          {es ? (
+            <>
+              Solicitud de salud<br />
+              <span class="text-brand-gold italic font-normal">y reserva de plaza</span>
+            </>
+          ) : (
+            <>
+              Health application<br />
+              <span class="text-brand-gold italic font-normal">&amp; retreat booking</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg text-brand-cream/90 font-gotham leading-relaxed max-w-2xl">
+          {es
+            ? 'El Dr. Jairo Zorrilla revisa cada solicitud antes de confirmar tu plaza. Si tomas antidepresivos o ISRS actualmente, no podemos aceptarte. El depósito reembolsable de $100 USD aplica para 2, 5 o 7 días, y el saldo se paga al llegar.'
+            : 'Dr. Jairo Zorrilla reviews every application before confirming a spot. If you currently take antidepressants or SSRIs, we cannot accept you. The same refundable $100 USD deposit reserves 2, 5, or 7 days, with balance paid on arrival.'}
+        </p>
+      </div>
+    </div>
+
+    <!-- Telemetry Strip -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-12">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 border-t border-brand-cream/15 pt-6">
+        {facts.map((fact) => (
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-brand-gold font-gotham font-semibold">
+              {fact.label}
+            </p>
+            <p class="text-xs sm:text-sm text-brand-cream/90 font-gotham mt-1 leading-snug">
+              {fact.value}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: 3-STEP FLOW + FORM & REASSURANCE SIDEBAR (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-16 md:py-24 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <!-- Compact 3-Step Animated Connector -->
+      <div class="mb-12" data-reveal="fade">
+        <div class="hidden md:block mb-3 px-12" aria-hidden="true">
+          <svg viewBox="0 0 760 24" class="w-full h-6 overflow-visible" fill="none">
+            <line x1="24" y1="12" x2="736" y2="12" stroke="rgba(42,29,21,0.16)" stroke-width="1.5" />
+            <line x1="24" y1="12" x2="736" y2="12" stroke="#B87A14" stroke-width="2" stroke-dasharray="8 12" class="bk-path-flow" />
+            <circle cx="24" cy="12" r="5.5" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+            <circle cx="380" cy="12" r="5.5" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+            <circle cx="736" cy="12" r="5.5" fill="#1A110B" stroke="#F2AB27" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          {flowSteps.map((st) => (
+            <div class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/12 p-5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-gotham font-bold uppercase tracking-[0.14em] text-brand-brown">
+                  {es ? `Paso ${st.num}` : `Step ${st.num}`}
+                </span>
+                <span class="font-editorial text-sm text-brand-dark/40 tabular-nums">{st.num}</span>
+              </div>
+              <p class="font-editorial text-lg font-semibold text-brand-dark">{st.title}</p>
+              <p class="text-xs sm:text-sm font-gotham text-brand-dark/75 leading-relaxed">{st.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Main Form + Trust Sidebar -->
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div class="lg:col-span-8">
+          <BookingForm
+            title={es ? 'Completa tu solicitud confidencial' : 'Complete your confidential application'}
+            subtitle={es
+              ? 'Selecciona tu programa (2, 5 o 7 días) y responde con sinceridad las preguntas de salud. Si la ceremonia no es segura para ti, devolvemos el 100% del depósito de $100 USD.'
+              : 'Choose your program (2, 5, or 7 days) and answer the health questions honestly. If ceremony is not safe for you, 100% of your $100 USD deposit is refunded.'}
+            buttonText={es ? 'Enviar solicitud' : 'Send application'}
+            showPayPal={true}
+            headingLevel="h2"
+            labels={formLabels}
+          />
+        </div>
+
+        <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+          <!-- Programs Summary Obsidian Card -->
+          <div class="rounded-2xl bg-[#1A110B] text-brand-cream border border-brand-gold/35 p-6 space-y-4 shadow-lg">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold">
+                {es ? 'Tarifas claras' : 'Clear tuition'}
+              </p>
+              <h3 class="font-editorial text-xl text-white mt-0.5">
+                {es ? 'Resumen de los 3 programas' : 'All 3 programs at a glance'}
+              </h3>
+            </div>
+            <div class="divide-y divide-brand-cream/12">
+              {quickPrograms.map((p) => (
+                <div class="py-3 first:pt-1 last:pb-1 space-y-0.5">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="font-gotham text-sm font-semibold text-white">{p.name}</span>
+                    <span class="font-editorial text-base text-brand-gold">{p.price}</span>
+                  </div>
+                  <p class="text-xs font-gotham text-brand-cream/70 leading-relaxed">{p.detail}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-xs font-gotham text-brand-cream/75 border-t border-brand-cream/12 pt-3 leading-relaxed">
+              {es
+                ? 'Todos reservan con el mismo depósito reembolsable de $100 USD. El saldo se paga al llegar a Iquitos.'
+                : 'All three reserve with the same refundable $100 USD deposit. Balance is paid on arrival in Iquitos.'}
+            </p>
+          </div>
+
+          <!-- Private Room Photo Card -->
+          <div class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 overflow-hidden shadow-sm">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src="/img/habitacion-casa-del-jaguar.webp"
+                width="1448"
+                height="1086"
+                alt={es ? 'Habitación privada real en La Casa del Jaguar, Iquitos' : 'Real private guest bedroom at La Casa del Jaguar in Iquitos'}
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5 space-y-1.5">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-brand-brown font-gotham font-bold">
+                {es ? 'Habitación privada por defecto' : 'Private room by default'}
+              </p>
+              <p class="text-xs sm:text-sm font-gotham text-brand-dark/80 leading-relaxed">
+                {es
+                  ? 'Aire acondicionado, baño privado, WiFi Starlink y puerta propia. Nunca compartes cuarto con desconocidos.'
+                  : 'Air conditioning, private bath, Starlink WiFi, and your own door. Never paired with a stranger.'}
+              </p>
+            </div>
+          </div>
+
+          <!-- Useful Links & WhatsApp -->
+          <div class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/15 p-6 space-y-4 shadow-sm">
+            <p class="text-xs uppercase tracking-[0.16em] text-brand-brown font-gotham font-bold">
+              {es ? '¿Tienes dudas antes de enviar?' : 'Questions before applying?'}
+            </p>
+            <div class="flex flex-col gap-2 text-xs sm:text-sm font-gotham">
+              <a href={safetyHref} class="text-brand-dark hover:text-brand-brown transition-colors">
+                {es ? '• Contraindicaciones y medicamentos →' : '• Contraindications & medications →'}
+              </a>
+              <a href={dietHref} class="text-brand-dark hover:text-brand-brown transition-colors">
+                {es ? '• Dieta preparatoria de 14 días →' : '• 14-day preparation dieta →'}
+              </a>
+              <a href={cancellationHref} class="text-brand-dark hover:text-brand-brown transition-colors">
+                {es ? '• Depósito y política de cancelación →' : '• Deposit & cancellation policy →'}
+              </a>
+              <a href={calendarHref} class="text-brand-dark hover:text-brand-brown transition-colors">
+                {es ? '• Ver calendario de fechas →' : '• View retreat calendar →'}
+              </a>
+            </div>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#1A110B] text-brand-gold font-gotham font-semibold text-xs sm:text-sm hover:bg-[#2B1C12] transition-colors"
+            >
+              <span>WhatsApp · +51 917 811 803</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</article>
+
+<style>
+  @keyframes bk-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes bk-draw-line {
+    from {
+      stroke-dashoffset: 520;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes bk-draw-ck {
+    from {
+      stroke-dashoffset: 90;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes bk-flow {
+    from {
+      stroke-dashoffset: 40;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .bk-orbit-slow {
+    transform-origin: 170px 170px;
+    animation: bk-orbit 64s linear infinite;
+  }
+
+  .bk-draw {
+    stroke-dasharray: 520;
+    animation: bk-draw-line 2.1s ease-out forwards;
+  }
+
+  .bk-draw-check {
+    stroke-dasharray: 90;
+    animation: bk-draw-ck 1.4s ease-out 0.6s both;
+  }
+
+  .bk-path-flow {
+    animation: bk-flow 2.8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bk-orbit-slow,
+    .bk-draw,
+    .bk-draw-check,
+    .bk-path-flow {
+      animation: none;
+    }
+    .bk-draw,
+    .bk-draw-check {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

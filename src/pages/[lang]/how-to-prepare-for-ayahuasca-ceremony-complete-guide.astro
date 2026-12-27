@@ -1,6 +1,7 @@
 ---
 import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
 
 export function getStaticPaths() {
   return [
@@ -23,72 +24,25 @@ const article = {
 };
 ---
 
-<Layout 
-  title={pageMeta.en.prepare.title}
-  description={pageMeta.en.prepare.description}
+<Layout
+  title={`${article.title} | Blog Casa del Jaguar`}
+  description={article.excerpt}
   keywords={article.tags.join(', ')}
+  ogImage={article.image}
 >
   <main>
-    <article class="max-w-4xl mx-auto px-4 md:px-8 py-16 -mt-16 pt-24">
-      <nav class="text-sm text-gray-600 mb-8">
-        <a href="/en/" class="hover:text-brand-primary transition-colors">Home</a>
-        <span class="mx-2">›</span>
-        <a href="/en/blog/" class="hover:text-brand-primary transition-colors">Blog</a>
-        <span class="mx-2">›</span>
-        <span class="text-brand-dark">Ceremony Preparation</span>
-      </nav>
-
-      <div class="mb-6">
-        <span class="bg-brand-primary text-brand-dark px-4 py-2 rounded-full text-sm font-medium">
-          {article.category}
-        </span>
-      </div>
-
-      <h1 class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia mb-6 leading-tight">
-        {article.title}
-      </h1>
-
-      <div class="flex flex-wrap items-center text-gray-600 mb-8 space-x-6">
-        <div class="flex items-center space-x-2">
-          <div class="w-10 h-10 bg-brand-light rounded-full flex items-center justify-center">
-            <span class="text-brand-dark font-bold text-sm">{article.author.charAt(0)}</span>
-          </div>
-          <div>
-            <p class="font-medium text-brand-dark">{article.author}</p>
-            <p class="text-sm text-gray-500">{article.authorBio}</p>
-          </div>
-        </div>
-        <div class="text-sm">
-          <p>{new Date(article.date).toLocaleDateString('en-US', { 
-            year: 'numeric', 
-            month: 'long', 
-            day: 'numeric' 
-          })}</p>
-          <p>{article.readTime} read</p>
-        </div>
-      </div>
-
-      <div class="mb-12">
-        <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-georgia mb-6">How do you prepare for an ayahuasca ceremony?</h2>
-        <p class="scroll-animate mb-6">
-          Start at least 14 days before you arrive. Eat simply: fresh fish, chicken, brown rice, quinoa, fruit and vegetables. Avoid red meat, dairy, alcohol, drugs, coffee, black tea, chocolate, refined sugar, and processed, spicy or fermented foods. Abstain from sex for at least 3 days before and after each ceremony. Rest well, set a clear intention, and fast from noon on ceremony day, drinking only water.
-        </p>
-        <p class="scroll-animate mb-6">
-          Tell us about every medication and health condition before you book. If you currently take antidepressants, we can't accept you. Never stop a medication on your own; talk to your doctor first.
-        </p>
-      </div>
-
-      <div class="mb-12">
-        <img 
-          src={article.image}
-                  width="1200"
-                  height="675"
-          alt={article.title}
-          class="w-full h-98 object-cover rounded-xl shadow-lg"
-        />
-      </div>
-
-      <div class="prose prose-lg max-w-none">
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="how-to-prepare-for-ayahuasca-ceremony-complete-guide"
+      lang={'en'}
+    >
         <p class="scroll-animate text-xl text-gray-700 mb-8 font-gotham leading-relaxed">
           Preparation for an ayahuasca ceremony is a sacred process that begins weeks before the encounter with the medicine. At Casa del Jaguar, we believe that proper preparation not only ensures a safer experience but also enhances the therapeutic and spiritual benefits of this ancient practice.
         </p>
@@ -251,59 +205,6 @@ const article = {
         <p class="scroll-animate text-lg font-medium text-brand-dark">
           Remember: ayahuasca is not a magic solution, but a powerful tool that requires commitment, respect, and proper preparation. Your willingness to prepare consciously reflects your sincerity on the healing path.
         </p>
-      </div>
-
-      <div class="mt-12 pt-8 border-t border-gray-200">
-        <h3 class="text-lg font-bold text-brand-dark mb-4">Tags:</h3>
-        <div class="flex flex-wrap gap-2">
-          {article.tags.map((tag) => (
-            <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm hover:bg-brand-light transition-colors">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div class="mt-12 p-6 bg-brand-light rounded-xl">
-        <div class="flex items-start space-x-4">
-          <div class="w-16 h-16 bg-brand-primary rounded-full flex items-center justify-center flex-shrink-0">
-            <span class="text-brand-dark font-bold text-xl">{article.author.charAt(0)}</span>
-          </div>
-          <div>
-            <h3 class="text-xl font-bold text-brand-dark font-georgia mb-2">About {article.author}</h3>
-            <p class="text-gray-700 font-gotham mb-4">{article.authorBio}</p>
-            <p class="text-sm text-gray-600">
-              Maestro Denis has guided thousands of ceremonies at Casa del Jaguar, combining traditional Amazonian healing practices with modern safety protocols. His deep connection with the plant spirits and compassionate approach create a safe space for transformation and healing.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-16 text-center">
-        <h3 class="text-2xl font-bold text-brand-dark font-georgia mb-6">Ready to Begin Your Journey?</h3>
-        <p class="text-gray-700 mb-8 max-w-2xl mx-auto">
-          If you feel called to experience the healing power of ayahuasca in a safe and sacred environment, we invite you to learn more about our retreats.
-        </p>
-        <div class="space-y-4 sm:space-y-0 sm:space-x-4 sm:flex sm:justify-center">
-          <a 
-            href="/en/contact/"
-            class="inline-block bg-brand-primary text-brand-dark px-8 py-3 rounded-lg hover:bg-brand-accent transition-colors font-medium"
-          >
-            Contact Us
-          </a>
-          <a 
-            href="/en/about/"
-            class="inline-block border border-brand-primary text-brand-primary px-8 py-3 rounded-lg hover:bg-brand-primary hover:text-brand-dark transition-colors font-medium"
-          >
-            View Retreats
-          </a>
-        </div>
-      </div>
-    </article>
+    </BlogArticleVisual>
   </main>
-
 </Layout>
-
-<style>
-  /* Additional custom styles for this article if needed */
-</style>

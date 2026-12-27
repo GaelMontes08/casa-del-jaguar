@@ -1,0 +1,332 @@
+---
+import { translatePath } from '@/i18n/utils';
+import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+
+export interface Props {
+  title: string;
+  eyebrow: string;
+  lastUpdated: string;
+  notice: string;
+  kind: 'terms' | 'privacy';
+  lang: 'es' | 'en';
+}
+
+const { title, eyebrow, lastUpdated, notice, kind, lang } = Astro.props;
+const es = lang !== 'en';
+
+const canonical = canonicalUrl(Astro.url.pathname);
+const heroSrc = '/img/centro-pileta.webp';
+const heroUrl = new URL(heroSrc, SITE_ORIGIN).href;
+
+const homeHref = es ? '/' : '/en/';
+const termsHref = translatePath('/terms', lang);
+const privacyHref = translatePath('/privacy', lang);
+const cancellationHref = translatePath('/cancellation', lang);
+const safetyHref = translatePath('/safety', lang);
+const bookingHref = translatePath('/booking', lang);
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonical}#legal`,
+  url: canonical,
+  name: title,
+  inLanguage: lang,
+  dateModified: '2026-12-27',
+  image: heroUrl,
+  isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+  publisher: { '@id': `${SITE_ORIGIN}/#casa-del-jaguar`, name: RETREAT_NAME },
+}).replace(/</g, '\\u003c');
+---
+
+<script is:inline type="application/ld+json" set:html={jsonLd} />
+
+<article class="legal-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: EDITORIAL LEGAL HERO (OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="relative min-h-[60vh] -mt-16 pt-28 pb-14 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src={heroSrc}
+        width="1600"
+        height="900"
+        alt={es ? 'Fachada real de La Casa del Jaguar en Calle Jaén 454, Iquitos' : 'Real facade of La Casa del Jaguar on Calle Jaén 454 in Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/80 via-[#1A110B]/64 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated Document Seal SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-2rem] top-20 w-[280px] h-[280px] md:w-[360px] md:h-[360px] text-brand-gold/25 z-[1] hidden sm:block"
+      viewBox="0 0 320 320"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="160" cy="160" r="132" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 8" class="lg-orbit-slow" />
+      <rect x="112" y="98" width="96" height="124" rx="14" stroke="currentColor" stroke-width="1.2" class="lg-draw" />
+      <path d="M132 132 H188 M132 156 H188 M132 180 H168" stroke="currentColor" stroke-width="1.1" opacity="0.7" />
+      <circle cx="160" cy="160" r="4" fill="#F2AB27" class="lg-pulse" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-8">
+      <nav aria-label="Breadcrumb" class="hero-stagger-1 flex items-center gap-2 text-xs font-gotham text-brand-cream/70 mb-5">
+        <a href={homeHref} class="hover:text-brand-gold transition-colors">{es ? 'Inicio' : 'Home'}</a>
+        <span aria-hidden="true">›</span>
+        <span class="text-brand-gold font-semibold">{title}</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+          {eyebrow}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl font-semibold text-white leading-[1.1] tracking-tight mb-4">
+          {title}
+        </h1>
+        <p class="hero-stagger-3 text-sm sm:text-base font-gotham text-brand-cream/75 mb-7">
+          {lastUpdated}
+        </p>
+
+        <!-- Policy Cross-Links -->
+        <div class="hero-stagger-4 flex flex-wrap gap-2">
+          <a
+            href={termsHref}
+            class:list={[
+              'px-4 py-2 rounded-full text-xs font-gotham font-semibold border transition-colors',
+              kind === 'terms'
+                ? 'bg-brand-gold text-[#1A110B] border-brand-gold'
+                : 'bg-white/5 text-brand-cream/85 border-brand-cream/20 hover:border-brand-gold hover:text-brand-gold',
+            ]}
+          >
+            {es ? 'Términos y condiciones' : 'Terms & conditions'}
+          </a>
+          <a
+            href={privacyHref}
+            class:list={[
+              'px-4 py-2 rounded-full text-xs font-gotham font-semibold border transition-colors',
+              kind === 'privacy'
+                ? 'bg-brand-gold text-[#1A110B] border-brand-gold'
+                : 'bg-white/5 text-brand-cream/85 border-brand-cream/20 hover:border-brand-gold hover:text-brand-gold',
+            ]}
+          >
+            {es ? 'Política de privacidad' : 'Privacy policy'}
+          </a>
+          <a
+            href={cancellationHref}
+            class="px-4 py-2 rounded-full text-xs font-gotham font-medium border bg-white/5 text-brand-cream/85 border-brand-cream/20 hover:border-brand-gold hover:text-brand-gold transition-colors"
+          >
+            {es ? 'Cancelación y depósito' : 'Cancellation & deposit'}
+          </a>
+          <a
+            href={safetyHref}
+            class="px-4 py-2 rounded-full text-xs font-gotham font-medium border bg-white/5 text-brand-cream/85 border-brand-cream/20 hover:border-brand-gold hover:text-brand-gold transition-colors"
+          >
+            {es ? 'Seguridad médica' : 'Medical safety'}
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: DOCUMENT CANVAS WITH STICKY INDEX (WARM LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-16 md:py-24 bg-[#FAF6EE] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Sticky TOC Sidebar (populated automatically from H2 headings) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+          <div class="rounded-2xl bg-[#F2E8D5] border border-brand-dark/15 p-6 space-y-3">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-brand-brown font-gotham font-bold">
+              {es ? 'Índice del documento' : 'On this page'}
+            </p>
+            <nav id="legal-toc" aria-label={es ? 'Secciones' : 'Document sections'} class="space-y-2 text-xs sm:text-sm font-gotham"></nav>
+          </div>
+
+          <div class="rounded-2xl bg-[#1A110B] text-brand-cream border border-brand-gold/30 p-6 space-y-3">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold">
+              {es ? '¿Alguna duda legal o de privacidad?' : 'Legal or privacy question?'}
+            </p>
+            <p class="text-xs sm:text-sm font-gotham text-brand-cream/80 leading-relaxed">
+              {es
+                ? 'Escríbenos directamente antes de enviar tu solicitud y te responderemos con claridad.'
+                : 'Write to our team directly before submitting your application for a plain answer.'}
+            </p>
+            <div class="pt-1 space-y-1 text-xs font-gotham">
+              <a href="mailto:info@casadeljaguariquitos.com" class="block text-brand-gold hover:text-white transition-colors">
+                info@casadeljaguariquitos.com
+              </a>
+              <a href="tel:+51917811803" class="block text-brand-cream/80 hover:text-brand-gold transition-colors">
+                +51 917 811 803
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Legal Prose -->
+        <div class="lg:col-span-8">
+          <aside role="note" class="mb-10 rounded-2xl bg-[#F2E8D5] border-l-4 border-brand-gold p-6 text-sm sm:text-base font-gotham text-brand-dark/90 leading-relaxed">
+            {notice}
+          </aside>
+
+          <div id="legal-prose-root" class="legal-prose">
+            <slot />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: FOOTER CTA (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-16 md:py-20 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center">
+      <h2 class="font-editorial text-2xl sm:text-3xl text-white mb-4">
+        {es ? '¿Listo para continuar con tu solicitud?' : 'Ready to continue with your application?'}
+      </h2>
+      <p class="text-sm sm:text-base text-brand-cream/80 font-gotham max-w-xl mx-auto mb-7 leading-relaxed">
+        {es
+          ? 'Tu solicitud de salud es estrictamente confidencial y la revisa el Dr. Jairo Zorrilla antes de confirmar tu plaza.'
+          : 'Your health application is strictly confidential and reviewed by Dr. Jairo Zorrilla before confirming a spot.'}
+      </p>
+      <a
+        href={bookingHref}
+        class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base hover:bg-[#f7be4f] transition-colors"
+      >
+        {es ? 'Enviar solicitud de salud' : 'Send health application'}
+      </a>
+    </div>
+  </section>
+</article>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('legal-prose-root');
+    const toc = document.getElementById('legal-toc');
+    if (!root || !toc) return;
+
+    const headings = Array.from(root.querySelectorAll('h2'));
+    headings.forEach((h2, idx) => {
+      if (!h2.id) {
+        h2.id = `section-${idx + 1}`;
+      }
+      h2.classList.add('scroll-mt-24');
+      const a = document.createElement('a');
+      a.href = `#${h2.id}`;
+      a.textContent = (h2.textContent || '').trim();
+      a.className = 'block text-brand-dark/80 hover:text-brand-brown transition-colors leading-snug';
+      toc.appendChild(a);
+    });
+  })();
+</script>
+
+<style>
+  .legal-prose :global(h2) {
+    font-family: var(--font-editorial, 'Lora', Georgia, serif);
+    font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+    line-height: 1.28;
+    font-weight: 600;
+    color: #1a110b;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(26, 17, 11, 0.12);
+  }
+
+  .legal-prose :global(h2:first-child) {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .legal-prose :global(h3) {
+    font-family: var(--font-editorial, 'Lora', Georgia, serif);
+    font-size: 1.15rem;
+    line-height: 1.35;
+    font-weight: 600;
+    color: #2a1d15;
+    margin-top: 1.5rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .legal-prose :global(p) {
+    font-family: var(--font-gotham, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.98rem;
+    line-height: 1.78;
+    color: rgba(26, 17, 11, 0.85);
+    margin-bottom: 1.1rem;
+  }
+
+  .legal-prose :global(ul),
+  .legal-prose :global(ol) {
+    font-family: var(--font-gotham, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: rgba(26, 17, 11, 0.85);
+    margin-bottom: 1.25rem;
+  }
+
+  @keyframes lg-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes lg-draw-rect {
+    from {
+      stroke-dashoffset: 480;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes lg-pulse-dot {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+  }
+
+  .lg-orbit-slow {
+    transform-origin: 160px 160px;
+    animation: lg-orbit 64s linear infinite;
+  }
+
+  .lg-draw {
+    stroke-dasharray: 480;
+    animation: lg-draw-rect 2.2s ease-out forwards;
+  }
+
+  .lg-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lg-pulse-dot 3.2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-orbit-slow,
+    .lg-draw,
+    .lg-pulse {
+      animation: none;
+    }
+    .lg-draw {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
+import LegalVisual from '@/components/LegalVisual.astro';
 
 export const prerender = true;
 ---
@@ -9,36 +10,22 @@ export const prerender = true;
   title={pageMeta.es.terms.title}
   description={pageMeta.es.terms.description}
   keywords="términos, condiciones, política, responsabilidad, ceremonia ayahuasca, medicina ancestral"
+
+  ogImage="/img/centro-pileta.webp"
 >
   <main>
-    <div class="max-w-6xl mx-auto px-4 md:px-8 py-16 -mt-16 pt-24">
-      <div class="max-w-4xl mx-auto">
-        <nav class="text-sm text-gray-600 mb-8">
-          <a href="/" class="hover:text-brand-primary transition-colors">Inicio</a>
-          <span class="mx-2">›</span>
-          <span class="text-brand-dark">Términos y Condiciones</span>
-        </nav>
-
-        <div class="mb-8">
-          <h1 class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia mb-6 leading-tight">
-            Términos y Condiciones de Servicio
-          </h1>
-          <p class="text-xl text-gray-700 font-gotham">
-            Última actualización: 2 de octubre de 2025
-          </p>
-        </div>
-
-        <div class="bg-amber-50 border-l-4 border-amber-400 p-6 mb-8">
-          <p class="text-amber-800 font-semibold">
-            IMPORTANTE: Por favor, lea cuidadosamente estos términos y condiciones antes de participar en cualquier ceremonia o servicio ofrecido por Casa del Jaguar. Su participación implica la aceptación completa de estos términos.
-          </p>
-        </div>
-
-        <div class="prose prose-lg max-w-none">
+    <LegalVisual
+      title="Términos y Condiciones de Servicio"
+      eyebrow="Marco legal y responsabilidad · Iquitos"
+      lastUpdated="Última actualización: 27 de diciembre de 2026"
+      notice="IMPORTANTE: Por favor, lea cuidadosamente estos términos y condiciones antes de participar en cualquier ceremonia o servicio ofrecido por Casa del Jaguar. Su participación implica la aceptación completa de estos términos."
+      kind="terms"
+      lang="es"
+    >
           <h2 class="text-3xl font-bold text-brand-dark font-georgia mt-12 mb-6">1. Información General</h2>
           
           <p class="mb-6">
-            Dan Reynolds fundó Casa del Jaguar en 2008 y guió las ceremonias hasta 2014. Falleció en 2021. Desde 2014, el Maestro Denis Montes guía las ceremonias junto con chamanes indígenas. Las ceremonias son en inglés y Denis traduce. El retiro dura 7 días y 6 noches.
+            Dan Reynolds fundó Casa del Jaguar en 2008 y guió las ceremonias hasta 2014. Falleció en 2021. Desde 2014, el Maestro Denis Montes guía las ceremonias junto con chamanes indígenas. Las ceremonias son en inglés y Denis traduce. Ofrecemos tres programas de retiro: 2 días y 1 noche ($550 USD), 5 días y 4 noches ($1,450 USD) y 7 días y 6 noches ($2,000 USD), todos con depósito reembolsable de $100 USD.
           </p>
 
           <p class="mb-6">
@@ -267,18 +254,6 @@ export const prerender = true;
             Documento válido desde el 2 de octubre de 2025<br>
             © 2025 Casa del Jaguar. Todos los derechos reservados.
           </p>
-        </div>
-      </div>
-    </div>
+    </LegalVisual>
   </main>
 </Layout>
-
-<style>
-  .prose h2 {
-    scroll-margin-top: 2rem;
-  }
-  
-  .prose h3 {
-    scroll-margin-top: 2rem;
-  }
-</style>

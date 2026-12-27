@@ -1,0 +1,1016 @@
+---
+import { translatePath } from '@/i18n/utils';
+import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+
+export interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const es = lang !== 'en';
+
+const canonical = canonicalUrl(Astro.url.pathname);
+const heroSrc = '/img/centro-maloca.webp';
+const heroUrl = new URL(heroSrc, SITE_ORIGIN).href;
+
+const bookingHref = translatePath('/booking', lang);
+const pricingHref = translatePath('/pricing', lang);
+const ceremoniesHref = translatePath('/ayahuasca-ceremonies', lang);
+const dietHref = translatePath('/diet', lang);
+const safetyHref = translatePath('/safety', lang);
+const resortHref = translatePath('/resort', lang);
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonical}#jaguar-way`,
+  url: canonical,
+  name: es ? 'El Camino de La Casa del Jaguar — Metodología Integral' : 'The Casa del Jaguar Way — Holistic Retreat Method',
+  inLanguage: lang,
+  image: heroUrl,
+  isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+  about: { '@id': `${SITE_ORIGIN}/#casa-del-jaguar`, name: RETREAT_NAME },
+}).replace(/</g, '\\u003c');
+
+const facts = es
+  ? [
+      { label: 'Enfoque integral', value: '7 pilares: cuerpo, mente y ceremonia' },
+      { label: 'Programas', value: '2, 5 o 7 días en Iquitos urbano' },
+      { label: 'Escala íntima', value: 'Máximo 8 adultos · 4 habitaciones privadas' },
+      { label: 'Cuidado', value: 'Apoyo sobrio 2:1 · revisión médica previa' },
+    ]
+  : [
+      { label: 'Holistic method', value: '7 pillars: body, mind & ceremony' },
+      { label: 'Programs', value: '2, 5, or 7 days in urban Iquitos' },
+      { label: 'Intimate scale', value: '8 adults max · 4 private rooms' },
+      { label: 'Care standard', value: '2:1 sober night staff · medical screen' },
+    ];
+
+const pillars = es
+  ? [
+      {
+        num: '01',
+        short: 'Ceremonias',
+        availability: '2D · 5D · 7D',
+        tag: 'Linaje shipibo y traducción',
+        title: 'Ceremonias de Ayahuasca en maloca íntima',
+        body: 'El corazón de nuestro método. Las ceremonias duran entre 6 y 8 horas y las guían los maestros shipibo Sara y Richard con ícaros tradicionales junto al Maestro Denis Montes, quien traduce cada orientación y dirige el programa completo.',
+        bullets: [
+          '1 ceremonia en 2 días, 3 ceremonias en 5 días y 4 ceremonias en 7 días',
+          'Personal de apoyo completamente sobrio toda la noche (proporción 2:1)',
+          'Entorno ceremonial respetuoso, seguro y sin distracciones externas',
+        ],
+        img: '/img/centro-maloca.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Interior real de la maloca ceremonial de La Casa del Jaguar',
+        linkHref: ceremoniesHref,
+        linkLabel: 'Cómo son nuestras ceremonias →',
+      },
+      {
+        num: '02',
+        short: 'Descanso',
+        availability: '2D · 5D · 7D',
+        tag: 'Santuario urbano en Iquitos',
+        title: 'Noches privadas con aire acondicionado y silencio',
+        body: 'Creemos que una ceremonia profunda exige descanso verdadero. En Calle Jaén 454 duermes en tu propia habitación privada con aire acondicionado, agua caliente y WiFi Starlink —a 8 minutos del hospital y sin botes nocturnos.',
+        bullets: [
+          'Habitación privada por defecto; nunca compartes con desconocidos',
+          'Ambiente 100% libre de humo en una casa íntima de solo 4 habitaciones',
+          'Traslados incluidos ida y vuelta desde el Aeropuerto de Iquitos (IQT)',
+        ],
+        img: '/img/habitacion-casa-del-jaguar.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Habitación privada real en La Casa del Jaguar con aire acondicionado',
+        linkHref: resortHref,
+        linkLabel: 'Explorar nuestras habitaciones →',
+      },
+      {
+        num: '03',
+        short: 'Comidas',
+        availability: '2D · 5D · 7D',
+        tag: 'Cocina limpia amazónica',
+        title: 'Comidas orgánicas preparadas según la dieta',
+        body: 'Cada plato se cocina diariamente en casa respetando la dieta ceremonial: pescado fresco, pollo, arroz integral, quinoa, frutas y verduras frescas sin exceso de sal, azúcar refinada ni picante.',
+        bullets: [
+          '4 comidas en 2 días · 13 comidas en 5 días · 21 comidas en 7 días',
+          'Almuerzo ligero en días de ceremonia para facilitar una noche tranquila',
+          'Hidratación constante con agua purificada e infusiones suaves',
+        ],
+        img: '/img/centro-sala.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Patio interior y galería tropical real en La Casa del Jaguar',
+        linkHref: dietHref,
+        linkLabel: 'Ver la dieta preparatoria de 14 días →',
+      },
+      {
+        num: '04',
+        short: 'Salud',
+        availability: '2D · 5D · 7D',
+        tag: 'Filtro médico confidencial',
+        title: 'Solicitud de salud revisada por el Dr. Jairo Zorrilla',
+        body: 'La seguridad física y psicológica es la base de todo el método. Cada solicitud es evaluada individualmente por el Dr. Jairo Zorrilla, médico general en Iquitos, antes de confirmar cualquier plaza.',
+        bullets: [
+          'Revisión estricta de antidepresivos (ISRS/IMAO), corazón y antecedentes',
+          'Si la ceremonia no es segura para ti, devolvemos el 100% del depósito de $100 USD',
+          'Trabajo ceremonial personal y espiritual —nunca sustituye atención médica',
+        ],
+        img: '/img/evaluacion-medica.webp',
+        w: 1024,
+        h: 868,
+        alt: 'Revisión médica confidencial previa en La Casa del Jaguar',
+        linkHref: safetyHref,
+        linkLabel: 'Leer protocolo completo de seguridad →',
+      },
+      {
+        num: '05',
+        short: 'Masaje',
+        availability: '5D · 7D',
+        tag: 'Liberación somática',
+        title: 'Masaje terapéutico entre ceremonias',
+        body: 'El trabajo emocional profundo también se refleja en el cuerpo. En los programas de 5 y 7 días incluimos una sesión de masaje terapéutico para soltar tensiones musculares y favorecer el descanso.',
+        bullets: [
+          'Incluido en los programas de 5 días/4 noches y 7 días/6 noches',
+          'Programado en días de descanso para renovar energía antes de la siguiente maloca',
+          'Complementa el trabajo respiratorio y de integración física',
+        ],
+        img: '/img/masaje-terapeutico.webp',
+        w: 1951,
+        h: 1300,
+        alt: 'Sesión de masaje terapéutico relajante en La Casa del Jaguar',
+        linkHref: pricingHref,
+        linkLabel: 'Comparar qué incluye cada programa →',
+      },
+      {
+        num: '06',
+        short: 'Baño floral',
+        availability: '5D · 7D',
+        tag: 'Limpieza botánica amazónica',
+        title: 'Baño floral tradicional con plantas aromáticas',
+        body: 'Un ritual ancestral amazónico con agua fresca infusionada con flores y hierbas aromáticas de la selva para refrescar el cuerpo, cerrar ciclos y equilibrar la energía durante los programas de 5 y 7 días.',
+        bullets: [
+          'Incluido en los programas de 5 días y 7 días (no incluido en el programa de 2 días)',
+          'Preparado artesanalmente con flores y plantas frescas de Loreto',
+          'Ayuda a recuperar claridad y ligereza tras las noches ceremoniales',
+        ],
+        img: '/img/bano-floral.webp',
+        w: 1069,
+        h: 713,
+        alt: 'Preparación real de baño floral amazónico en La Casa del Jaguar',
+        linkHref: pricingHref,
+        linkLabel: 'Ver detalle de 5 y 7 días →',
+      },
+      {
+        num: '07',
+        short: 'Yoga e integración',
+        availability: '5D · 7D · Post',
+        tag: 'Aterrizar la experiencia',
+        title: 'Yoga, respiración, Hemi-Sync y círculos de integración',
+        body: 'Sin integración, las visiones se diluyen. Combinamos yoga suave, respiración consciente, sesiones guiadas de Hemi-Sync, círculos de palabra, conversación 1-a-1 y seguimiento online al volver a casa.',
+        bullets: [
+          '2 sesiones de yoga en 5 días · 3 sesiones en 7 días + Hemi-Sync y rapé',
+          'Orientación y conversación individual 1-a-1 incluida incluso en el retiro de 2 días',
+          'Talleres de integración y 3 sesiones online posteriores en el programa completo',
+        ],
+        img: '/img/yoga-session-1.webp',
+        w: 1200,
+        h: 675,
+        alt: 'Sesión guiada de yoga y respiración tranquila en La Casa del Jaguar',
+        linkHref: bookingHref,
+        linkLabel: 'Iniciar tu solicitud de retiro →',
+      },
+    ]
+  : [
+      {
+        num: '01',
+        short: 'Ceremonies',
+        availability: '2D · 5D · 7D',
+        tag: 'Shipibo lineage & translation',
+        title: 'Ayahuasca ceremonies in an intimate Maloca',
+        body: 'The heart of our method. Ceremonies last 6 to 8 hours and are guided by Shipibo healers Sara and Richard singing traditional icaros alongside Maestro Denis Montes, who translates clearly in English and leads the program.',
+        bullets: [
+          '1 ceremony in 2 days, 3 ceremonies in 5 days, and 4 ceremonies in 7 days',
+          'Sober support staff present all night long (2 guests per staff member)',
+          'Respectful, grounded ceremonial space with zero outside distractions',
+        ],
+        img: '/img/centro-maloca.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Real ceremonial Maloca interior at La Casa del Jaguar in Iquitos',
+        linkHref: ceremoniesHref,
+        linkLabel: 'See how ceremonies unfold →',
+      },
+      {
+        num: '02',
+        short: 'Rest',
+        availability: '2D · 5D · 7D',
+        tag: 'Urban sanctuary in Iquitos',
+        title: 'Private air-conditioned rooms & real sleep',
+        body: 'Deep inner work calls for genuine physical recovery. At Calle Jaén 454 you sleep in your own locked private bedroom with air conditioning, hot water, and Starlink WiFi—8 minutes from hospital care with no night boats.',
+        bullets: [
+          'Private room by default; never paired with a stranger',
+          '100% smoke-free setting across an intimate 4-room sanctuary',
+          'Round-trip Iquitos Airport (IQT) transfers included',
+        ],
+        img: '/img/habitacion-casa-del-jaguar.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Real private guest bedroom with air conditioning at La Casa del Jaguar',
+        linkHref: resortHref,
+        linkLabel: 'Tour our sanctuary rooms →',
+      },
+      {
+        num: '03',
+        short: 'Meals',
+        availability: '2D · 5D · 7D',
+        tag: 'Clean Amazonian kitchen',
+        title: 'Fresh dieta-aligned meals cooked daily',
+        body: 'Every meal is cooked fresh on site following the ceremonial dieta: fresh fish, chicken, brown rice, quinoa, fresh fruit, and vegetables with minimal salt and zero chili or processed foods.',
+        bullets: [
+          '4 meals in 2 days · 13 meals in 5 days · 21 meals in 7 days',
+          'Light lunch on ceremony days to support a calmer night in the Maloca',
+          'Purified water and mild herbal infusions available throughout your stay',
+        ],
+        img: '/img/centro-sala.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Real sunlit tropical courtyard inside La Casa del Jaguar in Iquitos',
+        linkHref: dietHref,
+        linkLabel: 'Read the 14-day preparation dieta →',
+      },
+      {
+        num: '04',
+        short: 'Health',
+        availability: '2D · 5D · 7D',
+        tag: 'Confidential medical filter',
+        title: 'Health screening reviewed by Dr. Jairo Zorrilla',
+        body: 'Physical and psychological safety anchor every stay. Dr. Jairo Zorrilla, a general doctor in Iquitos, reviews every health form individually before any spot is confirmed.',
+        bullets: [
+          'Strict screening for antidepressants (SSRIs/MAOIs), heart health, and history',
+          'If ceremony is not safe for you, 100% of your $100 USD deposit is refunded',
+          'Ceremonial personal & spiritual work—never a substitute for medical care',
+        ],
+        img: '/img/evaluacion-medica.webp',
+        w: 1024,
+        h: 868,
+        alt: 'Confidential pre-retreat medical review at La Casa del Jaguar',
+        linkHref: safetyHref,
+        linkLabel: 'Read full safety protocol →',
+      },
+      {
+        num: '05',
+        short: 'Massage',
+        availability: '5D · 7D',
+        tag: 'Somatic release',
+        title: 'Therapeutic massage between ceremony nights',
+        body: 'Deep emotional work settles into the nervous system and body. Our 5- and 7-day retreats include a therapeutic massage to release tension and restore physical ease between ceremonies.',
+        bullets: [
+          'Included in 5-day/4-night and 7-day/6-night stays',
+          'Scheduled on rest days to restore vitality before the next ceremony',
+          'Pairs naturally with breathwork and quiet sanctuary recovery',
+        ],
+        img: '/img/masaje-terapeutico.webp',
+        w: 1951,
+        h: 1300,
+        alt: 'Relaxing therapeutic massage session at La Casa del Jaguar',
+        linkHref: pricingHref,
+        linkLabel: 'Compare all 3 programs →',
+      },
+      {
+        num: '06',
+        short: 'Floral bath',
+        availability: '5D · 7D',
+        tag: 'Amazonian botanical cleanse',
+        title: 'Traditional ceremonial flower bath',
+        body: 'An ancestral Amazonian botanical wash infused with fragrant rainforest flowers and aromatic leaves to refresh the body, mark renewal, and restore clarity during 5- and 7-day retreats.',
+        bullets: [
+          'Included in 5-day and 7-day stays (not included in the 2-day program)',
+          'Hand-prepared with fresh aromatic flowers and Loreto botanicals',
+          'Leaves you feeling grounded, cool, and refreshed after ceremony',
+        ],
+        img: '/img/bano-floral.webp',
+        w: 1069,
+        h: 713,
+        alt: 'Real Amazonian floral bath preparation at La Casa del Jaguar',
+        linkHref: pricingHref,
+        linkLabel: 'See 5- & 7-day inclusions →',
+      },
+      {
+        num: '07',
+        short: 'Yoga & integration',
+        availability: '5D · 7D · Post',
+        tag: 'Grounding insights',
+        title: 'Yoga, breathwork, Hemi-Sync & integration circles',
+        body: 'Insights matter most when lived back home. We pair gentle yoga, breathwork, Hemi-Sync audio sessions, sharing circles, 1-on-1 conversations, and post-retreat online integration.',
+        bullets: [
+          '2 yoga sessions in 5 days · 3 sessions in 7 days + Hemi-Sync & rapé',
+          'Orientation and next-morning 1-on-1 integration included even in the 2-day stay',
+          'Integration workshops and 3 online follow-up sessions in the full immersion',
+        ],
+        img: '/img/yoga-session-1.webp',
+        w: 1200,
+        h: 675,
+        alt: 'Guided yoga and breathwork session at La Casa del Jaguar',
+        linkHref: bookingHref,
+        linkLabel: 'Start your retreat application →',
+      },
+    ];
+
+const pillarNodes = [
+  { x: 65, y: 66 },
+  { x: 180, y: 38 },
+  { x: 295, y: 62 },
+  { x: 410, y: 30 },
+  { x: 525, y: 62 },
+  { x: 640, y: 38 },
+  { x: 755, y: 66 },
+];
+
+const arcSteps = es
+  ? [
+      {
+        num: '01',
+        phase: 'Antes de viajar',
+        title: 'Evaluación médica y dieta de 14 días',
+        desc: 'Revisión individual del Dr. Jairo Zorrilla, guía digital de preparación y sesión informativa 1-a-1 para llegar en calma.',
+        img: '/img/evaluacion-medica.webp',
+        w: 1024,
+        h: 868,
+      },
+      {
+        num: '02',
+        phase: 'En Iquitos',
+        title: 'Ceremonia, descanso y prácticas somáticas',
+        desc: 'Noches en la maloca con linaje shipibo y apoyo sobrio 2:1, intercaladas con sueño real, yoga, masaje, baño floral y selva de día.',
+        img: '/img/dan-reynolds-and-denis-montes-indoors.webp',
+        w: 1448,
+        h: 1086,
+      },
+      {
+        num: '03',
+        phase: 'De vuelta en casa',
+        title: 'Integración consciente a largo plazo',
+        desc: 'Círculos de cierre, conversación individual y 3 sesiones de integración online para convertir lo vivido en decisiones claras.',
+        img: '/img/yoga-session-3.webp',
+        w: 1500,
+        h: 1000,
+      },
+    ]
+  : [
+      {
+        num: '01',
+        phase: 'Before you travel',
+        title: 'Medical screening & 14-day dieta',
+        desc: 'Individual review by Dr. Jairo Zorrilla, our digital preparation guide, and a 1-on-1 info session so you arrive steady.',
+        img: '/img/evaluacion-medica.webp',
+        w: 1024,
+        h: 868,
+      },
+      {
+        num: '02',
+        phase: 'In Iquitos',
+        title: 'Ceremony, recovery & somatic care',
+        desc: 'Nights in the Maloca with Shipibo lineage and 2:1 sober support, balanced with private sleep, yoga, massage, floral bath, and daytime outings.',
+        img: '/img/dan-reynolds-and-denis-montes-indoors.webp',
+        w: 1448,
+        h: 1086,
+      },
+      {
+        num: '03',
+        phase: 'Back home',
+        title: 'Grounded long-term integration',
+        desc: 'Closing sharing circles, 1-on-1 conversation, and 3 online integration sessions to turn insights into clear daily habits.',
+        img: '/img/yoga-session-3.webp',
+        w: 1500,
+        h: 1000,
+      },
+    ];
+---
+
+<script is:inline type="application/ld+json" set:html={jsonLd} />
+
+<article class="jaguar-way-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: HERO — REAL MALOCA + SACRED 7-PILLAR CHAKANA SVG
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="relative min-h-[82vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src={heroSrc}
+        width="1448"
+        height="1086"
+        alt={es ? 'Interior real de la maloca ceremonial de La Casa del Jaguar en Iquitos' : 'Real ceremonial Maloca interior at La Casa del Jaguar in Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/74 via-[#1A110B]/50 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated Sacred Chakana & 7-Node Orbit SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-2.5rem] top-20 w-[330px] h-[330px] md:w-[440px] md:h-[440px] text-brand-gold/30 z-[1] hidden sm:block"
+      viewBox="0 0 360 360"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="180" cy="180" r="148" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 8" class="jw-orbit-slow" />
+      <circle cx="180" cy="180" r="102" stroke="currentColor" stroke-width="0.9" opacity="0.65" />
+      <!-- Stepped Chakana Geometry -->
+      <path
+        d="M156 88 H204 V116 H232 V144 H260 V216 H232 V244 H204 V272 H156 V244 H128 V216 H100 V144 H128 V116 H156 Z"
+        stroke="currentColor"
+        stroke-width="1.2"
+        class="jw-draw"
+      />
+      <circle cx="180" cy="180" r="26" stroke="currentColor" stroke-width="1" opacity="0.7" />
+      <circle cx="180" cy="180" r="5" fill="#F2AB27" class="jw-pulse" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-14">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {es ? 'Metodología integral · Desde 2008 en Iquitos' : 'Holistic methodology · In Iquitos since 2008'}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.15rem] font-semibold text-white leading-[1.08] tracking-tight mb-6">
+          {es ? (
+            <>
+              El Camino de<br />
+              <span class="text-brand-gold italic font-normal">La Casa del Jaguar</span>
+            </>
+          ) : (
+            <>
+              The Casa del<br />
+              <span class="text-brand-gold italic font-normal">Jaguar Way</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg md:text-xl text-brand-cream/90 font-gotham leading-relaxed max-w-2xl mb-9">
+          {es
+            ? 'Unimos medicina ancestral shipibo, evaluación médica previa, comodidad privada en Iquitos urbano y prácticas somáticas de integración en 7 pilares concretos.'
+            : 'We unite Shipibo ancestral medicine, pre-retreat medical screening, private urban comfort in Iquitos, and somatic integration across 7 concrete pillars.'}
+        </p>
+        <div class="hero-stagger-4 flex flex-wrap items-center gap-4">
+          <a
+            href="#pilares-metodo"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+          >
+            <span>{es ? 'Explorar los 7 pilares' : 'Explore the 7 pillars'}</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 4v12m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            href={pricingHref}
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-brand-cream/35 bg-white/5 backdrop-blur-sm text-brand-cream font-gotham font-medium text-sm sm:text-base transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            {es ? 'Ver programas (2, 5 y 7 días)' : 'View programs (2, 5 & 7 days)'}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Telemetry strip -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 border-t border-brand-cream/15 pt-6">
+        {facts.map((fact) => (
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-brand-gold font-gotham font-semibold">
+              {fact.label}
+            </p>
+            <p class="text-xs sm:text-sm text-brand-cream/90 font-gotham mt-1 leading-snug">
+              {fact.value}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: INTERACTIVE 7-PILLAR SVG EXPLORER (OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="pilares-metodo" class="scroll-mt-20 py-20 md:py-28 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-gold font-gotham font-semibold mb-3">
+            {es ? 'Siete elementos conectados' : 'Seven connected elements'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight">
+            {es ? 'Cada detalle diseñado para sostener tu proceso' : 'Every element designed to hold your process'}
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-brand-cream/75 font-gotham max-w-md leading-relaxed">
+          {es
+            ? 'Pulsa cualquier nodo del recorrido para conocer cómo funciona cada pilar en la práctica.'
+            : 'Select any node along the arc to explore how each pillar works in practice.'}
+        </p>
+      </div>
+
+      <!-- Animated 7-Node Harmonic Wave SVG -->
+      <div class="mb-10" data-reveal="fade" data-delay="1">
+        <div class="hidden lg:block mb-5">
+          <svg viewBox="0 0 820 110" class="w-full h-auto overflow-visible" role="presentation">
+            <path
+              d="M 65 66 Q 122 38, 180 38 T 295 62 T 410 30 T 525 62 T 640 38 T 755 66"
+              fill="none"
+              stroke="rgba(242,232,213,0.18)"
+              stroke-width="1.5"
+            />
+            <path
+              d="M 65 66 Q 122 38, 180 38 T 295 62 T 410 30 T 525 62 T 640 38 T 755 66"
+              fill="none"
+              stroke="#F2AB27"
+              stroke-width="2"
+              stroke-dasharray="9 14"
+              class="jw-path-flow"
+            />
+
+            <g id="jw-active-beacon" transform={`translate(${pillarNodes[0].x}, ${pillarNodes[0].y})`} class="jw-beacon-move">
+              <circle r="19" fill="none" stroke="#F2AB27" stroke-width="1" opacity="0.45" class="jw-beacon-ring" />
+              <circle r="10" fill="#F2AB27" fill-opacity="0.18" stroke="#F2AB27" stroke-width="1.5" />
+            </g>
+
+            {pillars.map((pl, idx) => {
+              const pt = pillarNodes[idx];
+              const labelAbove = idx % 2 === 1;
+              return (
+                <g
+                  class="jw-svg-node cursor-pointer"
+                  data-jw-node={idx}
+                  transform={`translate(${pt.x}, ${pt.y})`}
+                >
+                  <circle r="22" fill="transparent" />
+                  <circle
+                    r="5"
+                    class="jw-node-core transition-all duration-300"
+                    fill={idx === 0 ? '#F2AB27' : '#2A1D15'}
+                    stroke={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.45)'}
+                    stroke-width="1.5"
+                  />
+                  <text
+                    y={labelAbove ? '-18' : '28'}
+                    text-anchor="middle"
+                    class="jw-node-label font-gotham text-[11px] font-medium tracking-[0.04em] transition-colors duration-300"
+                    fill={idx === 0 ? '#F2AB27' : 'rgba(242,232,213,0.78)'}
+                  >
+                    {`${pl.num} · ${pl.short}`}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div class="flex flex-wrap gap-2 justify-center" role="tablist">
+          {pillars.map((pl, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-jw-tab={idx}
+              class:list={[
+                'jw-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-gotham font-medium transition-all duration-300 border cursor-pointer',
+                idx === 0
+                  ? 'bg-brand-gold text-[#1A110B] border-brand-gold shadow-md'
+                  : 'bg-white/[0.03] text-brand-cream/80 border-brand-cream/15 hover:border-brand-gold/50 hover:text-white',
+              ]}
+            >
+              <span class="tabular-nums opacity-75">{pl.num}</span>
+              <span>{pl.short}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Active Pillar Stage -->
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center" data-reveal="fade" data-delay="2">
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden bg-[#120B07] border border-brand-cream/12 aspect-[4/3]">
+            <img
+              id="jw-stage-img"
+              src={pillars[0].img}
+              width={pillars[0].w}
+              height={pillars[0].h}
+              alt={pillars[0].alt}
+              class="w-full h-full object-cover transition-opacity duration-300"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <span
+              id="jw-stage-badge"
+              class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-sm border border-brand-gold/40 text-brand-gold font-gotham text-xs font-semibold uppercase tracking-wider"
+            >
+              {pillars[0].tag}
+            </span>
+            <span
+              id="jw-stage-avail"
+              class="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#1A110B]/85 backdrop-blur-sm border border-brand-cream/20 text-brand-cream font-gotham text-[11px] font-semibold"
+            >
+              {pillars[0].availability}
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[#22160F] border border-brand-cream/10 rounded-2xl p-7 sm:p-9 space-y-5">
+          <div class="flex items-center justify-between gap-4">
+            <span id="jw-stage-num" class="font-editorial text-lg text-brand-gold tabular-nums">
+              {pillars[0].num} / 0{pillars.length}
+            </span>
+            <a
+              id="jw-stage-link"
+              href={pillars[0].linkHref}
+              class="text-xs sm:text-sm font-gotham font-semibold text-brand-gold hover:text-white transition-colors"
+            >
+              {pillars[0].linkLabel}
+            </a>
+          </div>
+
+          <h3 id="jw-stage-title" class="font-editorial text-2xl sm:text-3xl text-white leading-snug">
+            {pillars[0].title}
+          </h3>
+
+          <p id="jw-stage-body" class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed">
+            {pillars[0].body}
+          </p>
+
+          <ul id="jw-stage-bullets" class="divide-y divide-brand-cream/10 border-t border-b border-brand-cream/10">
+            {pillars[0].bullets.map((b) => (
+              <li class="py-3 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0" aria-hidden="true"></span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex items-center justify-between pt-2">
+            <button
+              type="button"
+              id="jw-prev-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham text-brand-cream/75 hover:text-brand-gold transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12.5 15L7.5 10l5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{es ? 'Anterior' : 'Previous'}</span>
+            </button>
+            <button
+              type="button"
+              id="jw-next-btn"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-gotham font-medium text-brand-gold hover:text-white transition-colors cursor-pointer"
+            >
+              <span>{es ? 'Siguiente pilar' : 'Next pillar'}</span>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M7.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: ALL 7 PILLARS AT A GLANCE GRID (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-28 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-12" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+          {es ? 'Panorama completo' : 'Complete overview'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {es ? 'Los 7 pilares de un vistazo' : 'All 7 pillars at a glance'}
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" data-reveal="fade" data-delay="1">
+        {pillars.map((pl) => (
+          <article class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/12 overflow-hidden shadow-sm flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-[#1A110B]">
+              <img
+                src={pl.img}
+                width={pl.w}
+                height={pl.h}
+                alt={pl.alt}
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#1A110B]/80 text-brand-gold font-gotham text-[11px] font-semibold">
+                {pl.num} · {pl.short}
+              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-brand-dark font-gotham text-[10px] font-bold uppercase tracking-wider">
+                {pl.availability}
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <h3 class="font-editorial text-xl text-brand-dark leading-snug">{pl.title}</h3>
+                <p class="text-sm font-gotham text-brand-dark/80 leading-relaxed">{pl.body}</p>
+              </div>
+              <a href={pl.linkHref} class="text-xs sm:text-sm font-gotham font-semibold text-brand-brown hover:text-brand-dark transition-colors pt-2 inline-block">
+                {pl.linkLabel}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: 3-STAGE HOLISTIC ARC (WARM LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-28 bg-[#FAF6EE] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-12" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+          {es ? 'De principio a fin' : 'Start to finish'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {es ? 'Cómo acompañamos antes, durante y después' : 'How we support you before, during & after'}
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7" data-reveal="fade" data-delay="1">
+        {arcSteps.map((st) => (
+          <article class="rounded-2xl overflow-hidden bg-[#F2E8D5]/75 border border-brand-dark/12 flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src={st.img}
+                width={st.w}
+                height={st.h}
+                alt={st.title}
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6 space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-gotham">
+                <span class="uppercase tracking-[0.16em] text-brand-brown font-bold">{st.phase}</span>
+                <span class="font-editorial text-sm text-brand-dark/45 tabular-nums">{st.num}</span>
+              </div>
+              <h3 class="font-editorial text-xl sm:text-2xl text-brand-dark leading-snug">{st.title}</h3>
+              <p class="text-sm font-gotham text-brand-dark/80 leading-relaxed">{st.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 5: FINAL CTA (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+      <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+        {es ? 'Tu camino en Iquitos' : 'Your path in Iquitos'}
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5">
+        {es ? 'Elige el programa que mejor se adapta a tu tiempo' : 'Choose the program that fits your schedule'}
+      </h2>
+      <p class="text-base sm:text-lg text-brand-cream/80 font-gotham max-w-2xl mx-auto leading-relaxed mb-9">
+        {es
+          ? '2 días ($550 USD), 5 días ($1,450 USD) o 7 días ($2,000 USD). Todos incluyen habitación privada, revisión médica previa y depósito reembolsable de $100 USD.'
+          : '2 days ($550 USD), 5 days ($1,450 USD), or 7 days ($2,000 USD). All include a private room, medical screening, and the same refundable $100 USD deposit.'}
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href={bookingHref}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          {es ? 'Enviar solicitud de salud' : 'Send health application'}
+        </a>
+        <a
+          href={pricingHref}
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Comparar programas y precios' : 'Compare programs & pricing'}
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
+
+<script
+  is:inline
+  define:vars={{
+    pillarsData: pillars,
+    nodesData: pillarNodes,
+  }}
+>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('[data-jw-tab]'));
+    const svgNodes = Array.from(document.querySelectorAll('[data-jw-node]'));
+    const beacon = document.getElementById('jw-active-beacon');
+    const stageImg = document.getElementById('jw-stage-img');
+    const stageBadge = document.getElementById('jw-stage-badge');
+    const stageAvail = document.getElementById('jw-stage-avail');
+    const stageNum = document.getElementById('jw-stage-num');
+    const stageLink = document.getElementById('jw-stage-link');
+    const stageTitle = document.getElementById('jw-stage-title');
+    const stageBody = document.getElementById('jw-stage-body');
+    const stageBullets = document.getElementById('jw-stage-bullets');
+    const prevBtn = document.getElementById('jw-prev-btn');
+    const nextBtn = document.getElementById('jw-next-btn');
+
+    if (!stageImg || !stageTitle) return;
+
+    let currentIdx = 0;
+
+    function selectPillar(index) {
+      const total = pillarsData.length;
+      currentIdx = ((index % total) + total) % total;
+      const item = pillarsData[currentIdx];
+
+      tabs.forEach((tab, idx) => {
+        const active = idx === currentIdx;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.classList.toggle('bg-brand-gold', active);
+        tab.classList.toggle('text-[#1A110B]', active);
+        tab.classList.toggle('border-brand-gold', active);
+        tab.classList.toggle('shadow-md', active);
+        tab.classList.toggle('bg-white/[0.03]', !active);
+        tab.classList.toggle('text-brand-cream/80', !active);
+        tab.classList.toggle('border-brand-cream/15', !active);
+      });
+
+      svgNodes.forEach((node, idx) => {
+        const active = idx === currentIdx;
+        const core = node.querySelector('.jw-node-core');
+        const label = node.querySelector('.jw-node-label');
+        if (core) {
+          core.setAttribute('fill', active ? '#F2AB27' : '#2A1D15');
+          core.setAttribute('stroke', active ? '#F2AB27' : 'rgba(242,232,213,0.45)');
+        }
+        if (label) {
+          label.setAttribute('fill', active ? '#F2AB27' : 'rgba(242,232,213,0.78)');
+        }
+      });
+
+      if (beacon && nodesData[currentIdx]) {
+        const pt = nodesData[currentIdx];
+        beacon.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+      }
+
+      stageImg.style.opacity = '0.35';
+      window.setTimeout(() => {
+        stageImg.src = item.img;
+        stageImg.alt = item.alt;
+        stageImg.width = item.w;
+        stageImg.height = item.h;
+        stageImg.style.opacity = '1';
+      }, 110);
+
+      if (stageBadge) stageBadge.textContent = item.tag;
+      if (stageAvail) stageAvail.textContent = item.availability;
+      if (stageNum) stageNum.textContent = `${item.num} / 0${total}`;
+      if (stageLink) {
+        stageLink.setAttribute('href', item.linkHref);
+        stageLink.textContent = item.linkLabel;
+      }
+      stageTitle.textContent = item.title;
+      if (stageBody) stageBody.textContent = item.body;
+
+      if (stageBullets) {
+        stageBullets.replaceChildren();
+        item.bullets.forEach((text) => {
+          const li = document.createElement('li');
+          li.className = 'py-3 flex items-start gap-3 text-sm text-brand-cream/85 font-gotham leading-relaxed';
+          const dot = document.createElement('span');
+          dot.className = 'mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0';
+          dot.setAttribute('aria-hidden', 'true');
+          const span = document.createElement('span');
+          span.textContent = text;
+          li.append(dot, span);
+          stageBullets.appendChild(li);
+        });
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.getAttribute('data-jw-tab'));
+        if (!Number.isNaN(idx)) selectPillar(idx);
+      });
+    });
+
+    svgNodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        const idx = Number(node.getAttribute('data-jw-node'));
+        if (!Number.isNaN(idx)) selectPillar(idx);
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => selectPillar(currentIdx - 1));
+    nextBtn?.addEventListener('click', () => selectPillar(currentIdx + 1));
+  })();
+</script>
+
+<style>
+  @keyframes jw-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes jw-draw-shape {
+    from {
+      stroke-dashoffset: 900;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes jw-flow {
+    from {
+      stroke-dashoffset: 46;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes jw-pulse-dot {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+  }
+
+  @keyframes jw-beacon-ring-anim {
+    0% {
+      opacity: 0.55;
+      transform: scale(0.85);
+    }
+    70% {
+      opacity: 0;
+      transform: scale(1.45);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.45);
+    }
+  }
+
+  .jw-orbit-slow {
+    transform-origin: 180px 180px;
+    animation: jw-orbit 66s linear infinite;
+  }
+
+  .jw-draw {
+    stroke-dasharray: 900;
+    animation: jw-draw-shape 2.6s ease-out forwards;
+  }
+
+  .jw-path-flow {
+    animation: jw-flow 2.8s linear infinite;
+  }
+
+  .jw-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: jw-pulse-dot 3.2s ease-in-out infinite;
+  }
+
+  .jw-beacon-move {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .jw-beacon-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: jw-beacon-ring-anim 2.4s ease-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jw-orbit-slow,
+    .jw-draw,
+    .jw-path-flow,
+    .jw-pulse,
+    .jw-beacon-ring {
+      animation: none;
+    }
+    .jw-draw {
+      stroke-dashoffset: 0;
+    }
+    .jw-beacon-move {
+      transition: none;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
 
 const article = {
   title: 'Cómo Prepararse para una Ceremonia de Ayahuasca: Guía Completa',
@@ -17,62 +18,25 @@ const article = {
 export const prerender = true;
 ---
 
-<Layout 
-  title={pageMeta.es.prepare.title}
-  description={pageMeta.es.prepare.description}
+<Layout
+  title={`${article.title} | Blog Casa del Jaguar`}
+  description={article.excerpt}
   keywords={article.tags.join(', ')}
+  ogImage={article.image}
 >
   <main>
-    <article class="max-w-4xl mx-auto px-4 md:px-8 py-16 -mt-16 pt-24">
-      <nav class="text-sm text-gray-600 mb-8">
-        <a href="/" class="hover:text-brand-primary transition-colors">Inicio</a>
-        <span class="mx-2">›</span>
-        <a href="/blog/" class="hover:text-brand-primary transition-colors">Blog</a>
-        <span class="mx-2">›</span>
-        <span class="text-brand-dark">Preparación para Ceremonias</span>
-      </nav>
-
-      <div class="mb-6">
-        <span class="bg-brand-primary text-brand-dark px-4 py-2 rounded-full text-sm font-medium">
-          {article.category}
-        </span>
-      </div>
-
-      <h1 class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia mb-6 leading-tight">
-        {article.title}
-      </h1>
-
-      <div class="flex flex-wrap items-center text-gray-600 mb-8 space-x-6">
-        <div class="flex items-center space-x-2">
-          <div class="w-10 h-10 bg-brand-light rounded-full flex items-center justify-center">
-            <span class="text-brand-dark font-bold text-sm">{article.author.charAt(0)}</span>
-          </div>
-          <div>
-            <p class="font-medium text-brand-dark">{article.author}</p>
-            <p class="text-sm text-gray-500">{article.authorBio}</p>
-          </div>
-        </div>
-        <div class="text-sm">
-          <p>{new Date(article.date).toLocaleDateString('es-ES', { 
-            year: 'numeric', 
-            month: 'long', 
-            day: 'numeric' 
-          })}</p>
-          <p>{article.readTime} de lectura</p>
-        </div>
-      </div>
-
-      <div class="mb-12">
-        <img 
-          src={article.image}
-                  width="1200"
-                  height="675"
-          alt={article.title}
-          class="w-full h-98 object-cover rounded-xl shadow-lg"
-        />
-      </div>
-
-      <div class="prose prose-lg max-w-none">
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="how-to-prepare-for-ayahuasca-ceremony-complete-guide"
+      lang={'es'}
+    >
         <p class="scroll-animate text-xl text-gray-700 mb-8 font-gotham leading-relaxed">
           La preparación para una ceremonia de ayahuasca es un proceso sagrado que comienza semanas antes del encuentro con la medicina. En Casa del Jaguar, creemos que una preparación adecuada no solo garantiza una experiencia más segura, sino que también potencia los beneficios terapéuticos y espirituales de esta antigua práctica.
         </p>
@@ -233,66 +197,6 @@ export const prerender = true;
         <p class="text-lg font-medium text-brand-dark">
           Recuerda: la ayahuasca no es una solución mágica, sino una herramienta poderosa que requiere compromiso, respeto y preparación adecuada. Tu disposición a prepararte conscientemente refleja tu sinceridad en el camino de sanación.
         </p>
-      </div>
-
-      <div class="mt-12 pt-8 border-t border-gray-200">
-        <h3 class="text-lg font-bold text-brand-dark mb-4">Etiquetas:</h3>
-        <div class="flex flex-wrap gap-2">
-          {article.tags.map((tag) => (
-            <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm hover:bg-brand-light transition-colors">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div class="mt-12 p-6 bg-brand-light rounded-xl">
-        <div class="flex items-start space-x-4">
-          <div class="w-16 h-16 bg-brand-primary rounded-full flex items-center justify-center flex-shrink-0">
-            <span class="text-brand-dark font-bold text-xl">{article.author.charAt(0)}</span>
-          </div>
-          <div>
-            <h3 class="text-xl font-bold text-brand-dark font-georgia mb-2">Sobre {article.author}</h3>
-            <p class="text-brand-secondary font-gotham mb-4">
-              {article.authorBio} Su dedicación a preservar las tradiciones ancestrales y su profundo conocimiento de las plantas maestras lo convierten en un guía excepcional en el camino de la sanación.
-            </p>
-            <a 
-              href="/about/"
-              class="text-brand-primary hover:text-brand-accent transition-colors font-medium"
-            >
-              Conoce más sobre nuestro equipo →
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-16 text-center">
-        <h3 class="text-2xl font-bold text-brand-dark font-georgia mb-6">
-          ¿Listo para tu Transformación?
-        </h3>
-        <p class="text-gray-600 mb-8 max-w-2xl mx-auto">
-          Si sientes el llamado de la medicina ancestral y estás preparado para embarcarte en un viaje de sanación profunda, te invitamos a conocer nuestros retiros en Casa del Jaguar.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a 
-            href="/contact/"
-            class="bg-brand-primary text-brand-dark px-8 py-3 rounded-lg hover:bg-brand-accent transition-colors font-medium"
-          >
-            Contáctanos
-          </a>
-          <a 
-            href="/pricing/"
-            class="border border-brand-primary text-brand-primary px-8 py-3 rounded-lg hover:bg-brand-primary hover:text-brand-dark transition-colors font-medium"
-          >
-            Ver Retiros
-          </a>
-        </div>
-      </div>
-    </article>
+    </BlogArticleVisual>
   </main>
-
 </Layout>
-
-<style>
-  /* Additional custom styles for this article if needed */
-</style>

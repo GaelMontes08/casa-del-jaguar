@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
 
 export function getStaticPaths() {
   return [
@@ -22,62 +23,25 @@ const article = {
 };
 ---
 
-<Layout 
+<Layout
   title={`${article.title} | Blog Casa del Jaguar`}
   description={article.excerpt}
   keywords={article.tags.join(', ')}
+  ogImage={article.image}
 >
   <main>
-    <article class="max-w-4xl mx-auto px-4 md:px-8 py-16 -mt-16 pt-24">
-      <nav class="text-sm text-gray-600 mb-8">
-        <a href="/en/" class="hover:text-brand-primary transition-colors">Home</a>
-        <span class="mx-2">›</span>
-        <a href="/en/blog/" class="hover:text-brand-primary transition-colors">Blog</a>
-        <span class="mx-2">›</span>
-        <span class="text-brand-dark">{article.category}</span>
-      </nav>
-
-      <div class="mb-6">
-        <span class="bg-brand-primary text-brand-dark px-4 py-2 rounded-full text-sm font-medium">
-          {article.category}
-        </span>
-      </div>
-
-      <h1 class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia mb-6 leading-tight">
-        {article.title}
-      </h1>
-
-      <div class="flex flex-wrap items-center text-gray-600 mb-8 space-x-6">
-        <div class="flex items-center space-x-2">
-          <div class="w-10 h-10 bg-brand-light rounded-full flex items-center justify-center">
-            <span class="text-brand-dark font-bold text-sm">{article.author.charAt(0)}</span>
-          </div>
-          <div>
-            <p class="font-medium text-brand-dark">{article.author}</p>
-            <p class="text-sm text-gray-500">{article.authorBio}</p>
-          </div>
-        </div>
-        <div class="text-sm">
-          <p>{new Date(article.date).toLocaleDateString('es-ES', { 
-            year: 'numeric', 
-            month: 'long', 
-            day: 'numeric' 
-          })}</p>
-          <p>{article.readTime} de lectura</p>
-        </div>
-      </div>
-
-      <div class="mb-12">
-        <img 
-          src={article.image}
-                  width="1200"
-                  height="675"
-          alt={article.title}
-          class="w-full h-98 object-cover rounded-xl shadow-lg"
-        />
-      </div>
-
-      <div class="prose prose-lg max-w-none">
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="a-transformative-encounter-when-I-met-the-shaman-dan-reynolds"
+      lang={'en'}
+    >
         <p class="scroll-animate text-xl text-gray-700 mb-8 font-gotham leading-relaxed">
           Master Dan appeared in my life in 2011, when I was working as head of technical service at a well-known company in the city. He had already founded Casa del Jaguar in 2008 and was leading the ceremonies. I began leading them in 2014, together with indigenous shamans. Dan died in 2021. I remember as if it were yesterday when he entered the store. It was Tuesday morning and he came with his translator, since he didn't speak Spanish.
         </p>
@@ -331,53 +295,6 @@ const article = {
         <p class="scroll-animate mb-6">
           Today, as I continue the work that Dan helped me remember, I understand that every encounter in our lives has a purpose. Some people come to teach us, others to challenge our beliefs, and some, like Dan Reynolds, come to awaken us to our true destiny.
         </p>
-      </div>
-    </article>
+    </BlogArticleVisual>
   </main>
 </Layout>
-
-<script>
-  // Scroll animations
-  const scrollElements = document.querySelectorAll('.scroll-animate');
-  
-  const elementInView = (el: Element, dividend = 1) => {
-    const elementTop = el.getBoundingClientRect().top;
-    return (
-      elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
-    );
-  };
-  
-  const displayScrollElement = (element: Element) => {
-    element.classList.add('scrolled');
-  };
-  
-  const hideScrollElement = (element: Element) => {
-    element.classList.remove('scrolled');
-  };
-  
-  const handleScrollAnimation = () => {
-    scrollElements.forEach((el) => {
-      if (elementInView(el, 1.25)) {
-        displayScrollElement(el);
-      }
-    });
-  };
-  
-  window.addEventListener('scroll', () => {
-    handleScrollAnimation();
-  });
-  
-  // Initial check
-  handleScrollAnimation();
-</script>
-
-<style>
-  .scroll-animate {
-    transition: all 0.6s ease-out;
-  }
-  
-  .scroll-animate.scrolled {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>

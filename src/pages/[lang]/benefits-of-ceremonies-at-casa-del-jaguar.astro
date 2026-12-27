@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { useTranslations } from '@/i18n/utils';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
 
 export function getStaticPaths() {
   return [
@@ -11,7 +11,6 @@ export function getStaticPaths() {
 export const prerender = true;
 
 const { lang } = Astro.params as { lang: 'en' | 'es' };
-const t = useTranslations(lang);
 
 const article = {
   en: {
@@ -41,64 +40,25 @@ const article = {
 const currentArticle = article[lang as keyof typeof article];
 ---
 
-<Layout 
+<Layout
   title={`${currentArticle.title} | Blog Casa del Jaguar`}
   description={currentArticle.excerpt}
   keywords={currentArticle.tags.join(', ')}
+  ogImage={currentArticle.image}
 >
   <main>
-    <article class="max-w-4xl mx-auto px-4 md:px-8 py-16 -mt-16 pt-24">
-      <nav class="text-sm text-gray-600 mb-8">
-        <a href={lang === 'en' ? '/en/' : '/'} class="hover:text-brand-primary transition-colors">
-          {lang === 'en' ? 'Home' : 'Inicio'}
-        </a>
-        <span class="mx-2">›</span>
-        <a href={lang === 'en' ? '/en/blog/' : '/blog/'} class="hover:text-brand-primary transition-colors">Blog</a>
-        <span class="mx-2">›</span>
-        <span class="text-brand-dark">{currentArticle.category}</span>
-      </nav>
-
-      <div class="mb-6">
-        <span class="bg-brand-primary text-brand-dark px-4 py-2 rounded-full text-sm font-medium">
-          {currentArticle.category}
-        </span>
-      </div>
-
-      <h1 class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia mb-6 leading-tight">
-        {currentArticle.title}
-      </h1>
-
-      <div class="flex flex-wrap items-center text-gray-600 mb-8 space-x-6">
-        <div class="flex items-center space-x-2">
-          <div class="w-10 h-10 bg-brand-light rounded-full flex items-center justify-center">
-            <span class="text-brand-dark font-bold text-sm">{currentArticle.author.charAt(0)}</span>
-          </div>
-          <div>
-            <p class="font-medium text-brand-dark">{currentArticle.author}</p>
-            <p class="text-sm text-gray-500">{currentArticle.authorBio}</p>
-          </div>
-        </div>
-        <div class="text-sm">
-          <p>{new Date(currentArticle.date).toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', { 
-            year: 'numeric', 
-            month: 'long', 
-            day: 'numeric' 
-          })}</p>
-          <p>{currentArticle.readTime} {lang === 'en' ? 'read' : 'de lectura'}</p>
-        </div>
-      </div>
-
-      <div class="mb-12">
-        <img 
-          src={currentArticle.image}
-                  width="1200"
-                  height="675"
-          alt={currentArticle.title}
-          class="w-full h-98 object-cover rounded-xl shadow-lg"
-        />
-      </div>
-
-      <div class="prose prose-lg max-w-none">
+    <BlogArticleVisual
+      title={currentArticle.title}
+      excerpt={currentArticle.excerpt}
+      date={currentArticle.date}
+      author={currentArticle.author}
+      authorBio={currentArticle.authorBio}
+      image={currentArticle.image}
+      readTime={currentArticle.readTime}
+      category={currentArticle.category}
+      slug="benefits-of-ceremonies-at-casa-del-jaguar"
+      lang={lang === 'es' ? 'es' : 'en'}
+    >
         {lang === 'en' ? (
           <>
             <div class="scroll-animate bg-amber-50 border-l-4 border-amber-400 p-6 mb-8">
@@ -396,53 +356,6 @@ const currentArticle = article[lang as keyof typeof article];
             </p>
           </>
         )}
-      </div>
-    </article>
+    </BlogArticleVisual>
   </main>
 </Layout>
-
-<script>
-  // Scroll animations
-  const scrollElements = document.querySelectorAll('.scroll-animate');
-  
-  const elementInView = (el: Element, dividend = 1) => {
-    const elementTop = el.getBoundingClientRect().top;
-    return (
-      elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
-    );
-  };
-  
-  const displayScrollElement = (element: Element) => {
-    element.classList.add('scrolled');
-  };
-  
-  const hideScrollElement = (element: Element) => {
-    element.classList.remove('scrolled');
-  };
-  
-  const handleScrollAnimation = () => {
-    scrollElements.forEach((el) => {
-      if (elementInView(el, 1.25)) {
-        displayScrollElement(el);
-      }
-    });
-  };
-  
-  window.addEventListener('scroll', () => {
-    handleScrollAnimation();
-  });
-  
-  // Initial check
-  handleScrollAnimation();
-</script>
-
-<style>
-  .scroll-animate {
-    transition: all 0.6s ease-out;
-  }
-  
-  .scroll-animate.scrolled {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>

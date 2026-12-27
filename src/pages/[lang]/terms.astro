@@ -1,6 +1,7 @@
 ---
 import { pageMeta } from '@/data/page-meta';
 import Layout from '@/layouts/Layout.astro';
+import LegalVisual from '@/components/LegalVisual.astro';
 
 export function getStaticPaths() {
   return [
@@ -24,7 +25,7 @@ const translations = {
     importantNotice: "IMPORTANT: Please read these terms and conditions carefully before participating in any ceremony or service offered by Casa del Jaguar. Your participation implies complete acceptance of these terms.",
     section1: {
       title: "1. General Information",
-      content1: "Dan Reynolds founded Casa del Jaguar in 2008 and led the ceremonies until 2014. He died in 2021. Since 2014, Maestro Denis Montes has led the ceremonies together with indigenous shamans. Ceremonies are in English, and Denis translates. The retreat is 7 days and 6 nights.",
+      content1: "Dan Reynolds founded Casa del Jaguar in 2008 and led the ceremonies until 2014. He died in 2021. Since 2014, Maestro Denis Montes has led the ceremonies together with indigenous shamans. Ceremonies are in English, and Denis translates. We offer three retreat programs: 2 days and 1 night ($550 USD), 5 days and 4 nights ($1,450 USD), and 7 days and 6 nights ($2,000 USD), all with a refundable $100 USD deposit.",
       content2: "By making a reservation or participating in any of our services, you agree to comply with all the terms and conditions established herein."
     },
     section2: {
@@ -368,32 +369,18 @@ const t = translations[lang];
   title={t.title}
   description={t.description}
   keywords={t.keywords}
+
+  ogImage="/img/centro-pileta.webp"
 >
   <main>
-    <div class="max-w-6xl mx-auto px-4 md:px-8 py-16 -mt-16 pt-24">
-      <div class="max-w-4xl mx-auto">
-        <nav class="text-sm text-gray-600 mb-8">
-          <a href={lang === 'en' ? '/en/' : '/'} class="hover:text-brand-primary transition-colors">{t.breadcrumbHome}</a>
-          <span class="mx-2">›</span>
-          <span class="text-brand-dark">{t.breadcrumbTerms}</span>
-        </nav>
-
-        <div class="mb-8">
-          <h1 class="text-4xl md:text-5xl font-bold text-brand-dark font-georgia mb-6 leading-tight">
-            {t.mainTitle}
-          </h1>
-          <p class="text-xl text-gray-700 font-gotham">
-            {t.lastUpdated}
-          </p>
-        </div>
-
-        <div class="bg-amber-50 border-l-4 border-amber-400 p-6 mb-8">
-          <p class="text-amber-800 font-semibold">
-            {t.importantNotice}
-          </p>
-        </div>
-
-        <div class="prose prose-lg max-w-none">
+    <LegalVisual
+      title={t.mainTitle}
+      eyebrow="Legal terms & guest responsibilities · Iquitos"
+      lastUpdated="Last updated: December 27, 2026"
+      notice={t.importantNotice}
+      kind="terms"
+      lang="en"
+    >
           <h2 class="text-3xl font-bold text-brand-dark font-georgia mt-12 mb-6">{t.section1.title}</h2>
           
           <p class="mb-6">
@@ -574,18 +561,6 @@ const t = translations[lang];
 
           <p class="text-center text-gray-600 mt-12 pt-8 border-t border-gray-200" set:html={t.footer}>
           </p>
-        </div>
-      </div>
-    </div>
+    </LegalVisual>
   </main>
 </Layout>
-
-<style>
-  .prose h2 {
-    scroll-margin-top: 2rem;
-  }
-  
-  .prose h3 {
-    scroll-margin-top: 2rem;
-  }
-</style>

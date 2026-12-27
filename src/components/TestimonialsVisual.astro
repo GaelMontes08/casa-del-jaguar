@@ -1,0 +1,517 @@
+---
+import { reviewsFor } from '@/data/reviews';
+import { translatePath } from '@/i18n/utils';
+import { canonicalUrl, GOOGLE_MAPS_URL, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+
+export interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const es = lang !== 'en';
+
+const reviews = reviewsFor(lang);
+const featured = reviews[0];
+const avgRating = (
+  reviews.reduce((sum, r) => sum + (r.rating || 5), 0) / Math.max(reviews.length, 1)
+).toFixed(1);
+
+const canonical = canonicalUrl(Astro.url.pathname);
+const heroSrc = '/img/centro-pasadiso.webp';
+const heroUrl = new URL(heroSrc, SITE_ORIGIN).href;
+
+const bookingHref = translatePath('/booking', lang);
+const pricingHref = translatePath('/pricing', lang);
+const safetyHref = translatePath('/safety', lang);
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonical}#testimonials`,
+  url: canonical,
+  name: es ? 'Reseñas y Testimonios — Casa del Jaguar Iquitos' : 'Guest Reviews & Testimonials — Casa del Jaguar Iquitos',
+  inLanguage: lang,
+  image: heroUrl,
+  mainEntity: {
+    '@id': `${SITE_ORIGIN}/#casa-del-jaguar`,
+    '@type': 'Organization',
+    name: RETREAT_NAME,
+    sameAs: GOOGLE_MAPS_URL,
+  },
+}).replace(/</g, '\\u003c');
+
+const facts = es
+  ? [
+      { label: 'Calificación archivada', value: `${avgRating} / 5.0 en reseñas copiadas` },
+      { label: 'Reseñas publicadas', value: `${reviews.length} testimonios verificables` },
+      { label: 'Transparencia', value: 'Texto original íntegro + traducción' },
+      { label: 'Fuente oficial', value: 'Google Maps · Iquitos, Perú' },
+    ]
+  : [
+      { label: 'Archived rating', value: `${avgRating} / 5.0 across kept reviews` },
+      { label: 'Published reviews', value: `${reviews.length} verifiable guest notes` },
+      { label: 'Transparency', value: 'Original wording kept + translation' },
+      { label: 'Public source', value: 'Google Maps · Iquitos, Peru' },
+    ];
+
+const themes = es
+  ? [
+      {
+        tag: 'Guía y música',
+        title: 'Acompañamiento humano y linaje shipibo',
+        desc: 'Quienes nos visitan destacan la calma del Maestro Denis Montes, la traducción clara y los ícaros de Sara y Richard durante la noche.',
+        img: '/img/centro-maloca.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Interior real de la maloca ceremonial de La Casa del Jaguar',
+      },
+      {
+        tag: 'Descanso privado',
+        title: 'Comodidad real en Iquitos urbano',
+        desc: 'Volver después de una ceremonia intensa a tu habitación privada con aire acondicionado, agua caliente y silencio marca una gran diferencia.',
+        img: '/img/habitacion-casa-del-jaguar.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Habitación privada real en La Casa del Jaguar con aire acondicionado',
+      },
+      {
+        tag: 'Tradición viva',
+        title: 'Un centro íntimo desde 2008',
+        desc: 'Máximo 8 adultos por retiro, atención personal del equipo y seguimiento cercano antes, durante y después de volver a casa.',
+        img: '/img/dan-reynolds-and-denis-montes-by-the-river.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Dan Reynolds y Denis Montes junto al río Amazonas en Iquitos',
+      },
+    ]
+  : [
+      {
+        tag: 'Guidance & music',
+        title: 'Grounded care & Shipibo lineage',
+        desc: 'Guests consistently mention Maestro Denis Montes’ calm presence, clear English translation, and Sara and Richard’s traditional icaros.',
+        img: '/img/centro-maloca.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Real ceremonial Maloca interior at La Casa del Jaguar in Iquitos',
+      },
+      {
+        tag: 'Private recovery',
+        title: 'Real comfort in urban Iquitos',
+        desc: 'Returning after an intense ceremony to your own locked bedroom with air conditioning, hot water, and quiet rest makes a huge difference.',
+        img: '/img/habitacion-casa-del-jaguar.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Real private guest bedroom with air conditioning at La Casa del Jaguar',
+      },
+      {
+        tag: 'Living lineage',
+        title: 'Intimate sanctuary since 2008',
+        desc: 'Capped at 8 adults per stay, with attentive family-style hosting and genuine integration support before and after your retreat.',
+        img: '/img/dan-reynolds-and-denis-montes-by-the-river.webp',
+        w: 1448,
+        h: 1086,
+        alt: 'Dan Reynolds and Denis Montes by the Amazon River in Iquitos',
+      },
+    ];
+---
+
+<script is:inline type="application/ld+json" set:html={jsonLd} />
+
+<article class="testimonials-visual overflow-x-clip">
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 1: HERO — REAL CORRIDOR + CONSTELLATION QUOTE RING SVG
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="relative min-h-[76vh] -mt-16 pt-28 pb-16 flex flex-col justify-between bg-[#1A110B] text-brand-cream overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src={heroSrc}
+        width="1448"
+        height="1086"
+        alt={es ? 'Galería interior real de La Casa del Jaguar en Iquitos' : 'Real sanctuary corridor at La Casa del Jaguar in Iquitos'}
+        class="w-full h-full object-cover object-center hero-ken-burns"
+        fetchpriority="high"
+      />
+      <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#1A110B]/74 via-[#1A110B]/50 to-[#1A110B]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- Animated 5-Star Constellation Ring SVG -->
+    <svg
+      class="pointer-events-none absolute right-[-2.5rem] top-20 w-[320px] h-[320px] md:w-[430px] md:h-[430px] text-brand-gold/30 z-[1] hidden sm:block"
+      viewBox="0 0 340 340"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="170" cy="170" r="142" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 8" class="tm-orbit-slow" />
+      <circle cx="170" cy="170" r="98" stroke="currentColor" stroke-width="0.9" opacity="0.65" />
+      <!-- Five constellation vertices -->
+      <polygon
+        points="170,84 192,146 256,146 204,184 224,246 170,208 116,246 136,184 84,146 148,146"
+        stroke="currentColor"
+        stroke-width="1.15"
+        class="tm-draw"
+      />
+      <circle cx="170" cy="170" r="5" fill="#F2AB27" class="tm-pulse" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pt-10 md:pt-14">
+      <div class="max-w-3xl">
+        <p class="hero-stagger-1 text-xs md:text-sm tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+          {es ? 'Voces reales · Google Maps Iquitos' : 'Real guest voices · Google Maps Iquitos'}
+        </p>
+        <h1 class="hero-stagger-2 font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-[4.15rem] font-semibold text-white leading-[1.08] tracking-tight mb-6">
+          {es ? (
+            <>
+              Lo que cuentan quienes<br />
+              <span class="text-brand-gold italic font-normal">ya vivieron el retiro</span>
+            </>
+          ) : (
+            <>
+              In the words of guests<br />
+              <span class="text-brand-gold italic font-normal">who sat with us</span>
+            </>
+          )}
+        </h1>
+        <p class="hero-stagger-3 text-base sm:text-lg md:text-xl text-brand-cream/90 font-gotham leading-relaxed max-w-2xl mb-9">
+          {es
+            ? 'Estas reseñas se copiaron a mano desde Google. Dejamos el texto original exactamente como lo escribió cada huésped y añadimos traducción debajo cuando está en otro idioma.'
+            : 'These reviews were copied by hand from Google. Original wording stays exactly as each guest wrote it, with a translation underneath when written in another language.'}
+        </p>
+        <div class="hero-stagger-4 flex flex-wrap items-center gap-4">
+          <a
+            href={GOOGLE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+          >
+            <span>{es ? 'Ver reseñas directamente en Google' : 'Read reviews directly on Google'}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="#archivo-resenas"
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-brand-cream/35 bg-white/5 backdrop-blur-sm text-brand-cream font-gotham font-medium text-sm sm:text-base transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            {es ? 'Leer archivo completo' : 'Browse full archive'}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Telemetry strip -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 mt-14">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 border-t border-brand-cream/15 pt-6">
+        {facts.map((fact) => (
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-brand-gold font-gotham font-semibold">
+              {fact.label}
+            </p>
+            <p class="text-xs sm:text-sm text-brand-cream/90 font-gotham mt-1 leading-snug">
+              {fact.value}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 2: FEATURED SPOTLIGHT REVIEW (OBSIDIAN)
+       ═══════════════════════════════════════════════════════════════ -->
+  {featured && (
+    <section class="py-16 md:py-24 bg-[#1A110B] text-brand-cream border-t border-brand-cream/10">
+      <div class="max-w-4xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+        <div class="inline-flex items-center gap-1 text-brand-gold mb-5" aria-label={`${featured.rating} / 5`}>
+          {Array.from({ length: 5 }, () => (
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M9.049 2.927c.3-.921 1.602-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+          ))}
+        </div>
+        <blockquote class="font-editorial text-2xl sm:text-3xl md:text-[2.1rem] text-white leading-relaxed italic">
+          “{featured.translation ?? featured.text}”
+        </blockquote>
+        <p class="mt-6 text-sm font-gotham text-brand-gold font-semibold uppercase tracking-[0.16em]">
+          {featured.name}{featured.date ? ` · ${featured.date}` : ''}
+        </p>
+      </div>
+    </section>
+  )}
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 3: SEARCHABLE FULL REVIEWS ARCHIVE (WARM CREAM)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="archivo-resenas" class="scroll-mt-20 py-20 md:py-28 bg-[#F2E8D5] text-brand-dark">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10" data-reveal="fade">
+        <div class="max-w-2xl">
+          <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+            {es ? 'Archivo sin editar' : 'Unedited archive'}
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+            {es ? 'Lo que escribieron nuestros huéspedes' : 'What guests wrote on Google'}
+          </h2>
+          <p class="text-sm font-gotham text-brand-dark/70 mt-2">
+            {es
+              ? 'No es un widget automático: es una copia fiel de reseñas públicas de Google Maps.'
+              : 'Not an automated widget: a faithful copy of public reviews from Google Maps.'}
+          </p>
+        </div>
+
+        <label class="relative w-full lg:w-80">
+          <span class="sr-only">{es ? 'Buscar en reseñas' : 'Search reviews'}</span>
+          <svg
+            class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-dark/50"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="9" r="6" />
+            <path d="M13.5 13.5L17 17" stroke-linecap="round" />
+          </svg>
+          <input
+            id="reviews-search"
+            type="search"
+            placeholder={es ? 'Buscar (ej. Denis, comida, seguro, habitación)...' : 'Search (e.g. Denis, food, safe, room)...'}
+            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#FAF6EE] border border-brand-dark/20 text-sm font-gotham text-brand-dark placeholder:text-brand-dark/45 focus:outline-none focus:border-brand-brown"
+          />
+        </label>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" data-reveal="fade" data-delay="1">
+        {reviews.map((review) => (
+          <article
+            data-review-card
+            data-review-text={`${review.name} ${review.text} ${review.translation ?? ''}`.toLowerCase()}
+            class="rounded-2xl bg-[#FAF6EE] border border-brand-dark/12 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between space-y-4"
+          >
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-[#1A110B] text-brand-gold font-editorial font-semibold text-base flex items-center justify-center shrink-0">
+                    {review.name.charAt(0).toUpperCase()}
+                  </div>
+                  <div>
+                    <h3 class="font-gotham font-semibold text-sm text-brand-dark">{review.name}</h3>
+                    <p class="text-xs font-gotham text-brand-dark/55">{review.date}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-0.5 text-[#C8881C]" aria-label={`${review.rating} / 5`}>
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <svg class={`w-3.5 h-3.5 ${i < review.rating ? 'opacity-100' : 'opacity-25'}`} fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M9.049 2.927c.3-.921 1.602-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                  ))}
+                </div>
+              </div>
+
+              <p class="text-sm font-gotham text-brand-dark/90 leading-relaxed">
+                “{review.text}”
+              </p>
+
+              {review.translation && (
+                <div class="pt-3 border-t border-brand-dark/10 space-y-1">
+                  {review.originalLanguage && (
+                    <p class="text-[11px] uppercase tracking-wider text-brand-brown font-gotham font-semibold">
+                      {review.originalLanguage}
+                    </p>
+                  )}
+                  <p class="text-xs sm:text-sm font-gotham text-brand-dark/75 leading-relaxed">
+                    <span class="font-semibold text-brand-dark">{review.translationLabel}: </span>
+                    {review.translation}
+                  </p>
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p id="reviews-no-results" class="hidden mt-8 text-center text-sm font-gotham text-brand-dark/70">
+        {es
+          ? 'No encontramos reseñas con esa palabra. Prueba otro término o abre Google Maps.'
+          : 'No reviews match that keyword. Try another word or view all reviews on Google Maps.'}
+      </p>
+
+      <div class="mt-12 text-center">
+        <a
+          href={GOOGLE_MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#1A110B] text-brand-gold font-gotham font-semibold text-sm hover:bg-[#2B1C12] transition-colors"
+        >
+          <span>{es ? 'Ver perfil completo en Google Maps' : 'Open full Google Maps profile'}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 4: WHAT GUESTS HIGHLIGHT MOST — REAL SANCTUARY GALLERY (LINEN)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-28 bg-[#FAF6EE] text-brand-dark border-t border-brand-dark/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-12" data-reveal="fade">
+        <p class="text-xs tracking-[0.2em] uppercase text-brand-brown font-gotham font-semibold mb-2.5">
+          {es ? 'Lo que más se repite' : 'Recurring themes'}
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-brand-dark leading-tight">
+          {es ? 'Tres razones por las que nos recomiendan' : 'Three things guests mention again and again'}
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7" data-reveal="fade" data-delay="1">
+        {themes.map((t) => (
+          <article class="rounded-2xl overflow-hidden bg-[#F2E8D5]/75 border border-brand-dark/12 flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src={t.img}
+                width={t.w}
+                height={t.h}
+                alt={t.alt}
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#1A110B]/80 backdrop-blur-sm text-brand-gold font-gotham text-[11px] font-semibold uppercase tracking-wider">
+                {t.tag}
+              </span>
+            </div>
+            <div class="p-6 space-y-2.5">
+              <h3 class="font-editorial text-xl sm:text-2xl text-brand-dark leading-snug">{t.title}</h3>
+              <p class="text-sm font-gotham text-brand-dark/80 leading-relaxed">{t.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BAND 5: FINAL CTA (DEEP EARTH)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-20 md:py-24 bg-[#251810] text-brand-cream border-t border-brand-cream/10">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center" data-reveal="fade">
+      <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-4">
+        {es ? 'Grupos pequeños de máximo 8 personas' : 'Intimate groups of 8 guests max'}
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5">
+        {es ? '¿Te gustaría vivir tu propia experiencia en Iquitos?' : 'Ready to experience Casa del Jaguar yourself?'}
+      </h2>
+      <p class="text-base sm:text-lg text-brand-cream/80 font-gotham max-w-2xl mx-auto leading-relaxed mb-9">
+        {es
+          ? 'Programas de 2, 5 y 7 días con habitación privada, revisión médica previa y depósito reembolsable de $100 USD.'
+          : '2-, 5-, and 7-day stays with private A/C rooms, pre-retreat medical review, and a refundable $100 USD deposit.'}
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-8">
+        <a
+          href={bookingHref}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#f7be4f] hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          {es ? 'Enviar solicitud de salud' : 'Send health application'}
+        </a>
+        <a
+          href={pricingHref}
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-brand-cream/30 text-brand-cream font-gotham font-medium text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-colors"
+        >
+          {es ? 'Ver programas y precios' : 'See programs & pricing'}
+        </a>
+      </div>
+      <div class="pt-6 border-t border-brand-cream/10 text-xs sm:text-sm font-gotham text-brand-cream/70">
+        <a href={safetyHref} class="hover:text-brand-gold transition-colors">
+          {es ? 'Leer protocolo médico de seguridad →' : 'Read medical safety protocol →'}
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
+
+<script is:inline>
+  (() => {
+    const searchInput = document.getElementById('reviews-search');
+    const cards = Array.from(document.querySelectorAll('[data-review-card]'));
+    const noResults = document.getElementById('reviews-no-results');
+
+    function norm(s) {
+      return (s || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    searchInput?.addEventListener('input', () => {
+      const q = norm(searchInput.value.trim());
+      let shown = 0;
+      cards.forEach((card) => {
+        const text = norm(card.getAttribute('data-review-text'));
+        const ok = !q || text.includes(q);
+        card.classList.toggle('hidden', !ok);
+        if (ok) shown += 1;
+      });
+      if (noResults) noResults.classList.toggle('hidden', shown > 0);
+    });
+  })();
+</script>
+
+<style>
+  @keyframes tm-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes tm-draw-star {
+    from {
+      stroke-dashoffset: 720;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes tm-pulse-dot {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+  }
+
+  .tm-orbit-slow {
+    transform-origin: 170px 170px;
+    animation: tm-orbit 64s linear infinite;
+  }
+
+  .tm-draw {
+    stroke-dasharray: 720;
+    animation: tm-draw-star 2.4s ease-out forwards;
+  }
+
+  .tm-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tm-pulse-dot 3.2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tm-orbit-slow,
+    .tm-draw,
+    .tm-pulse {
+      animation: none;
+    }
+    .tm-draw {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>
