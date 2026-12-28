@@ -17,6 +17,10 @@ const POST_DATES = {
   'my-first-ayahuasca-ceremony-with-master-dan': '2025-09-30',
   'benefits-of-ceremonies-at-casa-del-jaguar': '2025-10-02',
   'the-importance-of-integration-after-the-ceremony': '2025-09-10',
+  'amazonian-floral-baths-meaning-and-ritual': '2026-12-28',
+  'ceremonial-candles-in-amazonian-retreat-rituals': '2026-12-27',
+  'handmade-botanical-soaps-for-ayahuasca-dieta': '2026-12-26',
+  'kambo-amazonian-frog-secretion-guide-and-safety': '2026-12-25',
 };
 
 export default defineConfig({

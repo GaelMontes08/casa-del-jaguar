@@ -1,0 +1,113 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+
+const article = {
+  title: 'Velas Ceremoniales: Luz, Intención y Rituales de Integración en Casa',
+  excerpt: 'Cómo se usan las velas de cera natural en la preparación previa y la integración después de un retiro de ayahuasca, por qué la maloca trabaja en oscuridad y qué ceras evitar durante la dieta.',
+  date: '2026-12-27',
+  author: 'Maestro Denis',
+  authorBio: 'Denis Montes guía las ceremonias de Casa del Jaguar en Iquitos desde 2014 junto a los maestros shipibo Sara y Richard.',
+  image: '/img/blog-ceremonial-candles.webp',
+  readTime: '6 min',
+  category: 'Preparación',
+  tags: ['velas ceremoniales', 'cera de abeja', 'ritual de intención', 'integración ayahuasca', 'dieta ceremonial', 'Casa del Jaguar'],
+};
+
+export const prerender = true;
+---
+
+<Layout
+  title={`${article.title} | Blog Casa del Jaguar`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="ceremonial-candles-in-amazonian-retreat-rituals"
+      lang="es"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        Encender una vela en silencio es uno de los gestos más antiguos para marcar una pausa consciente. En torno a un retiro de ayahuasca en Iquitos, las <strong>velas artesanales de cera natural</strong> cumplen un papel sereno y práctico: ayudan a enfocar la intención antes de viajar y sostienen un espacio de calma cuando regresas a casa a integrar lo aprendido.
+      </p>
+
+      <div class="scroll-animate bg-[#F2E8D5]/70 border-l-4 border-brand-gold p-6 mb-8 rounded-r-xl">
+        <p class="text-[#1A110B] font-editorial italic text-lg">
+          "Una llama tranquila no reemplaza el trabajo interno, pero le recuerda al cuerpo que es momento de bajar el ritmo, respirar y escuchar."
+        </p>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Oscuridad en la maloca vs. luz cálida en la preparación</h2>
+
+      <p class="scroll-animate mb-6">
+        Conviene aclararlo desde el inicio para evitar malentendidos: durante una ceremonia tradicional shipibo en nuestra maloca en Iquitos, las luces se apagan y el trabajo se realiza en <strong>oscuridad profunda</strong>. La oscuridad permite que la atención se vuelva hacia adentro sin distracciones visuales, mientras los ícaros de Sara, Richard y Denis sostienen la noche.
+      </p>
+
+      <p class="scroll-animate mb-6">
+        El lugar natural de las velas aparece <strong>antes y después</strong> de la ceremonia: en los días previos de dieta mientras escribes tus intenciones, en el silencio matutino de tu diario personal, o al volver a casa cuando deseas recrear veinte minutos de quietud lejos del ruido y las pantallas.
+      </p>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Por qué elegir cera de abeja o cera vegetal sin perfumes sintéticos</h2>
+
+      <p class="scroll-animate mb-6">
+        Durante la dieta ceremonial de 14 días y en las semanas posteriores al retiro, el olfato se vuelve mucho más sensible. Muchas velas comerciales están hechas con parafina derivada del petróleo y fragancias artificiales intensas que pueden causar dolor de cabeza o saturar el ambiente.
+      </p>
+
+      <div class="scroll-animate grid md:grid-cols-2 gap-5 mb-8">
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Recomendadas</h3>
+          <ul class="text-sm text-brand-dark/80 font-gotham space-y-2">
+            <li>• <strong>Cera de abeja pura:</strong> combustión limpia, luz dorada cálida y aroma suavemente meloso sin químicos añadidos.</li>
+            <li>• <strong>Cera de soya o coco sin fragancia:</strong> neutras, ideales si prefieres cero olor mientras meditas o escribes.</li>
+            <li>• <strong>Mecha de algodón sin plomo:</strong> evita humo negro y mantiene el aire limpio en habitaciones cerradas.</li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Mejor evitar</h3>
+          <ul class="text-sm text-brand-dark/80 font-gotham space-y-2">
+            <li>• <strong>Parafina con perfumes sintéticos:</strong> notas artificiales muy cargadas que chocan con la sensibilidad de la dieta.</li>
+            <li>• <strong>Velas con purpurina o colorantes fuertes:</strong> liberan residuos innecesarios al quemarse.</li>
+            <li>• <strong>Uso sin supervisión en el cuarto:</strong> recuerda que en nuestras habitaciones privadas en Iquitos no se permite fuego abierto ni fumar por seguridad.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Un ritual sencillo de 10 minutos para tu integración</h2>
+
+      <p class="scroll-animate mb-6">
+        Al volver de Iquitos, la parte más difícil suele ser sostener el cambio en medio de la rutina diaria. Un hábito breve con vela puede servirte como ancla práctica:
+      </p>
+
+      <ol class="scroll-animate space-y-3 mb-8 list-decimal pl-6 text-brand-dark/85">
+        <li><strong>Apaga notificaciones durante 15 minutos</strong> al caer la tarde o al empezar la mañana.</li>
+        <li><strong>Enciende una vela de cera natural</strong> sobre un plato seguro de cerámica o barro, lejos de cortinas o papeles.</li>
+        <li><strong>Relee una sola página de tu cuaderno del retiro</strong> y anota una acción concreta para hoy (una conversación pendiente, un límite sano o una hora de descanso real).</li>
+        <li><strong>Apaga la vela conscientemente</strong> (con apagavelas o suavemente) como señal de cierre y vuelve a tu día con foco.</li>
+      </ol>
+
+      <div class="scroll-animate bg-[#1A110B] text-brand-cream p-6 sm:p-7 rounded-2xl border border-brand-gold/30 mb-6">
+        <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-2">Seguridad y preparación</p>
+        <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed mb-4">
+          ¿Estás preparando tu viaje a Iquitos? Revisa nuestra guía completa de preparación e integración para organizar tu dieta, tu cuaderno de intenciones y tus días posteriores al retiro.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/diet/" class="inline-flex items-center px-5 py-2.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-xs sm:text-sm hover:bg-[#f7be4f] transition-colors">
+            Ver dieta de 14 días
+          </a>
+          <a href="/the-importance-of-integration-after-the-ceremony/" class="inline-flex items-center px-5 py-2.5 rounded-full border border-brand-cream/25 text-brand-cream font-gotham font-medium text-xs sm:text-sm hover:border-brand-gold hover:text-brand-gold transition-colors">
+            Leer guía de integración
+          </a>
+        </div>
+      </div>
+    </BlogArticleVisual>
+  </main>
+</Layout>

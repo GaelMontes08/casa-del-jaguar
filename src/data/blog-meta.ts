@@ -24,4 +24,20 @@ export const blogMeta: Record<string, { date: string; image: string }> = {
     date: '2025-09-10',
     image: '/img/integration-after-ceremonies.webp',
   },
+  'amazonian-floral-baths-meaning-and-ritual': {
+    date: '2026-12-28',
+    image: '/img/bano-floral.webp',
+  },
+  'ceremonial-candles-in-amazonian-retreat-rituals': {
+    date: '2026-12-27',
+    image: '/img/blog-ceremonial-candles.webp',
+  },
+  'handmade-botanical-soaps-for-ayahuasca-dieta': {
+    date: '2026-12-26',
+    image: '/img/blog-handmade-soaps.webp',
+  },
+  'kambo-amazonian-frog-secretion-guide-and-safety': {
+    date: '2026-12-25',
+    image: '/img/blog-kambo.webp',
+  },
 };

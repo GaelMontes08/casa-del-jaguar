@@ -1,0 +1,125 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+import { getStaticPaths } from '@/i18n/utils';
+
+export { getStaticPaths };
+export const prerender = true;
+
+const article = {
+  title: 'Amazonian Floral Baths: Meaning, Plants & Ritual in Iquitos',
+  excerpt: 'Learn what a traditional Amazonian floral bath (baño de florecimiento) is, which fresh rainforest plants are steeped, and why it is offered between ceremonies in our 5- and 7-day retreats.',
+  date: '2026-12-28',
+  author: 'Maestro Denis',
+  authorBio: 'Denis Montes has led ceremonies at Casa del Jaguar in Iquitos since 2014 alongside Shipibo healers Sara and Richard.',
+  image: '/img/bano-floral.webp',
+  readTime: '7 min',
+  category: 'Tradition',
+  tags: ['floral bath', 'baño de florecimiento', 'Amazonian plants', 'ayahuasca Iquitos', 'Shipibo tradition', 'Casa del Jaguar'],
+};
+---
+
+<Layout
+  title={`${article.title} | Casa del Jaguar Blog`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="amazonian-floral-baths-meaning-and-ritual"
+      lang="en"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        In the Peruvian Amazon, caring for the body between ceremony nights goes beyond sleep and simple meals. The <strong>floral bath</strong>—known locally as a <em>baño de florecimiento</em>—is a quiet, aromatic botanical ritual that gently resets the body and nervous system during multi-day retreats in Iquitos.
+      </p>
+
+      <div class="scroll-animate bg-[#F2E8D5]/70 border-l-4 border-brand-gold p-6 mb-8 rounded-r-xl">
+        <p class="text-[#1A110B] font-editorial italic text-lg">
+          "After an intense night in the maloca, cool water steeped with fresh Amazonian leaves and blossoms restores softness, calm, and a clear sense of renewal."
+        </p>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">What Is an Amazonian Floral Bath?</h2>
+
+      <p class="scroll-animate mb-6">
+        Unlike a commercial spa soak made with synthetic fragrance oils, a traditional floral bath is prepared hours ahead of time by hand-crushing fresh leaves, blossoms, mild aromatic herbs, and petals in cool or lukewarm water. Crushing the plants by hand releases their natural essential oils gently without boiling away their fragrance.
+      </p>
+
+      <p class="scroll-animate mb-6">
+        In Amazonian tradition, a <em>baño de florecimiento</em> serves two practical roles: first, <strong>rinsing away physical heaviness and residual tension</strong> after an emotional ceremony night; second, <strong>cooling and refreshing your outlook</strong> so you enter integration days and upcoming ceremonies feeling grounded.
+      </p>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Common Plants Used in Iquitos Floral Baths</h2>
+
+      <p class="scroll-animate mb-6">
+        Blends shift with the rainforest season and what is harvested fresh that morning in Iquitos. Among the botanicals most commonly steeped in local riverine and Shipibo practice are:
+      </p>
+
+      <div class="scroll-animate grid md:grid-cols-2 gap-5 mb-8">
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Basil (Albahaca) & Lemongrass</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Deliver a crisp, citrus-herbal scent that cools skin in the Amazon humidity, relaxes tight shoulders, and clears mental fatigue.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Rosa Sisa & Citrus Blossoms</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Traditionally linked with emotional warmth and calm. Their petals lend a gentle, natural aroma compatible with the heightened sensitivity of the ceremonial dieta.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Rue (Ruda) & Mucura</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Used sparingly in cleansing blends to cut through sluggishness, mental fog, or lingering emotional weight.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Rose Petals & Agua Florida</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Added right before the bath to finish the infusion with a bright, serene scent before you return to your private room to rest.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">How the Ritual Unfolds Step by Step</h2>
+
+      <ol class="scroll-animate space-y-3 mb-8 list-decimal pl-6 text-brand-dark/85">
+        <li><strong>Rinse cleanly beforehand:</strong> Shower first with plain water or unscented natural soap so your skin is clean before the botanical water is poured.</li>
+        <li><strong>Unhurried pouring with intention:</strong> The steeped water and petals are poured slowly from the shoulders down while you breathe steadily and hold a simple, calm intention.</li>
+        <li><strong>Let the botanicals settle:</strong> Avoid washing off with soap afterward; allow the fresh plant aroma to linger for a few minutes and pat dry gently with a towel.</li>
+        <li><strong>Quiet rest:</strong> Put on light cotton clothing and give yourself half an hour away from screens so the relaxed state carries into the rest of your day.</li>
+      </ol>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Which Casa del Jaguar Retreats Include a Floral Bath?</h2>
+
+      <p class="scroll-animate mb-6">
+        At Casa del Jaguar, a fresh Amazonian floral bath is prepared during rest days and is <strong>included in both our 5-day ($1,450 USD) and flagship 7-day ($2,000 USD) retreats</strong> alongside therapeutic massage, yoga, and guided river excursions. Our short <strong>2-day / 1-night First Encounter ($550 USD)</strong> does not include a floral bath because the schedule focuses purely on arrival calm, one ceremony night, and next-morning 1-on-1 integration.
+      </p>
+
+      <div class="scroll-animate bg-[#1A110B] text-brand-cream p-6 sm:p-7 rounded-2xl border border-brand-gold/30 mb-6">
+        <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-2">Honest Note</p>
+        <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed mb-4">
+          A floral bath is a traditional sensory and relaxation practice, not medical care. If you have sensitive skin or known plant allergies, let us know on your pre-retreat intake so we can adapt the blend.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/en/pricing/" class="inline-flex items-center px-5 py-2.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-xs sm:text-sm hover:bg-[#f7be4f] transition-colors">
+            Compare retreat inclusions
+          </a>
+          <a href="/en/2-5-7-day-ayahuasca-retreat-guide/" class="inline-flex items-center px-5 py-2.5 rounded-full border border-brand-cream/25 text-brand-cream font-gotham font-medium text-xs sm:text-sm hover:border-brand-gold hover:text-brand-gold transition-colors">
+            2, 5, or 7 days: how to choose
+          </a>
+        </div>
+      </div>
+    </BlogArticleVisual>
+  </main>
+</Layout>

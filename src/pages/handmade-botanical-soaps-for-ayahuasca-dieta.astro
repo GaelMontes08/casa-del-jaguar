@@ -1,0 +1,113 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+
+const article = {
+  title: 'Jabones Artesanales Botánicos para la Dieta de Ayahuasca en Iquitos',
+  excerpt: 'Por qué conviene cambiar a jabones artesanales sin perfumes sintéticos antes y durante tu retiro de ayahuasca, qué ingredientes amazónicos son más suaves y qué llevar en tu neceser a Iquitos.',
+  date: '2026-12-26',
+  author: 'Maestro Denis',
+  authorBio: 'Denis Montes guía las ceremonias de Casa del Jaguar en Iquitos desde 2014 junto a los maestros shipibo Sara y Richard.',
+  image: '/img/blog-handmade-soaps.webp',
+  readTime: '6 min',
+  category: 'Preparación',
+  tags: ['jabones artesanales', 'jabón natural', 'dieta ayahuasca', 'copaiba', 'sangre de grado', 'qué empacar Iquitos', 'Casa del Jaguar'],
+};
+
+export const prerender = true;
+---
+
+<Layout
+  title={`${article.title} | Blog Casa del Jaguar`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="handmade-botanical-soaps-for-ayahuasca-dieta"
+      lang="es"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        Cuando preparas tu viaje a Iquitos para un retiro de ayahuasca, casi toda la atención suele ir hacia la comida y los medicamentos. Sin embargo, lo que pones sobre tu piel también importa: los <strong>jabones artesanales botánicos o neutros</strong> ayudan a mantener el cuerpo limpio sin introducir perfumes sintéticos fuertes en la maloca.
+      </p>
+
+      <div class="scroll-animate bg-[#F2E8D5]/70 border-l-4 border-brand-gold p-6 mb-8 rounded-r-xl">
+        <p class="text-[#1A110B] font-editorial italic text-lg">
+          "En ceremonia, el olfato se afina extraordinariamente. Un gel de ducha comercial o un perfume sintético que en casa pasa desapercibido puede sentirse invasivo para ti y para los demás huéspedes."
+        </p>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Por qué se evitan los perfumes sintéticos en un retiro</h2>
+
+      <p class="scroll-animate mb-6">
+        En la tradición amazónica —y por simple respeto a un grupo íntimo de máximo 8 personas compartiendo la maloca— se pide llegar a cada ceremonia <strong>sin colonias, perfumes, desodorantes en aerosol ni cremas con fragancias artificiales</strong>. Los aromas químicos persistentes pueden provocar náuseas o distraer a quienes atraviesan un proceso interno profundo.
+      </p>
+
+      <p class="scroll-animate mb-6">
+        Además, el clima cálido y húmedo de Iquitos hace que muchos viajeros se duchen dos veces al día. Un jabón artesanal saponificado en frío limpia con suavidad sin resecar la piel ni dejar residuos de sulfatos agresivos o fragancias sintéticas.
+      </p>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Ingredientes amazónicos y neutros más apreciados</h2>
+
+      <div class="scroll-animate grid md:grid-cols-2 gap-5 mb-8">
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Manteca de cacao y aceite de coco</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Bases vegetales clásicas de la Amazonía que generan una espuma cremosa, hidratan la piel tras el calor tropical y no necesitan aromas añadidos.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Resina de copaiba</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Óleo-resina recolectada de árboles amazónicos con un ligero tono balsámico natural, muy valorada en jabonería artesanal para pieles sensibles.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Sangre de grado y avena</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Combinación tradicional y calmante para piel irritada por el sol o las picaduras de mosquitos durante las excursiones en el río.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Jabón de Castilla sin fragancia</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Si prefieres traer tu propio jabón desde casa, una barra sencilla de aceite de oliva o Castilla 100% sin aroma es siempre la apuesta más segura.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Lista práctica de aseo personal para Iquitos</h2>
+
+      <ul class="scroll-animate space-y-2.5 mb-8 list-disc pl-6 text-brand-dark/85">
+        <li><strong>Jabón artesanal neutro o botánico suave:</strong> en barra dentro de una jabonera ventilada para evitar derrames en el vuelo Lima–Iquitos.</li>
+        <li><strong>Champú suave sin perfume fuerte:</strong> idealmente en barra o envase pequeño de viaje.</li>
+        <li><strong>Desodorante mineral (piedra de alumbre) o neutro sin fragancia:</strong> efectivo para la humedad de Loreto sin aromas invasivos.</li>
+        <li><strong>Repelente solo para excursiones diurnas:</strong> aplícalo únicamente al salir al río o la reserva, y dúchate siempre antes de entrar a la maloca por la noche.</li>
+      </ul>
+
+      <div class="scroll-animate bg-[#1A110B] text-brand-cream p-6 sm:p-7 rounded-2xl border border-brand-gold/30 mb-6">
+        <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-2">Comodidad en Casa del Jaguar</p>
+        <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed mb-4">
+          Todas nuestras habitaciones privadas cuentan con baño propio, ducha, aire acondicionado y WiFi Starlink para que puedas refrescarte cómodamente antes y después de cada ceremonia.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/diet/" class="inline-flex items-center px-5 py-2.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-xs sm:text-sm hover:bg-[#f7be4f] transition-colors">
+            Revisar la dieta de 14 días
+          </a>
+          <a href="/resort/" class="inline-flex items-center px-5 py-2.5 rounded-full border border-brand-cream/25 text-brand-cream font-gotham font-medium text-xs sm:text-sm hover:border-brand-gold hover:text-brand-gold transition-colors">
+            Ver nuestras habitaciones
+          </a>
+        </div>
+      </div>
+    </BlogArticleVisual>
+  </main>
+</Layout>

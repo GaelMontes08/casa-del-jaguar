@@ -78,6 +78,34 @@ const allPosts = es
         readTime: '10 min',
         image: '/img/integration-after-ceremonies.webp',
       },
+      {
+        slug: 'amazonian-floral-baths-meaning-and-ritual',
+        title: 'Baños Florales Amazónicos: Significado, Plantas y Ritual en Iquitos',
+        category: 'Tradición',
+        readTime: '7 min',
+        image: '/img/bano-floral.webp',
+      },
+      {
+        slug: 'ceremonial-candles-in-amazonian-retreat-rituals',
+        title: 'Velas Ceremoniales: Luz, Intención y Rituales de Integración en Casa',
+        category: 'Preparación',
+        readTime: '6 min',
+        image: '/img/blog-ceremonial-candles.webp',
+      },
+      {
+        slug: 'handmade-botanical-soaps-for-ayahuasca-dieta',
+        title: 'Jabones Artesanales Botánicos para la Dieta de Ayahuasca en Iquitos',
+        category: 'Preparación',
+        readTime: '6 min',
+        image: '/img/blog-handmade-soaps.webp',
+      },
+      {
+        slug: 'kambo-amazonian-frog-secretion-guide-and-safety',
+        title: 'Kambo: Qué Es la Secreción de la Rana Amazónica, Tradición y Seguridad',
+        category: 'Ciencia',
+        readTime: '8 min',
+        image: '/img/blog-kambo.webp',
+      },
     ]
   : [
       {
@@ -122,9 +150,40 @@ const allPosts = es
         readTime: '10 min',
         image: '/img/integration-after-ceremonies.webp',
       },
+      {
+        slug: 'amazonian-floral-baths-meaning-and-ritual',
+        title: 'Amazonian Floral Baths: Meaning, Plants & Ritual in Iquitos',
+        category: 'Tradition',
+        readTime: '7 min',
+        image: '/img/bano-floral.webp',
+      },
+      {
+        slug: 'ceremonial-candles-in-amazonian-retreat-rituals',
+        title: 'Ceremonial Candles: Light, Intention & Home Integration Rituals',
+        category: 'Preparation',
+        readTime: '6 min',
+        image: '/img/blog-ceremonial-candles.webp',
+      },
+      {
+        slug: 'handmade-botanical-soaps-for-ayahuasca-dieta',
+        title: 'Handmade Botanical Soaps for the Ayahuasca Dieta in Iquitos',
+        category: 'Preparation',
+        readTime: '6 min',
+        image: '/img/blog-handmade-soaps.webp',
+      },
+      {
+        slug: 'kambo-amazonian-frog-secretion-guide-and-safety',
+        title: 'Kambo: What the Amazonian Frog Secretion Is, Tradition & Safety',
+        category: 'Science',
+        readTime: '8 min',
+        image: '/img/blog-kambo.webp',
+      },
     ];
 
-const relatedPosts = allPosts.filter((p) => p.slug !== slug).slice(0, 3);
+const otherPosts = allPosts.filter((p) => p.slug !== slug);
+const sameCategory = otherPosts.filter((p) => p.category === category);
+const differentCategory = otherPosts.filter((p) => p.category !== category);
+const relatedPosts = [...sameCategory, ...differentCategory].slice(0, 3);
 const postHref = (s: string) => (es ? `/${s}/` : `/en/${s}/`);
 
 const jsonLd = JSON.stringify({

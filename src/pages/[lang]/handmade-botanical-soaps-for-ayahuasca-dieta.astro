@@ -1,0 +1,115 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+import { getStaticPaths } from '@/i18n/utils';
+
+export { getStaticPaths };
+export const prerender = true;
+
+const article = {
+  title: 'Handmade Botanical Soaps for the Ayahuasca Dieta in Iquitos',
+  excerpt: 'Why switching to unscented or handmade botanical soaps before and during your Iquitos ayahuasca retreat matters, which Amazonian ingredients are gentlest, and what to pack.',
+  date: '2026-12-26',
+  author: 'Maestro Denis',
+  authorBio: 'Denis Montes has led ceremonies at Casa del Jaguar in Iquitos since 2014 alongside Shipibo healers Sara and Richard.',
+  image: '/img/blog-handmade-soaps.webp',
+  readTime: '6 min',
+  category: 'Preparation',
+  tags: ['handmade soap', 'botanical soap', 'ayahuasca diet', 'copaiba', 'sangre de grado', 'what to pack Iquitos', 'Casa del Jaguar'],
+};
+---
+
+<Layout
+  title={`${article.title} | Casa del Jaguar Blog`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="handmade-botanical-soaps-for-ayahuasca-dieta"
+      lang="en"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        When preparing for an ayahuasca retreat in Iquitos, most travelers focus on food rules and medication screening. Yet what goes on your skin matters too: <strong>unscented or handmade botanical soaps</strong> keep you fresh in the Amazon heat without bringing sharp synthetic fragrances into the ceremony room.
+      </p>
+
+      <div class="scroll-animate bg-[#F2E8D5]/70 border-l-4 border-brand-gold p-6 mb-8 rounded-r-xl">
+        <p class="text-[#1A110B] font-editorial italic text-lg">
+          "During ceremony, smell becomes remarkably vivid. A commercial body wash or cologne you barely notice at home can feel overwhelming to you and everyone sharing the maloca."
+        </p>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Why Synthetic Fragrances Are Left Out of Ceremony</h2>
+
+      <p class="scroll-animate mb-6">
+        Both out of respect for Shipibo tradition and simple courtesy inside an intimate group of up to 8 guests, we ask everyone to arrive at ceremony <strong>free of perfume, cologne, aerosol deodorants, and heavily scented lotions</strong>. Lingering chemical aromas can trigger nausea or pull attention away from inner work.
+      </p>
+
+      <p class="scroll-animate mb-6">
+        In Iquitos's warm, humid climate, most guests shower twice a day. Cold-process handmade soaps cleanse gently without harsh sulfates, artificial dyes, or synthetic musk—leaving skin calm and neutral.
+      </p>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Gentle Amazonian & Neutral Soap Ingredients</h2>
+
+      <div class="scroll-animate grid md:grid-cols-2 gap-5 mb-8">
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Cacao Butter & Coconut Oil</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Classic Amazonian plant fats that produce a mild, creamy lather and soothe tropical-heat skin without needing synthetic perfume.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Copaiba Resin</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            A gentle, subtly woody resin tapped from Amazonian trees and widely appreciated in local soapmaking for calming sensitive skin.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Sangre de Grado & Oats</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            A traditional botanical pairing that feels soothing on sun-warmed skin or minor mosquito bites picked up on daytime river excursions.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Unscented Castile Bar</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            If you prefer packing from home, a plain, fragrance-free olive oil or Castile bar soap is always the simplest, safest choice.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Simple Toiletries Checklist for Iquitos</h2>
+
+      <ul class="scroll-animate space-y-2.5 mb-8 list-disc pl-6 text-brand-dark/85">
+        <li><strong>Unscented or mild handmade bar soap:</strong> packed in a breathable soap tin so it travels easily on domestic Lima–Iquitos flights.</li>
+        <li><strong>Fragrance-free gentle shampoo:</strong> ideally a solid bar or small travel bottle.</li>
+        <li><strong>Mineral crystal or unscented deodorant:</strong> handles tropical humidity cleanly without strong fragrance.</li>
+        <li><strong>Insect repellent for daytime excursions only:</strong> wear it on river or reserve outings, then always shower thoroughly before evening ceremony.</li>
+      </ul>
+
+      <div class="scroll-animate bg-[#1A110B] text-brand-cream p-6 sm:p-7 rounded-2xl border border-brand-gold/30 mb-6">
+        <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-2">Comfort at Casa del Jaguar</p>
+        <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed mb-4">
+          Every private room at Casa del Jaguar includes an ensuite bathroom, shower, air conditioning, and Starlink WiFi so you can freshen up quietly before and after each ceremony.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/en/diet/" class="inline-flex items-center px-5 py-2.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-xs sm:text-sm hover:bg-[#f7be4f] transition-colors">
+            Read the 14-day diet guide
+          </a>
+          <a href="/en/resort/" class="inline-flex items-center px-5 py-2.5 rounded-full border border-brand-cream/25 text-brand-cream font-gotham font-medium text-xs sm:text-sm hover:border-brand-gold hover:text-brand-gold transition-colors">
+            Explore private rooms
+          </a>
+        </div>
+      </div>
+    </BlogArticleVisual>
+  </main>
+</Layout>

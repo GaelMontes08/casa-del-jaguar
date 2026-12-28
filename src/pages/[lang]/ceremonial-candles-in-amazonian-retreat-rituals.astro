@@ -1,0 +1,115 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+import { getStaticPaths } from '@/i18n/utils';
+
+export { getStaticPaths };
+export const prerender = true;
+
+const article = {
+  title: 'Ceremonial Candles: Light, Intention & Home Integration Rituals',
+  excerpt: 'How natural beeswax candles support pre-retreat reflection and post-ceremony integration at home, why our Iquitos maloca works in darkness, and which waxes to avoid during the dieta.',
+  date: '2026-12-27',
+  author: 'Maestro Denis',
+  authorBio: 'Denis Montes has led ceremonies at Casa del Jaguar in Iquitos since 2014 alongside Shipibo healers Sara and Richard.',
+  image: '/img/blog-ceremonial-candles.webp',
+  readTime: '6 min',
+  category: 'Preparation',
+  tags: ['ceremonial candles', 'beeswax candles', 'intention ritual', 'ayahuasca integration', 'ceremonial diet', 'Casa del Jaguar'],
+};
+---
+
+<Layout
+  title={`${article.title} | Casa del Jaguar Blog`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="ceremonial-candles-in-amazonian-retreat-rituals"
+      lang="en"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        Lighting a single candle in silence is one of the oldest human cues for slowing down. Around an ayahuasca retreat in Iquitos, <strong>natural beeswax and unscented botanical candles</strong> play a quiet, grounded role: helping you clarify intentions before you travel and anchoring calm reflection once you return home.
+      </p>
+
+      <div class="scroll-animate bg-[#F2E8D5]/70 border-l-4 border-brand-gold p-6 mb-8 rounded-r-xl">
+        <p class="text-[#1A110B] font-editorial italic text-lg">
+          "A steady flame does not replace inner work, yet it signals to a busy nervous system that it is time to pause, breathe, and listen."
+        </p>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Darkness in the Maloca vs. Soft Candlelight in Preparation</h2>
+
+      <p class="scroll-animate mb-6">
+        It helps to set clear expectations: during traditional Shipibo ayahuasca ceremonies inside our maloca in Iquitos, the room stays in <strong>full darkness</strong>. Working in the dark removes visual distractions so your awareness turns inward while the icaros sung by Sara, Richard, and Denis guide the night.
+      </p>
+
+      <p class="scroll-animate mb-6">
+        Candles belong to the quiet bookends <strong>before and after</strong> ceremony—during your 14-day preparation dieta while journaling your intentions, and in the weeks back home when you want twenty screen-free minutes to reconnect with the clarity you experienced in Peru.
+      </p>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Why Natural Beeswax Matters During the Dieta</h2>
+
+      <p class="scroll-animate mb-6">
+        Both during the two-week pre-retreat dieta and after returning home, your sense of smell becomes noticeably sharper. Mass-market paraffin candles loaded with synthetic perfume oils often feel overwhelming or trigger headaches when your senses are open.
+      </p>
+
+      <div class="scroll-animate grid md:grid-cols-2 gap-5 mb-8">
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Better Choices</h3>
+          <ul class="text-sm text-brand-dark/80 font-gotham space-y-2">
+            <li>• <strong>Pure beeswax:</strong> clean burn, warm golden flame, and a faint natural honey note with zero artificial scent.</li>
+            <li>• <strong>Unscented soy or coconut wax:</strong> completely neutral if you prefer zero aroma while meditating or writing.</li>
+            <li>• <strong>Unbleached cotton wick:</strong> burns cleanly without dark soot or heavy smoke indoors.</li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">What to Avoid</h3>
+          <ul class="text-sm text-brand-dark/80 font-gotham space-y-2">
+            <li>• <strong>Heavily scented paraffin candles:</strong> synthetic fragrances clash with the clean sensory baseline of the dieta.</li>
+            <li>• <strong>Dyed or glitter-coated candles:</strong> unnecessary additives and chemical smoke.</li>
+            <li>• <strong>Open flames in guest bedrooms:</strong> for fire safety, open flames and smoking are not allowed inside our private rooms in Iquitos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">A Simple 10-Minute Integration Practice at Home</h2>
+
+      <p class="scroll-animate mb-6">
+        The hardest part of any retreat is carrying calm habits back into everyday life. A short candle routine gives your mind a reliable anchor:
+      </p>
+
+      <ol class="scroll-animate space-y-3 mb-8 list-decimal pl-6 text-brand-dark/85">
+        <li><strong>Silence your phone for 15 minutes</strong> at dusk or early in the morning.</li>
+        <li><strong>Light a natural beeswax candle</strong> on a heat-safe ceramic or clay dish well clear of curtains or paper.</li>
+        <li><strong>Re-read one short entry from your retreat journal</strong> and write down one small, concrete action for today—a clear boundary, an honest conversation, or an early bedtime.</li>
+        <li><strong>Snuff out the flame intentionally</strong> to close the reflection and step back into your day grounded.</li>
+      </ol>
+
+      <div class="scroll-animate bg-[#1A110B] text-brand-cream p-6 sm:p-7 rounded-2xl border border-brand-gold/30 mb-6">
+        <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-2">Preparation & Integration</p>
+        <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed mb-4">
+          Getting ready for Iquitos? Review our 14-day ceremonial diet and post-retreat integration guide so your preparation and return home stay steady.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/en/diet/" class="inline-flex items-center px-5 py-2.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-xs sm:text-sm hover:bg-[#f7be4f] transition-colors">
+            Read the 14-day diet guide
+          </a>
+          <a href="/en/the-importance-of-integration-after-the-ceremony/" class="inline-flex items-center px-5 py-2.5 rounded-full border border-brand-cream/25 text-brand-cream font-gotham font-medium text-xs sm:text-sm hover:border-brand-gold hover:text-brand-gold transition-colors">
+            Read integration guide
+          </a>
+        </div>
+      </div>
+    </BlogArticleVisual>
+  </main>
+</Layout>

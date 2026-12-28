@@ -1,0 +1,123 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+
+const article = {
+  title: 'Baños Florales Amazónicos: Significado, Plantas y Ritual en Iquitos',
+  excerpt: 'Descubre qué es un baño de florecimiento en la tradición amazónica, qué plantas frescas se maceran y por qué se realiza entre ceremonias de ayahuasca en los retiros de 5 y 7 días.',
+  date: '2026-12-28',
+  author: 'Maestro Denis',
+  authorBio: 'Denis Montes guía las ceremonias de Casa del Jaguar en Iquitos desde 2014 junto a los maestros shipibo Sara y Richard.',
+  image: '/img/bano-floral.webp',
+  readTime: '7 min',
+  category: 'Tradición',
+  tags: ['baño floral', 'baño de florecimiento', 'plantas amazónicas', 'ayahuasca Iquitos', 'tradición shipibo', 'Casa del Jaguar'],
+};
+
+export const prerender = true;
+---
+
+<Layout
+  title={`${article.title} | Blog Casa del Jaguar`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="amazonian-floral-baths-meaning-and-ritual"
+      lang="es"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        En la Amazonía peruana, el cuidado del cuerpo entre noches de ceremonia no ocurre solo con el descanso. El <strong>baño floral</strong> —conocido tradicionalmente como <em>baño de florecimiento</em>— es una práctica botánica sencilla, aromática y profundamente restauradora que acompaña los retiros de varios días en Iquitos.
+      </p>
+
+      <div class="scroll-animate bg-[#F2E8D5]/70 border-l-4 border-brand-gold p-6 mb-8 rounded-r-xl">
+        <p class="text-[#1A110B] font-editorial italic text-lg">
+          "Después de una noche intensa en la maloca, el agua fresca con hojas y flores amazónicas devuelve al cuerpo suavidad, frescura y una sensación clara de nuevo comienzo."
+        </p>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">¿Qué es exactamente un baño floral amazónico?</h2>
+
+      <p class="scroll-animate mb-6">
+        A diferencia de un baño de spa con aceites sintéticos, el baño floral tradicional se prepara horas antes macerando manualmente hojas frescas, pétalos, cortezas suaves y esencias florales en agua a temperatura ambiente o ligeramente tibia. Al estrujar las plantas dentro del agua, sus aceites esenciales naturales se liberan sin necesidad de hervirlas.
+      </p>
+
+      <p class="scroll-animate mb-6">
+        En la cosmovisión amazónica, el propósito del baño de florecimiento es doble: por un lado, <strong>limpiar la pesadez física y emocional</strong> acumulada después de una purga o de meses de estrés; por otro, <strong>refrescar el ánimo y abrir claridad</strong> para las jornadas de integración y las ceremonias siguientes.
+      </p>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Plantas habituales en los baños florales de Iquitos</h2>
+
+      <p class="scroll-animate mb-6">
+        Las recetas varían según la estación, el estado del huésped y las plantas frescas cosechadas esa mañana en Iquitos. Algunas de las especies más apreciadas en la tradición ribereña y shipibo son:
+      </p>
+
+      <div class="scroll-animate grid md:grid-cols-2 gap-5 mb-8">
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Albahaca y hierba luisa</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Aportan un aroma cítrico y limpio que relaja los hombros, refresca la piel tras el calor amazónico y ayuda a despejar la mente saturada.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Rosa sisa y flores de cítricos</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Tradicionalmente asociadas con la calma afectiva y la gratitud. Sus pétalos perfuman el agua de forma sutil, respetando la sensibilidad olfativa propia de la dieta.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Ruda y mucura</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Empleadas en pequeñas proporciones dentro de los baños de limpieza para cortar la sensación de pesadez, cansancio mental o tensión residual.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Pétalos de rosas y agua florida</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Se añaden al final del macerado para cerrar el baño con una nota luminosa y serena antes de descansar en tu habitación privada.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Cómo se vive el ritual paso a paso</h2>
+
+      <ol class="scroll-animate space-y-3 mb-8 list-decimal pl-6 text-brand-dark/85">
+        <li><strong>Ducha previa sin perfumes sintéticos:</strong> Antes del baño floral, te duchas normalmente con agua limpia o jabón neutro para retirar el sudor del día.</li>
+        <li><strong>Aplicación pausada del agua botánica:</strong> El agua macerada con flores y hojas se vierte lentamente desde los hombros hacia abajo, respirando profundo y manteniendo una intención clara.</li>
+        <li><strong>Secado al aire libre o suave:</strong> En lugar de enjuagar con jabón después, se deja que el aroma natural de las plantas permanezca sobre la piel unos minutos y luego se seca suavemente con toalla.</li>
+        <li><strong>Reposo tranquilo:</strong> Conviene vestir ropa ligera y evitar corrientes fuertes o pantallas inmediatamente después para conservar la calma corporal.</li>
+      </ol>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">¿En qué programas de Casa del Jaguar está incluido?</h2>
+
+      <p class="scroll-animate mb-6">
+        En Casa del Jaguar, el baño floral amazónico se prepara con plantas frescas de Iquitos durante los días intermedios de descanso. Está <strong>incluido en nuestros programas de 5 días ($1,450 USD) y 7 días ($2,000 USD)</strong> junto con el masaje terapéutico, las sesiones de yoga y las excursiones guiadas. En la estadía corta de <strong>2 días y 1 noche ($550 USD)</strong> no se incluye baño floral porque todo el tiempo se concentra en la llegada, la ceremonia nocturna y la integración 1 a 1 al día siguiente.
+      </p>
+
+      <div class="scroll-animate bg-[#1A110B] text-brand-cream p-6 sm:p-7 rounded-2xl border border-brand-gold/30 mb-6">
+        <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-2">Transparencia</p>
+        <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed mb-4">
+          Un baño floral es una práctica tradicional de bienestar sensorial y relajación, no un tratamiento médico. Si tienes piel muy sensible o alergia conocida a alguna planta específica, avísanos en tu ficha previa.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/pricing/" class="inline-flex items-center px-5 py-2.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-xs sm:text-sm hover:bg-[#f7be4f] transition-colors">
+            Ver qué incluye cada programa
+          </a>
+          <a href="/elegir-retiro-2-5-7-dias/" class="inline-flex items-center px-5 py-2.5 rounded-full border border-brand-cream/25 text-brand-cream font-gotham font-medium text-xs sm:text-sm hover:border-brand-gold hover:text-brand-gold transition-colors">
+            Comparar 2, 5 y 7 días
+          </a>
+        </div>
+      </div>
+    </BlogArticleVisual>
+  </main>
+</Layout>
