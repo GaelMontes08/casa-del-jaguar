@@ -1,32 +1,97 @@
 (function () {
-  var defaultPurchaseValue = 2000;
+  var defaultDepositValue = 100;
   var seenPurchases = {};
   var lastCheckout = 0;
+  var seenFunnelSteps = {};
 
   function language() {
     var lang = (document.documentElement.getAttribute('lang') || 'es').toLowerCase();
     return lang.indexOf('en') === 0 ? 'en' : 'es';
   }
 
+  function currentSourcePage() {
+    return window.location.pathname || '/';
+  }
+
+  function selectedBookingProgram() {
+    var sel = document.getElementById('program');
+    if (!sel || !sel.value) return { id: '', price: 0 };
+    var opt = sel.selectedOptions && sel.selectedOptions[0];
+    var rawPrice = opt && opt.getAttribute('data-price');
+    var parsed = rawPrice ? Number(String(rawPrice).replace(/[^0-9.]/g, '')) : 0;
+    return {
+      id: String(sel.value),
+      price: parsed > 0 ? parsed : 0,
+    };
+  }
+
   function send(name, params) {
-    if (typeof gtag !== 'function') return;
+    if (typeof window.gtag !== 'function') return;
     var payload = {
       page_location: window.location.href,
+      source_page: currentSourcePage(),
       language: language(),
     };
     if (params) {
       for (var key in params) {
-        if (Object.prototype.hasOwnProperty.call(params, key)) payload[key] = params[key];
+        if (Object.prototype.hasOwnProperty.call(params, key) && params[key] !== undefined && params[key] !== '') {
+          payload[key] = params[key];
+        }
       }
     }
-    gtag('event', name, payload);
+    window.gtag('event', name, payload);
   }
+
+  // Validated form & lead-magnet tracker called only after API validation succeeds
+  window.trackFormSubmission = function (formName, success, extra) {
+    if (success) {
+      var meta = { method: String(formName || 'form') };
+      if (extra && typeof extra === 'object') {
+        for (var k in extra) {
+          if (Object.prototype.hasOwnProperty.call(extra, k)) meta[k] = extra[k];
+        }
+      }
+      send('generate_lead', meta);
+    } else {
+      send('form_submission_error', { form_name: String(formName || 'form') });
+    }
+  };
+
+  function trackFunnelStep(stepName, extra) {
+    if (!stepName || seenFunnelSteps[stepName]) return;
+    seenFunnelSteps[stepName] = true;
+    var prog = selectedBookingProgram();
+    var payload = {
+      step: stepName,
+      program_id: prog.id || undefined,
+      program_value: prog.price || undefined,
+    };
+    if (extra && typeof extra === 'object') {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) payload[k] = extra[k];
+      }
+    }
+    send('booking_funnel_step', payload);
+  }
+
+  window.cdjTrackDepositRevealed = function (programId, programPrice) {
+    trackFunnelStep('5_deposit_revealed', {
+      program_id: programId || undefined,
+      program_value: programPrice || undefined,
+    });
+  };
 
   function beginCheckout() {
     var now = Date.now();
     if (now - lastCheckout < 15000) return;
     lastCheckout = now;
-    send('begin_checkout');
+    var prog = selectedBookingProgram();
+    send('begin_checkout', {
+      value: defaultDepositValue,
+      currency: 'USD',
+      program_id: prog.id || undefined,
+      program_value: prog.price || undefined,
+    });
   }
 
   function purchase(orderId, amount) {
@@ -35,11 +100,14 @@
     if (seenPurchases[id]) return;
     seenPurchases[id] = true;
     var value = Number(amount);
-    if (!(value > 0)) value = defaultPurchaseValue;
+    if (!(value > 0)) value = defaultDepositValue;
+    var prog = selectedBookingProgram();
     send('purchase', {
       value: value,
       currency: 'USD',
       transaction_id: id,
+      program_id: prog.id || undefined,
+      program_value: prog.price || undefined,
     });
   }
 
@@ -49,6 +117,17 @@
     if (url.indexOf('mailto:') === 0) return 'email';
     if (url.indexOf('tel:') === 0) return 'phone';
     return '';
+  }
+
+  function ctaSurface(link) {
+    if (!link || !link.closest) return 'inline';
+    if (link.id === 'whatsapp-float') return 'floating_whatsapp';
+    if (link.closest('#mobile-sticky-cta')) return 'mobile_sticky_bar';
+    if (link.closest('#deposit')) return 'booking_step2_rescue';
+    if (link.closest('.hero-section')) return 'hero';
+    if (link.closest('header')) return 'header';
+    if (link.closest('footer')) return 'footer';
+    return 'inline';
   }
 
   function isPayPalSurface(node) {
@@ -62,19 +141,21 @@
     if (link) {
       var method = leadMethod(link.getAttribute('href'));
       if (method) {
-        send('generate_lead', { method: method });
+        send('generate_lead', {
+          method: method,
+          cta_location: ctaSurface(link),
+        });
         return;
+      }
+      var href = String(link.getAttribute('href') || '');
+      if (/\/booking\/?(\?|$)/.test(href)) {
+        send('select_promotion', {
+          promotion_name: 'booking_cta',
+          cta_location: ctaSurface(link),
+        });
       }
     }
     if (isPayPalSurface(target)) beginCheckout();
-  }, true);
-
-  document.addEventListener('submit', function (event) {
-    var form = event.target;
-    if (!form || form.nodeName !== 'FORM') return;
-    if (form.id === 'contact-form' || form.id === 'bookingForm') {
-      send('generate_lead', { method: 'form' });
-    }
   }, true);
 
   window.addEventListener('blur', function () {
@@ -134,6 +215,28 @@
 
   var currentPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
   var isBookingPath = currentPath === '/booking' || currentPath === '/en/booking';
+
+  // Anonymous booking funnel drop-off milestones (never reads medical field values!)
+  if (isBookingPath) {
+    document.addEventListener('focusin', function (event) {
+      var t = event.target;
+      if (!t || !t.id) return;
+      if (t.id === 'program' || t.id === 'arrivalDay' || t.id === 'arrivalMonth' || t.id === 'arrivalYear') {
+        trackFunnelStep('1_program_dates');
+      } else if (t.id === 'firstName' || t.id === 'lastName' || t.id === 'email' || t.id === 'phone') {
+        trackFunnelStep('2_contact_info');
+      } else if (t.id === 'age' || t.id === 'medications' || t.id === 'doctor') {
+        trackFunnelStep('3_health_questions');
+      }
+    });
+
+    var bForm = document.getElementById('bookingForm');
+    if (bForm) {
+      bForm.addEventListener('submit', function () {
+        trackFunnelStep('4_submit_attempt');
+      });
+    }
+  }
 
   if (isBookingPath && window.XMLHttpRequest && !XMLHttpRequest.prototype.__cjTracked) {
     XMLHttpRequest.prototype.__cjTracked = true;

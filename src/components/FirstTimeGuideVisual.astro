@@ -3,6 +3,7 @@ import { translatePath } from '@/i18n/utils';
 import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
 import { RETREAT_PROGRAMS, formatUsd } from '@/data/programs';
 import type { BuyerGuide } from '@/data/buyer-guides';
+import PrepKitLeadMagnet from '@/components/PrepKitLeadMagnet.astro';
 
 export interface Props {
   guide: BuyerGuide;
@@ -770,6 +771,10 @@ const contraindications = es
             </div>
           </details>
         ))}
+      </div>
+
+      <div class="mt-16">
+        <PrepKitLeadMagnet lang={lang} source="first_time_guide" />
       </div>
     </div>
   </section>

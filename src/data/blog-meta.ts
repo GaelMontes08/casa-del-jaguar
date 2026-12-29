@@ -238,4 +238,20 @@ export const blogMeta: Record<string, BlogMetaEntry> = {
       },
     },
   },
+  'ayahuasca-retreat-cost-peru': {
+    date: '2026-12-29',
+    image: '/img/maloca-ceremonial.webp',
+    seo: {
+      es: {
+        title: 'Costo de un Retiro de Ayahuasca en Perú | Casa del Jaguar',
+        description:
+          '¿Cuánto cuesta un retiro de ayahuasca en Perú? Compara campamentos ($300–$600), centros privados en Iquitos ($550–$2,000 USD) y vuelos Lima–Iquitos.',
+      },
+      en: {
+        title: 'Ayahuasca Retreat Cost in Peru (2026) | Casa del Jaguar',
+        description:
+          'How much does an ayahuasca retreat cost in Peru? Compare budget camps ($300–$600), private-room Iquitos stays ($550–$2,000 USD) & Lima flight costs.',
+      },
+    },
+  },
 };

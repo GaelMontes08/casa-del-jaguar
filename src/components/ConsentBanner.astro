@@ -10,8 +10,8 @@ const copy = es
   ? {
       label: 'Cookies y analítica',
       body: isBooking
-        ? 'En esta solicitud de salud, Hotjar no se carga aunque aceptes. Google Analytics solo se carga si aceptas, y no recibe las respuestas médicas.'
-        : 'Google Analytics y Hotjar se cargan solo si aceptas. Hotjar no funciona en la solicitud de salud (/booking/ ni /en/booking/).',
+        ? 'Usamos medición anónima sin cookies por defecto (Consent Mode v2); las cookies de Google Analytics solo se activan si aceptas y nunca reciben respuestas médicas. Hotjar no funciona en esta página.'
+        : 'Usamos medición anónima sin cookies por defecto; las cookies de Google Analytics y Hotjar solo se activan si aceptas (Hotjar nunca carga en /booking/).',
       accept: 'Aceptar',
       decline: 'Rechazar',
       privacy: 'Política de privacidad',
@@ -19,8 +19,8 @@ const copy = es
   : {
       label: 'Cookies and analytics',
       body: isBooking
-        ? 'On this health application, Hotjar does not load even if you accept. Google Analytics loads only if you accept, and it does not receive your medical answers.'
-        : 'Google Analytics and Hotjar load only if you accept. Hotjar does not run on the health application (/booking/ or /en/booking/).',
+        ? 'We use cookieless anonymous measurement by default (Consent Mode v2); Google Analytics cookies turn on only if you accept and never receive medical answers. Hotjar never loads on this page.'
+        : 'We use cookieless anonymous measurement by default; Google Analytics cookies and Hotjar activate only if you accept (Hotjar never runs on /booking/).',
       accept: 'Accept',
       decline: 'Decline',
       privacy: 'Privacy policy',
@@ -60,12 +60,12 @@ const copy = es
     color: #F2E8D5;
     padding: 0.85rem 1rem;
     box-shadow: 0 8px 24px rgba(64, 42, 30, 0.28);
-    font-family: gotham, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   }
   .consent-copy {
     flex: 1 1 16rem;
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     line-height: 1.45;
   }
   .consent-actions {
@@ -76,11 +76,11 @@ const copy = es
   }
   .consent-actions a,
   .consent-actions button {
-    min-height: 2.75rem;
+    min-height: 2.5rem;
     border-radius: 0.5rem;
-    padding: 0.4rem 0.9rem;
+    padding: 0.35rem 0.85rem;
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
   .consent-actions a {
     color: #F2CF8D;
@@ -111,17 +111,41 @@ const copy = es
       return path === '/booking' || path === '/en/booking';
     }
 
-    function loadGa() {
-      if (window.__cdjGa) return;
-      window.__cdjGa = true;
-      var analytics = document.createElement('script');
-      analytics.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-      analytics.async = true;
-      document.head.appendChild(analytics);
+    function readChoice() {
+      try {
+        return localStorage.getItem(KEY);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function ensureGtag(storageGranted) {
       window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
-      window.gtag('js', new Date());
-      window.gtag('config', GA_ID);
+      if (!window.gtag) {
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+      }
+      if (!window.__cdjConsentInit) {
+        window.__cdjConsentInit = true;
+        window.gtag('consent', 'default', {
+          analytics_storage: storageGranted ? 'granted' : 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          wait_for_update: 500,
+        });
+        window.gtag('set', 'ads_data_redaction', true);
+      }
+      if (!window.__cdjGa) {
+        window.__cdjGa = true;
+        var analytics = document.createElement('script');
+        analytics.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        analytics.async = true;
+        document.head.appendChild(analytics);
+        window.gtag('js', new Date());
+        window.gtag('config', GA_ID, { anonymize_ip: true });
+      }
     }
 
     function loadHotjar() {
@@ -139,16 +163,18 @@ const copy = es
 
     function apply(choice) {
       if (choice === 'accepted') {
-        loadGa();
+        window['ga-disable-' + GA_ID] = false;
+        ensureGtag(true);
+        window.gtag('consent', 'update', { analytics_storage: 'granted' });
         loadHotjar();
-      }
-    }
-
-    function readChoice() {
-      try {
-        return localStorage.getItem(KEY);
-      } catch (error) {
-        return null;
+      } else if (choice === 'declined') {
+        window['ga-disable-' + GA_ID] = true;
+        if (window.gtag) {
+          window.gtag('consent', 'update', { analytics_storage: 'denied' });
+        }
+      } else {
+        // Undecided: cookieless Google Consent Mode v2 pings only (zero cookies, zero Hotjar)
+        ensureGtag(false);
       }
     }
 
@@ -178,10 +204,14 @@ const copy = es
     window.cdjOpenConsent = showBanner;
 
     var saved = readChoice();
-    if (saved === 'accepted' || saved === 'declined') {
+    if (saved === 'accepted') {
       hideBanner();
-      if (saved === 'accepted') apply('accepted');
+      apply('accepted');
+    } else if (saved === 'declined') {
+      hideBanner();
+      apply('declined');
     } else {
+      apply(null);
       showBanner();
     }
 
@@ -193,7 +223,7 @@ const copy = es
         /* The choice still applies for this page view. */
       }
       hideBanner();
-      if (choice === 'accepted') apply('accepted');
+      apply(choice);
       if (previous && previous !== choice) window.location.reload();
     }
 

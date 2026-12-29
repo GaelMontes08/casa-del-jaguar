@@ -438,18 +438,51 @@ const notIncluded = es
             </tbody>
           </table>
         </div>
-        <div class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-brand-dark/12 bg-white px-5 py-4">
-          <p class="text-sm text-brand-dark/85 font-gotham">
-            {es
-              ? '¿No sabes si elegir 2, 5 o 7 días? Usa nuestro selector de 30 segundos y compara el ritmo día por día.'
-              : 'Not sure whether 2, 5, or 7 days fits your trip? Try our 30-second matcher and day-by-day arc guide.'}
-          </p>
-          <a
-            href={translatePath('/elegir-retiro-2-5-7-dias', lang)}
-            class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-gotham font-semibold text-[#8A5A00] hover:text-[#1A110B] underline underline-offset-4 transition-colors"
-          >
-            {es ? 'Cómo elegir entre 2, 5 o 7 días →' : 'Read the 2, 5, or 7-day guide →'}
-          </a>
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="flex flex-col justify-between gap-3 rounded-xl border border-brand-dark/12 bg-white px-5 py-4">
+            <p class="text-sm text-brand-dark/85 font-gotham leading-relaxed">
+              {es
+                ? '¿No sabes si elegir 2, 5 o 7 días? Usa nuestro selector de 30 segundos o revisa el desglose real de costos en Perú.'
+                : 'Not sure whether 2, 5, or 7 days fits your trip? Try our 30-second matcher or read our Peru retreat cost breakdown.'}
+            </p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+              <a
+                href={translatePath('/elegir-retiro-2-5-7-dias', lang)}
+                class="inline-flex items-center gap-1 text-xs sm:text-sm font-gotham font-semibold text-[#8A5A00] hover:text-[#1A110B] underline underline-offset-4 transition-colors"
+              >
+                {es ? 'Elegir 2, 5 o 7 días →' : '2, 5, or 7-day matcher →'}
+              </a>
+              <a
+                href={translatePath('/ayahuasca-retreat-cost-peru', lang)}
+                class="inline-flex items-center gap-1 text-xs sm:text-sm font-gotham font-semibold text-brand-dark/80 hover:text-[#1A110B] underline underline-offset-4 transition-colors"
+              >
+                {es ? 'Costos reales en Perú →' : 'Peru cost breakdown →'}
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between gap-3 rounded-xl border border-brand-gold/45 bg-[#FFFDF8] px-5 py-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.16em] text-[#8A5A00] font-gotham font-bold mb-1">
+                {es ? 'Parejas y amigos · Habitación compartida' : 'Couples & friends · Shared-room discount'}
+              </p>
+              <p class="text-sm text-brand-dark/85 font-gotham leading-relaxed">
+                {es
+                  ? 'Las habitaciones son privadas por defecto, pero si viajas con tu pareja o un amigo/a aplicamos un descuento por cuarto compartido sobre el saldo final.'
+                  : 'Rooms are private by default, yet if you arrive with a partner or friend we apply a shared-room discount directly off your arrival balance.'}
+              </p>
+            </div>
+            <a
+              href={es
+                ? 'https://wa.me/51917811803?text=Hola%20Casa%20del%20Jaguar%2C%20viajamos%202%20personas%20y%20quisi%C3%A9ramos%20consultar%20el%20descuento%20por%20habitaci%C3%B3n%20compartida.'
+                : 'https://wa.me/51917811803?text=Hello%20Casa%20del%20Jaguar%2C%20we%20are%202%20guests%20traveling%20together%20and%20would%20like%20details%20on%20the%20shared-room%20discount.'}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-xs sm:text-sm font-gotham font-semibold text-[#1A110B] hover:text-[#8A5A00] underline underline-offset-4 transition-colors"
+            >
+              {es ? 'Consultar tarifa para 2 personas en WhatsApp ↗' : 'Ask for 2-guest shared-room rate on WhatsApp ↗'}
+            </a>
+          </div>
         </div>
       </div>
     </div>

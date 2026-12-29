@@ -16,7 +16,8 @@ const footerContent = {
     mainMenu: "Menú Principal",
     help: "Ayuda",
     callToday: "Llama Hoy",
-    newsletter: "Suscríbete",
+    newsletter: "Kit Gratuito de 14 Días",
+    newsletterSubtitle: "Recibe al instante la dieta de 14 días, lista de equipaje para Iquitos y próximas fechas.",
     mainMenuLinks: [
       { href: '/', label: 'Inicio' },
       { href: '/casa-del-jaguar-way/', label: 'La Experiencia' },
@@ -30,6 +31,7 @@ const footerContent = {
     helpLinks: [
       { href: '/booking/', label: 'Reservar Ahora' },
       { href: '/pricing/', label: 'Precios' },
+      { href: '/ayahuasca-retreat-cost-peru/', label: 'Costo real en Perú' },
       { href: '/calendar/', label: 'Calendario' },
       { href: '/contact/', label: 'Contáctanos' },
       { href: '/faqs/', label: 'Preguntas Frecuentes' },
@@ -50,10 +52,10 @@ const footerContent = {
       firstName: "Nombre",
       lastName: "Apellido",
       email: "Correo Electrónico",
-      consent: "Acepto recibir correos de marketing y acepto los",
+      consent: "Acepto recibir la guía y correos de Casa del Jaguar y acepto los",
       terms: "Términos",
       privacy: "Política de Privacidad",
-      subscribe: "Suscribirse"
+      subscribe: "Enviarme el kit gratuito"
     },
     copyright: `© ${year} Casa del Jaguar. Todos los derechos reservados.`,
     legal: {
@@ -65,7 +67,8 @@ const footerContent = {
     mainMenu: "Main Menu",
     help: "Help",
     callToday: "Call Today",
-    newsletter: "Newsletter Sign-Up",
+    newsletter: "Free 14-Day Prep Kit",
+    newsletterSubtitle: "Get our 14-day dieta checklist, Iquitos packing list, and open retreat dates by email.",
     mainMenuLinks: [
       { href: '/en/', label: 'Home' },
       { href: '/en/casa-del-jaguar-way/', label: 'The Experience' },
@@ -79,6 +82,7 @@ const footerContent = {
     helpLinks: [
       { href: '/en/booking/', label: 'Book Now' },
       { href: '/en/pricing/', label: 'Pricing' },
+      { href: '/en/ayahuasca-retreat-cost-peru/', label: 'Retreat cost in Peru' },
       { href: '/en/calendar/', label: 'Calendar' },
       { href: '/en/contact/', label: 'Contact Us' },
       { href: '/en/faqs/', label: 'FAQ' },
@@ -99,10 +103,10 @@ const footerContent = {
       firstName: "First Name",
       lastName: "Last Name",
       email: "Email Address",
-      consent: "I agree to receive marketing emails and accept the",
+      consent: "I agree to receive the prep kit and updates and accept the",
       terms: "Terms",
       privacy: "Privacy Policy",
-      subscribe: "Subscribe"
+      subscribe: "Send Me the Free Kit"
     },
     copyright: `© ${year} Casa del Jaguar. All rights reserved.`,
     legal: {
@@ -195,7 +199,7 @@ const content = footerContent[lang] || footerContent.es;
         </div>
 
         <div class="footer-column scroll-animate" data-accordion="newsletter">
-          <h3 class="font-georgia text-lg font-semibold mb-6 text-[#F2CF8D]">
+          <h3 class="font-georgia text-lg font-semibold mb-3 text-[#F2CF8D]">
             <button type="button" class="footer-title w-full text-left lg:cursor-default cursor-pointer flex items-center justify-between bg-transparent border-0 p-0 text-inherit font-inherit" aria-expanded="false">
               {content.newsletter}
               <span class="lg:hidden accordion-icon transition-transform duration-300" aria-hidden="true">
@@ -206,6 +210,9 @@ const content = footerContent[lang] || footerContent.es;
             </button>
           </h3>
           <div class="footer-content max-h-0 lg:max-h-none overflow-hidden lg:overflow-visible transition-all duration-300">
+            <p class="text-xs font-gotham text-[#F2E8D5]/80 leading-relaxed mb-4">
+              {content.newsletterSubtitle}
+            </p>
             <form class="newsletter-form space-y-4" data-locale={lang}>
               <!-- Honeypot field: must remain empty -->
               <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
@@ -405,7 +412,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       if (submitBtn) submitBtn.disabled = true;
       if (statusEl) {
-        statusEl.textContent = locale === 'en' ? 'Subscribing...' : 'Suscribiendo...';
+        statusEl.textContent = locale === 'en' ? 'Sending your kit...' : 'Enviando tu kit...';
         statusEl.style.color = '#F2CF8D';
       }
 
@@ -419,6 +426,7 @@ document.addEventListener('DOMContentLoaded', function() {
             email: emailEl ? emailEl.value.trim() : '',
             honeypot: honeypotEl ? honeypotEl.value : '',
             locale: locale,
+            source: 'footer',
           }),
         });
         const result = await response.json();
@@ -428,14 +436,25 @@ document.addEventListener('DOMContentLoaded', function() {
             statusEl.textContent = result.message || (locale === 'en' ? 'Subscribed.' : 'Suscripción confirmada.');
             statusEl.style.color = '#A7F3D0';
           }
-        } else if (statusEl) {
-          statusEl.textContent = result.error || (locale === 'en' ? 'Could not subscribe. Try again.' : 'No pudimos guardar tu suscripción. Intenta de nuevo.');
-          statusEl.style.color = '#FCA5A5';
+          if (typeof window.trackFormSubmission === 'function') {
+            window.trackFormSubmission('newsletter_footer', true, { lead_source: 'footer' });
+          }
+        } else {
+          if (statusEl) {
+            statusEl.textContent = result.error || (locale === 'en' ? 'Could not subscribe. Try again.' : 'No pudimos guardar tu suscripción. Intenta de nuevo.');
+            statusEl.style.color = '#FCA5A5';
+          }
+          if (typeof window.trackFormSubmission === 'function') {
+            window.trackFormSubmission('newsletter_footer', false, { lead_source: 'footer' });
+          }
         }
       } catch (_err) {
         if (statusEl) {
           statusEl.textContent = locale === 'en' ? 'Connection error. Please try again.' : 'Error de conexión. Inténtalo de nuevo.';
           statusEl.style.color = '#FCA5A5';
+        }
+        if (typeof window.trackFormSubmission === 'function') {
+          window.trackFormSubmission('newsletter_footer', false, { lead_source: 'footer' });
         }
       } finally {
         if (submitBtn) submitBtn.disabled = false;

@@ -1,0 +1,163 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+
+const article = {
+  title: 'Cuánto Cuesta un Retiro de Ayahuasca en Perú: Desglose Real ($550–$2,000+)',
+  excerpt:
+    'Guía transparente de precios en Perú: qué cambia realmente entre campamentos económicos ($300–$600), un centro íntimo con habitación privada y filtro médico en Iquitos ($550–$2,000 USD) y centros de $4,000+, además del presupuesto de vuelos.',
+  date: '2026-12-29',
+  author: 'Maestro Denis',
+  authorBio:
+    'Denis Montes guía las ceremonias de Casa del Jaguar en Iquitos desde 2014 junto a los maestros shipibo Sara y Richard.',
+  image: '/img/maloca-ceremonial.webp',
+  readTime: '7 min',
+  category: 'Preparación',
+  tags: [
+    'cuánto cuesta un retiro de ayahuasca en Perú',
+    'precio retiro ayahuasca Iquitos',
+    'costo ceremonia ayahuasca Perú',
+    'presupuesto viaje ayahuasca Iquitos',
+    'Casa del Jaguar precios',
+  ],
+};
+
+export const prerender = true;
+---
+
+<Layout
+  title={`${article.title} | Blog Casa del Jaguar`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="ayahuasca-retreat-cost-peru"
+      lang="es"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        Si buscas precios de retiros de ayahuasca en Perú, verás cifras que van desde <strong>$300 USD hasta más de $6,000 USD</strong> por una sola semana. La diferencia rara vez está en la planta en sí: está en el <strong>tamaño del grupo, el filtro médico previo, la proporción de personal sobrio por noche y si duermes en habitación privada o en un dormitorio compartido</strong>. Aquí desglosamos cada nivel con números reales.
+      </p>
+
+      <h2>Los 3 niveles de precios de ayahuasca en Perú</h2>
+      <p>
+        Al comparar centros en Iquitos, Pucallpa o Cusco, casi todas las opciones caen en una de estas tres estructuras operativas:
+      </p>
+
+      <div class="scroll-animate space-y-4 my-7">
+        <div class="bg-white p-6 rounded-2xl border border-brand-dark/12 shadow-sm">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <h3 class="!mt-0 !mb-0 font-editorial text-xl text-[#1A110B]">1. Campamentos básicos o informales</h3>
+            <span class="px-3 py-1 rounded-full bg-brand-dark/8 text-brand-dark font-gotham text-xs font-bold">$300 – $700 USD</span>
+          </div>
+          <p class="!mb-2 text-sm text-brand-dark/80">
+            Suelen operar con grupos grandes (15 a 30+ participantes en la misma maloca), camas o tambos compartidos sin aire acondicionado y baños colectivos.
+          </p>
+          <p class="!mb-0 text-xs text-[#8C3D2B] font-gotham font-semibold">
+            Qué suele faltar: revisión médica escrita por un médico colegiado, filtro estricto de antidepresivos (ISRS), personal sobrio bilingüe durante toda la noche y transporte rápido a un hospital regional.
+          </p>
+        </div>
+
+        <div class="bg-[#1A110B] text-brand-cream p-6 rounded-2xl border border-brand-gold/45 shadow-md">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <h3 class="!mt-0 !mb-0 font-editorial text-xl !text-white">2. Centro íntimo con cuarto privado y filtro médico (Casa del Jaguar)</h3>
+            <span class="px-3 py-1 rounded-full bg-brand-gold text-[#1A110B] font-gotham text-xs font-bold">$550 – $2,000 USD</span>
+          </div>
+          <p class="!mb-2 text-sm !text-brand-cream/85">
+            Grupos limitados a <strong>máximo 8 huéspedes</strong> en Iquitos urbano (Calle Jaén 454, a 8 minutos del Hospital Regional de Loreto), con habitación privada con A/C y baño propio incluida por defecto, evaluación previa de ficha médica por el Dr. Jairo Zorrilla, personal de apoyo sobrio en proporción 2:1 y tres maestros en ceremonia (Denis Montes junto a los maestros shipibo Sara y Richard).
+          </p>
+          <p class="!mb-0 text-xs text-brand-gold font-gotham font-semibold">
+            Reserva transparente: depósito único de $100 USD por PayPal (100% reembolsable si tu ficha médica no es aprobada) y saldo al llegar a Iquitos.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-brand-dark/12 shadow-sm">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <h3 class="!mt-0 !mb-0 font-editorial text-xl text-[#1A110B]">3. Centros internacionales de gran escala</h3>
+            <span class="px-3 py-1 rounded-full bg-brand-dark/8 text-brand-dark font-gotham text-xs font-bold">$3,500 – $6,500+ USD</span>
+          </div>
+          <p class="!mb-0 text-sm text-brand-dark/80">
+            Invierten fuertemente en arquitectura de gran formato, spas extensos y agencias internacionales de marketing. Sin embargo, muchos siguen recibiendo entre 16 y 25+ personas por ceremonia: pagar el triple no siempre significa un grupo más pequeño ni atención más cercana.
+          </p>
+        </div>
+      </div>
+
+      <h2>Desglose exacto en Casa del Jaguar: 2, 5 y 7 días</h2>
+      <p>
+        Publicamos nuestras tarifas completas en dólares estadounidenses (USD) sin cargos sorpresa por traslados al aeropuerto ni suplementos por habitación individual:
+      </p>
+
+      <div class="scroll-animate overflow-x-auto rounded-2xl border border-brand-dark/15 bg-white shadow-sm my-7">
+        <table class="w-full text-left border-collapse min-w-[540px] font-gotham text-sm">
+          <thead>
+            <tr class="bg-[#F2E8D5] border-b border-brand-dark/15 text-xs uppercase tracking-wider text-brand-dark">
+              <th class="py-3.5 px-4 font-bold">Programa</th>
+              <th class="py-3.5 px-4 font-bold">Total USD</th>
+              <th class="py-3.5 px-4 font-bold">Ceremonias</th>
+              <th class="py-3.5 px-4 font-bold">Qué incluye en la tarifa</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-brand-dark/10 text-brand-dark/85">
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-[#1A110B]">2 Días / 1 Noche</td>
+              <td class="py-3.5 px-4 font-bold tabular-nums">$550 USD</td>
+              <td class="py-3.5 px-4">1 ceremonia</td>
+              <td class="py-3.5 px-4 text-xs leading-relaxed">1 noche privada con A/C, 4 comidas de dieta, revisión médica, integración 1 a 1 y traslados aeropuerto IQT.</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-[#1A110B]">5 Días / 4 Noches</td>
+              <td class="py-3.5 px-4 font-bold tabular-nums">$1,450 USD</td>
+              <td class="py-3.5 px-4">3 ceremonias</td>
+              <td class="py-3.5 px-4 text-xs leading-relaxed">4 noches privadas A/C, 13 comidas, 1 masaje, 1 baño floral, 2 sesiones de yoga, Hemi-Sync, 1 excursión al Amazonas y traslados IQT.</td>
+            </tr>
+            <tr class="bg-[#FAF6EE]">
+              <td class="py-3.5 px-4 font-semibold text-[#1A110B]">7 Días / 6 Noches <span class="block text-[11px] text-[#8A5A00]">Insignia</span></td>
+              <td class="py-3.5 px-4 font-bold tabular-nums text-[#1A110B]">$2,000 USD</td>
+              <td class="py-3.5 px-4 font-semibold">4 ceremonias</td>
+              <td class="py-3.5 px-4 text-xs leading-relaxed">6 noches privadas A/C, 21 comidas, 1 masaje, 1 baño floral, 3 sesiones de yoga, Hemi-Sync, 2 excursiones amazónicas, seguimiento post-retiro y traslados IQT.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Si aún dudas qué duración encaja con tu calendario, prueba nuestro <a href="/elegir-retiro-2-5-7-dias/" class="text-[#8A5A00] underline font-semibold">selector interactivo de 2, 5 o 7 días</a> o revisa la tabla fila por fila en <a href="/pricing/" class="text-[#8A5A00] underline font-semibold">Programas y precios</a>.
+      </p>
+
+      <h2>¿Viajas en pareja o con un amigo? Descuento en habitación compartida</h2>
+      <p>
+        En Casa del Jaguar <strong>nunca asignamos compañeros de cuarto desconocidos</strong>: todo viajero solo tiene su propia habitación privada con baño y aire acondicionado incluida en el precio estándar. Sin embargo, si viajas con tu pareja, familiar o amigo de confianza y prefieren compartir una habitación doble privada, ofrecemos una <strong>tarifa reducida para dos personas</strong>. Puedes consultarla directamente por <a href="https://wa.me/51917811803?text=Hola%20Casa%20del%20Jaguar%2C%20somos%202%20personas%20y%20quisi%C3%A9ramos%20consultar%20el%20descuento%20en%20habitaci%C3%B3n%20compartida." target="_blank" rel="noopener noreferrer" class="text-[#8A5A00] underline font-semibold">WhatsApp (+51 917 811 803)</a> antes de postular.
+      </p>
+
+      <h2>Presupuesto total del viaje: qué sumar fuera del retiro</h2>
+      <p>
+        Para planificar tu viaje a Iquitos sin imprevistos, estos son los únicos gastos externos habituales:
+      </p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Vuelo nacional Lima (LIM) ↔ Iquitos (IQT):</strong> entre <strong>$90 y $180 USD</strong> ida y vuelta reservando con anticipación en LATAM o Sky Airline (ver nuestra <a href="/how-to-get-to-iquitos-for-ayahuasca-retreat/" class="text-[#8A5A00] underline">guía de vuelos y llegada a IQT</a>).</li>
+        <li><strong>Noche previa opcional en Lima o Iquitos:</strong> entre <strong>$45 y $90 USD</strong> si tu vuelo internacional aterriza tarde la noche anterior.</li>
+        <li><strong>Seguro médico internacional de viaje:</strong> entre <strong>$35 y $70 USD</strong> por semana, siempre recomendado.</li>
+        <li><strong>Gastos dentro del retiro ($0 ocultos):</strong> el recojo en el aeropuerto IQT, todas las comidas de dieta, agua purificada, habitación privada con A/C, WiFi Starlink y excursiones programadas (en 5 y 7 días) ya están cubiertos.</li>
+      </ul>
+
+      <h2>Cómo funcionan el depósito de $100 USD y el saldo al llegar</h2>
+      <p>
+        No pedimos pagos totales por adelantado. Todos los programas se solicitan completando primero la <a href="/booking/" class="text-[#8A5A00] underline font-semibold">ficha confidencial de salud</a> y abonando únicamente un <strong>depósito de $100 USD por PayPal</strong>:
+      </p>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li>Si tras la revisión médica del Dr. Jairo Zorrilla determinamos que el retiro no es seguro para ti (por ejemplo, por medicación incompatible o condición cardíaca), <strong>reembolsamos el 100% de tus $100 USD</strong>.</li>
+        <li>El saldo restante ($450, $1,350 o $1,900 USD) se abona recién al llegar a Casa del Jaguar en Iquitos (en billetes de dólares en buen estado o medios coordinados previamente).</li>
+        <li>Puedes revisar todas las ventanas de reprogramación y devolución en nuestra <a href="/cancellation/" class="text-[#8A5A00] underline font-semibold">política transparente de cancelación</a> y nuestros <a href="/safety/" class="text-[#8A5A00] underline font-semibold">protocolos de seguridad médica</a>.</li>
+      </ol>
+    </BlogArticleVisual>
+  </main>
+</Layout>

@@ -1,0 +1,191 @@
+---
+export interface Props {
+  lang: 'es' | 'en';
+  source?: string;
+}
+
+const { lang, source = 'guide_card' } = Astro.props;
+const es = lang !== 'en';
+const idSuffix = source.replace(/[^a-z0-9_-]/gi, '-');
+---
+
+<aside
+  class="prep-kit-card rounded-3xl bg-[#1A110B] text-brand-cream border border-brand-gold/35 p-6 sm:p-9 shadow-xl"
+  aria-labelledby={`prep-kit-heading-${idSuffix}`}
+>
+  <div class="grid lg:grid-cols-12 gap-7 lg:gap-8 items-center">
+    <div class="lg:col-span-7 space-y-3.5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/15 border border-brand-gold/40 text-brand-gold font-gotham text-[11px] font-semibold uppercase tracking-[0.16em]">
+        <span>{es ? 'Kit gratuito por correo · Envío inmediato' : 'Free Email Kit · Instant Delivery'}</span>
+      </div>
+      <h2
+        id={`prep-kit-heading-${idSuffix}`}
+        class="font-editorial text-2xl sm:text-3xl text-white leading-snug"
+      >
+        {es
+          ? 'Guarda el Kit de Preparación de 14 Días y Equipaje para Iquitos'
+          : 'Save the 14-Day Dieta, Medication & Iquitos Packing Kit'}
+      </h2>
+      <p class="text-sm sm:text-[15px] text-brand-cream/80 font-gotham leading-relaxed">
+        {es
+          ? '¿Aún estás comparando fechas o vuelos? Recibe en un solo correo el resumen práctico para preparar tu viaje sin prisas:'
+          : 'Still comparing dates or flights to Peru? Get our one-page pre-retreat reference sent straight to your inbox:'}
+      </p>
+      <ul class="grid sm:grid-cols-3 gap-2.5 pt-1 text-xs font-gotham text-brand-cream/90">
+        <li class="rounded-xl bg-white/[0.04] border border-brand-cream/10 px-3.5 py-2.5 flex items-start gap-2">
+          <span class="text-brand-gold font-bold" aria-hidden="true">✓</span>
+          <span>{es ? 'Lista de alimentos permitidos y a pausar 14 días' : '14-day allowed & pause food checklist'}</span>
+        </li>
+        <li class="rounded-xl bg-white/[0.04] border border-brand-cream/10 px-3.5 py-2.5 flex items-start gap-2">
+          <span class="text-brand-gold font-bold" aria-hidden="true">✓</span>
+          <span>{es ? 'Plazos médicos (4–6 semanas) y revisión previa' : '4–6 week medication rules & doctor review'}</span>
+        </li>
+        <li class="rounded-xl bg-white/[0.04] border border-brand-cream/10 px-3.5 py-2.5 flex items-start gap-2">
+          <span class="text-brand-gold font-bold" aria-hidden="true">✓</span>
+          <span>{es ? 'Equipaje esencial para el clima de Iquitos' : 'Iquitos tropical packing & USD cash tips'}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-5">
+      <form
+        class="prep-kit-form rounded-2xl bg-[#241710] border border-brand-cream/12 p-5 sm:p-6 space-y-3"
+        data-locale={lang}
+        data-source={source}
+      >
+        <!-- Honeypot -->
+        <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
+          <input type="text" name="honeypot" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div>
+          <label for={`prep-kit-name-${idSuffix}`} class="block text-xs font-gotham text-brand-cream/80 mb-1">
+            {es ? 'Tu nombre (opcional)' : 'First name (optional)'}
+          </label>
+          <input
+            id={`prep-kit-name-${idSuffix}`}
+            type="text"
+            name="firstName"
+            maxlength="80"
+            placeholder={es ? 'Ej. Sofía' : 'e.g. Alex'}
+            class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-brand-cream/20 text-white placeholder:text-brand-cream/45 font-gotham text-sm focus:outline-none focus:border-brand-gold"
+          />
+        </div>
+
+        <div>
+          <label for={`prep-kit-email-${idSuffix}`} class="block text-xs font-gotham text-brand-cream/80 mb-1">
+            {es ? 'Tu correo electrónico *' : 'Email address *'}
+          </label>
+          <input
+            id={`prep-kit-email-${idSuffix}`}
+            type="email"
+            name="email"
+            required
+            placeholder={es ? 'tu@correo.com' : 'you@example.com'}
+            class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-brand-cream/20 text-white placeholder:text-brand-cream/45 font-gotham text-sm focus:outline-none focus:border-brand-gold"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 px-5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm hover:bg-[#f7be4f] transition-colors disabled:opacity-60 cursor-pointer shadow-md"
+        >
+          {es ? 'Enviarme el kit gratuito' : 'Send Me the Free Prep Kit'}
+        </button>
+
+        <p class="text-[11px] font-gotham text-brand-cream/60 text-center leading-snug">
+          {es
+            ? 'Sin spam. Incluye enlace directo para consultar dudas por WhatsApp.'
+            : 'No spam. Includes a direct reply & WhatsApp link for questions.'}
+        </p>
+
+        <p
+          class="prep-kit-status text-xs font-gotham text-center min-h-[1rem]"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </form>
+    </div>
+  </div>
+</aside>
+
+<script is:inline>
+  (() => {
+    const forms = document.querySelectorAll('.prep-kit-form:not([data-bound="true"])');
+    forms.forEach((form) => {
+      form.setAttribute('data-bound', 'true');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const hp = form.querySelector('input[name="honeypot"]');
+        if (hp && hp.value) return;
+
+        const locale = form.getAttribute('data-locale') === 'en' ? 'en' : 'es';
+        const source = form.getAttribute('data-source') || 'prep_kit';
+        const nameInput = form.querySelector('input[name="firstName"]');
+        const emailInput = form.querySelector('input[name="email"]');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const statusEl = form.querySelector('.prep-kit-status');
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (statusEl) {
+          statusEl.textContent = locale === 'en' ? 'Sending your kit...' : 'Enviando tu kit...';
+          statusEl.style.color = '#F2CF8D';
+        }
+
+        try {
+          const res = await fetch('/api/newsletter', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              firstName: nameInput ? nameInput.value.trim() : '',
+              email: emailInput ? emailInput.value.trim() : '',
+              honeypot: hp ? hp.value : '',
+              locale,
+              source,
+            }),
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            form.reset();
+            if (statusEl) {
+              statusEl.textContent =
+                data.message ||
+                (locale === 'en'
+                  ? 'Sent! Check your inbox for the 14-day prep kit.'
+                  : '¡Enviado! Revisa tu bandeja de entrada.');
+              statusEl.style.color = '#A7F3D0';
+            }
+            if (typeof window.trackFormSubmission === 'function') {
+              window.trackFormSubmission('prep_kit_lead_magnet', true, { lead_source: source });
+            }
+          } else {
+            if (statusEl) {
+              statusEl.textContent =
+                data.error ||
+                (locale === 'en'
+                  ? 'Could not send right now. Please try again.'
+                  : 'No pudimos enviarlo ahora. Intenta de nuevo.');
+              statusEl.style.color = '#FCA5A5';
+            }
+            if (typeof window.trackFormSubmission === 'function') {
+              window.trackFormSubmission('prep_kit_lead_magnet', false, { lead_source: source });
+            }
+          }
+        } catch {
+          if (statusEl) {
+            statusEl.textContent =
+              locale === 'en'
+                ? 'Connection error. Please try again.'
+                : 'Error de conexión. Inténtalo de nuevo.';
+            statusEl.style.color = '#FCA5A5';
+          }
+          if (typeof window.trackFormSubmission === 'function') {
+            window.trackFormSubmission('prep_kit_lead_magnet', false, { lead_source: source });
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    });
+  })();
+</script>

@@ -216,7 +216,19 @@ const copy = es ? {
     <p id="selectedProgramBalance" class="mt-1 font-gotham text-xs text-brand-dark/75 tabular-nums">
       {es ? 'Depósito reembolsable: $100 USD · Saldo al llegar: $1,900 USD' : 'Refundable deposit: $100 USD · Balance on arrival: $1,900 USD'}
     </p>
-    <a href={pricingHref} class="mt-2 inline-flex min-h-11 items-center font-gotham text-sm font-bold text-brand-dark underline">{copy.seePricing}</a>
+    <div class="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
+      <a href={pricingHref} class="inline-flex min-h-9 items-center font-gotham text-xs sm:text-sm font-bold text-brand-dark underline">{copy.seePricing}</a>
+      <a
+        href={es
+          ? 'https://wa.me/51917811803?text=Hola%20Casa%20del%20Jaguar%2C%20viajamos%202%20personas%20y%20quisi%C3%A9ramos%20consultar%20el%20descuento%20por%20habitaci%C3%B3n%20compartida.'
+          : 'https://wa.me/51917811803?text=Hello%20Casa%20del%20Jaguar%2C%20we%20are%202%20guests%20traveling%20together%20and%20would%20like%20details%20on%20the%20shared-room%20discount.'}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-9 items-center font-gotham text-xs sm:text-sm font-semibold text-[#8A5A00] hover:text-brand-dark underline"
+      >
+        {es ? '¿Viajas con pareja o amigo/a? Consultar descuento para 2 →' : 'Coming with a partner or friend? Ask for 2-guest discount →'}
+      </a>
+    </div>
   </div>
 
   {showPayPal && (
@@ -234,11 +246,28 @@ const copy = es ? {
     </ol>
   )}
 
-  <form class="booking-form max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-8 border border-gray-100 mb-8" id="bookingForm" method="post" action="/api/booking" accept-charset="UTF-8" data-hj-suppress>
+  <form class="booking-form max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-6 sm:p-8 border border-gray-100 mb-8" id="bookingForm" method="post" action="/api/booking" accept-charset="UTF-8" data-hj-suppress>
     <input type="hidden" name="locale" value={es ? 'es' : 'en'} />
     <!-- Honeypot field: must remain empty -->
     <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
       <input type="text" name="honeypot" id="hp-booking" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <!-- Live 3-section completion progress bar -->
+    <div class="mb-6 rounded-xl border border-[#e5dac7] bg-[#faf6ee] p-3.5" aria-live="polite">
+      <div class="flex items-center justify-between gap-2 text-xs font-gotham font-semibold text-brand-dark mb-2">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span id="progChip1" class="text-[#8A5A00]">1. {es ? 'Programa' : 'Program'}</span>
+          <span class="text-brand-dark/30">·</span>
+          <span id="progChip2" class="text-brand-dark/60">2. {es ? 'Contacto' : 'Contact'}</span>
+          <span class="text-brand-dark/30">·</span>
+          <span id="progChip3" class="text-brand-dark/60">3. {es ? 'Salud' : 'Health'}</span>
+        </div>
+        <span id="bookingProgressPct" class="tabular-nums text-[#8A5A00]">8%</span>
+      </div>
+      <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#e5dac7]">
+        <div id="bookingProgressFill" class="h-full rounded-full bg-[#F2AB27] transition-all duration-300" style="width: 8%;"></div>
+      </div>
     </div>
 
     <div class="form-group mb-6 rounded-xl border border-[#d5c8b3] bg-[#fffcf6] p-4">
@@ -367,12 +396,17 @@ const copy = es ? {
             aria-label={copy.countryRequired}
           >
           <option value="+51">🇵🇪 +51</option>
-          <option value="+1">🇺🇸 +1</option>
+          <option value="+1">🇺🇸/🇨🇦 +1</option>
           <option value="+44">🇬🇧 +44</option>
+          <option value="+61">🇦🇺 +61</option>
           <option value="+34">🇪🇸 +34</option>
           <option value="+33">🇫🇷 +33</option>
           <option value="+49">🇩🇪 +49</option>
           <option value="+39">🇮🇹 +39</option>
+          <option value="+31">🇳🇱 +31</option>
+          <option value="+41">🇨🇭 +41</option>
+          <option value="+351">🇵🇹 +351</option>
+          <option value="+46">🇸🇪 +46</option>
           <option value="+55">🇧🇷 +55</option>
           <option value="+52">🇲🇽 +52</option>
           <option value="+54">🇦🇷 +54</option>
@@ -404,8 +438,18 @@ const copy = es ? {
         <span class="error-message hidden text-sm text-red-500"></span>
       </div>
       <div class="form-group">
-        <label for="medications" class="mb-2 block text-sm font-semibold text-brand-dark font-gotham">{health.medications}</label>
-        <textarea id="medications" name="medications" required rows="4" autocomplete="off" class="w-full rounded-lg border border-gray-300 px-4 py-3 font-gotham"></textarea>
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <label for="medications" class="block text-sm font-semibold text-brand-dark font-gotham">{health.medications}</label>
+          <button
+            type="button"
+            id="noMedicationsBtn"
+            data-fill-value={es ? 'Ninguno' : 'None'}
+            class="inline-flex items-center rounded-full border border-[#d5c8b3] bg-[#faf6ee] px-3 py-1 text-xs font-semibold font-gotham text-brand-dark hover:border-[#F2AB27] hover:bg-[#f2e8d5] transition-colors cursor-pointer"
+          >
+            {es ? '✓ No tomo medicamentos ni suplementos' : '✓ I take no medications or supplements'}
+          </button>
+        </div>
+        <textarea id="medications" name="medications" required rows="3" autocomplete="off" class="w-full rounded-lg border border-gray-300 px-4 py-3 font-gotham"></textarea>
         <p class="mt-2 text-sm text-gray-600 font-gotham">{health.medicationsHint}</p>
         <span class="error-message hidden text-sm text-red-500"></span>
       </div>
@@ -432,8 +476,31 @@ const copy = es ? {
         </div>
       ))}
       <div class="form-group">
-        <label for="doctor" class="mb-2 block text-sm font-semibold text-brand-dark font-gotham">{health.doctor}</label>
-        <input type="text" id="doctor" name="doctor" required autocomplete="off" class="w-full rounded-lg border border-gray-300 px-4 py-3 font-gotham" />
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <label for="doctor" class="block text-sm font-semibold text-brand-dark font-gotham">{health.doctor}</label>
+          <button
+            type="button"
+            id="noDoctorBtn"
+            data-fill-value={es ? 'Ninguno — sin tratamiento médico activo' : 'None — no active medical treatment'}
+            class="inline-flex items-center rounded-full border border-[#d5c8b3] bg-[#faf6ee] px-3 py-1 text-xs font-semibold font-gotham text-brand-dark hover:border-[#F2AB27] hover:bg-[#f2e8d5] transition-colors cursor-pointer"
+          >
+            {es ? '✓ Sin tratamiento activo / sin médico de cabecera' : '✓ No active treatment / no primary doctor'}
+          </button>
+        </div>
+        <input
+          type="text"
+          id="doctor"
+          name="doctor"
+          required
+          autocomplete="off"
+          placeholder={es ? 'Ej. Dra. López (+51 ...) o pulsa el botón si estás sano/a' : 'e.g. Dr. Smith (+1 ...) or tap the button above if healthy'}
+          class="w-full rounded-lg border border-gray-300 px-4 py-3 font-gotham"
+        />
+        <p id="doctorConditionNotice" class="mt-1.5 hidden text-xs font-semibold text-[#8A5A00] font-gotham">
+          {es
+            ? 'Como marcaste una condición médica o medicación activa arriba, por favor escribe el nombre y contacto de tu médico tratante.'
+            : 'Since you indicated an active medical condition or medication above, please enter your treating physician’s name and contact.'}
+        </p>
         <span class="error-message hidden text-sm text-red-500"></span>
       </div>
     </fieldset>
@@ -505,16 +572,40 @@ const copy = es ? {
   {showPayPal && (
     <section id="deposit" class="mx-auto mb-8 max-w-2xl scroll-mt-24 rounded-2xl border border-[#F2AB27] bg-white p-6 shadow-xl" hidden={!safeRef} aria-labelledby="depositHeading" data-paypal-deposit>
       <h2 id="depositHeading" tabindex="-1" class="font-georgia text-2xl font-bold text-brand-dark outline-none">{copy.depositHeading}</h2>
-      <p class="mt-3 font-gotham text-sm text-brand-dark">
-        {copy.reference}: <strong id="applicationReference">{safeRef}</strong>
-      </p>
-      <button type="button" id="copyReference" class="mt-2 inline-flex min-h-11 items-center rounded-lg border border-brand-dark px-3 font-gotham text-sm font-bold text-brand-dark">
-        {copy.copyReference}
-      </button>
+      <div class="mt-3 flex flex-wrap items-center gap-3">
+        <p class="font-gotham text-sm text-brand-dark">
+          {copy.reference}: <strong id="applicationReference" class="rounded bg-[#faf6ee] px-2 py-0.5 font-mono text-base">{safeRef}</strong>
+        </p>
+        <button
+          type="button"
+          id="copyReference"
+          data-default-label={copy.copyReference}
+          data-copied-label={es ? '¡Referencia copiada!' : 'Reference copied!'}
+          class="inline-flex min-h-10 items-center rounded-lg border border-brand-dark px-3 font-gotham text-xs sm:text-sm font-bold text-brand-dark hover:bg-[#faf6ee] transition-colors cursor-pointer"
+        >
+          {copy.copyReference}
+        </button>
+      </div>
       <p class="mt-3 font-gotham text-sm leading-relaxed text-brand-dark/80">{copy.depositBody}</p>
       <p class="mt-2 font-gotham text-sm leading-relaxed text-brand-dark/80">{copy.depositSafety}</p>
       <div class="mt-4">
         <PayPalDeposit lang={es ? 'es' : 'en'} />
+      </div>
+      <div class="mt-4 rounded-xl border border-[#e5dac7] bg-[#faf6ee] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <p class="text-xs sm:text-sm font-gotham text-brand-dark/85 leading-snug">
+          {es
+            ? '¿Tu tarjeta bloquea PayPal o prefieres coordinar tu depósito directamente con nosotros?'
+            : 'Card flagged on PayPal or prefer another way to arrange your $100 deposit?'}
+        </p>
+        <a
+          id="whatsappDepositRescue"
+          href="https://wa.me/51917811803"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#1A110B] px-4 py-2.5 text-xs sm:text-sm font-semibold font-gotham text-[#F2E8D5] hover:bg-[#2f1f14] transition-colors"
+        >
+          <span>{es ? 'Enviar mi referencia por WhatsApp ↗' : 'Send my reference on WhatsApp ↗'}</span>
+        </a>
       </div>
     </section>
   )}
@@ -779,10 +870,23 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('step-2')?.setAttribute('aria-current', 'step');
   }
 
+  let submittedProgramId = programSelect?.value || '7d6n';
+  let submittedProgramPrice = Number((programSelect?.selectedOptions?.[0]?.dataset.price || '2000').replace(/[^0-9.]/g, '')) || 2000;
+
+  function updateWhatsappRescue(applicationId: string): void {
+    const rescue = document.getElementById('whatsappDepositRescue') as HTMLAnchorElement | null;
+    if (!rescue) return;
+    const msg = en
+      ? `Hello Casa del Jaguar, I just submitted my health application (Ref: ${applicationId}, program: ${submittedProgramId}) and need help completing my $100 USD deposit.`
+      : `Hola Casa del Jaguar, acabo de enviar mi solicitud de salud (Ref: ${applicationId}, programa: ${submittedProgramId}) y necesito ayuda para coordinar mi depósito de $100 USD.`;
+    rescue.href = `https://wa.me/51917811803?text=${encodeURIComponent(msg)}`;
+  }
+
   function revealDeposit(applicationId: string): void {
     const deposit = document.getElementById('deposit');
     const waiting = document.getElementById('depositWaiting');
     if (waiting) waiting.hidden = true;
+    updateWhatsappRescue(applicationId);
     if (deposit) {
       const ref = document.getElementById('applicationReference');
       if (ref) ref.textContent = applicationId;
@@ -803,10 +907,18 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  document.getElementById('copyReference')?.addEventListener('click', () => {
+  const copyBtn = document.getElementById('copyReference') as HTMLButtonElement | null;
+  copyBtn?.addEventListener('click', () => {
     const text = document.getElementById('applicationReference')?.textContent?.trim() || '';
     if (!text || !navigator.clipboard) return;
-    navigator.clipboard.writeText(text).catch(() => undefined);
+    navigator.clipboard.writeText(text).then(() => {
+      const copiedText = copyBtn.dataset.copiedLabel || 'Copied!';
+      const defaultText = copyBtn.dataset.defaultLabel || copyBtn.textContent || '';
+      copyBtn.textContent = copiedText;
+      window.setTimeout(() => {
+        copyBtn.textContent = defaultText;
+      }, 2200);
+    }).catch(() => undefined);
   });
 
   if (container?.dataset.showPaypal === 'true') {
@@ -816,15 +928,119 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
+  // Quick-fill helpers for healthy guests (medications & doctor)
+  const medsField = form.querySelector<HTMLTextAreaElement>('#medications');
+  const docField = form.querySelector<HTMLInputElement>('#doctor');
+  const noMedsBtn = document.getElementById('noMedicationsBtn');
+  const noDocBtn = document.getElementById('noDoctorBtn');
+  const docNotice = document.getElementById('doctorConditionNotice');
+  const conditionNames = ['antidepressants', 'heart', 'bloodPressure', 'seizures', 'psychiatric'];
+
+  function hasActiveCondition(): boolean {
+    return conditionNames.some((n) => (form.querySelector<HTMLSelectElement>(`#${n}`)?.value || '') === 'yes');
+  }
+
+  function syncDoctorConditionGuard(): void {
+    const active = hasActiveCondition();
+    docNotice?.classList.toggle('hidden', !active);
+    if (active && docField && noDocBtn) {
+      const healthyVal = noDocBtn.getAttribute('data-fill-value') || '';
+      if (docField.value.trim() === healthyVal) {
+        docField.value = '';
+      }
+    }
+  }
+
+  noMedsBtn?.addEventListener('click', () => {
+    if (!medsField) return;
+    medsField.value = noMedsBtn.getAttribute('data-fill-value') || (en ? 'None' : 'Ninguno');
+    validateField(medsField);
+    updateProgress();
+  });
+
+  noDocBtn?.addEventListener('click', () => {
+    if (!docField) return;
+    if (hasActiveCondition()) {
+      docNotice?.classList.remove('hidden');
+      docField.focus();
+      return;
+    }
+    docField.value = noDocBtn.getAttribute('data-fill-value') || (en ? 'None — no active medical treatment' : 'Ninguno — sin tratamiento médico activo');
+    validateField(docField);
+    updateProgress();
+  });
+
+  conditionNames.forEach((n) => {
+    form.querySelector(`#${n}`)?.addEventListener('change', syncDoctorConditionGuard);
+  });
+
+  // Live 3-section progress bar
+  const progressFill = document.getElementById('bookingProgressFill');
+  const progressPct = document.getElementById('bookingProgressPct');
+  const chip1 = document.getElementById('progChip1');
+  const chip2 = document.getElementById('progChip2');
+  const chip3 = document.getElementById('progChip3');
+  const requiredIds = [
+    'program',
+    'firstName',
+    'lastName',
+    'email',
+    'phone',
+    'age',
+    'medications',
+    'antidepressants',
+    'pregnancy',
+    'heart',
+    'bloodPressure',
+    'seizures',
+    'psychiatric',
+    'recentDrugs',
+    'doctor',
+  ];
+
+  function updateProgress(): void {
+    let filled = 0;
+    requiredIds.forEach((id) => {
+      const el = form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`#${id}`);
+      if (el && el.value.trim() !== '') filled += 1;
+    });
+    const pct = Math.max(7, Math.min(100, Math.round((filled / requiredIds.length) * 100)));
+    if (progressFill) progressFill.style.width = `${pct}%`;
+    if (progressPct) progressPct.textContent = `${pct}%`;
+
+    const contactDone = ['firstName', 'lastName', 'email', 'phone'].every(
+      (id) => (form.querySelector<HTMLInputElement>(`#${id}`)?.value.trim() || '') !== '',
+    );
+    const healthDone = ['age', 'medications', 'antidepressants', 'pregnancy', 'heart', 'bloodPressure', 'seizures', 'psychiatric', 'recentDrugs', 'doctor'].every(
+      (id) => (form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`#${id}`)?.value.trim() || '') !== '',
+    );
+
+    if (chip1) chip1.textContent = `✓ 1. ${en ? 'Program' : 'Programa'}`;
+    if (chip2) {
+      chip2.textContent = `${contactDone ? '✓ ' : ''}2. ${en ? 'Contact' : 'Contacto'}`;
+      chip2.className = contactDone ? 'text-[#8A5A00]' : 'text-brand-dark/60';
+    }
+    if (chip3) {
+      chip3.textContent = `${healthDone ? '✓ ' : ''}3. ${en ? 'Health' : 'Salud'}`;
+      chip3.className = healthDone ? 'text-[#8A5A00]' : 'text-brand-dark/60';
+    }
+  }
+
   const inputs = form.querySelectorAll('input, select, textarea') as NodeListOf<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>;
   inputs.forEach(input => {
-    input.addEventListener('blur', () => validateField(input));
+    input.addEventListener('blur', () => {
+      validateField(input);
+      updateProgress();
+    });
+    input.addEventListener('change', updateProgress);
     input.addEventListener('input', () => {
       if (input.classList.contains('border-red-500')) {
         validateField(input);
       }
+      updateProgress();
     });
   });
+  updateProgress();
 
   form.addEventListener('submit', async function(e: Event) {
     e.preventDefault();
@@ -856,6 +1072,9 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
 
+    submittedProgramId = programSelect?.value || '7d6n';
+    submittedProgramPrice = Number((programSelect?.selectedOptions?.[0]?.dataset.price || '2000').replace(/[^0-9.]/g, '')) || 2000;
+
     showLoadingState();
 
     try {
@@ -883,12 +1102,26 @@ document.addEventListener('DOMContentLoaded', function() {
           }
         }
         showSuccessState();
+        updateProgress();
         if (result.applicationId) revealDeposit(result.applicationId);
-        
-        if (typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag !== 'undefined') {
-          (window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', 'booking_submitted', {
+
+        const win = window as unknown as {
+          gtag?: (...args: unknown[]) => void;
+          trackFormSubmission?: (name: string, ok: boolean, meta?: Record<string, unknown>) => void;
+          cdjTrackDepositRevealed?: (programId: string, price: number) => void;
+        };
+        win.trackFormSubmission?.('booking_form', true, {
+          program_id: submittedProgramId,
+          program_value: submittedProgramPrice,
+        });
+        win.cdjTrackDepositRevealed?.(submittedProgramId, submittedProgramPrice);
+        if (typeof win.gtag === 'function') {
+          win.gtag('event', 'booking_submitted', {
             event_category: 'engagement',
             event_label: 'booking_form',
+            program_id: submittedProgramId,
+            value: submittedProgramPrice,
+            currency: 'USD',
           });
         }
       } else if (result.rateLimitExceeded) {

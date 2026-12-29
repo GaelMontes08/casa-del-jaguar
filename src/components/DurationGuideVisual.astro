@@ -2,6 +2,7 @@
 import { RETREAT_PROGRAMS, DEPOSIT_USD, formatUsd, type ProgramId } from '@/data/programs';
 import { translatePath } from '@/i18n/utils';
 import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
+import PrepKitLeadMagnet from '@/components/PrepKitLeadMagnet.astro';
 
 export interface Props {
   lang: 'es' | 'en';
@@ -942,6 +943,10 @@ const jsonLd = JSON.stringify({
             </p>
           </details>
         ))}
+      </div>
+
+      <div class="mt-14">
+        <PrepKitLeadMagnet lang={lang} source="duration_guide" />
       </div>
     </div>
   </section>

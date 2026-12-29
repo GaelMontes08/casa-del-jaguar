@@ -3,6 +3,7 @@ import { translatePath } from '@/i18n/utils';
 import { canonicalUrl, RETREAT_NAME, SITE_ORIGIN } from '@/i18n/urls';
 import type { PolicyPage } from '@/data/policies';
 import type { AnswerItem } from '@/data/answers';
+import PrepKitLeadMagnet from '@/components/PrepKitLeadMagnet.astro';
 
 export interface Props {
   page: PolicyPage;
@@ -901,6 +902,10 @@ const programMeals = es
             </details>
           ))}
         </div>
+      </div>
+
+      <div class="mt-16">
+        <PrepKitLeadMagnet lang={lang} source="diet_page" />
       </div>
     </div>
   </section>

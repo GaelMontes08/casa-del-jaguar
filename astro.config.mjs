@@ -25,6 +25,7 @@ const POST_DATES = {
   'how-to-get-to-iquitos-for-ayahuasca-retreat': '2026-12-29',
   'best-time-to-visit-iquitos-for-ayahuasca': '2026-12-29',
   'ayahuasca-retreat-packing-list-iquitos': '2026-12-29',
+  'ayahuasca-retreat-cost-peru': '2026-12-29',
 };
 
 export default defineConfig({

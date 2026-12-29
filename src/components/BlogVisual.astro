@@ -621,15 +621,15 @@ const buyerGuidesCards = es
     <div class="max-w-4xl mx-auto px-6 md:px-10">
       <div class="rounded-3xl bg-[#1A110B] text-brand-cream border border-brand-gold/35 p-8 sm:p-12 text-center shadow-xl" data-reveal="fade">
         <p class="text-xs tracking-[0.22em] uppercase text-brand-gold font-gotham font-semibold mb-3">
-          {es ? 'Boletín de Casa del Jaguar' : 'Casa del Jaguar Journal'}
+          {es ? 'Kit gratuito por correo · Envío inmediato' : 'Free Email Kit · Instant Delivery'}
         </p>
         <h2 class="font-editorial text-3xl sm:text-4xl text-white leading-tight mb-4">
-          {es ? 'Recibe nuevos artículos y fechas desde Iquitos' : 'Receive new reflections & Iquitos retreat dates'}
+          {es ? 'Recibe el Kit de Dieta de 14 Días y Equipaje para Iquitos' : 'Get the 14-Day Dieta, Medication & Iquitos Packing Kit'}
         </h2>
         <p class="text-sm sm:text-base text-brand-cream/80 font-gotham max-w-xl mx-auto leading-relaxed mb-8">
           {es
-            ? 'Compartimos guías de preparación, enseñanzas del linaje e información de próximas plazas abiertas. Sin spam.'
-            : 'We share preparation guides, lineage reflections, and upcoming open retreat dates. No spam.'}
+            ? 'Te enviamos al instante la lista de alimentos permitidos, plazos médicos previos y qué llevar a Iquitos, junto con próximas plazas abiertas. Sin spam.'
+            : 'Receive our one-page pre-retreat food checklist, 4–6 week medication rules, and Iquitos packing essentials right away, plus open retreat dates. No spam.'}
         </p>
 
         <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" id="blog-newsletter-form">
@@ -652,7 +652,7 @@ const buyerGuidesCards = es
             type="submit"
             class="px-7 py-3.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-sm transition-all duration-300 hover:bg-[#f7be4f] disabled:opacity-60 cursor-pointer"
           >
-            {es ? 'Suscribirse' : 'Subscribe'}
+            {es ? 'Enviar kit gratuito' : 'Send Free Kit'}
           </button>
         </form>
         <p id="blog-newsletter-status" class="mt-4 text-sm font-gotham text-brand-gold min-h-[1.25rem]" role="status" aria-live="polite"></p>
@@ -785,17 +785,27 @@ const buyerGuidesCards = es
             email: emailVal,
             honeypot,
             locale,
+            source: 'blog_index',
           }),
         });
         const result = await response.json();
         if (response.ok && result.success) {
           form.reset();
           if (statusEl) statusEl.textContent = result.message || msgConfirmed;
-        } else if (statusEl) {
-          statusEl.textContent = result.error || msgError;
+          if (typeof window.trackFormSubmission === 'function') {
+            window.trackFormSubmission('blog_newsletter', true, { lead_source: 'blog_index' });
+          }
+        } else {
+          if (statusEl) statusEl.textContent = result.error || msgError;
+          if (typeof window.trackFormSubmission === 'function') {
+            window.trackFormSubmission('blog_newsletter', false, { lead_source: 'blog_index' });
+          }
         }
       } catch {
         if (statusEl) statusEl.textContent = msgNetError;
+        if (typeof window.trackFormSubmission === 'function') {
+          window.trackFormSubmission('blog_newsletter', false, { lead_source: 'blog_index' });
+        }
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }

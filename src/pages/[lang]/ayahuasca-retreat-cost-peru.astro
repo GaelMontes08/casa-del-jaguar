@@ -1,0 +1,165 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+import { getStaticPaths } from '@/i18n/utils';
+
+export { getStaticPaths };
+export const prerender = true;
+
+const article = {
+  title: 'Ayahuasca Retreat Cost in Peru: Real Breakdown ($550–$2,000+)',
+  excerpt:
+    'Transparent 2026 cost breakdown of ayahuasca retreats in Peru: what separates $300–$600 budget camps, screened private-room Iquitos stays ($550–$2,000 USD), and $4,000+ centers—plus real Lima–Iquitos flight and travel budgets.',
+  date: '2026-12-29',
+  author: 'Maestro Denis',
+  authorBio:
+    'Denis Montes has led ceremonies at Casa del Jaguar in Iquitos since 2014 alongside Shipibo healers Sara and Richard.',
+  image: '/img/maloca-ceremonial.webp',
+  readTime: '7 min',
+  category: 'Preparation',
+  tags: [
+    'ayahuasca retreat cost Peru',
+    'how much does an ayahuasca retreat cost',
+    'ayahuasca retreat Peru prices',
+    'Iquitos ayahuasca budget',
+    'Casa del Jaguar pricing',
+  ],
+};
+---
+
+<Layout
+  title={`${article.title} | Casa del Jaguar Blog`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="ayahuasca-retreat-cost-peru"
+      lang="en"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        Researching ayahuasca retreat prices in Peru quickly turns up numbers ranging from <strong>$300 USD to over $6,000 USD</strong> for a single week. That gap rarely comes from the brew itself—it comes from <strong>ceremony group size, physician health screening, overnight sober staff ratios, and whether you sleep in a private room or a 20-bed dormitory</strong>. Here is an honest breakdown of where your money goes.
+      </p>
+
+      <h2>The 3 pricing tiers of ayahuasca retreats in Peru</h2>
+      <p>
+        Across Iquitos, Pucallpa, and Cusco, nearly every center falls into one of three operating models:
+      </p>
+
+      <div class="scroll-animate space-y-4 my-7">
+        <div class="bg-white p-6 rounded-2xl border border-brand-dark/12 shadow-sm">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <h3 class="!mt-0 !mb-0 font-editorial text-xl text-[#1A110B]">1. Unscreened budget camps &amp; walk-in centers</h3>
+            <span class="px-3 py-1 rounded-full bg-brand-dark/8 text-brand-dark font-gotham text-xs font-bold">$300 – $700 USD</span>
+          </div>
+          <p class="!mb-2 text-sm text-brand-dark/80">
+            Typically run large group ceremonies (15 to 30+ guests in one maloca), shared open-air dorms or rustic tambos without air conditioning, and shared latrines 1–3 hours by boat from city medical care.
+          </p>
+          <p class="!mb-0 text-xs text-[#8C3D2B] font-gotham font-semibold">
+            What is usually missing: written physician intake screening, strict SSRI/medication checks, bilingual overnight sober facilitators, and fast emergency hospital access.
+          </p>
+        </div>
+
+        <div class="bg-[#1A110B] text-brand-cream p-6 rounded-2xl border border-brand-gold/45 shadow-md">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <h3 class="!mt-0 !mb-0 font-editorial text-xl !text-white">2. Intimate screened sanctuary with private A/C rooms (Casa del Jaguar)</h3>
+            <span class="px-3 py-1 rounded-full bg-brand-gold text-[#1A110B] font-gotham text-xs font-bold">$550 – $2,000 USD</span>
+          </div>
+          <p class="!mb-2 text-sm !text-brand-cream/85">
+            Capped at <strong>maximum 8 guests</strong> in urban Iquitos (Calle Jaén 454, 8 minutes from Hospital Regional de Loreto), with a private air-conditioned room and ensuite bath included by default, pre-retreat intake review by consulting physician Dr. Jairo Zorrilla, 2:1 sober night staff, and three ceremonial leaders (Denis Montes alongside Shipibo healers Sara and Richard).
+          </p>
+          <p class="!mb-0 text-xs text-brand-gold font-gotham font-semibold">
+            Low-risk booking: flat $100 USD PayPal deposit (100% refunded if your health intake cannot be approved), with the balance paid only upon arrival in Iquitos.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-brand-dark/12 shadow-sm">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <h3 class="!mt-0 !mb-0 font-editorial text-xl text-[#1A110B]">3. Large high-overhead international centers</h3>
+            <span class="px-3 py-1 rounded-full bg-brand-dark/8 text-brand-dark font-gotham text-xs font-bold">$3,500 – $6,500+ USD</span>
+          </div>
+          <p class="!mb-0 text-sm text-brand-dark/80">
+            Carry heavy international marketing agencies, sprawling spa grounds, and foreign corporate overhead. Many still host 16 to 25+ participants per ceremony—meaning paying double or triple does not automatically buy a smaller ceremony circle.
+          </p>
+        </div>
+      </div>
+
+      <h2>Casa del Jaguar side-by-side cost breakdown (2, 5 &amp; 7 days)</h2>
+      <p>
+        All rates are published in US Dollars (USD) with zero single-room surcharges and zero hidden airport transfer fees:
+      </p>
+
+      <div class="scroll-animate overflow-x-auto rounded-2xl border border-brand-dark/15 bg-white shadow-sm my-7">
+        <table class="w-full text-left border-collapse min-w-[540px] font-gotham text-sm">
+          <thead>
+            <tr class="bg-[#F2E8D5] border-b border-brand-dark/15 text-xs uppercase tracking-wider text-brand-dark">
+              <th class="py-3.5 px-4 font-bold">Program</th>
+              <th class="py-3.5 px-4 font-bold">Total USD</th>
+              <th class="py-3.5 px-4 font-bold">Ceremonies</th>
+              <th class="py-3.5 px-4 font-bold">Included in your rate</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-brand-dark/10 text-brand-dark/85">
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-[#1A110B]">2 Days / 1 Night</td>
+              <td class="py-3.5 px-4 font-bold tabular-nums">$550 USD</td>
+              <td class="py-3.5 px-4">1 ceremony</td>
+              <td class="py-3.5 px-4 text-xs leading-relaxed">1 private A/C room night, 4 dieta meals, physician intake review, 1-on-1 morning integration &amp; IQT airport transfers.</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-[#1A110B]">5 Days / 4 Nights</td>
+              <td class="py-3.5 px-4 font-bold tabular-nums">$1,450 USD</td>
+              <td class="py-3.5 px-4">3 ceremonies</td>
+              <td class="py-3.5 px-4 text-xs leading-relaxed">4 private A/C nights, 13 dieta meals, 1 massage, 1 floral bath, 2 yoga sessions, Hemi-Sync, 1 guided Amazon excursion &amp; IQT transfers.</td>
+            </tr>
+            <tr class="bg-[#FAF6EE]">
+              <td class="py-3.5 px-4 font-semibold text-[#1A110B]">7 Days / 6 Nights <span class="block text-[11px] text-[#8A5A00]">Flagship</span></td>
+              <td class="py-3.5 px-4 font-bold tabular-nums text-[#1A110B]">$2,000 USD</td>
+              <td class="py-3.5 px-4 font-semibold">4 ceremonies</td>
+              <td class="py-3.5 px-4 text-xs leading-relaxed">6 private A/C nights, 21 dieta meals, 1 massage, 1 floral bath, 3 yoga sessions, Hemi-Sync, 2 Amazon excursions, post-retreat online integration &amp; IQT transfers.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Not sure which stay fits your calendar? Try our <a href="/en/2-5-7-day-ayahuasca-retreat-guide/" class="text-[#8A5A00] underline font-semibold">30-second 2 vs. 5 vs. 7-day matcher</a> or inspect every line item on our <a href="/en/pricing/" class="text-[#8A5A00] underline font-semibold">Programs &amp; Pricing page</a>.
+      </p>
+
+      <h2>Traveling with a partner or friend? Shared-room discount</h2>
+      <p>
+        At Casa del Jaguar we <strong>never pair solo guests with strangers</strong>—every solo traveler receives a private room with air conditioning and an ensuite bathroom at the standard price. However, if two guests are traveling together (partners, family members, or close friends) and prefer to share one private double room, we offer a <strong>reduced two-guest shared-room rate</strong>. Message us on <a href="https://wa.me/51917811803?text=Hello%20Casa%20del%20Jaguar%2C%20we%20are%202%20guests%20traveling%20together%20and%20would%20like%20to%20ask%20about%20the%20shared-room%20discount." target="_blank" rel="noopener noreferrer" class="text-[#8A5A00] underline font-semibold">WhatsApp (+51 917 811 803)</a> before applying and we will send your exact combined quote.
+      </p>
+
+      <h2>Total Peru travel budget beyond the retreat</h2>
+      <p>
+        To budget your full trip to Iquitos accurately, account for these standard travel items outside the retreat fee:
+      </p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Domestic round-trip flight Lima (LIM) ↔ Iquitos (IQT):</strong> typically <strong>$90–$180 USD</strong> round-trip on LATAM or Sky Airline when booked ahead (see our <a href="/en/how-to-get-to-iquitos-for-ayahuasca-retreat/" class="text-[#8A5A00] underline">Lima to Iquitos flight &amp; arrival guide</a>).</li>
+        <li><strong>Optional buffer hotel night in Lima or Iquitos:</strong> <strong>$45–$90 USD</strong> if your international flight lands late the night before.</li>
+        <li><strong>International travel medical insurance:</strong> <strong>$35–$70 USD</strong> for a one-week policy—strongly recommended for all guests.</li>
+        <li><strong>On-site hidden costs ($0):</strong> IQT airport pickup and drop-off, all organic dieta meals, purified water, private A/C room, Starlink WiFi, and scheduled river excursions (in 5- and 7-day stays) are already included.</li>
+      </ul>
+
+      <h2>How the refundable $100 USD deposit &amp; arrival balance work</h2>
+      <p>
+        You never pay thousands of dollars upfront online. Every program begins with our <a href="/en/booking/" class="text-[#8A5A00] underline font-semibold">confidential health application</a> and a flat <strong>$100 USD PayPal deposit</strong>:
+      </p>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li>If Dr. Jairo Zorrilla’s medical screening finds that ayahuasca is unsafe for you (for example, due to active contraindicated medication or heart conditions), <strong>your $100 USD deposit is refunded 100% in full</strong>.</li>
+        <li>Your remaining balance ($450, $1,350, or $1,900 USD) is paid only upon arrival at Casa del Jaguar in Iquitos (if paying in cash, bring clean, untorn US dollar bills).</li>
+        <li>Review full rescheduling and refund windows anytime on our <a href="/en/cancellation/" class="text-[#8A5A00] underline font-semibold">Cancellation &amp; Deposit Policy</a> and <a href="/en/safety/" class="text-[#8A5A00] underline font-semibold">Medical Safety &amp; Contraindications</a> pages.</li>
+      </ol>
+    </BlogArticleVisual>
+  </main>
+</Layout>
