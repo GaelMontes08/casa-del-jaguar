@@ -46,9 +46,9 @@ export type BuyerGuide = {
 
 const firstEs: BuyerGuide = {
   id: 'first',
-  title: 'Guía para tu primera vez en un retiro de ayahuasca en Iquitos',
+  title: 'Primera Vez con Ayahuasca en Iquitos | Casa del Jaguar',
   description:
-    'Qué esperar en tu primer retiro en Casa del Jaguar (2, 5 o 7 días en Iquitos): dieta de 14 días, evaluación de salud, ISRS, habitación privada, precios y preparación.',
+    'Qué esperar en tu primer retiro en Iquitos (2, 5 o 7 días): dieta de 14 días, evaluación médica, ISRS, habitación privada y precios claros.',
   keywords:
     'primera vez ayahuasca, retiro ayahuasca Iquitos, guía primera vez, dieta ayahuasca, ISRS ayahuasca, Casa del Jaguar',
   eyebrow: 'Para quien viene por primera vez',
@@ -209,9 +209,9 @@ const firstEs: BuyerGuide = {
 
 const womenEs: BuyerGuide = {
   id: 'women',
-  title: 'Seguridad para mujeres y viajeros solos en Iquitos',
+  title: 'Seguridad Mujeres y Viajeros Solos Iquitos | Casa del Jaguar',
   description:
-    'Habitación privada, personal sobrio en proporción 2 a 1, revisión del Dr. Jairo Zorrilla y llegada urbana en Iquitos para mujeres y viajeros solos en Casa del Jaguar.',
+    'Habitación privada por defecto, personal sobrio 2:1, revisión médica previa y llegada urbana segura en Iquitos para mujeres y viajeros solos.',
   keywords:
     'ayahuasca mujeres seguridad, viajar sola Iquitos, habitación privada ayahuasca, Casa del Jaguar seguridad',
   eyebrow: 'Antes de reservar',
@@ -319,9 +319,9 @@ const womenEs: BuyerGuide = {
 
 const compareEs: BuyerGuide = {
   id: 'compare',
-  title: 'Iquitos, selva profunda o Valle Sagrado: dónde sentarte con ayahuasca',
+  title: 'Iquitos vs. Selva o Valle Sagrado | Ayahuasca Perú',
   description:
-    'Comparación objetiva entre Casa del Jaguar en Iquitos urbano, un lodge en la selva y un retiro en el Valle Sagrado: traslado, salud, ceremonia, habitación y precio.',
+    'Compara Casa del Jaguar en Iquitos urbano frente a un lodge de selva o el Valle Sagrado: acceso médico, altitud, ceremonias, cuartos y precios.',
   keywords:
     'ayahuasca Iquitos o Valle Sagrado, ayahuasca selva o ciudad, retiro ayahuasca Perú comparación, Casa del Jaguar Iquitos',
   eyebrow: 'Elegir un lugar en Perú',
@@ -439,9 +439,9 @@ const compareEs: BuyerGuide = {
 
 const firstEn: BuyerGuide = {
   id: 'first',
-  title: "First-Timer's Guide to an Ayahuasca Retreat in Iquitos",
+  title: "First-Timer's Ayahuasca Guide Iquitos | Casa del Jaguar",
   description:
-    'What to expect at your first Casa del Jaguar retreat in Iquitos (2, 5, or 7 days): 14-day dieta, health screening, SSRIs, private A/C room, pricing, and integration.',
+    'What to expect at your first Iquitos retreat (2, 5, or 7 days): 14-day dieta, health screening, SSRIs, private A/C room & transparent pricing.',
   keywords:
     'first time ayahuasca, ayahuasca retreat Iquitos, first timer guide, ayahuasca diet, SSRI ayahuasca, Casa del Jaguar',
   eyebrow: 'For a first visit',
@@ -712,9 +712,9 @@ const womenEn: BuyerGuide = {
 
 const compareEn: BuyerGuide = {
   id: 'compare',
-  title: 'Iquitos, Deep Jungle, or Sacred Valley: Where to Sit with Ayahuasca',
+  title: 'Iquitos vs. Jungle or Sacred Valley | Ayahuasca Peru',
   description:
-    'An objective comparison of Casa del Jaguar in urban Iquitos, a deep-jungle lodge, and a Sacred Valley retreat: transfer, health care, ceremony, room, and price.',
+    'Compare urban Iquitos against deep-jungle lodges and Sacred Valley retreats: airport transfers, hospital access, altitude, rooms, and pricing.',
   keywords:
     'ayahuasca Iquitos or Sacred Valley, ayahuasca jungle or city, Peru ayahuasca retreat comparison, Casa del Jaguar Iquitos',
   eyebrow: 'Choosing a place in Peru',

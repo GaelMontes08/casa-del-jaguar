@@ -1,0 +1,109 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+import { getStaticPaths } from '@/i18n/utils';
+
+export { getStaticPaths };
+export const prerender = true;
+
+const article = {
+  title: 'Ayahuasca Retreat Packing List for Iquitos: What to Bring & Leave Home',
+  excerpt: 'A realistic packing checklist for Iquitos: breathable ceremony clothes, fragrance-free toiletries, daytime excursion gear, travel documents, and what you do not need to pack.',
+  date: '2026-12-29',
+  author: 'Maestro Denis',
+  authorBio: 'Denis Montes has led ceremonies at Casa del Jaguar in Iquitos since 2014 alongside Shipibo healers Sara and Richard.',
+  image: '/img/habitacion-casa-del-jaguar1.webp',
+  readTime: '6 min',
+  category: 'Preparation',
+  tags: ['ayahuasca packing list Iquitos', 'what to pack ayahuasca retreat Peru', 'ayahuasca ceremony clothes', 'Iquitos travel checklist', 'Casa del Jaguar'],
+};
+---
+
+<Layout
+  title={`${article.title} | Casa del Jaguar Blog`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="ayahuasca-retreat-packing-list-iquitos"
+      lang="en"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        Packing for an ayahuasca retreat in Iquitos is far simpler when you stay in a private urban room with air conditioning and an ensuite bathroom rather than camping deep in the jungle. Here is a <strong>realistic, clutter-free packing checklist</strong> of what you will actually use—and what you can leave at home.
+      </p>
+
+      <div class="scroll-animate grid md:grid-cols-2 gap-5 mb-8">
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-3">For Ceremony Nights</h3>
+          <ul class="text-sm text-brand-dark/80 font-gotham space-y-2">
+            <li>• <strong>Loose cotton or linen clothing</strong> (light-colored long pants and breathable tops).</li>
+            <li>• <strong>One light sweater or shawl:</strong> even in warm Iquitos, temporary chills are common during ceremony.</li>
+            <li>• <strong>Comfortable socks & slip-on sandals</strong> for walking to the bathroom in the dark.</li>
+            <li>• <strong>Reusable water bottle</strong> and an optional small red-light headlamp.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-3">Fragrance-Free Toiletries</h3>
+          <ul class="text-sm text-brand-dark/80 font-gotham space-y-2">
+            <li>• <strong>Unscented or gentle handmade bar soap</strong> (see our <a href="/en/handmade-botanical-soaps-for-ayahuasca-dieta/" class="text-[#8A5A00] underline">handmade soaps guide for the dieta</a>).</li>
+            <li>• <strong>Mineral or unscented deodorant</strong> and mild toothpaste.</li>
+            <li>• <strong>Sunscreen & insect repellent</strong> strictly for daytime river excursions (always shower before night ceremony).</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-3">Rest, Yoga & Excursions</h3>
+          <ul class="text-sm text-brand-dark/80 font-gotham space-y-2">
+            <li>• <strong>Paper journal & pen:</strong> writing right after waking preserves insights before they fade.</li>
+            <li>• <strong>Comfortable yoga attire</strong> (for 5- and 7-day stays) plus swimwear for the floral bath or river.</li>
+            <li>• <strong>Lightweight closed-toe walking shoes & light rain poncho</strong> for Amazon excursions.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-3">Documents & Cash</h3>
+          <ul class="text-sm text-brand-dark/80 font-gotham space-y-2">
+            <li>• <strong>Valid passport</strong> (with at least 6 months validity beyond your arrival date in Peru).</li>
+            <li>• <strong>Travel medical insurance policy</strong> covering Peru (printed or saved offline on your phone).</li>
+            <li>• <strong>Remaining balance in clean, untorn USD bills</strong> (or confirmed payment arrangement with our team).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">What to Leave at Home</h2>
+
+      <ul class="scroll-animate space-y-2 mb-8 list-disc pl-6 text-brand-dark/85">
+        <li>Perfumes, colognes, scented body sprays, and heavily fragranced lotions.</li>
+        <li>Alcohol, processed snacks, candy, or any supplements not disclosed on your health intake form.</li>
+        <li>Heavy hiking boots, sleeping bags, or camping gear (our rooms are urban private suites with real beds and A/C).</li>
+        <li>Candles or incense for your bedroom (for fire safety, open flames are not allowed in guest rooms—save <a href="/en/ceremonial-candles-in-amazonian-retreat-rituals/" class="text-[#8A5A00] underline">ceremonial candle rituals</a> for home integration).</li>
+      </ul>
+
+      <div class="scroll-animate bg-[#1A110B] text-brand-cream p-6 sm:p-7 rounded-2xl border border-brand-gold/30 mb-6">
+        <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-2">Ready to Prepare?</p>
+        <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed mb-4">
+          Pair this packing list with our 14-day ceremonial diet and Lima–Iquitos flight guide so you arrive rested and ready.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/en/diet/" class="inline-flex items-center px-5 py-2.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-xs sm:text-sm hover:bg-[#f7be4f] transition-colors">
+            Read 14-day diet guide
+          </a>
+          <a href="/en/first-time-guide/" class="inline-flex items-center px-5 py-2.5 rounded-full border border-brand-cream/25 text-brand-cream font-gotham font-medium text-xs sm:text-sm hover:border-brand-gold hover:text-brand-gold transition-colors">
+            First-timer's guide
+          </a>
+        </div>
+      </div>
+    </BlogArticleVisual>
+  </main>
+</Layout>

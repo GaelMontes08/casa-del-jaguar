@@ -1,0 +1,92 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+
+const article = {
+  title: 'Mejor Época para Viajar a Iquitos para un Retiro de Ayahuasca (Clima y Temporadas)',
+  excerpt: 'Guía real del clima en Iquitos durante todo el año: temporada de creciente vs. vaciante del Amazonas, lluvias, calor, excursiones y cómo elegir la fecha ideal para tu retiro.',
+  date: '2026-12-29',
+  author: 'Maestro Denis',
+  authorBio: 'Denis Montes guía las ceremonias de Casa del Jaguar en Iquitos desde 2014 junto a los maestros shipibo Sara y Richard.',
+  image: '/img/excursion-allpahuayo-mishana.webp',
+  readTime: '6 min',
+  category: 'Preparación',
+  tags: ['mejor época viajar Iquitos', 'clima Iquitos Perú', 'temporada lluvias Iquitos', 'cuando ir a Iquitos ayahuasca', 'río Amazonas creciente vaciante', 'Casa del Jaguar'],
+};
+
+export const prerender = true;
+---
+
+<Layout
+  title={`${article.title} | Blog Casa del Jaguar`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="best-time-to-visit-iquitos-for-ayahuasca"
+      lang="es"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        Iquitos tiene clima tropical cálido todo el año (entre 24 °C y 32 °C), por lo que <strong>no existe un mes "cerrado" para realizar un retiro de ayahuasca</strong>. Sin embargo, el Amazonas sí tiene dos estaciones marcadas por el nivel del río que influyen en las lluvias y en las excursiones diurnas.
+      </p>
+
+      <div class="scroll-animate grid md:grid-cols-2 gap-5 mb-8">
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <p class="text-xs uppercase tracking-wider text-[#9A6B12] font-gotham font-semibold mb-1">Diciembre – Mayo</p>
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Temporada de Creciente (Aguas Altas)</h3>
+          <ul class="text-sm text-brand-dark/80 font-gotham space-y-2">
+            <li>• <strong>Lluvias:</strong> chaparrones tropicales frecuentes, intensos pero breves, que refrescan el aire.</li>
+            <li>• <strong>Río Amazonas:</strong> nivel alto; los botes navegan más adentro entre bosques inundados y quebradas.</li>
+            <li>• <strong>Ambiente:</strong> tardes más frescas, selva exuberante y sonidos de lluvia nocturna alrededor de la maloca.</li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <p class="text-xs uppercase tracking-wider text-[#9A6B12] font-gotham font-semibold mb-1">Junio – Noviembre</p>
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Temporada de Vaciante (Más Seca)</h3>
+          <ul class="text-sm text-brand-dark/80 font-gotham space-y-2">
+            <li>• <strong>Lluvias:</strong> menos precipitaciones y más horas de sol directo (especialmente entre julio y octubre).</li>
+            <li>• <strong>Río Amazonas:</strong> aparecen playas de arena ribereñas y senderos secos para caminar en Allpahuayo-Mishana.</li>
+            <li>• <strong>Ambiente:</strong> días algo más calurosos y excelente visibilidad para avistamiento de delfines rosados y aves.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Por qué Casa del Jaguar funciona bien los 12 meses</h2>
+
+      <p class="scroll-animate mb-6">
+        En lodges rústicos de selva profunda, las lluvias intensas pueden inundar caminos de barro o hacer difícil el descanso nocturno por el calor y la humedad. En Casa del Jaguar (Calle Jaén 454), las ceremonias se realizan en nuestra maloca cubierta y cada huésped duerme en una <strong>habitación privada con aire acondicionado, ventilador, baño propio y WiFi Starlink</strong>. Así el clima nunca interrumpe tu descanso ni tu proceso.
+      </p>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Consejo práctico para elegir tu mes</h2>
+
+      <p class="scroll-animate mb-6">
+        El mejor mes para venir no depende tanto del pronóstico de lluvia como de <strong>cuándo puedes darte 14 días reales de dieta previa y unos días tranquilos al volver a casa</strong>. Evita programar tu retiro justo antes de una mudanza, una entrega laboral crítica o un vuelo largo sin descanso.
+      </p>
+
+      <div class="scroll-animate bg-[#1A110B] text-brand-cream p-6 sm:p-7 rounded-2xl border border-brand-gold/30 mb-6">
+        <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-2">Siguiente paso</p>
+        <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed mb-4">
+          Consulta las próximas fechas disponibles y revisa nuestra lista de equipaje adaptada al clima tropical de Loreto.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/calendar/" class="inline-flex items-center px-5 py-2.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-xs sm:text-sm hover:bg-[#f7be4f] transition-colors">
+            Ver calendario de retiros
+          </a>
+          <a href="/ayahuasca-retreat-packing-list-iquitos/" class="inline-flex items-center px-5 py-2.5 rounded-full border border-brand-cream/25 text-brand-cream font-gotham font-medium text-xs sm:text-sm hover:border-brand-gold hover:text-brand-gold transition-colors">
+            Ver lista de qué empacar
+          </a>
+        </div>
+      </div>
+    </BlogArticleVisual>
+  </main>
+</Layout>

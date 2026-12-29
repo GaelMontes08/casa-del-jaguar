@@ -1,6 +1,7 @@
 ---
 import { getLangFromUrl } from '@/i18n/utils';
 import { blogMeta } from '@/data/blog-meta';
+import { guestReviews } from '@/data/reviews';
 import { resolveDocumentTitle } from '@/data/page-meta';
 import {
   BRAND_NAME,
@@ -32,9 +33,13 @@ export interface Props {
   ogImage?: string;
 }
 
-const { title, description = "Casa del Jaguar – Ayahuasca Iquitos", keywords, ogImage } = Astro.props;
+const { title, description: rawDescription = "Casa del Jaguar – Ayahuasca Iquitos", keywords, ogImage } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
-const pageTitle = resolveDocumentTitle(title);
+const localeKey: 'es' | 'en' = lang === 'en' ? 'en' : 'es';
+const slug = Astro.url.pathname.replace(/\/$/, '').split('/').filter(Boolean).pop() ?? '';
+const post = blogMeta[slug];
+const pageTitle = post?.seo?.[localeKey]?.title ?? resolveDocumentTitle(title);
+const description = post?.seo?.[localeKey]?.description ?? rawDescription;
 const canonical = canonicalUrl(Astro.url.pathname);
 const alternates = languageAlternates(Astro.url.pathname);
 const businessDescription = lang === 'en'
@@ -49,6 +54,11 @@ const isSafetyOrBooking =
   pagePath === '/en/safety' ||
   pagePath === '/booking' ||
   pagePath === '/en/booking';
+const showReviewSchema =
+  pagePath === '/' ||
+  pagePath === '/en' ||
+  pagePath === '/testimonials' ||
+  pagePath === '/en/testimonials';
 const postalAddress = {
   '@type': 'PostalAddress',
   streetAddress: STREET_ADDRESS,
@@ -56,8 +66,6 @@ const postalAddress = {
   addressRegion: 'Loreto',
   addressCountry: 'PE',
 };
-const slug = Astro.url.pathname.replace(/\/$/, '').split('/').filter(Boolean).pop() ?? '';
-const post = blogMeta[slug];
 const resolvedOgImage = ogImage
   ? new URL(ogImage, SITE_ORIGIN).href
   : post
@@ -68,13 +76,27 @@ const resolvedOgImageType = resolvedOgImage.endsWith('.webp')
   : resolvedOgImage.endsWith('.png')
     ? 'image/png'
     : 'image/jpeg';
+const verifiedReviewsSchema = showReviewSchema
+  ? guestReviews.map((r) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: r.name },
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: r.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+      inLanguage: r.originalLang,
+      reviewBody: r.original,
+    }))
+  : undefined;
 const graph: Record<string, unknown>[] = [
   {
     '@type': ['LocalBusiness', 'TouristAttraction', 'Organization'],
     '@id': businessId,
     name: RETREAT_NAME,
     alternateName: [BRAND_NAME, 'Casa del Jaguar', 'Casa del Jaguar Iquitos'],
-    disambiguatingDescription: retreatHotelRelation[lang === 'en' ? 'en' : 'es'],
+    disambiguatingDescription: retreatHotelRelation[localeKey],
     containedInPlace: { '@id': hotelId },
     url: `${SITE_ORIGIN}/`,
     logo: LOGO_URL,
@@ -89,6 +111,7 @@ const graph: Record<string, unknown>[] = [
     hasMap: GOOGLE_MAPS_URL,
     sameAs: [GOOGLE_LISTING_URL, GOOGLE_MAPS_URL, RETREATSMAP_PLACE_URL, FACEBOOK_URL, X_URL],
     knowsAbout: ['Ayahuasca', 'Ayahuasca retreats in Iquitos', 'Hemi-Sync', 'Amazonian plant medicine', 'Emotional integration'],
+    ...(verifiedReviewsSchema ? { review: verifiedReviewsSchema } : {}),
     makesOffer: [
       {
         '@type': 'Offer',
@@ -186,20 +209,6 @@ if (!isHome) {
         item: canonical,
       },
     ],
-  });
-}
-if (post) {
-  graph.push({
-    '@type': 'BlogPosting',
-    headline: pageTitle.split('|')[0].trim(),
-    datePublished: post.date,
-    dateModified: post.date,
-    description,
-    image: new URL(post.image, SITE_ORIGIN).href,
-    author: { '@type': 'Person', name: 'Denis Montes' },
-    publisher: { '@id': businessId },
-    mainEntityOfPage: canonical,
-    inLanguage: lang,
   });
 }
 if (pagePath === '/about' || pagePath === '/en/about') {

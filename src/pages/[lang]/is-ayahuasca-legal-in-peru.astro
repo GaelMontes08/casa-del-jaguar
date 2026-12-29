@@ -1,0 +1,100 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+import { getStaticPaths } from '@/i18n/utils';
+
+export { getStaticPaths };
+export const prerender = true;
+
+const article = {
+  title: 'Is Ayahuasca Legal in Peru? Clear 2026 Travel & Customs Guide',
+  excerpt: 'The plain legal status of ayahuasca in Peru: its 2008 Cultural Heritage recognition, participating legally in Iquitos, strict airport and customs rules, and how to vet safe centers.',
+  date: '2026-12-29',
+  author: 'Maestro Denis',
+  authorBio: 'Denis Montes has led ceremonies at Casa del Jaguar in Iquitos since 2014 alongside Shipibo healers Sara and Richard.',
+  image: '/img/centro-pileta.webp',
+  readTime: '6 min',
+  category: 'Preparation',
+  tags: ['is ayahuasca legal in Peru', 'Peru ayahuasca law', 'ayahuasca cultural heritage Peru', 'ayahuasca Iquitos legal', 'ayahuasca customs rules', 'Casa del Jaguar'],
+};
+---
+
+<Layout
+  title={`${article.title} | Casa del Jaguar Blog`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="is-ayahuasca-legal-in-peru"
+      lang="en"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        One of the first questions travelers ask before booking flights to Iquitos is straightforward: <strong>is ayahuasca legal in Peru?</strong> The short answer is <strong>yes, inside Peru</strong>—with one strict international border rule every foreign guest needs to understand before flying home.
+      </p>
+
+      <div class="scroll-animate bg-[#F2E8D5]/70 border-l-4 border-brand-gold p-6 mb-8 rounded-r-xl">
+        <p class="text-[#1A110B] font-editorial italic text-lg">
+          "In June 2008, the Peruvian government formally recognized the traditional knowledge and ceremonial use of ayahuasca as National Cultural Heritage."
+        </p>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Legal Status Inside Peru</h2>
+
+      <p class="scroll-animate mb-6">
+        Under <strong>National Directorial Resolution No. 836/INC (2008)</strong>, Peru's National Institute of Culture (now the Ministry of Culture) declared the traditional Amazonian practices surrounding ayahuasca to be <strong>Patrimonio Cultural de la Nación</strong> (Cultural Heritage of the Nation).
+      </p>
+
+      <p class="scroll-animate mb-6">
+        Both Peruvian citizens and adult international visitors (18+) can legally attend traditional ayahuasca ceremonies in Iquitos and across Peru. You do not violate Peruvian law by participating in a retreat, and participating legally abroad does not break US, UK, Canadian, or EU law once you return home.
+      </p>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">The Strict Border Rule: Never Carry Ayahuasca on Flights</h2>
+
+      <div class="scroll-animate bg-red-50/80 border-l-4 border-red-700 p-6 mb-8 rounded-r-xl">
+        <h3 class="font-editorial text-lg font-semibold text-red-950 mb-3">Zero-Exception Customs Warning</h3>
+        <p class="text-sm text-red-900 font-gotham leading-relaxed">
+          While ayahuasca is legal inside Peru, <strong>never pack liquid brew, paste, or prepared plant matter in your luggage</strong>. Ayahuasca contains DMT, a controlled substance in the United States, Canada, the European Union, the United Kingdom, and Australia. Carrying it across international borders can lead to severe criminal charges.
+        </p>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Legal Does Not Automatically Mean Safe</h2>
+
+      <p class="scroll-animate mb-6">
+        Because ayahuasca is legal in Iquitos, standards vary widely between retreat operators. Before committing to any center in Peru, verify five concrete safeguards:
+      </p>
+
+      <ul class="scroll-animate space-y-2.5 mb-8 list-disc pl-6 text-brand-dark/85">
+        <li><strong>Real pre-retreat medical screening:</strong> thorough review of SSRIs, MAOIs, cardiovascular history, and psychiatric contraindications before your spot is confirmed. At Casa del Jaguar, Dr. Jairo Zorrilla reviews every intake form.</li>
+        <li><strong>Clear sober support ratio:</strong> our ceremonies cap groups at 8 guests with sober support staff present at a 2:1 guest-to-staff ratio all night.</li>
+        <li><strong>Proximity to real emergency care:</strong> Calle Jaén 454 sits 8 minutes from Hospital Regional de Loreto rather than hours upriver by boat.</li>
+        <li><strong>Verifiable operating history:</strong> Casa del Jaguar has operated in Iquitos since 2008, led today by Denis Montes alongside Shipibo healers Sara and Richard.</li>
+        <li><strong>Honest, non-medical boundaries:</strong> trustworthy centers frame retreats as personal and spiritual work—never guaranteed medical cures.</li>
+      </ul>
+
+      <div class="scroll-animate bg-[#1A110B] text-brand-cream p-6 sm:p-7 rounded-2xl border border-brand-gold/30 mb-6">
+        <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-2">Plan With Clarity</p>
+        <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed mb-4">
+          This guide provides general travel context and is not formal legal advice. Explore our full safety protocol and Iquitos flight guide as you plan your dates.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/en/safety/" class="inline-flex items-center px-5 py-2.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-xs sm:text-sm hover:bg-[#f7be4f] transition-colors">
+            Read our safety protocol
+          </a>
+          <a href="/en/how-to-get-to-iquitos-for-ayahuasca-retreat/" class="inline-flex items-center px-5 py-2.5 rounded-full border border-brand-cream/25 text-brand-cream font-gotham font-medium text-xs sm:text-sm hover:border-brand-gold hover:text-brand-gold transition-colors">
+            How to get to Iquitos (IQT)
+          </a>
+        </div>
+      </div>
+    </BlogArticleVisual>
+  </main>
+</Layout>

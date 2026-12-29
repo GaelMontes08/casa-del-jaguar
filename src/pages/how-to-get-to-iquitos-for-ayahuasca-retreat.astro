@@ -1,0 +1,89 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+
+const article = {
+  title: 'Cómo Llegar a Iquitos para tu Retiro de Ayahuasca (Vuelos, Escala y Aeropuerto IQT)',
+  excerpt: 'Guía práctica paso a paso para viajar a Iquitos desde el extranjero o Lima: vuelos a IQT, tiempos de escala seguros, llegada sin estrés y recojo privado incluido hasta Calle Jaén 454.',
+  date: '2026-12-29',
+  author: 'Maestro Denis',
+  authorBio: 'Denis Montes guía las ceremonias de Casa del Jaguar en Iquitos desde 2014 junto a los maestros shipibo Sara y Richard.',
+  image: '/img/excursiones.webp',
+  readTime: '7 min',
+  category: 'Preparación',
+  tags: ['cómo llegar a Iquitos', 'vuelos Lima Iquitos', 'aeropuerto IQT', 'viajar a Iquitos ayahuasca', 'traslado aeropuerto Iquitos', 'Casa del Jaguar'],
+};
+
+export const prerender = true;
+---
+
+<Layout
+  title={`${article.title} | Blog Casa del Jaguar`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="how-to-get-to-iquitos-for-ayahuasca-retreat"
+      lang="es"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        Iquitos es la ciudad más grande del mundo sin conexión por carretera: se llega por aire (o en largos viajes fluviales). Por suerte, volar desde Lima toma menos de dos horas y, al aterrizar en el <strong>Aeropuerto Internacional Coronel FAP Francisco Secada Vignetta (IQT)</strong>, nuestro equipo te recoge directamente hasta Calle Jaén 454.
+      </p>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Ruta paso a paso desde el extranjero hasta Iquitos</h2>
+
+      <ol class="scroll-animate space-y-4 mb-8 list-decimal pl-6 text-brand-dark/85">
+        <li><strong>Vuelo internacional a Lima (LIM):</strong> Casi todos los viajeros desde Norteamérica, Europa y Latinoamérica ingresan a Perú por el Aeropuerto Internacional Jorge Chávez en Lima.</li>
+        <li><strong>Escala inteligente en Lima (mínimo 3.5 a 4 horas):</strong> Al entrar a Perú debes pasar migraciones, recoger tu equipaje, cruzar aduanas y volver a facturar para el vuelo doméstico. Si tu vuelo internacional llega tarde por la noche, conviene dormir en un hotel del aeropuerto o en Miraflores y volar a Iquitos la mañana siguiente.</li>
+        <li><strong>Vuelo doméstico Lima (LIM) → Iquitos (IQT):</strong> Dura aproximadamente <strong>1 hora y 50 minutos</strong> con múltiples salidas diarias operadas por aerolíneas como LATAM y Sky Airline.</li>
+        <li><strong>Recojo privado incluido en IQT:</strong> Al salir de la terminal de Iquitos, nuestro conductor te espera con tu nombre y te lleva directo a Casa del Jaguar —sin horas de bote ni traslados improvisados.</li>
+      </ol>
+
+      <div class="scroll-animate grid md:grid-cols-2 gap-5 mb-8">
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">¿Cuándo conviene aterrizar en Iquitos?</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Idealmente en la <strong>mañana o primera hora de la tarde del Día 1</strong> (o la noche anterior si prefieres descansar un día entero antes de tu primera ceremonia). Así te instalas en tu cuarto con A/C sin prisas.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">¿Cuándo reservar tu vuelo de regreso?</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Reserva tu salida IQT → LIM a partir del <strong>mediodía o tarde del último día</strong> del retiro (Día 2, Día 5 o Día 7), dejando tiempo para el desayuno de dieta y el círculo final de integración.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Por qué la ubicación urbana ahorra horas de cansancio</h2>
+
+      <p class="scroll-animate mb-6">
+        Muchos centros en Loreto exigen entre 2 y 4 horas adicionales de auto y lancha después de aterrizar, llegando agotado a tu primera noche. En Casa del Jaguar (Calle Jaén 454), estás a pocos minutos del aeropuerto IQT, a 15 minutos del centro de Iquitos y a 8 minutos del Hospital Regional de Loreto —y aun así disfrutas del río y la selva en nuestras excursiones guiadas de los programas de 5 y 7 días.
+      </p>
+
+      <div class="scroll-animate bg-[#1A110B] text-brand-cream p-6 sm:p-7 rounded-2xl border border-brand-gold/30 mb-6">
+        <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-2">Antes de comprar tus pasajes</p>
+        <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed mb-4">
+          Te recomendamos enviar primero tu ficha confidencial de salud y esperar nuestra confirmación de fechas antes de emitir boletos aéreos.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/calendar/" class="inline-flex items-center px-5 py-2.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-xs sm:text-sm hover:bg-[#f7be4f] transition-colors">
+            Ver fechas y calendario
+          </a>
+          <a href="/best-time-to-visit-iquitos-for-ayahuasca/" class="inline-flex items-center px-5 py-2.5 rounded-full border border-brand-cream/25 text-brand-cream font-gotham font-medium text-xs sm:text-sm hover:border-brand-gold hover:text-brand-gold transition-colors">
+            Mejor época para viajar
+          </a>
+        </div>
+      </div>
+    </BlogArticleVisual>
+  </main>
+</Layout>

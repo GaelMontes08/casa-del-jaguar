@@ -1,0 +1,94 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+import { getStaticPaths } from '@/i18n/utils';
+
+export { getStaticPaths };
+export const prerender = true;
+
+const article = {
+  title: 'Best Time to Visit Iquitos for an Ayahuasca Retreat (Weather & Seasons)',
+  excerpt: 'Honest guide to Iquitos weather all year: high-water rainy months vs. drier low-water season, temperatures, Amazon river excursions, and how to pick ideal retreat dates.',
+  date: '2026-12-29',
+  author: 'Maestro Denis',
+  authorBio: 'Denis Montes has led ceremonies at Casa del Jaguar in Iquitos since 2014 alongside Shipibo healers Sara and Richard.',
+  image: '/img/excursion-allpahuayo-mishana.webp',
+  readTime: '6 min',
+  category: 'Preparation',
+  tags: ['best time to visit Iquitos', 'Iquitos weather seasons', 'rainy season Iquitos ayahuasca', 'when to go to Iquitos Peru', 'Amazon river seasons', 'Casa del Jaguar'],
+};
+---
+
+<Layout
+  title={`${article.title} | Casa del Jaguar Blog`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="best-time-to-visit-iquitos-for-ayahuasca"
+      lang="en"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        Iquitos sits near the equator with warm tropical weather year-round (roughly 24–32 °C / 75–90 °F), so <strong>there is no off-season for ayahuasca retreats</strong>. Instead of winter and summer, the Amazon follows two river seasons that shape rainfall and daytime excursions.
+      </p>
+
+      <div class="scroll-animate grid md:grid-cols-2 gap-5 mb-8">
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <p class="text-xs uppercase tracking-wider text-[#9A6B12] font-gotham font-semibold mb-1">December – May</p>
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">High-Water Season (Creciente)</h3>
+          <ul class="text-sm text-brand-dark/80 font-gotham space-y-2">
+            <li>• <strong>Rain:</strong> frequent, brisk tropical downpours that cool the air and pass quickly.</li>
+            <li>• <strong>Amazon River:</strong> water levels rise, allowing excursion boats deeper into flooded forest channels and tributaries.</li>
+            <li>• <strong>Atmosphere:</strong> lush green foliage, slightly cooler afternoons, and steady rain soundtrack at night.</li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <p class="text-xs uppercase tracking-wider text-[#9A6B12] font-gotham font-semibold mb-1">June – November</p>
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Low-Water Season (Vaciante)</h3>
+          <ul class="text-sm text-brand-dark/80 font-gotham space-y-2">
+            <li>• <strong>Rain:</strong> fewer rainy hours and brighter skies (especially July through October).</li>
+            <li>• <strong>Amazon River:</strong> river sandbars emerge and dry forest trails open up inside Allpahuayo-Mishana Reserve.</li>
+            <li>• <strong>Atmosphere:</strong> warmer midday sun and clear river visibility for pink river dolphins and birdlife.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Why Urban Comfort Works in All 12 Months</h2>
+
+      <p class="scroll-animate mb-6">
+        At rustic remote jungle lodges, heavy downpours can flood mud trails or make hot, humid nights hard to sleep through. At Casa del Jaguar (Calle Jaén 454), ceremonies are held in our sheltered maloca and every guest rests in a <strong>private room with air conditioning, ceiling fan, ensuite bath, and Starlink WiFi</strong>—keeping your sleep and recovery steady regardless of the weather outside.
+      </p>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">The Real Factor That Matters Most</h2>
+
+      <p class="scroll-animate mb-6">
+        Choose your dates around <strong>your own bandwidth</strong> more than rainfall charts: pick a month when you can comfortably observe the 14-day pre-retreat dieta and keep a few quiet days free after flying home so you can integrate without rushing straight into a crisis deadline.
+      </p>
+
+      <div class="scroll-animate bg-[#1A110B] text-brand-cream p-6 sm:p-7 rounded-2xl border border-brand-gold/30 mb-6">
+        <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-2">Next Step</p>
+        <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed mb-4">
+          Browse upcoming retreat dates and check our practical Iquitos packing list for warm tropical weather.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/en/calendar/" class="inline-flex items-center px-5 py-2.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-xs sm:text-sm hover:bg-[#f7be4f] transition-colors">
+            View retreat calendar
+          </a>
+          <a href="/en/ayahuasca-retreat-packing-list-iquitos/" class="inline-flex items-center px-5 py-2.5 rounded-full border border-brand-cream/25 text-brand-cream font-gotham font-medium text-xs sm:text-sm hover:border-brand-gold hover:text-brand-gold transition-colors">
+            See Iquitos packing list
+          </a>
+        </div>
+      </div>
+    </BlogArticleVisual>
+  </main>
+</Layout>

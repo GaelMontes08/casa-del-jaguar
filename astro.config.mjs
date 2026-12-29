@@ -21,6 +21,10 @@ const POST_DATES = {
   'ceremonial-candles-in-amazonian-retreat-rituals': '2026-12-27',
   'handmade-botanical-soaps-for-ayahuasca-dieta': '2026-12-26',
   'kambo-amazonian-frog-secretion-guide-and-safety': '2026-12-25',
+  'is-ayahuasca-legal-in-peru': '2026-12-29',
+  'how-to-get-to-iquitos-for-ayahuasca-retreat': '2026-12-29',
+  'best-time-to-visit-iquitos-for-ayahuasca': '2026-12-29',
+  'ayahuasca-retreat-packing-list-iquitos': '2026-12-29',
 };
 
 export default defineConfig({

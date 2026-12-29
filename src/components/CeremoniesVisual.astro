@@ -639,12 +639,21 @@ const fourNights = es
         {es ? 'Ver programas y precios' : 'See programs & pricing'}
       </a>
     </div>
-    <div class="mt-8 flex flex-wrap justify-center gap-6 text-xs sm:text-sm font-gotham text-[#D5C5AE]">
+    <div class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2.5 text-xs sm:text-sm font-gotham text-[#D5C5AE]">
       <a href={safetyHref} class="hover:text-brand-gold underline-offset-4 hover:underline">
         {es ? 'Protocolo de seguridad y medicamentos' : 'Safety & medication protocol'}
       </a>
       <a href={dietHref} class="hover:text-brand-gold underline-offset-4 hover:underline">
         {es ? 'Dieta preparatoria de 14 días' : '14-day preparation diet'}
+      </a>
+      <a href={translatePath('/amazonian-floral-baths-meaning-and-ritual', lang)} class="hover:text-brand-gold underline-offset-4 hover:underline">
+        {es ? 'Baños florales amazónicos' : 'Amazonian floral baths'}
+      </a>
+      <a href={translatePath('/is-ayahuasca-legal-in-peru', lang)} class="hover:text-brand-gold underline-offset-4 hover:underline">
+        {es ? 'Legalidad de la ayahuasca en Perú' : 'Is ayahuasca legal in Peru?'}
+      </a>
+      <a href={translatePath('/the-importance-of-integration-after-the-ceremony', lang)} class="hover:text-brand-gold underline-offset-4 hover:underline">
+        {es ? 'Integración post-ceremonia' : 'Post-ceremony integration'}
       </a>
     </div>
   </div>

@@ -1,0 +1,91 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogArticleVisual from '@/components/BlogArticleVisual.astro';
+import { getStaticPaths } from '@/i18n/utils';
+
+export { getStaticPaths };
+export const prerender = true;
+
+const article = {
+  title: 'How to Get to Iquitos for an Ayahuasca Retreat (Flights, Lima Layover & IQT)',
+  excerpt: 'Step-by-step logistics for flying to Iquitos (IQT) from the US, Europe, or Lima: domestic flights, smart layover timing, arrival tips, and our included airport pickup to Calle Jaén 454.',
+  date: '2026-12-29',
+  author: 'Maestro Denis',
+  authorBio: 'Denis Montes has led ceremonies at Casa del Jaguar in Iquitos since 2014 alongside Shipibo healers Sara and Richard.',
+  image: '/img/excursiones.webp',
+  readTime: '7 min',
+  category: 'Preparation',
+  tags: ['how to get to Iquitos', 'flights Lima to Iquitos', 'IQT airport', 'travel to Iquitos ayahuasca', 'Iquitos airport transfer', 'Casa del Jaguar'],
+};
+---
+
+<Layout
+  title={`${article.title} | Casa del Jaguar Blog`}
+  description={article.excerpt}
+  keywords={article.tags.join(', ')}
+  ogImage={article.image}
+>
+  <main>
+    <BlogArticleVisual
+      title={article.title}
+      excerpt={article.excerpt}
+      date={article.date}
+      author={article.author}
+      authorBio={article.authorBio}
+      image={article.image}
+      readTime={article.readTime}
+      category={article.category}
+      slug="how-to-get-to-iquitos-for-ayahuasca-retreat"
+      lang="en"
+    >
+      <p class="scroll-animate text-xl text-brand-dark/85 mb-8 font-gotham leading-relaxed">
+        Iquitos is the largest city on Earth unreachable by road—yet getting here is far easier than most first-time visitors expect. Direct flights from Lima take under two hours, and when you land at <strong>Coronel FAP Francisco Secada Vignetta International Airport (IQT)</strong>, our team meets you at arrivals and drives you straight to Calle Jaén 454.
+      </p>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Step-by-Step Route From Abroad to Iquitos</h2>
+
+      <ol class="scroll-animate space-y-4 mb-8 list-decimal pl-6 text-brand-dark/85">
+        <li><strong>Fly internationally into Lima (LIM):</strong> Nearly all international travelers from the US, Canada, Europe, and Australia enter Peru via Lima's Jorge Chávez International Airport.</li>
+        <li><strong>Build a 3.5- to 4-hour Lima buffer:</strong> Upon landing in Peru you pass immigration, collect checked bags, clear customs, and re-check for your domestic leg. If your international flight lands late at night, staying overnight near the airport or in Miraflores and flying to Iquitos the next morning keeps you rested.</li>
+        <li><strong>Take the domestic flight Lima (LIM) → Iquitos (IQT):</strong> Flight time is roughly <strong>1 hour 50 minutes</strong>, with multiple daily departures operated by carriers such as LATAM and Sky Airline.</li>
+        <li><strong>Included private IQT airport pickup:</strong> Step outside Iquitos arrivals and our driver greets you by name for a short, direct ride to Casa del Jaguar—no hours-long boat transfer required.</li>
+      </ol>
+
+      <div class="scroll-animate grid md:grid-cols-2 gap-5 mb-8">
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Best Arrival Window</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Aim to land in Iquitos in the <strong>morning or early afternoon of Day 1</strong> (or the evening before if you prefer an extra buffer night). That gives you unhurried time to settle into your private A/C room before orientation.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-brand-dark/12 shadow-sm">
+          <h3 class="font-editorial text-xl font-semibold text-[#1A110B] mb-2">Best Departure Window</h3>
+          <p class="text-sm text-brand-dark/80 font-gotham leading-relaxed">
+            Book your IQT → LIM return flight for <strong>midday or afternoon on your final day</strong> (Day 2, Day 5, or Day 7) so you never rush through breakfast or your closing integration talk.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="scroll-animate text-3xl font-bold text-brand-dark font-editorial mt-12 mb-5">Why Urban Access Makes Arrival Easier</h2>
+
+      <p class="scroll-animate mb-6">
+        Remote jungle lodges often add 2 to 4 hours of dusty road and riverboat travel after a long flight day. Because Casa del Jaguar sits in urban Iquitos (Calle Jaén 454)—minutes from IQT airport, 15 minutes from downtown, and 8 minutes from Hospital Regional de Loreto—you arrive calm and rested while still enjoying guided Amazon river excursions on rest days in our 5- and 7-day programs.
+      </p>
+
+      <div class="scroll-animate bg-[#1A110B] text-brand-cream p-6 sm:p-7 rounded-2xl border border-brand-gold/30 mb-6">
+        <p class="text-xs uppercase tracking-[0.18em] text-brand-gold font-gotham font-semibold mb-2">Wait Before Booking Flights</p>
+        <p class="text-sm sm:text-base text-brand-cream/85 font-gotham leading-relaxed mb-4">
+          Always submit your confidential health application and receive date confirmation from our team before purchasing non-refundable flights.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/en/calendar/" class="inline-flex items-center px-5 py-2.5 rounded-full bg-brand-gold text-[#1A110B] font-gotham font-semibold text-xs sm:text-sm hover:bg-[#f7be4f] transition-colors">
+            View retreat calendar
+          </a>
+          <a href="/en/best-time-to-visit-iquitos-for-ayahuasca/" class="inline-flex items-center px-5 py-2.5 rounded-full border border-brand-cream/25 text-brand-cream font-gotham font-medium text-xs sm:text-sm hover:border-brand-gold hover:text-brand-gold transition-colors">
+            Best time to visit Iquitos
+          </a>
+        </div>
+      </div>
+    </BlogArticleVisual>
+  </main>
+</Layout>
