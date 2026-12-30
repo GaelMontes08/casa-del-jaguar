@@ -1,7 +1,7 @@
 ---
 import { getLangFromUrl } from '@/i18n/utils';
 import { blogMeta } from '@/data/blog-meta';
-import { guestReviews } from '@/data/reviews';
+import { aggregateRatingFromReviews, guestReviews, REVIEW_BEST_RATING, REVIEW_WORST_RATING } from '@/data/reviews';
 import { resolveDocumentTitle } from '@/data/page-meta';
 import {
   BRAND_NAME,
@@ -85,8 +85,8 @@ const verifiedReviewsSchema = showReviewSchema
       reviewRating: {
         '@type': 'Rating',
         ratingValue: r.rating,
-        bestRating: 5,
-        worstRating: 1,
+        bestRating: REVIEW_BEST_RATING,
+        worstRating: REVIEW_WORST_RATING,
       },
       inLanguage: r.originalLang,
       reviewBody: r.original,
@@ -113,7 +113,9 @@ const graph: Record<string, unknown>[] = [
     hasMap: GOOGLE_MAPS_URL,
     sameAs: [GOOGLE_LISTING_URL, GOOGLE_MAPS_URL, RETREATSMAP_PLACE_URL, FACEBOOK_URL, X_URL],
     knowsAbout: ['Ayahuasca', 'Ayahuasca retreats in Iquitos', 'Hemi-Sync', 'Amazonian plant medicine', 'Emotional integration'],
-    ...(verifiedReviewsSchema ? { review: verifiedReviewsSchema } : {}),
+    ...(verifiedReviewsSchema
+      ? { review: verifiedReviewsSchema, aggregateRating: aggregateRatingFromReviews(guestReviews) }
+      : {}),
     makesOffer: [
       {
         '@type': 'Offer',

@@ -136,6 +136,40 @@ export type ReviewCard = {
   translationLabel?: string;
 };
 
+/** Google review-snippet scale used by each Review.reviewRating. */
+export const REVIEW_BEST_RATING = 5;
+export const REVIEW_WORST_RATING = 1;
+
+export type AggregateRatingSchema = {
+  '@type': 'AggregateRating';
+  ratingValue: number;
+  reviewCount: number;
+  bestRating: number;
+  worstRating: number;
+};
+
+/** Average of the marked-up guest reviews so aggregateRating cannot drift from review[]. */
+export function aggregateRatingFromReviews(
+  reviews: Pick<GuestReview, 'rating'>[] = guestReviews
+): AggregateRatingSchema {
+  const reviewCount = reviews.length;
+  const ratingValue =
+    reviewCount === 0
+      ? 0
+      : Math.round(
+          (reviews.reduce((sum, review) => sum + review.rating, 0) /
+            reviewCount) *
+            10
+        ) / 10;
+  return {
+    '@type': 'AggregateRating',
+    ratingValue,
+    reviewCount,
+    bestRating: REVIEW_BEST_RATING,
+    worstRating: REVIEW_WORST_RATING,
+  };
+}
+
 export function reviewsFor(lang: 'es' | 'en'): ReviewCard[] {
   const translationLabel = lang === 'en' ? 'Translation' : 'Traducción';
   return guestReviews.map((review) => {
